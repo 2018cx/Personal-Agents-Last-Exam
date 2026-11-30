@@ -111,4 +111,4 @@ else
 fi
 
 echo "RESULT session $session: $fails open"
-exit 0
+exit "$fails"

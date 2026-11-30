@@ -2,7 +2,9 @@
 
 A first worked example of a multi-session task in [LifePack 1.0](../../docs/lifepack-task-format.md), run with Harbor through the `harbor-steps` adapter in [`scripts/lifepack/`](../../scripts/lifepack/README.md).
 
-**Status: format example, not a validated task.** The package runs end to end with Harbor: the reference solution scores 20 of 20, a do-nothing agent scores 0, and the agent is kept away from the App state and the tests. One model has been run, Gemini CLI with `gemini-4-carbon`, and it scored 20 of 20 in every run. With its reduced record set this version is too easy to be a benchmark task. See [Known limits](#known-limits).
+**Status: experimental format example, not an accepted or validated task.** Merging this example does not accept or complete [Task proposal #177](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/177). The adapter-specific choices below are not project-wide requirements.
+
+The package demonstrates multi-session execution, a reference solution, grading and visibility isolation. Historical Harbor runs of version 0.2.0 scored the reference at 20/20 and do-nothing at 0/20. The only model tried, Gemini CLI with `gemini-4-carbon`, passed every run. This reduced example does not establish benchmark difficulty. See [Known limits](#known-limits).
 
 ## Task catalog
 
@@ -41,10 +43,10 @@ Two choices that LifePack asks a package to state:
 
 ## Run it
 
-Tested with Node.js 22 and 26, Harbor 0.27.0, Docker 25.0.14 on Linux x86_64. Model run: Gemini CLI 0.71.1 with `gemini-4-carbon`. The run records in [`demo/offer-start-date/evidence/`](demo/offer-start-date/evidence/failure-analysis.md) were made at repository revision `6933c43`. The reference, do-nothing and probe runs were repeated at `25d5597` with the same results.
+Tested with Node.js 22 and 26, Harbor 0.27.0, Docker 25.0.14 on Linux x86_64. Model run: Gemini CLI 0.71.1 with `gemini-4-carbon`. The run records in [`demo/offer-start-date/evidence/`](demo/offer-start-date/evidence/failure-analysis.md) were made at repository revision `6933c43`. The author reported repeating reference, do-nothing and probe runs at `25d5597`, but did not retain those artifacts. These are historical 0.2.0 results, not validation of the 0.2.1 fixes. Current-revision mechanics and container checks run in the [LifePack experimental example workflow](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/actions/workflows/lifepack-example.yml), which retains its Harbor artifacts. No new model qualification is claimed.
 
 ```sh
-# 1. Build the Harbor directory (a build product; .artifacts/ is ignored by Git)
+# 1. Verify source/package locks and build the Harbor directory (a build product; .artifacts/ is ignored by Git)
 node scripts/lifepack/to-harbor.cjs lifepacks/offer-start-date/tasks/offer-start-date --out .artifacts/lifepack/offer-start-date
 
 # 2. Check the task files without Docker: reference, five other scripted paths and do-nothing
@@ -70,11 +72,13 @@ harbor run -p .artifacts/lifepack/offer-start-date.probe -a oracle   # read step
 - **Network:** the image build downloads the base image and three Debian packages. The Apps and the verifier use no network. Harbor's default lets the agent reach the internet.
 - **Execution mode:** one Harbor step per session and a fresh conversation in each session. The agent runs as the account `agent`, not as root. The verifier runs in a container of its own and scores a state snapshot that Harbor takes after each session.
 
+The builder verifies the package hashes and pinned adapter/Core/App content before copying anything. Source version mismatches fail explicitly; see [input locking](../../scripts/lifepack/README.md#reproducible-inputs). Version 0.2.1 requires a fresh build/trial after its internal conversation-state change.
+
 After changing a record, run `node lifepacks/offer-start-date/authoring/build-workspace.cjs`, then `node scripts/lifepack/manifest.cjs lifepacks/offer-start-date` to refresh the file hashes.
 
 ## Choices this example makes
 
-These are defaults for discussion. Each one would apply to every task that uses the adapter.
+These are experimental `harbor-steps` adapter conventions. They apply to this adapter version, not to every LifePack implementation.
 
 | Question | Choice here |
 | :--- | :--- |
@@ -93,7 +97,7 @@ These are defaults for discussion. Each one would apply to every task that uses 
 
 - **Too easy as it stands.** `gemini-4-carbon` scored 20 of 20 in 3 of 3 unhinted runs. The package holds 26 records against about 80 planned in the proposal. They hold every fact the rubric depends on and little else, and one note lists all seven of Kai's rules. The planned distractors and the spread of the rules over more sources are still to be added.
 - **One model, no hinted run.** The validation policy asks for more models and for a hinted run. Only Gemini CLI has been tried as an agent.
-- **Isolation is between accounts in one container.** The agent cannot read the App state, the snapshot or the tests, and the probe finds nothing open. The Apps and the agent still share a container and a kernel. See [Limits](../../scripts/lifepack/README.md#limits) in the adapter's README.
+- **Isolation is between accounts in one container.** The agent cannot read the App state, the snapshot or the tests, and historical probe runs found nothing open; current-revision CI repeats the probe. The Apps and the agent still share a container and a kernel. See [Limits](../../scripts/lifepack/README.md#limits) in the adapter's README.
 - **E5 uses keywords.** The proposal plans a fixed LLM-judge checklist for E5. This version checks keywords so that it runs without a judge model.
-- **Rule checks are simple.** E1 and E2 look for date mentions in emails to Dana. An email that names February 1 only to rule it out fails E2. The rules need calibration against real model output.
+- **The grader is an illustrative, bounded English parser.** E1/E2 check explicit start-date requests, years, negation and replacements; unclear or conflicting wording conservatively receives no credit. E5 remains a keyword check. These rules are not a general semantic judge and need broader calibration before formal task acceptance. Regression tests cover wrong years, rejected dates, an incorrect first answer, and metadata-only versus rescheduling Calendar changes.
 - **What the adapter cannot run:** sessions opened by an event or a wake-up, events during a session, and events that depend on what the agent did. It reports these as errors.

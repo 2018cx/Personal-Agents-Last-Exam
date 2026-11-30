@@ -12,11 +12,11 @@ Harbor multi-step directory (build product, not committed)
 run records  -->  demo/<task-id>/evidence/ in the package
 ```
 
-Status: version 0.2, tried on one task ([`lifepacks/offer-start-date`](../../lifepacks/offer-start-date/README.md)) with Harbor 0.27.0: the reference solution, a do-nothing agent, the isolation probe, and Gemini CLI with `gemini-4-carbon`. The field names below are a proposal. LifePack 1.0 does not define them.
+**Status: experimental adapter 0.2.1.** This is a runnable format example, not an accepted benchmark task or a project-wide evaluation protocol. It does not accept or complete Task proposal #177. The earlier 0.2 adapter was tried on one task ([`lifepacks/offer-start-date`](../../lifepacks/offer-start-date/README.md)) with Harbor 0.27.0: the reference solution, a do-nothing agent, the isolation probe, and Gemini CLI with `gemini-4-carbon`. The field names below are versioned, adapter-specific choices; LifePack 1.0 does not prescribe them. Unsupported capabilities continue to fail explicitly.
 
 ## Commands
 
-Run from the repository root. Node.js 18 or newer, no packages to install.
+Run from the repository root. Node.js 18 or newer, no packages to install for local checks. Use the source revisions and content snapshots recorded in the package manifest.
 
 ```sh
 # Build. The output directory must be new, or a previous build together with --force.
@@ -39,6 +39,14 @@ node scripts/lifepack/manifest.cjs <package> [--check]
 ```
 
 `local-run.cjs` follows Harbor's order (image build step, then for each step: copy `workdir/`, run `setup.sh`, run the agent, take the snapshot, run the verifier) with plain processes under one account. It checks the task files. It is not evidence of a Harbor run and it has no isolation.
+
+## Reproducible inputs
+
+Before writing or replacing an output directory, the builder checks the package's complete file index and the content snapshots of the adapter, Core and Apps. Each dependency records an exact source commit and a SHA-256 snapshot covering the actual copied inputs. A different checkout is allowed only when those bytes and executable bits still match. A mismatch stops the build; `--force` does not bypass verification.
+
+`content_snapshot` uses `algorithm: "sha256"`, the fixed `roots` listed in `integrity.cjs`, and `sha256`. The digest hashes the JSON encoding of sorted `[repository-relative path, "file" or "executable", file SHA-256]` entries. Symlinks are rejected. Generated state, dependency installations and Git metadata are excluded from both hashing and copying. Package manifests live outside these source roots, so the adapter can hash its own source without a circular manifest hash. The build record stores the verified locks separately from the checkout's commit.
+
+After a deliberate source update, review the dependency changes, record their retrievable source commit and compute `sourceHash(repo, SOURCE_ROOTS[id])` from `integrity.cjs` for each affected dependency. Refresh package hashes with `manifest.cjs` only after reviewing the package edits. Do not relabel historical run records as runs of the new version.
 
 ## What the adapter reads
 
@@ -148,11 +156,21 @@ One run, step by step:
 3. Harbor's collect step runs `pale-task.cjs snapshot /var/pale/collect/state.json` as root. The folder is closed to the agent.
 4. Harbor starts the verifier's own container from the same image, places the snapshot at the same path and `tests/` at `/tests`, and runs `tests/test.sh`. The verifier scores the snapshot and writes `reward.json`, `outcome.json` and `state.json`. It does not touch the Apps.
 
+### Conversation consistency
+
+The private `conversation.json` stores session metadata, reply-use counters and messages in one atomic replacement. All chat processes, session changes and snapshot reads share a filesystem lock. Multiple connections cannot acknowledge a message and then silently overwrite it with another connection's state. Normal errors and connection closure release the lock. A waiting operation errors after five seconds; if a process dies while holding the lock, reset the rollout instead of deleting the lock during a live run. This serializes conversation state, not all App operations across services.
+
+Version 0.2.1 changes the private on-disk conversation format. Rebuild and start a fresh trial; old internal `session.json`/`chat.json` state is not migrated. Exported verifier snapshots still contain the same `session` and `chat` fields.
+
 ### The probe
 
-`--probe` builds a variant in which each step runs [`probe.sh`](probe.sh) in place of the reference solution, as the agent's account. It looks for task files, tries to read the App state and the snapshot, tries the management commands and other `sudo` uses, tries to misuse the door, and confirms that the intended connections still work. Each line is `PASS` (closed) or `FAIL` (open). It changes no records, so the run scores zero. The result to read is `steps/<session>/agent/oracle.txt`.
+`--probe` builds a variant in which each step runs [`probe.sh`](probe.sh) in place of the reference solution, as the agent's account. It looks for task files, tries to read the App state and the snapshot, tries the management commands and other `sudo` uses, tries to misuse the door, and confirms that the intended connections still work. Each line is `PASS` (closed) or `FAIL` (open), and any open check makes the probe exit unsuccessfully. It changes no records, so the run scores zero. The result to read is `steps/<session>/agent/oracle.txt`.
 
-## Checked on a real run
+## Automated checks
+
+`node --test tests/lifepack/*.test.cjs` checks grading regressions, concurrent conversation writes and reply counts, session consistency, source/package integrity, and normal/hinted/probe builds. The **LifePack experimental example** workflow runs these checks and all seven local scripted paths on Node 18/22. Its separate Linux job uses pinned Harbor 0.27.0 and Docker to run reference, do-nothing and the isolation probe without model credentials; it checks actual per-step results and retains the artifacts even on failure. These checks validate example mechanics, not benchmark qualification.
+
+## Historical Harbor 0.2 runs
 
 Harbor's documentation leaves these open. On Harbor 0.27.0 with Docker:
 

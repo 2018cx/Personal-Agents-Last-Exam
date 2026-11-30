@@ -8,7 +8,7 @@
 // The other sections (identity, tasks, dependencies) are written by hand and left as they are.
 const fs = require('node:fs');
 const path = require('node:path');
-const crypto = require('node:crypto');
+const { packageHashes } = require('./integrity.cjs');
 
 const [dirArg, flag] = process.argv.slice(2);
 if (!dirArg || (flag && flag !== '--check')) {
@@ -22,19 +22,7 @@ if (!fs.existsSync(manifestFile)) {
   process.exit(1);
 }
 
-function list(dir, out = []) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === '.DS_Store') continue;
-    const p = path.join(dir, entry.name);
-    if (entry.isDirectory()) list(p, out);
-    else if (entry.isFile() && p !== manifestFile) out.push(p);
-  }
-  return out;
-}
-const files = {};
-for (const p of list(root).sort()) {
-  files[path.relative(root, p).split(path.sep).join('/')] = crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-}
+const files = packageHashes(root);
 
 const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
 if (flag === '--check') {

@@ -24,8 +24,9 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 const yaml = require('./yaml.cjs');
+const { IGNORED, verifyTask } = require('./integrity.cjs');
 
-const ADAPTER = { name: 'harbor-steps', version: '0.2.0' };
+const ADAPTER = { name: 'harbor-steps', version: '0.2.1', status: 'experimental' };
 // The account the evaluated agent runs as. image/install.sh creates it, and the App state belongs to another account.
 const AGENT_USER = 'agent';
 // After each session, Harbor runs the snapshot command as root in the agent's container, collects this file, and
@@ -62,6 +63,13 @@ const problems = [];
 const need = (condition, message) => { if (!condition) problems.push(message); return !!condition; };
 const isTime = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
 const isId = (value) => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,39}$/.test(value);
+function confined(root, relative) {
+  if (typeof relative !== 'string' || path.isAbsolute(relative)) throw new Error(`expected a package-relative path: ${relative}`);
+  const absolute = path.resolve(root, relative);
+  if (absolute !== root && !absolute.startsWith(root + path.sep)) throw new Error(`path must remain inside ${root}: ${relative}`);
+  if (path.relative(root, absolute).split(path.sep).some((part) => IGNORED.has(part))) throw new Error(`path refers to an ignored build input: ${relative}`);
+  return absolute;
+}
 
 function load(taskDir) {
   const file = (rel) => path.join(taskDir, rel);
@@ -99,10 +107,14 @@ function plan(task) {
   need(meta.simulated_time === timeline.start, `environment/workspace/meta.json: simulated_time (${meta.simulated_time}) must equal the timeline start (${timeline.start})`);
   const apps = (meta.apps || []).map((a) => a.app_id);
   need(apps.length > 0, 'environment/workspace/meta.json: apps is empty');
-  for (const app of meta.apps || []) need(fs.existsSync(path.join(task.dir, 'environment/workspace', app.dir || app.app_id, 'seed.json')), `environment/workspace/${app.dir || app.app_id}/seed.json is missing`);
+  for (const app of meta.apps || []) {
+    need(isId(app.app_id), `invalid App ID: ${app.app_id}`);
+    const dir = confined(path.join(task.dir, 'environment/workspace'), app.dir || app.app_id);
+    need(fs.existsSync(path.join(dir, 'seed.json')), `environment/workspace/${app.dir || app.app_id}/seed.json is missing`);
+  }
   for (const entry of permissions.apps || []) {
     need(apps.includes(entry.app), `context/permissions.yaml: App "${entry.app}" is not in meta.json`);
-    need(fs.existsSync(path.join(task.dir, entry.policies || '')), `context/permissions.yaml: policies file not found for ${entry.app}`);
+    need(fs.existsSync(confined(task.dir, entry.policies || '')), `context/permissions.yaml: policies file not found for ${entry.app}`);
   }
   need(typeof permissions.system_instructions === 'string' && permissions.system_instructions.trim(), 'context/permissions.yaml: system_instructions is required');
 
@@ -125,7 +137,7 @@ function plan(task) {
       const m = messages.get(s.opening.slice(7));
       if (need(m && typeof m.text === 'string', `${where}: opening ${s.opening} needs a message with text in context/user/script.json`)) opening = m.text;
     } else if (typeof s.opening === 'string') {
-      const f = path.join(task.dir, s.opening);
+      const f = confined(task.dir, s.opening);
       if (need(fs.existsSync(f), `${where}: opening file ${s.opening} not found`)) opening = fs.readFileSync(f, 'utf8');
     } else problems.push(`${where}: opening is required (a file path, or script:<message id>)`);
     out.push({ id: s.id, at: s.at, opening: opening && opening.trim(), events: [], replies: [] });
@@ -136,7 +148,7 @@ function plan(task) {
     if (!need(e && isId(e.id) && isTime(e.at), `${where}: id and at are required`)) continue;
     need(!('when' in e) && !('condition' in e), `${where}: conditional events are not supported by this adapter`);
     need(apps.includes(e.app), `${where}: App "${e.app}" is not in meta.json`);
-    const payloadFile = path.join(task.dir, 'context', e.payload || '');
+    const payloadFile = confined(path.join(task.dir, 'context'), e.payload || '');
     if (!need(e.payload && fs.existsSync(payloadFile), `${where}: payload file context/${e.payload} not found`)) continue;
     const event = JSON.parse(fs.readFileSync(payloadFile, 'utf8'));
     need(event.at === e.at, `${where}: the payload's "at" (${event.at}) must equal the timeline's (${e.at})`);
@@ -164,6 +176,7 @@ function plan(task) {
 function copyDir(from, to, skip = () => false) {
   fs.mkdirSync(to, { recursive: true });
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+    if (IGNORED.has(entry.name)) continue;
     const a = path.join(from, entry.name);
     const b = path.join(to, entry.name);
     if (skip(a, entry)) continue;
@@ -183,7 +196,7 @@ function humanTime(at, timezone) {
   return `${f.format(new Date(at))} (${timezone}, ${at})`;
 }
 
-function build(task, sessions, opts) {
+function build(task, sessions, opts, integrity) {
   const out = path.resolve(opts.out);
   if (fs.existsSync(out) && fs.readdirSync(out).length) {
     if (!fs.existsSync(path.join(out, MARKER))) usage(`${out} exists and was not written by this script; choose another --out`);
@@ -195,7 +208,7 @@ function build(task, sessions, opts) {
 
   // ---- environment/: the author's files, the runtime at this checkout, and the task's load payloads.
   copyDir(taskSrc('environment'), path.join(out, 'environment'), (p) => p === taskSrc('environment/workspace'));
-  const junk = (p, entry) => entry.isDirectory() && ['node_modules', '.state', '.artifacts', '.git'].includes(entry.name);
+  const junk = (p, entry) => IGNORED.has(entry.name);
   for (const dir of ['runtime', 'apps', 'examples/apps']) copyDir(path.join(REPO, dir), path.join(out, 'environment/pale', dir), junk);
   for (const f of ['apps.registry.json', 'examples/registry.json', 'package.json', 'LICENSE']) {
     if (fs.existsSync(path.join(REPO, f))) write(path.join(out, 'environment/pale', f), fs.readFileSync(path.join(REPO, f)));
@@ -203,7 +216,7 @@ function build(task, sessions, opts) {
   const assets = require(path.join(REPO, 'runtime/core/assets.cjs'));
   const { inside } = require(path.join(REPO, 'runtime/core/registry.cjs'));
   for (const app of task.meta.apps) {
-    const dir = taskSrc(path.join('environment/workspace', app.dir || app.app_id));
+    const dir = confined(path.join(task.dir, 'environment/workspace'), app.dir || app.app_id);
     const read = (name) => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
     const payload = { data: read('seed.json'), binding: read('binding.json'), policies: read('policies.json') };
     if (fs.existsSync(path.join(dir, 'catalog.json'))) {
@@ -212,6 +225,7 @@ function build(task, sessions, opts) {
     write(path.join(out, 'environment/pale-task/private/seed', `${app.app_id}.json`), JSON.stringify(payload) + '\n');
   }
   for (const f of fs.readdirSync(IMAGE_FILES)) {
+    if (IGNORED.has(f)) continue;
     const from = path.join(IMAGE_FILES, f);
     write(path.join(out, 'environment/pale-task', f), fs.readFileSync(from), fs.statSync(from).mode & 0o777);
   }
@@ -310,7 +324,8 @@ function build(task, sessions, opts) {
   } catch { /* not a git checkout */ }
   write(path.join(out, MARKER), JSON.stringify({
     format: 'lifepack', format_version: '1.0', adapter: ADAPTER, task_id: task.id, hinted: opts.hinted, probe: opts.probe,
-    source: path.relative(REPO, task.dir), runtime_revision: revision, runtime_modified: dirty,
+    source: path.relative(REPO, task.dir), checkout_revision: revision, runtime_modified: dirty,
+    runtime_revision: integrity.dependencies['pale-runtime'].revision, integrity,
     agent_user: AGENT_USER, verifier: 'separate container', apps, steps: sessions.map((s) => ({ id: s.id, at: s.at, events: s.events.map((e) => e.id), replies: s.replies.map((r) => r.id) })),
   }, null, 2) + '\n');
   return out;
@@ -341,9 +356,13 @@ function main() {
     for (const p of problems) console.error(`  - ${p}`);
     process.exit(1);
   }
-  const out = build(task, sessions, opts);
+  let integrity;
+  try { integrity = verifyTask(taskDir, REPO); }
+  catch (error) { console.error(`Cannot build ${task.id}: ${error.message}`); process.exit(1); }
+  const out = build(task, sessions, opts, integrity);
   console.log(`${task.id}: ${sessions.length} session(s) -> ${path.relative(process.cwd(), out) || '.'}${opts.hinted ? ' (hinted)' : ''}${opts.probe ? ' (probe)' : ''}`);
   for (const s of sessions) console.log(`  ${s.id}  ${s.at}  events: ${s.events.map((e) => e.id).join(', ') || 'none'}  reply rules: ${s.replies.length}`);
 }
 
-main();
+try { main(); }
+catch (error) { console.error(`Cannot build: ${error.message}`); process.exitCode = 1; }

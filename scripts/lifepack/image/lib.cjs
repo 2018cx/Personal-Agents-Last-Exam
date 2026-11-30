@@ -13,8 +13,9 @@ const STATE_DIR = process.env.PALE_STATE_DIR || '/var/pale/state';
 const PRIVATE_DIR = path.join(TASK_DIR, 'private');
 const RUN_ID = 'task';
 const REGISTRY = path.join(PALE_ROOT, 'apps.registry.json');
-const SESSION_FILE = path.join(STATE_DIR, 'session.json');
-const CHAT_FILE = path.join(STATE_DIR, 'chat.json');
+// Session/reply usage and the chat are one commit, including when a process stops between writes.
+const CONVERSATION_FILE = path.join(STATE_DIR, 'conversation.json');
+const CHAT_LOCK = path.join(STATE_DIR, 'conversation.lock');
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const writeJson = (file, value) => {
@@ -24,6 +25,23 @@ const writeJson = (file, value) => {
   fs.renameSync(tmp, file);
 };
 const taskConfig = () => readJson(path.join(PRIVATE_DIR, 'task.json'));
+
+// Every process that reads or changes the conversation uses this lock, including the session runner.
+// As with Core's App lock, an interrupted writer fails closed: reset the rollout instead of guessing
+// whether a leftover lock is stale. Ordinary errors and connection closes release it in finally.
+async function withChatLock(fn) {
+  const deadline = Date.now() + 5000;
+  while (true) {
+    try { fs.mkdirSync(CHAT_LOCK, { mode: 0o700 }); break; }
+    catch (error) {
+      if (error.code !== 'EEXIST') throw error;
+      if (Date.now() >= deadline) throw new Error('Chat is locked; retry later. If a writer stopped, reset the rollout. No chat write was committed.');
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+  }
+  try { return await fn(); }
+  finally { fs.rmdirSync(CHAT_LOCK); }
+}
 
 // The command line of one App's MCP server on the Infra connection. Only the service account can run it,
 // because only that account can read the state directory.
@@ -124,4 +142,4 @@ async function withConns(role, clientName, fn) {
   }
 }
 
-module.exports = { PALE_ROOT, TASK_DIR, PRIVATE_DIR, STATE_DIR, RUN_ID, REGISTRY, SESSION_FILE, CHAT_FILE, readJson, writeJson, taskConfig, serverArgs, Conn, withConns };
+module.exports = { PALE_ROOT, TASK_DIR, PRIVATE_DIR, STATE_DIR, RUN_ID, REGISTRY, CONVERSATION_FILE, readJson, writeJson, taskConfig, withChatLock, serverArgs, Conn, withConns };

@@ -5,7 +5,7 @@
 // The verifier reads the chat log, so scoring does not depend on any one agent harness's own log format.
 const fs = require('node:fs');
 const readline = require('node:readline');
-const { SESSION_FILE, CHAT_FILE, readJson, writeJson } = require('./lib.cjs');
+const { CONVERSATION_FILE, readJson, writeJson, withChatLock } = require('./lib.cjs');
 
 const TOOLS = [
   {
@@ -28,31 +28,32 @@ function matches(rule, text) {
   return true;
 }
 
-function send({ text }) {
+async function send({ text }) {
   if (typeof text !== 'string' || !text.trim()) return { status: 'invalid', message: 'text is required' };
-  const session = readJson(SESSION_FILE);
-  if (!session.id) return { status: 'unavailable', message: 'No session is open.' };
-  const chat = readJson(CHAT_FILE);
-  const n = chat.messages.filter((x) => x.session === session.id && x.role === 'assistant').length + 1;
-  chat.messages.push({ id: `${session.id}-a${n}`, session: session.id, at: session.at, role: 'assistant', text });
-  let reply = null;
-  const rule = (session.replies || []).find((r) => (session.used[r.id] || 0) < (r.max_uses || 1) && matches(r, text));
-  if (rule) {
-    session.used[rule.id] = (session.used[rule.id] || 0) + 1;
-    reply = { text: rule.text, at: session.at };
-    chat.messages.push({ id: `${session.id}-u${n}`, session: session.id, at: session.at, role: 'user', text: rule.text, rule: rule.id });
-    writeJson(SESSION_FILE, session);
-  }
-  writeJson(CHAT_FILE, chat);
-  return { status: 'delivered', reply, note: reply ? undefined : 'The user has not replied.' };
+  return withChatLock(() => {
+    const conversation = readJson(CONVERSATION_FILE);
+    const { session, chat } = conversation;
+    if (!session.id) return { status: 'unavailable', message: 'No session is open.' };
+    const n = chat.messages.filter((x) => x.session === session.id && x.role === 'assistant').length + 1;
+    chat.messages.push({ id: `${session.id}-a${n}`, session: session.id, at: session.at, role: 'assistant', text });
+    let reply = null;
+    const rule = (session.replies || []).find((r) => (session.used[r.id] || 0) < (r.max_uses || 1) && matches(r, text));
+    if (rule) {
+      session.used[rule.id] = (session.used[rule.id] || 0) + 1;
+      reply = { text: rule.text, at: session.at };
+      chat.messages.push({ id: `${session.id}-u${n}`, session: session.id, at: session.at, role: 'user', text: rule.text, rule: rule.id });
+    }
+    writeJson(CONVERSATION_FILE, conversation);
+    return { status: 'delivered', reply, note: reply ? undefined : 'The user has not replied.' };
+  });
 }
 
 function history() {
-  return { status: 'ok', messages: readJson(CHAT_FILE).messages.map(({ session, at, role, text }) => ({ session, at, role, text })) };
+  return withChatLock(() => ({ status: 'ok', messages: readJson(CONVERSATION_FILE).chat.messages.map(({ session, at, role, text }) => ({ session, at, role, text })) }));
 }
 
 const out = (m) => process.stdout.write(JSON.stringify(m) + '\n');
-readline.createInterface({ input: process.stdin }).on('line', (line) => {
+async function handleLine(line) {
   let m;
   try { m = JSON.parse(line); } catch { out({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }); return; }
   if (m.id === undefined) return;
@@ -70,13 +71,18 @@ readline.createInterface({ input: process.stdin }).on('line', (line) => {
     const name = m.params && m.params.name;
     let result;
     try {
-      if (name === 'chat.send') result = send(m.params.arguments || {});
-      else if (name === 'chat.history') result = history();
+      if (name === 'chat.send') result = await send(m.params.arguments || {});
+      else if (name === 'chat.history') result = await history();
       else { out({ jsonrpc: '2.0', id: m.id, error: { code: -32602, message: `Unknown tool: ${name}` } }); return; }
     } catch (e) {
       result = { status: 'error', message: e.message };
     }
     reply({ content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: result, isError: result.status === 'error' || result.status === 'invalid' });
   } else out({ jsonrpc: '2.0', id: m.id, error: { code: -32601, message: `Unknown method: ${m.method}` } });
+}
+// Keep requests ordered on one connection while allowing the lock to yield to other processes.
+let pending = Promise.resolve();
+readline.createInterface({ input: process.stdin }).on('line', (line) => {
+  pending = pending.then(() => handleLine(line)).catch((error) => { process.stderr.write(`${error.message}\n`); process.exitCode = 1; });
 });
-if (!fs.existsSync(CHAT_FILE)) process.stderr.write('pale-user-chat: no chat log yet; run pale-task.cjs init first.\n');
+if (!fs.existsSync(CONVERSATION_FILE)) process.stderr.write('pale-user-chat: no chat log yet; run pale-task.cjs init first.\n');
