@@ -51,6 +51,7 @@ function write(area,label,tool,args,version,token,done){
   }
  },token);
  area.append(go);
+ return go;
 }
 const amount=(s,c)=>new Intl.NumberFormat('en',{style:'currency',currency:c.currency,currencyDisplay:'code'}).format(s/100);
 const provider=(s,state)=>state.providers.find(x=>x.id===s.provider_id)?.name??'Synthetic provider';
@@ -107,7 +108,7 @@ async function show(next=screen,outcome){
    const r=await call('get_booking',{booking_id:selectedBooking});if(token!==turn)return;
    const info=record('Booking '+r.booking.id,[field('Status',badge(r.booking.status)),...slotFields(r.slot,state)]);
    const timeline=r.history.length?record('Booking activity',r.history.map(h=>field(historyLabels[h.operation],el('time',{datetime:h.at},time(h.at,state))))):null;
-   const bar=actions();
+   const bar=actions(), management=el('div',{},bar);
    if(next==='Bookings'&&r.booking.status==='confirmed'){
     bar.append(button('Change or cancel '+r.booking.id,()=>show('Change or cancel'),token));
    }else if(next==='Change or cancel'&&r.booking.status==='confirmed'){
@@ -116,18 +117,19 @@ async function show(next=screen,outcome){
      for(const s of state.slots){
       bar.append(button('Reschedule to '+s.id,()=>{
        const confirm=actions(button('Keep existing booking',()=>show('Change or cancel'),token));
-       write(confirm,'Confirm reschedule','reschedule_booking',{booking_id:r.booking.id,slot_id:s.id},r.version,token,()=>saved('Bookings','Booking '+r.booking.id+' rescheduled to '+s.id+'.'));
-       bar.replaceChildren(record('Proposed new appointment',slotFields(s,state)),confirm);
+       const submit=write(confirm,'Confirm reschedule','reschedule_booking',{booking_id:r.booking.id,slot_id:s.id},r.version,token,()=>saved('Bookings','Booking '+r.booking.id+' rescheduled to '+s.id+'.'));
+       submit.classList.add('primary');
+       management.replaceChildren(record('Proposed new appointment',slotFields(s,state)),confirm);
       },token));
      }
     }
     if(can('cancel_booking'))bar.append(button('Cancel booking',()=>{
      const confirm=actions(button('Keep booking',()=>show('Change or cancel'),token));
      write(confirm,'Confirm cancellation','cancel_booking',{booking_id:r.booking.id},r.version,token,()=>saved('Bookings','Booking '+r.booking.id+' cancelled.'));
-     bar.replaceChildren(el('p',{},'Cancel booking '+r.booking.id+'? No external message is sent.'),confirm);
+     management.replaceChildren(el('p',{},'Cancel booking '+r.booking.id+'? No external message is sent.'),confirm);
     },token));
    }
-   end(token,title,notice,links,info,timeline,bar);
+   end(token,title,notice,links,info,timeline,management);
   }
   if(token===turn&&outcome)msg(outcome);
  }catch(e){if(token===turn){stage.replaceChildren(title);msg(e.message);}}
