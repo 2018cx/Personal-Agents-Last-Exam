@@ -1,13 +1,17 @@
 import {el} from '/shared/client.js';
 const node=document.querySelector('#app');
 const status=el('p',{role:'status','aria-live':'polite'},'Connecting…');
-const panel=el('section',{class:'detail','aria-label':'Library content'});
+const panel=el('article',{class:'detail','aria-label':'Library content'});
 const lib=el('input',{id:'library-id',value:'group-1',required:true});
 const nav=el('nav',{'aria-label':'Workspace sections'});
 const dialog=el('dialog',{'aria-label':'Library operation'});
-const root=el('div',{},el('h1',{},'Research Library'),el('p',{},'Local synthetic workspace. Saving requires an editor grant.'),el('label',{for:'library-id'},'Library ID'),lib,nav,status,panel,dialog);
+const workspace=el('details',{class:'more-actions'},el('summary',{},'Switch library'),el('label',{for:'library-id'},'Library address'),lib);
+const root=el('div',{class:'app-shell'},el('aside',{class:'sidebar'},el('header',{class:'brand'},el('h1',{},'Research Library')),el('p',{class:'muted'},'Find, organize, and cite your research.'),nav,workspace),el('section',{class:'detail'},status,panel,dialog));
+status.id='status';
 node.replaceChildren(root);
 let csrf='', tools=new Set(), selected=null, section='library', serial=0;
+const exportKey=library=>'research-library:last-export:'+library;
+const selectedByCollection=new Map();
 const filter={library:{query:'',tag:'',reading_status:''},catalog:{query:''}};
 async function request(url,method='GET',data){
   const r=await fetch(url,{method,headers:method==='POST'?{'Content-Type':'application/json','X-Pale-CSRF':csrf}:{},...(data===undefined?{}:{body:JSON.stringify(data)})});
@@ -38,10 +42,11 @@ function action(title,fields,values){
     busy=true;confirm.disabled=cancel.disabled=true;failure.textContent='';
     try {
       const written=await call(values.operation,{...payload,request_id:last.id});
+      if(written.export)try{sessionStorage.setItem(exportKey(payload.library_id),written.export.id);}catch{}
       dialog.close();
       if(written.record){selected=written.record.id;section=values.after||'library';}
       // A committed receipt already exists; a read-back outage must never reopen the write.
-      try {await show();status.textContent='Committed: '+(written.record?.title||written.collection?.name||written.export?.id||'operation');}
+      try {await show();status.textContent='Committed: '+(written.record?.title||written.collection?.name||(written.export?'selected citations saved':'operation complete'));}
       catch(err){status.textContent='Committed, but read-back failed: '+err.message;}
     } catch(err){failure.textContent=err.message;}
     finally{busy=false;confirm.disabled=cancel.disabled=false;}
@@ -69,37 +74,46 @@ async function detail(library,recordId,output,bound){
       {operation:'save_note',args:()=>({...base,text:note.value})});
   }));
   if(can('trash_record'))controls.append(button('Move to trash',async()=>action('Move to trash',[el('p',{},rec.title)],{operation:'trash_record',after:'trash',args:()=>base})));
-  const preview=r.text_preview?.status==='available'?el('pre',{},r.text_preview.text):el('p',{},'No text preview is available.');
+  const preview=r.text_preview?.status==='available'?el('pre',{class:'body-text'},r.text_preview.text):el('p',{},'No text preview is available.');
   output.replaceChildren(el('h3',{},rec.title),facts(rec),el('p',{},'Tags: '+(rec.tags.join(', ')||'None')),el('h4',{},'Text preview'),preview,el('h4',{},'Your private notes'),
     ...(r.notes.length?r.notes.map(n=>el('p',{},n.text)):[el('p',{},'No private notes are visible to this account.')]),controls);
 }
 async function show(){
-  const ticket=++serial;const current=section;const library=id();const f=filter[current];
+  const ticket=++serial;const current=section;const library=id();
+  for(const b of nav.querySelectorAll('[data-section]'))b.dataset.section===current?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');const f=filter[current];
   if(!f)return advanced(current,library,ticket);
   panel.replaceChildren();status.textContent='Reading…';
   const form=el('form',{role:'search'}), fields={};
+  const row=el('div',{class:'actions'});
+  const more=el('details',{class:'more-actions'},el('summary',{},'Filters'));
+  if(f.tag||f.reading_status)more.open=true;
+  const filterFields=el('div',{class:'actions'});more.append(filterFields);
   for(const key of Object.keys(f)){
     const v=fields[key]=key==='reading_status'?el('select',{},['','unread','reading','read'].map(option)):el('input',{value:f[key],maxlength:200});
     if(key==='reading_status')v.value=f[key];
-    form.append(label({query:'Search by title or author',tag:'Tag',reading_status:'Reading status'}[key],v));
+    (key==='query'?row:filterFields).append(label({query:'Search by title or author',tag:'Tag',reading_status:'Reading status'}[key],v));
   }
-  form.append(el('button',{type:'submit'},'Search'));
+  row.append(el('button',{type:'submit',class:'primary'},'Search'));form.append(row);
+  if(current==='library')form.append(more);
   form.addEventListener('submit',e=>{e.preventDefault();for(const [key,value] of Object.entries(fields))f[key]=value.value.trim();selected=null;show().catch(err=>status.textContent=err.message);});
   panel.append(el('h2',{},current==='library'?'Library records':'Synthetic catalog'),form);
   const args={library_id:library,...Object.fromEntries(Object.entries(f).filter(([,v])=>v))};
   const r=await call(current==='library'?'search':'catalog_search',args);
   if(ticket!==serial)return;
   const rows=r.records||r.items;
-  const results=el('ul',{'aria-label':'Search results'});
+  const results=el('div',{role:'list','aria-label':'Search results'});
   const output=el('section',{'aria-label':'Selected record'});
   for(const row of rows){
-    const item=el('li',{},el('strong',{},row.title),facts(row));
-    if(current==='library')item.append(button('Open '+row.title,async()=>{selected=row.id;await show();}));
-    else if(can('import'))item.append(button('Import '+row.title,async()=>action('Import record',[el('p',{},row.title)],{operation:'import',args:()=>({library_id:library,catalog_id:row.id,expected_version:r.version})})));
+    const item=el('div',{role:'listitem'},facts(row));
+    if(current==='library'){
+      const title=button(row.title,async()=>{selected=row.id;await show();});
+      title.className='record';title.setAttribute('aria-pressed',String(row.id===selected));item.prepend(title);
+    }else item.prepend(el('strong',{},row.title));
+    if(current==='catalog'&&can('import'))item.append(button('Import '+row.title,async()=>action('Import record',[el('p',{},row.title)],{operation:'import',args:()=>({library_id:library,catalog_id:row.id,expected_version:r.version})})));
     results.append(item);
   }
-  panel.append(rows.length?results:el('p',{},'No results.'),output);
-  status.textContent=rows.length+' results.';
+  panel.append(el('div',{class:'record-layout'},rows.length?results:el('p',{},'No results. Try a broader search.'),output));
+  status.textContent=rows.length+(rows.length===1?' result.':' results.');
   if(current==='library'&&selected)await detail(library,selected,output,ticket);
 }
 async function advanced(which,library,ticket){
@@ -115,23 +129,32 @@ async function advanced(which,library,ticket){
     panel.append(el('h2',{},'Collections'));
     if(can('create_collection'))panel.append(newCollection);
     for(const c of r.collections){
-      const block=el('section',{},el('h3',{},c.name));
-      for(const x of records.filter(x=>c.member_ids.includes(x.id)))block.append(el('p',{},x.title));
+      const members=records.filter(x=>c.member_ids.includes(x.id));
+      const block=el('section',{class:'query-result'},el('h3',{},c.name),el('p',{},members.length+' items'));
+      if(members.length)block.append(el('ul',{},members.map(x=>el('li',{},x.title))));
       if(can('rename_collection'))block.append(button('Rename '+c.name,async()=>{
         const name=el('input',{value:c.name,required:true,maxlength:200});
         action('Rename collection',[label('Name',name)],{operation:'rename_collection',args:()=>({...libArgs,collection_id:c.id,name:name.value,expected_version:r.version})});
       }));
-      for(const x of records)if(can('set_membership')){
-        const member=!c.member_ids.includes(x.id);const verb=member?'Add ':'Remove ';
-        block.append(button(verb+x.title,async()=>action('Change membership',[el('p',{},verb+x.title+' · '+c.name)],{operation:'set_membership',args:()=>({...libArgs,collection_id:c.id,record_id:x.id,member,expected_version:r.version})})));
+      if(can('set_membership')&&records.length){
+        const picker=el('select',{},records.map(x=>el('option',{value:x.id},x.title)));
+        const key=library+':'+c.id;if(records.some(x=>x.id===selectedByCollection.get(key)))picker.value=selectedByCollection.get(key);
+        const membership=()=>!c.member_ids.includes(picker.value);
+        const manage=button('',async()=>{const x=records.find(y=>y.id===picker.value);if(!x)return;
+          const member=membership(), verb=member?'Add':'Remove';
+          action(verb+' collection item',[el('p',{},x.title+' · '+c.name)],{operation:'set_membership',args:()=>({...libArgs,collection_id:c.id,record_id:x.id,member,expected_version:r.version})});
+        });
+        function update(){selectedByCollection.set(key,picker.value);manage.textContent=membership()?'Add to collection':'Remove from collection';}
+        picker.addEventListener('change',update);update();block.append(el('div',{class:'actions'},label('Choose an item',picker),manage));
       }
       panel.append(block);
     }
   }else if(which==='citations'){
     const r=await call('search',libArgs);if(ticket!==serial)return;
     const form=el('form',{}),preview=el('section',{'aria-label':'Citation preview'});
-    const inputs=r.records.map(rec=>el('input',{type:'checkbox',value:rec.id}));
-    form.append(...inputs.map((input,i)=>label(r.records[i].title,input)),el('button',{type:'submit'},'Preview selected'));
+    const inputs=r.records.map(rec=>el('input',{type:'checkbox',value:rec.id,width:'16'}));
+    form.className='fields';
+    form.append(...inputs.map((input,i)=>el('label',{class:'task-row'},input,' ',r.records[i].title)),el('button',{type:'submit',class:'primary'},'Preview selected'));
     form.addEventListener('change',()=>preview.replaceChildren());
     form.addEventListener('submit',async e=>{
       e.preventDefault();const ids=inputs.filter(x=>x.checked).map(x=>x.value);
@@ -140,20 +163,18 @@ async function advanced(which,library,ticket){
       try {
         const out=await call('preview_citations',{...libArgs,record_ids:ids});
         if(ticket!==serial||ids.join()!==inputs.filter(x=>x.checked).map(x=>x.value).join())return;
-        preview.append(el('pre',{},out.bibtex));
+        preview.append(el('pre',{class:'body-text'},out.bibtex));
         if(can('export_citations'))preview.append(button('Save local BibTeX export',async()=>{
           action('Save local BibTeX export',[el('p',{},ids.length+' selected records')],{operation:'export_citations',args:()=>({...libArgs,record_ids:ids,expected_version:out.version})});
         }));
       }catch(err){status.textContent=err.message;}
     });
     panel.append(el('h2',{},'Citations'),form,preview);
-    if(can('read_export')){
-      const exportId=el('input',{required:true});
-      panel.append(label('Saved export ID',exportId),button('Read saved export',async()=>{
-        const e=await call('read_export',{...libArgs,export_id:exportId.value.trim()});
-        if(ticket===serial)preview.replaceChildren(el('pre',{},e.export.bibtex));
-      }));
-    }
+    let exportId;try{exportId=sessionStorage.getItem(exportKey(library));}catch{}
+    if(can('read_export')&&exportId)panel.append(button('Open last export',async()=>{
+      const e=await call('read_export',{...libArgs,export_id:exportId});
+      if(ticket===serial)preview.replaceChildren(el('h3',{},'Saved BibTeX'),el('pre',{class:'body-text'},e.export.bibtex));
+    }));
   }else if(which==='trash'){
     const r=await call('list_trash',libArgs);if(ticket!==serial)return;
     panel.append(el('h2',{},'Trash'));
@@ -169,9 +190,9 @@ async function init(){
   if(access){history.replaceState(null,'',location.pathname);({csrf}=await request('/session','POST',{token:access}));}
   else ({csrf}=await request('/session'));
   tools=new Set((await request('/api/tools')).tools.map(x=>x.name));
-  nav.append(button('Library',async()=>{section='library';await show();}),
-    button('Catalog',async()=>{section='catalog';await show();}));
-  for(const [sectionId,labelName,tool] of [['collections','Collections','list_collections'],['citations','Citations','preview_citations'],['trash','Trash','list_trash']])if(can(tool))nav.append(button(labelName,async()=>{section=sectionId;await show();}));
+  const addNav=(key,title)=>{const tab=button(title,async()=>{section=key;await show();});tab.dataset.section=key;nav.append(tab);};
+  addNav('library','Library');addNav('catalog','Catalog');
+  for(const [key,name,tool] of [['collections','Collections','list_collections'],['citations','Citations','preview_citations'],['trash','Trash','list_trash']])if(can(tool))addNav(key,name);
   nav.append(button('Refresh',show));
   lib.addEventListener('change',()=>{selected=null;show().catch(e=>status.textContent=e.message);});
   await show();
