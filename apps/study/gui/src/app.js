@@ -3,14 +3,23 @@ import {el} from '/shared/client.js';
 const root=document.querySelector('#app');
 const nav=el('nav',{'aria-label':'Study navigation'});
 const notice=el('p',{role:'status','aria-live':'polite'},'Connecting…');
-const stage=el('article',{class:'detail','aria-label':'Study workspace'});
-root.replaceChildren(el('h1',{},'Language Study Workspace'),nav,notice,stage);
+const stage=el('article',{'aria-label':'Study workspace'});
+notice.id='status';
+root.replaceChildren(el('div',{class:'app-shell'},el('aside',{class:'sidebar'},el('header',{class:'brand'},el('h1',{},'Study Workspace')),nav),el('section',{class:'detail'},notice,stage)));
 
 let csrf='',allow=new Set(),section='Queue',generation=0;
 const ready=name=>allow.has('study.'+name);
 const status=text=>{notice.textContent=text;};
 const list=items=>el('ul',{},items.map(text=>el('li',{},text)));
 const paragraph=text=>el('p',{},text);
+// The App contract defines relative days from 2027-01-08 in Asia/Shanghai.
+const origin=Date.parse('2027-01-08T00:00:00+08:00'),dayMs=86400000;
+const dateFor=day=>new Date(origin+day*dayMs);
+const calendar=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'Asia/Shanghai'});
+const displayDate=day=>calendar.format(dateFor(day));
+const isoDay=day=>new Date(dateFor(day).getTime()+8*3600000).toISOString().slice(0,10);
+const fromDate=value=>{const day=(Date.parse(value+'T00:00:00+08:00')-origin)/dayMs;if(!Number.isInteger(day)||Math.abs(day)>100000)throw Error('Choose a valid target date.');return day;};
+const historyFilters={deck:'',rating:'',state:'',query:''};
 const field=(caption,input)=>el('label',{},caption,' ',input);
 const number=(value,min,max)=>el('input',{type:'number',value:String(value),min,max,step:1});
 const exactInt=input=>{if(input.value.trim()===''||!input.validity.valid)throw Error('Enter valid whole-number limits and target day.');return input.valueAsNumber;};
@@ -106,7 +115,7 @@ async function showDecks(token,title){
     const source=existing?.card;
     const edit=writeArea();
     const label=source?'Edit '+source.prompt:'New card';
-    if(source)edit.append(paragraph((source.suspended?'Suspended':'Active')+' · stage '+source.stage+' · due day '+source.due_day+' · card version '+source.card_version));
+    if(source)edit.append(paragraph((source.suspended?'Suspended':'Active')+' · Due '+displayDate(source.due_day)));
     if(ready('save_card')){
       const prompt=el('input',{type:'text',value:source?.prompt||'',maxlength:120});
       const answer=el('textarea',{maxlength:120},source?.answer||'');
@@ -114,7 +123,7 @@ async function showDecks(token,title){
       trackedWrite(token,row,'save_card','Save card',()=>{
         if(!prompt.value.trim()||!answer.value.trim())throw Error('Enter a prompt and answer.');
         return {...(cardId?{card_id:cardId}:{}),deck_id:deckId,prompt:prompt.value.trim(),answer:answer.value.trim()};
-      },existing?.version||data.version,()=>updated(token,'Decks','Card saved; reloaded authoritative decks.'));
+      },existing?.version||data.version,()=>updated(token,'Decks','Card saved.'));
     } else if(source)edit.append(paragraph(source.answer));
     const actions=controls();
     if(source&&ready('set_suspension'))
@@ -133,8 +142,7 @@ async function showDecks(token,title){
   });
   mount(token,title,...decks,pane);
 }
-const describePlan=plan=>list(['Target: study day '+plan.target_day,'Daily review limit: '+plan.daily_limit,'New-card limit: '+plan.new_limit,
- ...(plan.revision===undefined?[]:['Plan revision: '+plan.revision])]);
+const describePlan=plan=>list(['Target: '+displayDate(plan.target_day),'Daily review limit: '+plan.daily_limit,'New-card limit: '+plan.new_limit]);
 function capacityView(capacity){
   return list(['Remaining cards: '+capacity.remaining_cards,'Due now: '+capacity.due_now,'Available slots: '+capacity.available_slots,'Missing slots: '+capacity.missing_slots]);
 }
@@ -142,7 +150,7 @@ function noticeView(notices){
   if(!notices?.length)return paragraph('No study notices.');
   return list(notices.map(n=>{
     const change={target_changed:'Target changed',card_corrected:'Card corrected',change_target:'Target changed',correct_card:'Card corrected','study.change_target':'Target changed','study.correct_card':'Card corrected'};
-    return 'Study day '+n.day+' · '+(change[n.kind]||n.kind)+' · '+n.object_id;
+    return displayDate(n.day)+' · '+(change[n.kind]||'Study plan updated');
   }));
 }
 async function showPlan(token,title){
@@ -156,24 +164,24 @@ async function showPlan(token,title){
   if(ready('preview_plan')){
     const {decks}=await call('list_cards');if(token!==generation)return;
     const begin=()=>{
-      const day=number(plan.target_day,-100000,100000),daily=number(plan.daily_limit,1,100),fresh=number(plan.new_limit,0,100);
+      const day=el('input',{type:'date',value:isoDay(plan.target_day),required:true}),daily=number(plan.daily_limit,1,100),fresh=number(plan.new_limit,0,100);
       const check=decks.map(d=>({deck:d,input:el('input',{type:'checkbox'})}));
       check.forEach(x=>{x.input.checked=plan.deck_ids.includes(x.deck.id);});
       const box=el('fieldset',{},el('legend',{},'Decks'),...check.map(x=>field(x.deck.name,x.input)));
       const content=group('Plan preview');const action=controls();
       let editSeq=0;
-      const draft=writeArea(box,controls(field('Target study day',day),field('Daily review limit',daily),field('New-card limit',fresh)),action,content);
+      const draft=writeArea(box,controls(field('Target date',day),field('Daily review limit',daily),field('New-card limit',fresh)),action,content);
       const invalidate=()=>{++editSeq;content.replaceChildren();};
       draft.addEventListener('input',invalidate);
       action.append(button('Preview plan',async()=>{
         const seq=++editSeq;content.replaceChildren();
         const deck_ids=check.filter(x=>x.input.checked).map(x=>x.deck.id);
         if(!deck_ids.length)throw Error('Select at least one deck.');
-        const proposal={deck_ids,target_day:exactInt(day),daily_limit:exactInt(daily),new_limit:exactInt(fresh)};
+        const proposal={deck_ids,target_day:fromDate(day.value),daily_limit:exactInt(daily),new_limit:exactInt(fresh)};
         const review=await call('preview_plan',proposal);
         if(token!==generation||seq!==editSeq)return;
         const save=controls();
-        if(ready('save_plan'))trackedWrite(token,save,'save_plan','Save previewed plan',()=>proposal,info.version,()=>updated(token,'Plan','Plan saved; reloaded authoritative plan and capacity.'));
+        if(ready('save_plan'))trackedWrite(token,save,'save_plan','Save previewed plan',()=>proposal,info.version,()=>updated(token,'Plan','Study plan saved.'));
         content.replaceChildren(el('h3',{},'Preview (not saved)'),describePlan(review.plan),capacityView(review.capacity),save);
       },token),button('Discard plan draft',()=>{invalidate();edit.replaceChildren(beginButton());status('Plan draft discarded; nothing saved.');},token));
       edit.replaceChildren(draft);
@@ -187,7 +195,8 @@ async function showQueue(token,title){
   const q=await call('get_queue');if(token!==generation)return;
   const pane=group('Review card');let local=0;
   const rendered=writeArea();
-  const sessionInfo=q.session?.card_id?paragraph('Session: '+(q.session.paused?'paused':'active')+' · '+q.session.card_id):null;
+  const activeCard=q.cards.find(c=>c.id===q.session?.card_id);
+  const sessionInfo=activeCard?paragraph('Session '+(q.session.paused?'paused':'active')+' · '+activeCard.prompt):null;
   if(sessionInfo)rendered.append(sessionInfo);
   const qActions=controls();
   if(q.session?.card_id&&ready('set_session')){
@@ -204,19 +213,20 @@ async function showQueue(token,title){
     const actions=controls();const review=writeArea(el('h3',{},c.prompt),paragraph(r.answer),actions);
     if(ready('record_review')&&!q.session?.paused){
       for(const rating of ['Again','Good']){
-        trackedWrite(token,actions,'record_review',rating,()=>({card_id:r.card_id,card_version:r.card_version,review_day:r.review_day,rating}),r.version,
+        const rate=trackedWrite(token,actions,'record_review',rating,()=>({card_id:r.card_id,card_version:r.card_version,review_day:r.review_day,rating}),r.version,
           ()=>updated(token,'Queue','Recorded: '+rating));
+        if(rating==='Good')rate.className='primary';
       }
     }else actions.append(paragraph(q.session?.paused?'Resume before recording a review.':'Rating is disabled by the current study policy.'));
     if(ready('set_session')&&!q.session?.paused&&q.session?.card_id!==r.card_id)
       trackedWrite(token,actions,'set_session','Pause at this card',()=>({card_id:r.card_id,paused:true}),r.version,
         ()=>updated(token,'Queue','Session paused.'));
     actions.append(button('Close revealed card',()=>{++local;pane.replaceChildren();status('Review form closed; no rating recorded.');},token));
-    pane.replaceChildren(review);
+    review.className='query-result';pane.replaceChildren(review);
   };
   const rows=el('ul',{},q.cards.map(c=>el('li',{},c.prompt,' ',button('Reveal '+c.prompt,()=>open(c),token))));
   rendered.append(q.cards.length?rows:paragraph('No eligible cards.'),pane);
-  mount(token,title,paragraph('Study day '+q.day+' · '+q.remaining+' review slots and '+q.new_remaining+' new-card slots left'),rendered);
+  mount(token,title,paragraph(displayDate(q.day)+' · '+q.remaining+' review slots and '+q.new_remaining+' new-card slots left'),rendered);
 }
 async function showHistory(token,title){
   const data=await call('get_history');if(token!==generation)return;
@@ -228,7 +238,35 @@ async function showHistory(token,title){
       undo.append(button('Keep review',()=>updated(token,'History','Undo canceled; nothing changed.'),token));
     },token));
   }
-  mount(token,title,data.history.length?list(data.history.map(r=>r.card_id+' · day '+r.day+' · '+r.rating+' · due day '+r.due_day+(r.undone?' · Undone':''))):paragraph('No reviews recorded.'),undo);
+  const catalog=ready('list_cards')?await call('list_cards'):{cards:[],decks:[]};
+  if(token!==generation)return;
+  const cards=new Map(catalog.cards.map(c=>[c.id,c]));
+  const decks=new Map(catalog.decks.map(d=>[d.id,d.name]));
+  const result=group('Review results');
+  const form=el('form',{role:'search',class:'actions'});
+  for(const [key,label,options] of [
+    ['query','Find a card',null],['deck','Deck',[['','All decks'],...decks]],
+    ['rating','Rating',[['','All ratings'],['Good','Good'],['Again','Again']]],
+    ['state','Status',[['','All statuses'],['recorded','Recorded'],['undone','Undone']]],
+  ]){
+    const input=options?el('select',{'aria-label':label},options.map(([value,name])=>el('option',{value},name))):el('input',{type:'search',maxlength:120});
+    input.value=historyFilters[key];input.addEventListener(options?'change':'input',()=>{historyFilters[key]=input.value;render();});
+    form.append(field(label,input));
+  }
+  form.addEventListener('submit',e=>e.preventDefault());
+  function render(){
+    const f=historyFilters;
+    const rows=[...data.history].reverse().filter(r=>{
+      const meta=cards.get(r.card_id);
+      return (!f.deck||meta?.deck_id===f.deck)&&(!f.rating||r.rating===f.rating)&&
+       (!f.state||f.state===(r.undone?'undone':'recorded'))&&(!f.query||(meta?.prompt||'').toLowerCase().includes(f.query.trim().toLowerCase()));
+    });
+    result.replaceChildren(el('p',{'aria-live':'polite'},rows.length+(rows.length===1?' review':' reviews')),
+      ...(rows.length?rows.map(r=>{const c=cards.get(r.card_id);return el('article',{class:'record'},
+        el('strong',{},c?.prompt||'Study card'),paragraph([decks.get(c?.deck_id),displayDate(r.day),r.rating,r.undone?'Undone':'Recorded'].filter(Boolean).join(' · ')),
+        ...(r.undone?[]:[paragraph('Next review: '+displayDate(r.due_day))]));}):[paragraph(data.history.length?'No reviews match these filters.':'No reviews recorded yet.')]));
+  }
+  render();mount(token,title,form,undo,result);
 }
 async function init(){
   const access=new URLSearchParams(location.hash.slice(1)).get('access');
