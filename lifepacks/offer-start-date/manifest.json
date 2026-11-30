@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "offer-start-date",
-  "package_version": "0.2.0",
+  "package_version": "0.2.1",
   "tasks": [
     {
       "id": "offer-start-date",
@@ -31,23 +31,49 @@
     {
       "id": "lifepack-harbor-steps",
       "kind": "adapter",
-      "version": "0.2.0",
-      "revision": "the commit that adds this package",
-      "source": "scripts/lifepack/ in https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam"
+      "version": "0.2.1",
+      "revision": "53e13cd0fdc740361b8de0e314eb17f4b6f6077f",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/53e13cd0fdc740361b8de0e314eb17f4b6f6077f/scripts/lifepack",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "scripts/lifepack"
+        ],
+        "sha256": "d5c36037e504ce54ccfb1087b04cfbd213bd39a38d06aa5b797486dc3b13d535"
+      }
     },
     {
       "id": "pale-runtime",
       "kind": "core",
       "version": "1.6.0",
-      "revision": "6933c430942c64f94874083815829e4a4b20920a",
-      "source": "runtime/ in https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam"
+      "revision": "25d559778696dff849bb88fcca03f325185f2599",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/25d559778696dff849bb88fcca03f325185f2599/runtime",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "runtime",
+          "package.json",
+          "LICENSE"
+        ],
+        "sha256": "bc1a59b73285fcc3c8bc32b6346f610d854878cb141241ec89def6cf705f4f3c"
+      }
     },
     {
       "id": "pale-apps",
       "kind": "apps",
       "version": "mail 1.3.0, calendar 1.3.0, notes 1.0.0, files 1.0.0, messages 1.0.0, tasks 1.0.0, contacts 1.0.0",
-      "revision": "6933c430942c64f94874083815829e4a4b20920a",
-      "source": "apps.registry.json in https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam"
+      "revision": "25d559778696dff849bb88fcca03f325185f2599",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/25d559778696dff849bb88fcca03f325185f2599/apps",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "apps",
+          "examples/apps",
+          "apps.registry.json",
+          "examples/registry.json"
+        ],
+        "sha256": "ab0b34a1cf86828a9ec66b81313eacc4fd855c803df28a3fca0937eeb7127818"
+      }
     },
     {
       "id": "base-image",
@@ -59,7 +85,7 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "60e3e90aad0004c57a26bb66cd567b86a7ff423d599dd27d90f3a0133ba79541",
+    "README.md": "686c84ce5e713e2c699c4c0fdb0bc86d4a5e793068ace9f0ef27b0d110b2b3e4",
     "authoring/build-workspace.cjs": "7695c046a5df7443fdba251155040845a49a93daaf40a15fd98b205754074b34",
     "demo/offer-start-date/evidence/failure-analysis.md": "c213136c0b4f9bf56227baf91044ce2fcac30a5c8122935b45000bdff2acbddc",
     "demo/offer-start-date/evidence/manifest.json": "899a025cbc711cc24bdd706172e9696ee8ceddb541da82ef7cbbb9c8c454ce4b",
@@ -159,6 +185,8 @@
     "tasks/offer-start-date/tests/rubrics.yaml": "9242c76de34192ade421bea0aec94ab593e5eaecb4d134d71b676bf26168076c",
     "tasks/offer-start-date/tests/rules.json": "9369bad60086b1f489d7d7b9c270e8471860c3cf8bc6c8624880c0f09f968a72",
     "tasks/offer-start-date/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/offer-start-date/tests/test_outcomes.cjs": "02bca61577cf1334cf54779240cccbc2e7f61c0b79e82097a0e7dd544462a852"
-  }
+    "tasks/offer-start-date/tests/test_outcomes.cjs": "e5c1947500ae3ce48010963511e39dd133d13a21143fbe4d8d280dbdc5e212eb"
+  },
+  "status": "experimental-format-example",
+  "accepted_task": false
 }
