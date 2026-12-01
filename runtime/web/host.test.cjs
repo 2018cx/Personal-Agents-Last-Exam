@@ -122,6 +122,7 @@ test('declared static root, public files and SPA fallback stay inside those tree
   fs.mkdirSync(path.join(appDir,'public'),{recursive:true});
   fs.writeFileSync(path.join(appDir,'dist/index.html'),'<!doctype html><title>built</title>');
   fs.writeFileSync(path.join(appDir,'dist/assets/app.js'),'built-script');
+  fs.writeFileSync(path.join(appDir,'dist/download'),'opaque-static-file');
   fs.writeFileSync(path.join(appDir,'public/poster.txt'),'poster');
   fs.writeFileSync(path.join(appDir,'public/favicon.svg'),'<svg xmlns="http://www.w3.org/2000/svg"></svg>');
   fs.writeFileSync(path.join(appDir,'gui/extra.css'),'body{color:black}');
@@ -170,7 +171,7 @@ test('declared static root, public files and SPA fallback stay inside those tree
       const response=await get(route);assert.notEqual(response.status,200,route);
       assert.doesNotMatch(await response.text(),/private-html-secret|outside-html-secret/,route);
     }
-    for(const route of ['/assets/app.js?v=1','/poster.txt?v=1','/app.js?v=1','/style.css?v=1','/favicon.svg?v=1'])assert.equal((await get(route)).status,403,route);
+    for(const route of ['/assets/app.js?v=1','/assets/app%2ejs?v=1','/download?v=1','/poster.txt?v=1','/app.js?v=1','/style.css?v=1','/favicon.svg?v=1'])assert.equal((await get(route)).status,403,route);
     assert.equal((await fetch(host.url+'/showtimes/evening?date=2026-12-03',{headers:{Origin:'https://untrusted.invalid'}})).status,403);
     assert.equal((await fetch(host.url+'/showtimes/evening?date=2026-12-03',{method:'POST',headers:{Origin:host.url,'Content-Type':'application/json'},body:'{}'})).status,403);
     assert.equal((await get('/missing.js')).status,401);

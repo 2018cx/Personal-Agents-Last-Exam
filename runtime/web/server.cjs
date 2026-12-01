@@ -78,6 +78,7 @@ async function start({app,registry=path.join(root,'apps.registry.json'),run='web
           const file=published(dir,u.pathname==='/'?'/index.html':u.pathname);
           if(!file)continue;
           const type=mime[path.extname(file).toLowerCase()]||'application/octet-stream';
+          if(u.search&&type!=='text/html')return json(res,403,{error:'Query parameters are only supported for App documents'});
           const text=type.startsWith('text/')||type.includes('javascript')||type.includes('json')||type.includes('svg');
           res.writeHead(200,{'Content-Type':type+(text?'; charset=utf-8':''),'Cache-Control':'no-store'});
           return res.end(fs.readFileSync(file));
