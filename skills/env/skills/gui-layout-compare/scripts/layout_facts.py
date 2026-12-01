@@ -2,12 +2,16 @@
 """Ask a real browser how pages are laid out, and write the measurements to a JSON file.
 
     python3 layout_facts.py OUT.json NAME=URL [NAME=URL ...] [--width 1336] [--height 950]
-                            [--browser chrome|chromium] [--settle-ms 1200]
+                            [--browser chrome|chromium] [--settle-ms 1200] [--first URL]
 
 Each NAME=URL is one page. URL can be http(s):// or file:// (for example an MHTML page saved from a live
 session). OUT.json maps every NAME to the facts measured for it; a page that fails to load is reported and left
 out. Measure the reference pages into one file and the candidate pages into another, with the same NAME for the
 same page on both sides, then compare the two files with layout_compare.py.
+
+--first URL opens URL once before the pages and measures every page in that same browser context, so a session it
+sets up (cookies, storage) carries over. A PALE App on the shared Web Host needs this: pass the access URL the
+server prints (http://127.0.0.1:PORT/#access=...). Without --first every page gets a fresh context.
 
 What is measured, all of it from getBoundingClientRect and getComputedStyle:
 
@@ -144,23 +148,38 @@ def summary(name, f):
             f"  rows {rw['count'] if rw else '-'}x{rw['tile_w'] if rw else '-'}")
 
 
-async def measure(jobs, width, height, browser_name, settle_ms):
+async def load(page, url, settle_ms):
+    await page.goto(url, wait_until="domcontentloaded", timeout=90000)
+    try:
+        await page.wait_for_load_state("networkidle", timeout=20000)
+    except Exception:
+        pass  # pages that keep polling never go idle; measure them as they are
+    await page.evaluate("document.fonts.ready")
+    await page.wait_for_timeout(settle_ms)
+
+
+async def measure(jobs, width, height, browser_name, settle_ms, first=None):
     got = {}
+    view = {"viewport": {"width": width, "height": height}, "device_scale_factor": 1}
     async with async_playwright() as pw:
         if browser_name == "chrome":
             browser = await pw.chromium.launch(channel="chrome", headless=True)
         else:
             browser = await pw.chromium.launch(headless=True)
-        for name, url in jobs:
-            page = await browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
+        shared = None
+        if first:
+            shared = await browser.new_context(**view)
+            page = await shared.new_page()
             try:
-                await page.goto(url, wait_until="domcontentloaded", timeout=90000)
-                try:
-                    await page.wait_for_load_state("networkidle", timeout=20000)
-                except Exception:
-                    pass  # pages that keep polling never go idle; measure them as they are
-                await page.evaluate("document.fonts.ready")
-                await page.wait_for_timeout(settle_ms)
+                await load(page, first, settle_ms)
+                print(f"opened first: {page.url.split('#')[0]}", flush=True)
+            except Exception as e:
+                print(f"--first did not load: {type(e).__name__} {e}"[:200], flush=True)
+            await page.close()
+        for name, url in jobs:
+            page = await (shared.new_page() if shared else browser.new_page(**view))
+            try:
+                await load(page, url, settle_ms)
                 got[name] = await page.evaluate(FACTS)
                 print(summary(name, got[name]), flush=True)
             except Exception as e:
@@ -179,13 +198,14 @@ def main():
     ap.add_argument("--browser", choices=["chrome", "chromium"], default="chrome",
                     help="chrome = the installed Google Chrome; chromium = Playwright's own build")
     ap.add_argument("--settle-ms", type=int, default=1200, help="wait after load before measuring")
+    ap.add_argument("--first", help="URL to open once first; every page then shares its browser context")
     a = ap.parse_args()
     jobs = []
     for p in a.pages:
         if "=" not in p:
             sys.exit(f"not NAME=URL: {p}")
         jobs.append(p.split("=", 1))
-    got = asyncio.run(measure(jobs, a.width, a.height, a.browser, a.settle_ms))
+    got = asyncio.run(measure(jobs, a.width, a.height, a.browser, a.settle_ms, a.first))
     with open(a.out, "w") as fh:
         json.dump(got, fh, indent=1)
     print(f"{len(got)} of {len(jobs)} pages measured -> {a.out}")

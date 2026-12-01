@@ -40,9 +40,17 @@ would make any two pages look alike.
 
 ## Steps
 
-1. **Choose the pages.** Take one page per page type the App implements: home, search results, a list, a detail
-   page, a form. Give each a short NAME and use the same NAME on both sides. Three page types is the minimum for
-   the control test; more is better.
+1. **Choose the pages from the evidence.** Measure the same pages and states the PR's GUI evidence shows, so every
+   layout row lines up with one row of that evidence.
+   - **The PR has screenshots.** For every reference screenshot, measure its source URL in the state it shows. For
+     the matching implementation screenshot, measure the implemented page in the same state, at the viewport the
+     evidence records.
+   - **No screenshots yet**, for example at the proposal stage: take one page per GUI workflow the design plans,
+     such as a list, a detail page, a seat map and each checkout step. Use the same states on both sides.
+   - **Name each pair.** Give each page pair a short NAME and use the same NAME on both sides. A workflow step that
+     cannot be captured on the original, such as an order confirmation that needs a real purchase, gets an N/A with
+     the reason instead of a substitute page.
+   - **At least three.** The control test needs three page types or more.
 
 2. **Get a real reference.** Use the live original page, or an MHTML saved from a live session of it (open it as
    `file:///…/page.mhtml`). Pick the same state on both sides: same query, same scroll position, logged in or not.
@@ -58,6 +66,10 @@ would make any two pages look alike.
 
    Each line it prints is a quick summary of one page (header height, content column, cards, rows). A page that
    fails to load is reported and left out; fix it and measure again.
+
+   A PALE App on the shared Web Host only works after its access URL has been opened. Pass that URL, as the server
+   prints it (`http://127.0.0.1:PORT/#access=…`), with `--first`. Every page is then measured in the same browser
+   session, so each page gets its fonts and data.
 
 4. **Run the control test first.**
 
@@ -94,9 +106,9 @@ comparison goes beside those screenshots:
    - `reference.json` and `candidate.json`, the two outputs of `layout_facts.py`;
    - `control-test.txt`, the output of `control_test.py`;
    - `layout-compare.txt` and `layout-compare.json`, the outputs of `layout_compare.py` without and with `--json`.
-2. **Index.** In the evidence index, give each GUI workflow's row a link to `evidence/layout/` next to its reference
-   screenshots. Next to the link, write the compared pages, their similarity and the control test result, for example
-   `layout: home 0.96, results 0.93, item 0.91; control test passed 3/3`.
+2. **Index.** In the evidence index, on the row of each GUI workflow, add a link to `evidence/layout/` next to the
+   screenshot pair it measures. Next to the link, write the pages compared, their similarity and the control test
+   result, for example `layout: home 0.96, results 0.93, item 0.91; control test passed 3/3`.
 3. **How to rerun.** Next to the files, write down:
    - the App commit;
    - the browser and its version, the viewport and the settle time;
