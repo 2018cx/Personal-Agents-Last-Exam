@@ -126,6 +126,17 @@ test('declared static root, public files and SPA fallback stay inside those tree
   fs.writeFileSync(path.join(appDir,'public/favicon.svg'),'<svg xmlns="http://www.w3.org/2000/svg"></svg>');
   fs.writeFileSync(path.join(appDir,'gui/extra.css'),'body{color:black}');
   fs.writeFileSync(path.join(appDir,'secret.txt'),'secret');
+  fs.writeFileSync(path.join(dir,'outside-app.txt'),'outside-app-secret');
+  fs.symlinkSync(path.join(appDir,'secret.txt'),path.join(appDir,'dist/leak.txt'));
+  fs.symlinkSync(path.join(dir,'outside-app.txt'),path.join(appDir,'public/outside.txt'));
+  fs.symlinkSync(dir,path.join(appDir,'dist/escape'));
+  fs.symlinkSync(path.join(appDir,'dist/assets/app.js'),path.join(appDir,'dist/assets/alias.js'));
+  fs.mkdirSync(path.join(appDir,'dist/api'),{recursive:true});
+  fs.writeFileSync(path.join(appDir,'dist/api/tools'),'must-not-shadow-api');
+  for(const name of ['session','shared']){
+    fs.mkdirSync(path.join(appDir,'public',name),{recursive:true});
+    fs.writeFileSync(path.join(appDir,'public',name,'unknown'),'must-not-shadow-host');
+  }
   fs.writeFileSync(path.join(dir,'registry.json'),JSON.stringify({schema_version:1,initial_time:'2026-11-18T09:00:00-08:00',apps:[{app_id:'notes',version:'1.0.0',path:'notes'}]},null,2)+'\n');
   const stateDir=path.join(dir,'state');
   let host;
@@ -136,6 +147,7 @@ test('declared static root, public files and SPA fallback stay inside those tree
     assert.equal(script.status,200);
     assert.match(script.headers.get('content-type'),/^text\/javascript/);
     assert.equal(await script.text(),'built-script');
+    assert.equal(await (await get('/assets/alias.js')).text(),'built-script');
     const poster=await get('/poster.txt');
     assert.equal(poster.status,200);
     assert.equal(await poster.text(),'poster');
@@ -147,6 +159,24 @@ test('declared static root, public files and SPA fallback stay inside those tree
     const escaped=await get('/%2e%2e/secret.txt');
     assert.notEqual(escaped.status,200);
     assert.notEqual(await escaped.text(),'secret');
+    for(const route of ['/leak.txt','/outside.txt','/escape/outside-app.txt']){
+      const response=await get(route);
+      assert.notEqual(response.status,200,route);
+      assert.doesNotMatch(await response.text(),/secret/,route);
+    }
+    // Static files and SPA fallback must not intercept authenticated Host APIs.
+    assert.equal((await get('/api/tools')).status,401);
+    const login=await fetch(host.url+'/session',{method:'POST',headers:{Origin:host.url,'Content-Type':'application/json'},body:JSON.stringify({token:new URLSearchParams(host.accessUrl.split('#')[1]).get('access')})});
+    assert.equal(login.status,200);
+    const cookie=login.headers.get('set-cookie').split(';')[0];
+    const tools=await fetch(host.url+'/api/tools',{headers:{Cookie:cookie}});
+    assert.equal(tools.status,200);
+    assert.match(tools.headers.get('content-type'),/^application\/json/);
+    assert.ok((await tools.json()).tools.some(tool=>tool.name==='notes.list'));
+    for(const route of ['/api/unknown','/session/unknown','/shared/unknown','/a%70i/tools','/api%2ftools']){
+      assert.equal((await get(route)).status,401,route);
+      assert.equal((await fetch(host.url+route,{headers:{Cookie:cookie}})).status,404,route);
+    }
     assert.equal(await (await get('/style.css')).text(),'body{color:black}');
     assert.match(await (await get('/favicon.svg')).text(),/<svg/);
     const home=await get('/');

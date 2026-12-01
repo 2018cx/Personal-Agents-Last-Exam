@@ -53,7 +53,9 @@ async function start({app,registry=path.join(root,'apps.registry.json'),run='web
       if(req.method==='GET'&&staticFiles[u.pathname]){
         const [file,type]=staticFiles[u.pathname];res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'});return res.end(fs.readFileSync(file));
       }
-      if(req.method==='GET'&&web.root){
+      // Host endpoints are never supplied by App files or client-side routing.
+      const hostRoute=/^\/(?:api|session|shared)(?:\/|$)/.test(decodeURIComponent(u.pathname));
+      if(req.method==='GET'&&web.root&&!hostRoute){
         const dirs=[inside(web.root)];
         if(typeof web.public==='string')dirs.push(inside(web.public));
         const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.gif':'image/gif','.ico':'image/x-icon','.woff':'font/woff','.woff2':'font/woff2','.json':'application/json','.txt':'text/plain','.map':'application/json','.mp4':'video/mp4'};
@@ -62,9 +64,12 @@ async function start({app,registry=path.join(root,'apps.registry.json'),run='web
           if(rel.includes('\0')||rel.includes('\\'))return null;
           const parts=rel.split('/').filter(Boolean);
           if(parts.some(p=>p==='..'||p==='.'))return null;
-          const abs=path.resolve(dir,...parts),rootDir=fs.realpathSync(dir);
+          const rootDir=fs.realpathSync(dir),abs=path.resolve(rootDir,...parts);
           if(abs!==rootDir&&!abs.startsWith(rootDir+path.sep))return null;
-          return fs.existsSync(abs)&&fs.statSync(abs).isFile()?abs:null;
+          if(!fs.existsSync(abs))return null;
+          const resolved=fs.realpathSync(abs);
+          if(resolved!==rootDir&&!resolved.startsWith(rootDir+path.sep))return null;
+          return fs.statSync(resolved).isFile()?resolved:null;
         }
         for(const dir of dirs){
           const file=published(dir,u.pathname==='/'?'/index.html':u.pathname);
