@@ -18,8 +18,12 @@
   return '<article data-route="showtime" data-showtime-id="'+escape(show.id)+'" data-price-cents="'+show.price_cents+'" data-seats-open="'+show.seats_open+'"><p class="kicker">'+escape(show.theatre)+' · screen '+escape(show.screen)+' · '+escape(show.format)+'</p><h2>'+escape(show.film)+'</h2><p>'+when(show.starts_at)+'</p><p class="price">'+money(show.price_cents)+' each</p><p>'+show.seats_open+' of '+show.seats_total+' seats open</p><ul>'+rows+'</ul></article>';
  }
  function holds(rows){
-  const items=(rows||[]).map(h=>'<li data-hold-id="'+escape(h.id)+'" data-showtime-id="'+escape(h.showtime_id)+'">'+escape(h.status)+' · '+h.seats+' seats · '+money(h.amount_cents)+'</li>').join('');
-  return '<section data-route="holds"><h2>Holds</h2>'+(items?'<ul>'+items+'</ul>':'<p class="empty">No holds yet.</p>')+'</section>';
+  const items=(rows||[]).map(h=>{
+   const title=h.film||h.showtime_id||'';
+   const detail=escape(h.status)+' · '+h.seats+' seats · '+money(h.amount_cents);
+   return '<li data-hold-id="'+escape(h.id)+'" data-showtime-id="'+escape(h.showtime_id)+'"><div class="hold-summary"><strong>'+escape(title)+'</strong><span>'+detail+'</span></div></li>';
+  }).join('');
+  return '<section data-route="holds"><h2>Holds</h2>'+(items?'<ul class="hold-list">'+items+'</ul>':'<p class="empty">No holds yet.</p>')+'</section>';
  }
  return {board,showtime,holds,money};
 });

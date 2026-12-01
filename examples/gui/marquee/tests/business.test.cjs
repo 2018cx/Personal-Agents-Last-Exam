@@ -85,6 +85,14 @@ test('reviewer renderer exposes route, price, and seat hooks as text',()=>{
  assert.equal(held.amount_cents,3600);
 });
 
+test('a hold row keeps the film title separate from its status',()=>{
+ const html=view.holds([{id:'hold-1',showtime_id:'glass-evening',film:'Glass Orchard',seats:2,amount_cents:3600,status:'held',created_at:'2026-12-01T18:00:00-08:00'}]);
+ assert.match(html,/<strong>Glass Orchard<\/strong><span>held · 2 seats · \$36\.00<\/span>/);
+ assert.doesNotMatch(html,/Orchardheld/);
+ const css=fs.readFileSync(path.join(__dirname,'../gui/src/style.css'),'utf8');
+ assert.match(css,/\.hold-list li > div,\nbody\[data-app="marquee"\] \.hold-summary \{\n  display: flex;\n  flex-direction: column;/);
+});
+
 test('the page links the declared stylesheet and favicon and does not inline CSS',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../gui/index.html'),'utf8');
  const app=fs.readFileSync(path.join(__dirname,'../gui/src/app.js'),'utf8');
