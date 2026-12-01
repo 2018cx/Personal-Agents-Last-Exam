@@ -1,8 +1,6 @@
 # offer-start-date (LifePack example)
 
-A first worked example of a multi-session task in [LifePack 1.0](../../../docs/lifepack-task-format.md), run with Harbor through the `harbor-steps` adapter in [`scripts/lifepack/`](../../../scripts/lifepack/README.md).
-
-**Status: experimental format example, not an accepted or validated task.** Merging this example does not accept or complete [Task proposal #177](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/177). The adapter-specific choices below are not project-wide requirements.
+A multi-session task format example in [LifePack 1.0](../../../docs/lifepack-task-format.md), run with Harbor through the `harbor-steps` adapter in [`scripts/lifepack/`](../../../scripts/lifepack/README.md).
 
 The package demonstrates multi-session execution, a reference solution, grading and visibility isolation. Historical Harbor runs of version 0.2.0 scored the reference at 20/20 and do-nothing at 0/20. The only model tried, Gemini CLI with `gemini-4-carbon`, passed every run. This reduced example does not establish benchmark difficulty. See [Known limits](#known-limits).
 
@@ -96,7 +94,7 @@ These are experimental `harbor-steps` adapter conventions. They apply to this ad
 ## Known limits
 
 - **Too easy as it stands.** `gemini-4-carbon` scored 20 of 20 in 3 of 3 unhinted runs. The package holds 26 records against about 80 planned in the proposal. They hold every fact the rubric depends on and little else, and one note lists all seven of Kai's rules. The planned distractors and the spread of the rules over more sources are still to be added.
-- **One model, no hinted run.** The validation policy asks for more models and for a hinted run. Only Gemini CLI has been tried as an agent.
+- **No qualifying-model validation.** The historical `gemini-4-carbon` runs do not use a model from the [current roster](../../../README.md#evaluation-models), and no hinted run is included.
 - **Isolation is between accounts in one container.** The agent cannot read the App state, the snapshot or the tests, and historical probe runs found nothing open; current-revision CI repeats the probe. The Apps and the agent still share a container and a kernel. See [Limits](../../../scripts/lifepack/README.md#limits) in the adapter's README.
 - **E5 uses keywords.** The proposal plans a fixed LLM-judge checklist for E5. This version checks keywords so that it runs without a judge model.
 - **The grader is an illustrative, bounded English parser.** E1/E2 check explicit start-date requests, years, negation and replacements; unclear or conflicting wording conservatively receives no credit. E5 remains a keyword check. These rules are not a general semantic judge and need broader calibration before formal task acceptance. Regression tests cover wrong years, rejected dates, an incorrect first answer, and metadata-only versus rescheduling Calendar changes.

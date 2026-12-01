@@ -88,7 +88,7 @@ For a proposed App package layout, locally testable Mail/Calendar examples and d
 
 Start with a realistic user situation and a clear personalization idea. The proposal should help reviewers understand the person, the story and what makes the task interesting.
 
-**Final delivery format:** use [LifePack v1.0](docs/lifepack-task-format.md) for the completed task package, context, grading and run evidence. Store the package under `lifepacks/<package>/`, with each task at `tasks/<task-id>/` inside it. A proposal describes this work; the runnable package follows plan approval in the same PR. The [experimental example](examples/lifepacks/offer-start-date/README.md) illustrates packaging and execution; it is not an accepted Task contribution.
+**Final delivery format:** use [LifePack v1.0](docs/lifepack-task-format.md) for the completed task package, context, grading and run evidence. Store the package under `lifepacks/<package>/`, with each task at `tasks/<task-id>/` inside it. A proposal describes this work; the runnable package follows plan approval in the same PR. See the [format example](examples/lifepacks/offer-start-date/README.md).
 
 - **Domains:** one primary domain and optional secondary domains from the same [domain list](#environment-domains).
 - **User persona and prior history:** the background, preferences and experiences that matter to the task, a stable persona identity, and links to any reused persona/history sources or related tasks. Persona reuse affects [Task authorship credit](#authorship-and-credit).

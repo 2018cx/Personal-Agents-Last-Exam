@@ -85,7 +85,7 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "77fca217c1bb649ac69cf85105216143208bed452490145cf7ef2e92d4b957d4",
+    "README.md": "7daa636abe5d3812df86cf45e645772b5f94b61c8e177c0579788e34beea4653",
     "authoring/build-workspace.cjs": "3e65aaa2db596274de068c17c99e20ff92c1ff7e6835dc59f927437c36011d54",
     "demo/offer-start-date/evidence/failure-analysis.md": "c213136c0b4f9bf56227baf91044ce2fcac30a5c8122935b45000bdff2acbddc",
     "demo/offer-start-date/evidence/manifest.json": "899a025cbc711cc24bdd706172e9696ee8ceddb541da82ef7cbbb9c8c454ce4b",
