@@ -1,13 +1,13 @@
 ---
 name: gui-layout-compare
-description: Measure in a real browser how closely an App's web pages reproduce the layout of the original product's pages, and score each page 1 or 0 once a control test shows that the score tells pages apart. Use this to add measured layout evidence to a GUI environment's PR, or to check a rebuilt page against the original while building it.
+description: Measure in a real browser how closely an App's web pages reproduce the structure of the original product's pages (top bar, side rail, columns, cards, list rows, pictures), and score each page 1 or 0 once a control test shows that the score tells pages apart. Use this to add measured layout evidence and a side-by-side report page to a GUI environment's PR, or to check a rebuilt page against the original while building it.
 ---
 
 # GUI layout comparison
 
-Measure the implemented page and the original page in a real browser and compare the numbers, instead of judging
-screenshots. The browser reports the boxes it laid out, so both sides answer the same question, and anyone can
-rerun the measurement.
+Measure the implemented page and the original page in a real browser and compare the structure the browser laid
+out, instead of judging screenshots. Both sides answer the same questions, and anyone can rerun the measurement. A
+report page then shows each pair side by side with its numbers, for a reviewer to look at.
 
 ## Sources of truth
 
@@ -45,13 +45,13 @@ repository, read them from GitHub at the PR's revision.
      **Web / app construction** row.
    - **Names:** give each pair a short NAME, the same on both sides.
    - **N/A:** a step the original cannot show without a real purchase or sign-in is N/A with the reason, not a
-     substitute page.
+     substitute page. A help article about a step is not that step's page.
 
-2. **Measure both sides** at the evidence viewport:
+2. **Measure both sides** at the evidence viewport, with a picture of each page for the report:
 
    ```sh
-   python3 scripts/layout_facts.py reference.json --width 1920 --height 1080 home=https://www.example.com/ item=file:///path/item.mhtml
-   python3 scripts/layout_facts.py candidate.json --width 1920 --height 1080 --first "http://127.0.0.1:4317/#access=…" home="http://127.0.0.1:4317/#/" item="http://127.0.0.1:4317/#/item/123"
+   python3 scripts/layout_facts.py reference.json --width 1920 --height 1080 --shots shots-ref home=https://www.example.com/ item=file:///path/item.mhtml
+   python3 scripts/layout_facts.py candidate.json --width 1920 --height 1080 --shots shots-app --first "http://127.0.0.1:4317/#access=…" home="http://127.0.0.1:4317/#/" item="http://127.0.0.1:4317/#/item/123"
    ```
 
    - **`--first`:** a PALE App on the shared Web Host needs its access URL, as the server prints it, so every page
@@ -59,6 +59,10 @@ repository, read them from GitHub at the PR's revision.
    - **`--click`:** a state with no URL of its own, such as a view switched by a sidebar button, takes
      `--click NAME=TEXT`: once page NAME loads, it clicks the visible button, link or tab named TEXT. Repeat it for
      more clicks, in order. A page whose control is not found is left out.
+   - **A form or an event first:** `--click` does not fill in forms or apply Infra events. For such a state, reach it
+     with a Playwright script, as the PR's own capture script does, then evaluate `FACTS` from
+     `scripts/layout_facts.py` on the page and save the result, and a picture with its `shoot`, in the same JSON
+     shape.
    - **Failed pages:** a page that fails to load, or that shows a bot check or queue instead of itself, is reported
      and left out. A sign-in page served in its place is not caught: check the title printed for each page, and
      measure again any page whose title is not that page's.
@@ -66,7 +70,7 @@ repository, read them from GitHub at the PR's revision.
 3. **Run the control test.**
 
    ```sh
-   python3 scripts/control_test.py reference.json candidate.json
+   python3 scripts/control_test.py reference.json candidate.json > control-test.txt
    ```
 
    It scores every candidate page against every reference page. It passes when, for at least 80% of the candidate
@@ -84,36 +88,54 @@ repository, read them from GitHub at the PR's revision.
    For each page it prints:
    - the normalized score, the similarity, the floor and the ceiling, and the 1 or 0;
    - the other reference the page is most alike, and "but more alike …" when that beats its own reference;
-   - a table of candidate value, reference value and agreement for every fact. The worst rows show what to fix.
+   - each compared structure with the candidate value, the reference value and their agreement; the worst rows show
+     what to fix. Then the structures neither page has, and the colours and type sizes, which are not scored.
 
    The last line gives the run's 1 or 0.
 
-5. **Put the results in the PR** (next section).
+5. **Write the report page.**
+
+   ```sh
+   python3 scripts/layout_report.py reference.json candidate.json report --title "My App and the original"
+   ```
+
+   `report/index.html` shows the verdict, every page between its floor and its ceiling, one card per pair with the
+   two pictures side by side (they scroll together) and its structure table, and the control test. It loads nothing
+   from elsewhere; open it in a browser.
+
+6. **Put the results in the PR** (next section).
 
 ## How the score works
 
-The facts, all from `getBoundingClientRect` and `getComputedStyle`:
+The structure facts, all from what the browser laid out:
 
 | Facts | Meaning |
 | --- | --- |
-| header height, header colour | the top bar that spans the page |
-| content starts at, content width | the main column: the 5th to 95th percentile of the text's left and right edges |
-| cards across, card width, card height, gap between cards | the largest group of same-shaped repeated blocks 150-520 px wide |
-| result row width, result row height | the same for repeated blocks wider than 520 px |
-| body text size, heading size | CSS px |
-| page colour, text colour | what shows behind the content, and the body's text colour |
+| top bar height | the band of bars across the top: a header or navigation element, or a full-width bar that stands apart (fixed, a shadow, its own background, a border) |
+| side rail width | a column on the left or right edge from the top bar down, 120 px to 40% of the page wide |
+| columns, widest column | 2 to 4 blocks side by side in the main area, filling most of their container, the tallest at least 60% of the window tall; a shorter band, such as a picture beside a paragraph, is not a column layout |
+| content starts at, content width | the main area's text: the 5th to 95th percentile of its left and right edges |
+| cards across, card width, card height | the largest grid of at least three blocks of one kind, 150-520 px wide |
+| list row width, list row height, cells per row | the largest list of at least three blocks of one kind wider than 520 px and up to 60% of the window tall, one under another in a single column |
+| picture share | the share of the page covered by images, video, maps and stretched background images |
 
-- **Similarity.** A size scores `1 - |candidate - reference| / the larger of the two`, and a colour scores by RGB
-  distance. A fact the reference has and the candidate lacks scores 0. The page's similarity is the mean over the
-  reference's facts, with no weights. A reference with fewer than seven facts is unscored.
-- **Floor.** The similarity of a blank page in the reference's background colour.
+Blocks and text count within the first 2400 px, outside the site footer, which repeats on every page of a site, and
+not where an ancestor's `overflow: hidden` cuts them away, as with a carousel's other slides. A block's kind is its
+tag and first class: the items of a list share it, a page's sections do not.
+
+- **Similarity.** Only the structures at least one of the two pages has are compared. One on both pages agrees by
+  `1 - |candidate - reference| / the larger of the two` (for the content start the divisor is at least 100 px, for
+  the picture share at least 0.10). One that only one page has agrees 0. The similarity is the mean, with no weights.
+  A reference with no content column, card grid or list is unscored.
+- **Colours and type sizes** are listed but not scored: nearly every page agrees on them, so they would lift any pair.
+- **Floor.** A blank page has none of the reference's structures, so it scores 0.
 - **Ceiling.** `--ceiling`, default 0.97: how alike two real pages of one type with different content usually are.
 - **Normalized score.** `(similarity - floor) / (ceiling - floor)`, clipped to 0..1. 0 is a blank page, and 1 is
   as alike as two real pages of one type.
 - **1 or 0.** A page is 1 when its normalized score reaches `--threshold` (default 0.70) **and** no other
-  reference measured scores higher than its own (a tie is allowed). Pages of one site share a header, fonts and
-  colours, so a page can clear the threshold against the wrong reference; the second condition catches that. The
-  run is 1 when every page is 1.
+  reference measured scores higher than its own (a tie is allowed). Pages of one site share their frame, so a page
+  can clear the threshold against the wrong reference; the second condition catches that. The run is 1 when every
+  page is 1.
 
 ## Where the results go in the PR
 
@@ -121,8 +143,9 @@ The facts, all from `getBoundingClientRect` and `getComputedStyle`:
    - `reference.json`, `candidate.json`;
    - `control-test.txt`;
    - `layout-compare.txt`, `layout-compare.json`;
+   - `report/`, the report page with its pictures;
    - `README.md`, with what the implementation checklist asks GUI evidence to record:
-     - the commands of steps 2 to 4;
+     - the commands of steps 2 to 5;
      - the App commit, the Host and browser versions, the viewport and the settle time;
      - the synthetic run or account the App pages were measured in;
      - each page's URL or file on both sides;
@@ -131,21 +154,23 @@ The facts, all from `getBoundingClientRect` and `getComputedStyle`:
 2. **The screenshot pairs** of the GUI evidence index that section 1 asks for, in `apps/<app>/evidence/README.md`
    or the App README. Section 1 asks each implementation screenshot to explain intentional layout differences.
    Beside each pair, give the page's normalized score and 1 or 0, for example in a **Layout** column reading
-   `0.88 (1)`, and cite the worst rows of its fact table where a difference is explained. Write `N/A` with the
+   `0.88 (1)`, and cite the worst rows of its structure table where a difference is explained. Write `N/A` with the
    reason for a pair with no measured page, and `not run` for every pair when the control test failed.
 
 3. **The delivery evidence index** at the end of `docs/submission-evidence.md`. Its **Reference screenshots** cell
-   takes a link or a justified N/A. In each GUI workflow's row, add a link to `evidence/layout/` whose text gives the
-   run, for example `[layout 8/10 at 0.70 -> 0; control test passed](evidence/layout/)`, or
-   `[layout not run: control test failed (2/10)](evidence/layout/)`.
+   takes a link or a justified N/A. In each GUI workflow's row, add a link to `evidence/layout/report/index.html`
+   whose text gives the run, for example `[layout 8/10 at 0.70 -> 0; control test passed](evidence/layout/report/index.html)`,
+   or `[layout not run: control test failed (2/10)](evidence/layout/report/index.html)`.
 
-4. **The PR description:** link `apps/<app>/evidence/layout/` in the **Evidence** line of the PR summary.
+4. **The PR description:** link `apps/<app>/evidence/layout/` in the **Evidence** line of the PR summary. GitHub
+   shows an HTML file as source, so say that the report opens from a checkout.
 
 5. **Not committed:**
    - **MHTML captures.** An MHTML holds the original site's whole page and can hold personal data. Keep it outside
-     the repository, and write in the README where it is kept. The facts files are enough to rerun steps 3 and 4.
-   - **Unchecked URLs.** The facts files and the README hold page URLs; check them for personal data before
-     committing.
+     the repository, and write in the README where it is kept. The facts files are enough to rerun steps 3 to 5.
+   - **Unchecked URLs and pictures.** The facts files, the README and the report hold page URLs and pictures; check
+     them for personal data before committing, as for the other screenshots. The report names a `file://` page by
+     its file name only.
 
 6. **In review:** in the review report of the implementation checklist, the layout result is an artifact of the
    **GUI reference comparison, sequence and isolation** row, not its verdict. A reference is a workflow comparison,
@@ -154,7 +179,9 @@ The facts, all from `getBoundingClientRect` and `getComputedStyle`:
 
 ## Limits
 
-- Layout only: text content, images and behaviour are not compared, and text is sampled to 2400 px from the top.
+- Structure only: the text, the content of pictures and behaviour are not compared, and text and blocks are sampled
+  to 2400 px from the top.
+- A page that scrolls inside an inner container is measured in full, but its picture shows the window only.
 - One viewport per run; measure again with `--width` and `--height` for other sizes, the same on both sides.
 - Pages that keep loading or animating may need a longer `--settle-ms`.
 - A control test that passes on one App says nothing about another; run it for every App.

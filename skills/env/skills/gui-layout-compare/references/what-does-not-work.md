@@ -1,8 +1,7 @@
 # What does not work, and why
 
-Two ways of scoring GUI layout look reasonable and fail the control test (`scripts/control_test.py`): a candidate
-page does not reliably score highest against the reference it was built from. Do not use them in place of the
-measured facts.
+Each of these looked reasonable and failed: a candidate page did not reliably score highest against the reference it
+was built from (the control test, `scripts/control_test.py`), or pages that look nothing alike scored high.
 
 ## Comparing screenshots
 
@@ -26,6 +25,21 @@ An archived copy of a modern site is a degraded page, so it makes a poor referen
 - What survives are the generic facts every site shares, such as a centred column, 13-16 px body text and dark
   text on white, so unrelated pages agree on them too.
 
-Use the live original page, or an MHTML saved from a live session of it. `layout_compare.py` refuses to score a
-page with fewer than seven facts measured, which catches the worst of these cases but not all of them; the
-control test catches the rest.
+Use the live original page, or an MHTML saved from a live session of it.
+
+## Scoring colours and type sizes
+
+Page colour, text colour and type sizes agree on nearly every pair of pages. Counted with the structure, they lifted
+pages that look nothing alike: a page with the reference's colours and type sizes and no layout at all scored 0.44 on
+the normalized scale. `layout_compare.py` lists them beside the structure and leaves them out of the score.
+
+## Counting blocks anywhere on the page
+
+A site's footer repeats on every page. Counted as the page's cards, its link columns made every page of one site
+look alike, and the control test could not tell them apart. Repeated blocks and text now count only in the first
+2400 px and outside the footer.
+
+## Counting a structure neither page has as agreement
+
+Counting "no side rail on either page" as agreement gave a reference with few structures a high floor, and its
+scores swung on any single difference. Only the structures that at least one of the two pages has are compared.
