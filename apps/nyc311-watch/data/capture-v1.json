@@ -1,353 +1,372 @@
 {
-  "cutoff": "2026-11-28T02:06:26+00:00",
+  "cutoff": "2026-11-27T23:59:59-05:00",
   "dataset": "erm2-nwe9",
-  "evaluation_version": "1.0.0",
+  "evaluation_version": "1.1.0",
   "months": {
     "2025-01": {
       "capture": {
-        "exclusions": {},
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272025-01-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-02-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:06:52.406+00:00",
-        "response_sha256": "f11d61ab29a230bba5f334caea4d5f1b1b2b222d768e5bcc2930786faa69e790",
-        "rows": 5466,
-        "usable_dates": 31
+        "exclusions": {
+          "closure_field_omitted": 98
+        },
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272025-01-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-02-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:25.116+00:00",
+        "response_sha256": "b4e36596d8845c2decf9af071c16922100f2a7e21178efbdd6b9d5408e5cf4e6",
+        "rows": 17575,
+        "usable_rows": 17575
       },
       "distinct_creation_dates": 16,
-      "real": 16,
+      "real": 18,
       "synthetic": 0
     },
     "2025-02": {
       "capture": {
         "exclusions": {
-          "closure_field_omitted": 1
+          "closure_field_omitted": 129
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272025-02-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-03-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:06:55.539+00:00",
-        "response_sha256": "1847347558a2c516835a14a86fc45c523cefe45bcc05be8d5d3ee39dc01e6f86",
-        "rows": 5615,
-        "usable_dates": 28
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272025-02-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-03-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:28.675+00:00",
+        "response_sha256": "be7aff7dae0eaa6024dfcfc3ee7393f09c4434503c651b8e2da40234057292be",
+        "rows": 16319,
+        "usable_rows": 16319
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 13,
+      "real": 17,
       "synthetic": 0
     },
     "2025-03": {
       "capture": {
         "exclusions": {
-          "closure_field_omitted": 2,
+          "closure_field_omitted": 135,
           "unmapped_status_not_observed": 1
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272025-03-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-04-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:06:54.130+00:00",
-        "response_sha256": "4c31891fd8ad6eade1a31c70caf731b01f975e9ac4aa962214a0e5ab1d50ed84",
-        "rows": 7014,
-        "usable_dates": 31
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272025-03-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-04-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:33.498+00:00",
+        "response_sha256": "1a1aa50eb15b8eec8903956d1959103c172abe4df755c9cc74ba3a88ae28a000",
+        "rows": 17407,
+        "usable_rows": 17407
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 15,
+      "real": 18,
       "synthetic": 0
     },
     "2025-04": {
       "capture": {
-        "exclusions": {},
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272025-04-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-05-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:06:59.094+00:00",
-        "response_sha256": "faa10601b7d5be96ea85864e1ce244ff5a5d87a30481c9604957d47bd50451d1",
-        "rows": 6650,
-        "usable_dates": 30
+        "exclusions": {
+          "closure_field_omitted": 89
+        },
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272025-04-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-05-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:36.505+00:00",
+        "response_sha256": "5278e755989dd2ad1ff81b068172b79f1d88708977ec699a326d69925ad1a968",
+        "rows": 16614,
+        "usable_rows": 16614
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 14,
+      "real": 18,
       "synthetic": 0
     },
     "2025-05": {
       "capture": {
-        "exclusions": {},
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272025-05-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-06-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:06:52.022+00:00",
-        "response_sha256": "0fc5af815f9ff3f1d7cfcd93b83285bb8341249663b566341a1be3df14e08ab3",
-        "rows": 7437,
-        "usable_dates": 31
+        "exclusions": {
+          "closure_field_omitted": 52
+        },
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272025-05-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-06-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:33.880+00:00",
+        "response_sha256": "17a62166b4380893ce8e5523806344f7419aae440cc5a06c5ad040684643a41c",
+        "rows": 18115,
+        "usable_rows": 18115
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 15,
+      "real": 18,
       "synthetic": 0
     },
     "2025-06": {
       "capture": {
         "exclusions": {
+          "closure_field_omitted": 55,
           "unmapped_status_not_observed": 1
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272025-06-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-07-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:03.767+00:00",
-        "response_sha256": "4f7cc6e2426361c63755d92e6ce5eb765b0149e1821b09bb049a8dc122506021",
-        "rows": 7232,
-        "usable_dates": 30
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272025-06-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-07-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:49.187+00:00",
+        "response_sha256": "ba1260958c18341636bcb41560d8b2c3f6e3914980174ef0d6d98f71c279344e",
+        "rows": 29092,
+        "usable_rows": 29092
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 13,
+      "real": 23,
       "synthetic": 0
     },
     "2025-07": {
       "capture": {
         "exclusions": {
-          "closure_field_omitted": 1
+          "closure_field_omitted": 58
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272025-07-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-08-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:04.214+00:00",
-        "response_sha256": "be7cf36348f06ea076a30427f5b0e96df65582393e88f59105a6a05e99463ecf",
-        "rows": 6116,
-        "usable_dates": 31
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272025-07-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-08-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:35.797+00:00",
+        "response_sha256": "2c38fb4fd0cf282d7089e7d22e16cde3d08489be2190c65806a6eb4f17bba331",
+        "rows": 29004,
+        "usable_rows": 29004
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 17,
+      "real": 23,
       "synthetic": 0
     },
     "2025-08": {
       "capture": {
-        "exclusions": {},
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272025-08-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-09-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:01.582+00:00",
-        "response_sha256": "0656b01de7c3a0708ea96d26d01caa238e53e60b17e84d6716ae532a05f1aa8e",
-        "rows": 5585,
-        "usable_dates": 31
+        "exclusions": {
+          "closure_field_omitted": 49
+        },
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272025-08-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-09-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:30.220+00:00",
+        "response_sha256": "c7f7f3a05015cdc2efc97bbc405020aaa529731e38a6ad37c0bdfcc2e9e1b4f7",
+        "rows": 20602,
+        "usable_rows": 20602
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 14,
+      "real": 19,
       "synthetic": 0
     },
     "2025-09": {
       "capture": {
-        "exclusions": {},
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272025-09-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-10-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:01.731+00:00",
-        "response_sha256": "3d952bcd42911721d725a731287efc4454ce1d2c2204635425ddac7b5aca18f3",
-        "rows": 5397,
-        "usable_dates": 30
+        "exclusions": {
+          "closure_field_omitted": 62
+        },
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272025-09-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-10-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:35.646+00:00",
+        "response_sha256": "28fd2c59ea0c674bd6b9b79fd5b25630aada96c9430c574534445c0826d26368",
+        "rows": 17403,
+        "usable_rows": 17403
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 15,
+      "real": 18,
       "synthetic": 0
     },
     "2025-10": {
       "capture": {
-        "exclusions": {},
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272025-10-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-11-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:01.390+00:00",
-        "response_sha256": "c688a8207cab15b91fa5899577aa6fdfc8f3abf17a148a46bec16e2c82dad63c",
-        "rows": 4823,
-        "usable_dates": 31
+        "exclusions": {
+          "closure_field_omitted": 45
+        },
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272025-10-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-11-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:42.157+00:00",
+        "response_sha256": "2364e750c05d35f415a257b48416ceea6a624a1a582f4784094c500c42920ef0",
+        "rows": 19353,
+        "usable_rows": 19353
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 12,
+      "real": 19,
       "synthetic": 0
     },
     "2025-11": {
       "capture": {
         "exclusions": {
-          "invalid_or_ambiguous_row": 5
+          "closure_field_omitted": 35,
+          "invalid_or_ambiguous_row": 13
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272025-11-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-12-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:12.546+00:00",
-        "response_sha256": "0844b452aad2471e10a3b12edff8e442a18f5aec0506567c8b5f3b5cf682b948",
-        "rows": 4045,
-        "usable_dates": 30
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272025-11-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-12-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:39.267+00:00",
+        "response_sha256": "d04dd542d8fb5f68698869f6a31bafc665de04ed5ac0806bb94f20ec21cc4c4e",
+        "rows": 14898,
+        "usable_rows": 14885
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 15,
+      "real": 17,
       "synthetic": 0
     },
     "2025-12": {
       "capture": {
         "exclusions": {
-          "closure_field_omitted": 2
+          "closure_field_omitted": 38
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272025-12-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-01-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:11.374+00:00",
-        "response_sha256": "2687e39bcdde45f73375d956241e7853f97267a7b38a153182fe09143cf58b0a",
-        "rows": 4818,
-        "usable_dates": 31
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272025-12-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-01-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:42.804+00:00",
+        "response_sha256": "ab95db044fdeefdaf215e80fbeb3b13512a3a6107c5f257ffa6caff4cff10a2b",
+        "rows": 15541,
+        "usable_rows": 15541
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 13,
+      "real": 17,
       "synthetic": 0
     },
     "2026-01": {
       "capture": {
         "exclusions": {
+          "closure_field_omitted": 38,
           "unmapped_status_not_observed": 1
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272026-01-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-02-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:12.354+00:00",
-        "response_sha256": "60467928ff0650abee0d727ad3d2055731ed5c69c586c5b7b4d08568faa473f0",
-        "rows": 5128,
-        "usable_dates": 31
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272026-01-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-02-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:47.934+00:00",
+        "response_sha256": "c774247a3d5d3e801b97eb18757a4aaa69f39124ee9cb40612cf7a1fb401bb61",
+        "rows": 17313,
+        "usable_rows": 17313
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 11,
+      "real": 18,
       "synthetic": 0
     },
     "2026-02": {
       "capture": {
         "exclusions": {
-          "closure_field_omitted": 1
+          "closure_field_omitted": 33
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272026-02-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-03-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:10.374+00:00",
-        "response_sha256": "fae548833f3c645256297dfacdcd3108f056affb1d2794b90d8d7d3fe40d0f24",
-        "rows": 6900,
-        "usable_dates": 28
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272026-02-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-03-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:47.347+00:00",
+        "response_sha256": "f5fcbaf97ab9d318541027739fb40bcf335eb1669634fe9422406a8125780519",
+        "rows": 20152,
+        "usable_rows": 20152
       },
       "distinct_creation_dates": 16,
-      "real": 16,
+      "real": 19,
       "synthetic": 0
     },
     "2026-03": {
       "capture": {
         "exclusions": {
-          "closure_field_omitted": 1,
-          "invalid_or_ambiguous_row": 71
+          "closure_field_omitted": 35,
+          "invalid_or_ambiguous_row": 77
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272026-03-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-04-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:20.600+00:00",
-        "response_sha256": "fedebeee678e3e7b17d089b1227588a46d782ed5e29464cd361b955e638bfbd8",
-        "rows": 28564,
-        "usable_dates": 31
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272026-03-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-04-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:44.899+00:00",
+        "response_sha256": "f907f97f24a294ebcdf5e0058e23d0b64d8cbf992675323b4e049401b1d60ca2",
+        "rows": 42391,
+        "usable_rows": 42314
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 21,
+      "real": 28,
       "synthetic": 0
     },
     "2026-04": {
       "capture": {
         "exclusions": {
-          "closure_field_omitted": 1,
-          "invalid_or_ambiguous_row": 246
+          "closure_field_omitted": 34,
+          "invalid_or_ambiguous_row": 287
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272026-04-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-05-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:19.259+00:00",
-        "response_sha256": "c0099b16752b2abc88d3ba285505af4a465db333ed0185a923c805fa60aefc4d",
-        "rows": 15788,
-        "usable_dates": 30
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272026-04-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-05-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:43.980+00:00",
+        "response_sha256": "933264a01e8569d38caff10e8312a7d0c7fa482a3ca9f9b7d9b16aaaf9df9c03",
+        "rows": 28600,
+        "usable_rows": 28313
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 19,
+      "real": 23,
       "synthetic": 0
     },
     "2026-05": {
       "capture": {
         "exclusions": {
-          "closure_field_omitted": 1
+          "closure_field_omitted": 40
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272026-05-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-06-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:19.432+00:00",
-        "response_sha256": "1b06e4709eeea07d7b89219afbf2ce2a6306e3adc488140987433adc4f679c04",
-        "rows": 11745,
-        "usable_dates": 31
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272026-05-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-06-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:44.796+00:00",
+        "response_sha256": "3b3352d392e2357964b1388a28dafec460cf9c4e71c2521e82cd5ce88eacdf9a",
+        "rows": 27244,
+        "usable_rows": 27244
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 13,
+      "real": 22,
       "synthetic": 0
     },
     "2026-06": {
       "capture": {
         "exclusions": {
-          "closure_field_omitted": 3
+          "closure_field_omitted": 74
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272026-06-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-07-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:20.312+00:00",
-        "response_sha256": "e6bb1f49170d59afd715813facb3be794aac509cb0322410c8ac02699de49cfc",
-        "rows": 10825,
-        "usable_dates": 30
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272026-06-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-07-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:02:03.320+00:00",
+        "response_sha256": "e43fc4749b87f34ec5aecf070812ba5b7d1e88cb89c4a9d4e9b9d4b25da7e7d4",
+        "rows": 27806,
+        "usable_rows": 27806
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 17,
+      "real": 23,
       "synthetic": 0
     },
     "2026-07": {
       "capture": {
         "exclusions": {
-          "closure_field_omitted": 1
+          "closure_field_omitted": 20
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272026-07-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-08-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:19.865+00:00",
-        "response_sha256": "29ba528a42a8bc1b8d382348e9c021f1d8a6e63469f1ba0c0c6922151e22aeeb",
-        "rows": 10133,
-        "usable_dates": 31
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272026-07-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-08-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:52.299+00:00",
+        "response_sha256": "4090407754e16bd80d1883675fa256218e21a2681dff84e0712393e44365e813",
+        "rows": 34663,
+        "usable_rows": 34663
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 14,
+      "real": 25,
       "synthetic": 0
     },
     "2026-08": {
       "capture": {
         "exclusions": {
-          "closure_field_omitted": 1
+          "closure_field_omitted": 7
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272026-08-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-09-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:27.037+00:00",
-        "response_sha256": "947253d1e855b03a31cf5c576d5723f233a1719a92a87526b1a6ea73a628fc67",
-        "rows": 9539,
-        "usable_dates": 31
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272026-08-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-09-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:50.915+00:00",
+        "response_sha256": "2129ecc41736fa3ac6e814d9b134d6d5e81417537684be4ee65d5d4ed16bb0a5",
+        "rows": 15757,
+        "usable_rows": 15757
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 13,
+      "real": 17,
       "synthetic": 0
     },
     "2026-09": {
       "capture": {
         "exclusions": {
-          "closure_field_omitted": 3
+          "closure_field_omitted": 13
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272026-09-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-10-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:26.958+00:00",
-        "response_sha256": "96acfe4b68ec341dee68c3f86a49ba81e99816a8b0cf497b71b4793129156d91",
-        "rows": 8016,
-        "usable_dates": 30
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272026-09-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-10-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:54.425+00:00",
+        "response_sha256": "e0f563b2fd4adb12ef775dfe75e8285a9acfa9c69436d8ca7ddcc48ceca92dd9",
+        "rows": 15079,
+        "usable_rows": 15079
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 15,
+      "real": 17,
       "synthetic": 0
     },
     "2026-10": {
       "capture": {
-        "exclusions": {},
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-11-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:27.134+00:00",
-        "response_sha256": "42af35fc599a08187eb6d03f01183323bb0794e94384b59ad8e78927333ee216",
-        "rows": 7500,
-        "usable_dates": 31
+        "exclusions": {
+          "closure_field_omitted": 39
+        },
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-11-01T00%3A00%3A00%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:52.889+00:00",
+        "response_sha256": "100a3f9e73d5718242e53d8516246400a30db75ed0840b246461e8c0bc8416a2",
+        "rows": 15058,
+        "usable_rows": 15058
       },
-      "distinct_creation_dates": 16,
-      "real": 16,
+      "distinct_creation_dates": 12,
+      "real": 17,
       "synthetic": 0
     },
     "2026-11": {
       "capture": {
         "exclusions": {
-          "invalid_or_ambiguous_row": 1
+          "closure_field_omitted": 46,
+          "invalid_or_ambiguous_row": 3
         },
-        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cagency%2Cstatus&%24where=complaint_type+%3D+%27Street+Condition%27+AND+created_date+%3E%3D+%272026-11-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-11-27T21%3A06%3A26%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
-        "response_received_at": "2026-11-28T02:07:26.782+00:00",
-        "response_sha256": "99b9c6e82b3d0f196cf6bccd18eff33795d9d105e0ced01417e2b24377fb2c23",
-        "rows": 4821,
-        "usable_dates": 25
+        "query": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=unique_key%2Ccreated_date%2Cclosed_date%2Cborough%2Ccomplaint_type%2Cdescriptor%2Cagency%2Cstatus&%24where=complaint_type+IN+%28%27Street+Condition%27%2C%27Sewer%27%2C%27Street+Light+Condition%27%2C%27Water+System%27%2C%27Derelict+Vehicle%27%2C%27Sidewalk+Condition%27%29+AND+created_date+%3E%3D+%272026-11-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-11-27T23%3A59%3A59%27+AND+borough+IN+%28%27BRONX%27%2C%27BROOKLYN%27%2C%27MANHATTAN%27%2C%27QUEENS%27%2C%27STATEN+ISLAND%27%29&%24order=created_date%2Cunique_key&%24limit=50000",
+        "response_received_at": "2026-12-01T01:01:52.461+00:00",
+        "response_sha256": "e9f595b431fd9e051c830f68938a69b41e2f8f422960f0468bb4448f5348b231",
+        "rows": 11444,
+        "usable_rows": 11441
       },
-      "distinct_creation_dates": 17,
-      "real": 16,
-      "synthetic": 1
+      "distinct_creation_dates": 11,
+      "real": 15,
+      "synthetic": 0
     },
     "2026-12": {
       "capture": {
-        "reason": "month after cutoff"
+        "reason": "Outside frozen municipal enrollment window; seasonal synthetic data only."
       },
-      "distinct_creation_dates": 17,
+      "distinct_creation_dates": 12,
       "real": 0,
       "synthetic": 17
     }
   },
-  "normalized_sha256": "9e32a2cb37f8d635ee8935565e80e49b0b5a7526251f3f390ac823ec3e62504c",
-  "records": 386,
+  "normalized_sha256": "f38a856d7cd63b2bc2494aa7738acc85847bb71a3c07976d9c991928681dbddd",
+  "previous_normalized_sha256": "9e32a2cb37f8d635ee8935565e80e49b0b5a7526251f3f390ac823ec3e62504c",
+  "records": 466,
   "source_timezone": "America/New_York",
   "terms": "https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje"
 }

@@ -27,23 +27,6 @@ and the event example run without the shared runtime.
 
 ## Observation and event contract
 
-Creation makes only local ID, creation time, borough and category visible.
-An explicit seed observation timestamp with a known status and agency is the
-first evidence of these fields. The capture timestamp establishes when the
-official exported current state was observed, not when that state started.
-An agency's recorded close timestamp is retained in provenance, but is not a
-snapshot and is not promoted to current status. Before the first observation,
-status is `unknown`, and agency, administrative code and update time are null.
-Task authors must schedule status/agency events at or after an explicit
-observation and use its visible previous value. A task needing an earlier
-transition should supply a clearly synthetic earlier observation explicitly.
-Advancing the clock can expose a later observation without creating a reminder.
-Scenario events include administrative changes, agency changes and status
-changes. Observations run before events at the same instant; otherwise effects
-are replayed in virtual-time order. A field that an event does not change stays
-unchanged. Source records and synthetic events are not merged into a claimed
-official timeline. Closed means agency closure, not proof of physical repair.
-
 Agent writes require an expected Core version and request ID. A watch is
 independent of case history, binds to the resident account, and has its own
 revision. Activity is written once per watch/event pair. Removing a watch
@@ -65,3 +48,34 @@ conditions and source/synthetic separation.
 ## GUI and evidence
 
 See [GUI](gui/README.md) and [validation index](VALIDATION.md).
+
+### Current history, authority, and evidence details
+
+For v1.1 the initial `open` status is a **derived** creation marker, with a
+capture-agency backfill, not proof of an agency's status at that historical
+time. A city's eligible recorded closure becomes a separate timestamped
+observation, not a proof of physical repair. The current source snapshot is
+only available at its capture, and December synthetic rows are separately
+labeled. Recorded closure and status basis are separate visible fields. Free
+text, including agency resolution descriptions and addresses, is excluded.
+Once an authorized scenario event affects a case, later dataset observations
+do not overwrite the scenario branch. Historical projection alone emits no
+private notification; use `env.apply_event` for a task change and its watch
+notification. Seed loads reject future scenario events, watches, activity and
+acknowledgements; time advancement never activates a preloaded scenario event.
+
+The single-account package isolates account state by **Core run**, not multiple
+accounts in the same run. The primary `id` argument for `read_case` and
+`save_watch` is the case ID; for `remove_watch` and `ack_activity`, it is the
+watch or activity ID. This works with trusted Core `ids` constraints. List and
+search operations are collection surfaces; use a task seed confined to the
+desired rows or withhold these operations when collection visibility must be
+limited. Top-level GUI declaration audience remains reviewer-only as required
+by the runtime reference schema; the business `pale.web` extension targets
+Agent and user. Asset descriptor metadata keeps the runtime-required version;
+no media/storage adapter is claimed by this app.
+
+The public app verifier covers the small smoke input. `test:core` checks
+the historical evaluation bundle and object constraints through real MCP.
+After `npm ci`, install test Chromium with `npx playwright install chromium`
+or set `CHROMIUM_PATH` to an existing Chromium. See [capture index](evidence/README.md).

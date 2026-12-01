@@ -1,36 +1,21 @@
 # NYC 311 Watch implementation review
 
-Review the App against the [approved proposal](../../proposals/environment/nyc311-watch.md)
-and [observation follow-up](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/268#issuecomment-7225789043).
-The App is standalone; no sibling App, external delivery, or live city
-backend is used. The shared runtime supplies the Web Host and Core.
+[Approved proposal](../../proposals/environment/nyc311-watch.md) · [Review feedback](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/268#pullrequestreview-6121592139) · [Page-by-page and ordered evidence](evidence/README.md)
 
-## Reference and implementation
+The App is standalone on PALE runtime 1.6.0 / Core API 1.2.0. The public verifier covers only the smoke fixture. The independent Core test loads the hashed full evaluation seed, checks 24-month counts/provenance and June 2026 real-case as-of status and scenario closure/reopen reminders, and tests event rollback, replay, fresh process reads, reset, future seed rejection and allowed/denied object IDs. Real Chromium independently exercises the ordered smoke workflows and full evaluation pagination and closure provenance. Commands are in [README](README.md).
 
-[NYC311 status documentation](https://portal.311.nyc.gov/article/?kanumber=KA-01066)
-and [NYC311 lookup](https://portal.311.nyc.gov/check-status/) describe the
-public confirmation-number/status workflow. The benchmark uses local IDs
-and displays only clock-supported agency and case status. The public
-reference does not document this sandbox's watch preference and local
-reminder views. Those views are original scoped simulations; no account
-login, production screenshots with private records, city notification or
-real complaint submission is included. See the PR's review attachment for
-ordered Chromium frames and reference evidence.
+V1.1 evaluation comprises 466 rows: 449 NYC Open Data and 17 labeled synthetic December rows over 24 months. City-provided closure dates, source capture and derived initial status have distinct semantics. [Data and event samples](data/README.md). No real city filing or notifications are included.
 
-| Workflow | Chromium frames | Separate readback |
-| --- | --- | --- |
-| Lookup / filters / no match | 01–03 | Only created cases, absent ID empty, unknown sentinel exposes no future fields |
-| Observe and manage a private watch | 04–07, 11–12 | Preview/discard does not write; save and edit update choices; stale confirm does not overwrite; remove retains activity |
-| Apply irrelevant change and closure | 08–09 | Agency changes to DEP with no reminder; closure and replay leave one resolved reminder |
-| Acknowledge, reload and reset | 10, 13 | Acknowledgment persists across a browser reload; reset clears it and restores the early clock and baseline |
-| Pre-observation event and authority denials | 03, Core trace | Rejected open-to-closed event rolls back clock/business state; no Agent lifecycle operations |
-| Full evaluation history | Core trace and [dataset](data/README.md) | Load, source/count/hash checks, status before and after observation, reset |
+## Local validation results (December 1, 2026)
 
-## Reproduce
-
-See [README](README.md). The public validator, independent stdio Core trace,
-and Chromium run exercise the same App package. No hosted deployment is
-required. The browser action sequence and assertion code are in
-[tests/browser.cjs](tests/browser.cjs); data capture and validation are
-documented independently of the smoke seed. The public Core fixture is
-2025-01-01 to 2026-12-31, 368 source records and 18 labeled synthetic gaps.
+- Shared public verifier: 38 passing checks under Node 18.20.8, 22.23.5 and
+  24.22.3 against upstream main `b4c340d`, including unchanged package bytes.
+- Core: smoke, stale/replay/reset and allowed/denied IDs; 466-row full history;
+  real June closure/reopen exercises; independent March, June, September and
+  November example runs, each emitting exactly one reminder.
+- Chromium 156.0.8078.79: 19 states captured with independent Agent and Infra
+  readback; evaluation paging and recorded-time closure verified.
+- The city help's documented Follow/Subscribe entry point is a functional
+  reference, not a reproduction of a signed-in experience. The package index
+  distinguishes actual original captures from sandbox screenshots and does not
+  imply that missing reference surfaces were captured.

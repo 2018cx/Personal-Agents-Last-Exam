@@ -3,7 +3,7 @@
   "contract_revision": "0.4.0",
   "app_id": "civic311",
   "app_categories": [
-    "personal"
+    "external"
   ],
   "runtime_manifest_ref": "app.json",
   "interfaces": [
@@ -155,24 +155,9 @@
   },
   "extensions": [],
   "asset_runtime": {
-    "implemented_descriptor_versions": [
-      "pale.asset-descriptor.v1"
-    ],
-    "implemented_mime_types": [
-      "image/png",
-      "image/jpeg",
-      "audio/mpeg",
-      "audio/wav",
-      "video/mp4",
-      "application/json",
-      "application/pdf",
-      "text/plain",
-      "text/calendar"
-    ],
-    "implemented_storage_adapters": [
-      "storage.file",
-      "storage.inline"
-    ],
+    "implemented_descriptor_versions": ["pale.asset-descriptor.v1"],
+    "implemented_mime_types": [],
+    "implemented_storage_adapters": [],
     "max_assets": 64,
     "max_bundle_bytes": 1048576
   },

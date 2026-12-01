@@ -1,38 +1,68 @@
-# Evaluation fixture v1.0.0
+# Evaluation fixture 1.1.0
 
-This package has 386 fictional-workspace records across 386 distinct New York
-creation dates, with coverage from 2025-01-01 to 2026-12-31 across 24 months.
-The fixture includes 368 normalized city records (16 created in November 2026),
-and 18 explicitly synthetic gap cases (one at the end of November and all
-17 sampled December dates). Neither the synthetic cases nor the synthetic
-watch account is intended to represent a named or actual person.
+The evaluation fixture covers the 24 creation-month strata from January 2025
+through December 2026. January 2025 through November 2026 contain normalized
+NYC Open Data records from five represented municipal problem types across the five NYC
+boroughs. December 2026 is a separately marked *entirely synthetic* stratum,
+drawn from December 2025's joint borough/problem/descriptor/agency/hour
+distribution. It is not presented as an unavailable city API response. See
+[capture-v1.json](capture-v1.json) for exact per-month counts and checksum.
 
-Source: [NYC Open Data, 311 Service Requests, erm2-nwe9](https://data.cityofnewyork.us/d/erm2-nwe9).
-See the [NYC Open Data terms](https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje)
-and [city FAQ on reuse](https://www.nyc.gov/opendata/get-started/FAQs).
-The city advises that datasets can change and supplies these records for
-informational purposes without warranty. Source records are not MIT; MIT
-applies to original implementation and synthetic data only. No original
-lookup key, address, coordinate, free text, contact or media is distributed.
-The upstream key was used only to deduplicate and order the capture.
+## As-of meaning
 
-The recorded local cutoff is 2026-11-27 21:06:26 America/New_York.
-Each month’s actual retrieval timestamp and row-level filters are listed in
-[capture-v1.json](capture-v1.json), alongside the SHA-256 of the raw API
-response and the normalized evaluation bytes. The query tool is
-`python3 data/capture.py` from this App. It captures a new snapshot, not
-an archived server state; run in a copy to preserve the pinned v1 files.
-It selects Street Condition in the five named boroughs and samples up to
-16 distinct dates across each available month. Offset-free API values are
-interpreted in America/New_York; unresolved DST overlaps/gaps and malformed
-creation dates are skipped. A malformed optional closure field is not
-used to infer business state. Unmapped agency status is not promoted to
-an observation. Real status is observed only at retrieval, not retrospectively
-at creation or closure. Dec 2026 gaps are prospective synthetic data.
+- `derived-open-at-creation`: initial `open` is a reconstruction assumption for
+  the benchmark, not an observed status. When the city's creation and closure
+  timestamps coincide, the recorded closure wins.
+- `recorded-closure`: `closed` begins at the city's valid `closed_date`, not
+  at collection time. This is evidence of recorded closure, not proof of
+  a repair or an assertion that the request never reopened.
+- `capture-snapshot`: the API's supported current status at the actual HTTP
+  observation time. The API does not supply the timestamp of intervening
+  assignment changes and reopenings. Agency at historical slots is a
+  backfill from the fetched row, not independently observed historical
+  assignment. Status is not extrapolated before creation.
+- `synthetic-generated`: simulation-only open state from its sampled
+  December creation timestamp.
 
-Verification without a live connection: `npm run test:core` in this App.
-The script checks allowed fields, observed November provenance, date/month
-counts and normalized SHA, then uses public Core `env.load_seed`,
-Agent search/read, clock advance and reset. It keeps evaluation and smoke
-runs separate. To reuse the fixture, load the evaluation JSON with this
-directory’s dataset metadata, the empty contribution catalog and no blobs.
+Historical baselines do not inject notification events; Task authors should
+start from an as-of view and use the documented Infra event hooks. Creating
+a watch does not turn historical records into new developments.
+
+## Capture and permissions
+
+Source: [NYC Open Data dataset erm2-nwe9](https://data.cityofnewyork.us/d/erm2-nwe9).
+Apply the [NYC Open Data terms](https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje)
+and see [the city's reuse FAQ](https://www.nyc.gov/opendata/get-started/FAQs).
+City records are not MIT. MIT applies to original code and synthetic records
+only. No municipal lookup identifiers, addresses, map coordinates, names,
+contacts, media, or free-form resolution narratives are included. The
+upstream request identifier is transiently used to order and deduplicate
+the capture; in-app identifiers are release-local. Descriptors are fixed
+city classification labels, not report text.
+
+In the capture manifest, `cutoff` freezes candidate **creation dates** at the
+end of New York's November 27, 2026 day. `response_received_at` is when the
+HTTP response was read for that month's query. In dataset metadata,
+`collected_at` is the latest of those HTTP response times. None substitutes
+for the actual creation or recorded closure time. Source times without
+offsets are interpreted in America/New_York; ambiguous/nonexistent DST
+times are not invented. Invalid optional closure times are omitted.
+
+Run `python3 data/capture.py` from the App directory on a copy when
+refreshing. The script uses deterministic random sampling *conditional on
+the live API response*; it cannot reconstruct an old API snapshot by making
+a new request. The manifest records query URLs, response counts and hashes,
+and new/prior normalized hashes. Exact normalized replay uses the included
+fixture, with no city API access. Methods, seeds and parameters are in
+[dataset.json](dataset.json). This is not a statistically representative
+sample of all 311 requests; it is stratified by creation month and selected
+problem types, with a deliberate small late-November open-case oversample.
+
+The public smoke verifier tests the smoke seed. Check this fixture's
+standalone loading, permissive synthetic event examples, as-of Agent reads
+and reset independently via the App's `test:core`; its source metadata and
+empty contribution catalog are included.
+
+[Task event examples](task-events-v1.1.json) cover closure, reopen, agency
+change, and administrative update in four 2026 months. They are authored,
+not collected, and are not in the fixture's event array.

@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),path=require('node:path'),os=require('node:os'),fs=require('node:fs'),{spawn}=require('node:child_process');
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const {runtime,early,observed,closure,agency,accept,business,stable,session,snap,apply,advance,load}=require('./session.cjs');
 const run='browser';
 const output=process.env.PALE_EVIDENCE_DIR||fs.mkdtempSync(path.join(os.tmpdir(),'civic311-browser-'));
@@ -27,14 +27,17 @@ async function urlFrom(child){
   const executablePath=process.env.CHROMIUM_PATH||(['/usr/bin/chromium','/usr/bin/google-chrome'].find(x=>fs.existsSync(x)));
   browser=await chromium.launch(executablePath?{executablePath,chromiumSandbox:true}:{chromiumSandbox:true});const page=await browser.newPage({viewport:{width:1100,height:860}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error'&&/content security policy/i.test(m.text()))errors.push(m.text());});
   const click=n=>page.getByRole('button',{name:n,exact:true}).click();
   const see=t=>page.getByText(t,{exact:false}).first().waitFor({state:'visible'});
   const ready=()=>see('Workspace state loaded.');
   const captures=[];
   const shot=async(name)=>{const n=String(captures.length+1).padStart(2,'0')+'-'+name+'.png';await page.screenshot({path:path.join(output,n),fullPage:true});captures.push(n)};
+  const extra=async name=>{const n='supplement-'+name+'.png';await page.screenshot({path:path.join(output,n),fullPage:true});return n};
+  const supplemental=[];
   const watches=async()=>accept(await business(a,'list_watches')).items;
   const activity=async()=>accept(await business(a,'list_activity')).items;
-  const read=async()=>accept(await business(a,'read_case',{case_id:'C17'})).item;
+  const read=async()=>accept(await business(a,'read_case',{id:'C17'})).item;
   await page.goto(url);await ready();await shot('lookup');
   await page.getByRole('textbox',{name:'Local case ID'}).fill('absent');
   await click('Search cases');await see('No matching case.');await shot('not-found');
@@ -47,8 +50,11 @@ async function urlFrom(child){
   accept(await apply(i,{...closure,at:'2026-11-21T13:59:00Z'}),'invalid_event');
   assert.deepEqual(stable(await snap(i)),before);
   await advance(i,observed,'observe-browser');
-  await click('Refresh');await see('QUEENS · Open');assert.equal((await read()).status,'open');
-  await click('New watch');await click('Preview watch');await see('Select at least one change.');
+  await click('Refresh');await see('Queens · Open');assert.equal((await read()).status,'open');
+  await click('New watch');
+  assert.ok((await page.getByRole('checkbox',{name:'Agency closure'}).boundingBox()).width<32);
+  supplemental.push(await extra('watch-settings'));
+  await click('Preview watch');await see('Select at least one change.');
   await page.getByRole('checkbox',{name:'Agency closure'}).check();
   await click('Preview watch');await see('Review watch for C17');await shot('watch-preview');
   await click('Discard preview');await see('Nothing saved.');assert.deepEqual(await watches(),[]);
@@ -77,12 +83,28 @@ async function urlFrom(child){
   await click('Remove watch');await click('Confirm removal');await see('Watch removed.');
   assert.deepEqual(await watches(),[]);assert.equal((await activity()).length,1);await shot('removed-watch');
   await page.reload();await ready();await click('Watches and activity');await see('Acknowledged');
+  supplemental.push(await extra('acknowledged-after-reload'));
   accept(await i.call('env.reset',{expected_version:(await snap(i)).version}),'ready');
   await click('Refresh');await see('No local reminders.');assert.deepEqual(await activity(),[]);assert.equal((await read()).status,'unknown');
   await shot('reset');
+  const evaluation=require('../data/evaluation-v1.json');
+  accept(await i.call('env.load_seed',{data:evaluation,bundle:{dataset:require('../data/dataset.json'),catalog:require('../contribution/assets.catalog.json'),blobs:{}},virtual_now:'2026-06-02T12:00:00-04:00',request_id:'evaluation-browser',expected_version:(await snap(i)).version}),'ready');
+  await page.reload();await ready();await shot('evaluation-lookup');
+  const first=await page.getByRole('button',{name:/^Open R/}).first().textContent();
+  await click('Next cases');await ready();
+  assert.notEqual(await page.getByRole('button',{name:/^Open R/}).first().textContent(),first);await shot('evaluation-page-two');
+  await click('Previous cases');await ready();
+  assert.equal(await page.getByRole('button',{name:/^Open R/}).first().textContent(),first);
+  await page.getByRole('textbox',{name:'Local case ID'}).fill('R202606-01');await click('Search cases');await click('Open R202606-01');
+  await see('Derived at request creation');await see('Sewer Backup');await shot('evaluation-derived-open');
+  await advance(i,'2026-06-02T14:35:00-04:00','evaluation-projected-close');await click('Refresh');
+  await see('City-recorded closure date');await see('Agency closed');await shot('evaluation-recorded-close');
+  assert.equal(accept(await business(a,'read_case',{id:'R202606-01'})).item.status,'closed');
+  assert.equal((await activity()).length,0);
+
   assert.deepEqual(errors,[]);
-  fs.writeFileSync(path.join(output,'browser.json'),JSON.stringify({status:'passed',chromium:browser.version(),captures,
-   verified:['filter and not found','unknown and time rollback','discard no-op','persisted save','stale preview','nonmatching agency event','closure with exact replay','acknowledgement and persistence','edit and removal','reset and no JS errors']},null,2));
+  fs.writeFileSync(path.join(output,'browser.json'),JSON.stringify({status:'passed',chromium:browser.version(),captures,supplemental,
+   verified:['filter and not found','unknown and time rollback','discard no-op','persisted save','stale preview','nonmatching agency event','closure with exact replay','acknowledgement and persistence','edit and removal','reset','evaluation pagination and derived/recorded status','no JS errors']},null,2));
   console.log('PASS: Chromium + independent public Core Agent/Infra checks. Evidence:',output);
  }finally{await browser?.close();host?.kill();await f.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

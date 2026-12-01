@@ -174,7 +174,12 @@
               },
               "category": {
                 "enum": [
-                  "Street Condition"
+                  "Street Condition",
+                  "Sewer",
+                  "Street Light Condition",
+                  "Water System",
+                  "Derelict Vehicle",
+                  "Sidewalk Condition"
                 ]
               },
               "source": {
@@ -221,6 +226,15 @@
                         "synthetic-gaps",
                         "smoke"
                       ]
+                    },
+                    "basis": {
+                      "type": "string",
+                      "enum": [
+                        "derived-open-at-creation",
+                        "recorded-closure",
+                        "capture-snapshot",
+                        "synthetic-generated"
+                      ]
                     }
                   },
                   "required": [
@@ -232,6 +246,11 @@
                   "additionalProperties": false
                 },
                 "maxItems": 24
+              },
+              "descriptor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
               }
             },
             "required": [
@@ -557,7 +576,12 @@
               },
               "category": {
                 "enum": [
-                  "Street Condition"
+                  "Street Condition",
+                  "Sewer",
+                  "Street Light Condition",
+                  "Water System",
+                  "Derelict Vehicle",
+                  "Sidewalk Condition"
                 ]
               },
               "source": {
@@ -604,6 +628,15 @@
                         "synthetic-gaps",
                         "smoke"
                       ]
+                    },
+                    "basis": {
+                      "type": "string",
+                      "enum": [
+                        "derived-open-at-creation",
+                        "recorded-closure",
+                        "capture-snapshot",
+                        "synthetic-generated"
+                      ]
                     }
                   },
                   "required": [
@@ -615,6 +648,11 @@
                   "additionalProperties": false
                 },
                 "maxItems": 24
+              },
+              "descriptor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
               }
             },
             "required": [

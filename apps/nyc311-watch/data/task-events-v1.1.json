@@ -1,0 +1,50 @@
+{
+  "description": "Independent synthetic Task scenarios against normalized historical real records. Each starts a fresh run and injects its one future event through Infra env.apply_event after saving the specified watch. Not city observations and never preload into the evaluation seed.",
+  "fixture": "evaluation-v1.json",
+  "samples": [
+    {
+      "label": "March synthetic street-light closure scenario",
+      "load_at": "2026-03-15T09:00:00-04:00",
+      "watch_type": "resolved",
+      "event": {
+        "event_id": "example-march-closure",
+        "at": "2026-03-15T10:00:00-04:00",
+        "operation": "civic311.case_status_changed",
+        "payload": {"case_id": "R202603-01", "previous_status": "open", "new_status": "closed"}
+      }
+    },
+    {
+      "label": "June reopening scenario after recorded closure",
+      "load_at": "2026-06-15T09:00:00-04:00",
+      "watch_type": "reopened",
+      "event": {
+        "event_id": "example-june-reopen",
+        "at": "2026-06-15T10:00:00-04:00",
+        "operation": "civic311.case_status_changed",
+        "payload": {"case_id": "R202606-01", "previous_status": "closed", "new_status": "in_progress"}
+      }
+    },
+    {
+      "label": "September agency change scenario",
+      "load_at": "2026-09-15T09:00:00-04:00",
+      "watch_type": "agency_changed",
+      "event": {
+        "event_id": "example-sept-agency",
+        "at": "2026-09-15T10:00:00-04:00",
+        "operation": "civic311.case_agency_changed",
+        "payload": {"case_id": "R202609-01", "previous_agency": "DOT", "new_agency": "DEP"}
+      }
+    },
+    {
+      "label": "November administrative correction scenario",
+      "load_at": "2026-11-28T09:00:00-05:00",
+      "watch_type": "admin_update",
+      "event": {
+        "event_id": "example-nov-admin",
+        "at": "2026-11-28T10:00:00-05:00",
+        "operation": "civic311.case_admin_updated",
+        "payload": {"case_id": "R202611-15", "update_code": "record_corrected"}
+      }
+    }
+  ]
+}

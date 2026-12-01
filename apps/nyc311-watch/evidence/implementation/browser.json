@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "chromium": "156.0.8078.79",
+  "captures": [
+    "01-lookup.png",
+    "02-not-found.png",
+    "03-case-before-observation.png",
+    "04-watch-preview.png",
+    "05-discard-no-write.png",
+    "06-saved-watch.png",
+    "07-stale-preview.png",
+    "08-unmatched-agency.png",
+    "09-single-closure.png",
+    "10-acknowledged.png",
+    "11-edited-watch.png",
+    "12-removed-watch.png",
+    "13-reset.png",
+    "14-evaluation-lookup.png",
+    "15-evaluation-page-two.png",
+    "16-evaluation-derived-open.png",
+    "17-evaluation-recorded-close.png"
+  ],
+  "supplemental": [
+    "supplement-watch-settings.png",
+    "supplement-acknowledged-after-reload.png"
+  ],
+  "verified": [
+    "filter and not found",
+    "unknown and time rollback",
+    "discard no-op",
+    "persisted save",
+    "stale preview",
+    "nonmatching agency event",
+    "closure with exact replay",
+    "acknowledgement and persistence",
+    "edit and removal",
+    "reset",
+    "evaluation pagination and derived/recorded status",
+    "no JS errors"
+  ]
+}

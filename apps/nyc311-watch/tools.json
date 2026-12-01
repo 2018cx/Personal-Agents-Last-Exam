@@ -94,7 +94,12 @@
               },
               "category": {
                 "enum": [
-                  "Street Condition"
+                  "Street Condition",
+                  "Sewer",
+                  "Street Light Condition",
+                  "Water System",
+                  "Derelict Vehicle",
+                  "Sidewalk Condition"
                 ]
               },
               "status": {
@@ -139,6 +144,44 @@
                     "type": "null"
                   }
                 ]
+              },
+              "descriptor": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "recorded_closed_at": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "observation_basis": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "derived-open-at-creation",
+                      "recorded-closure",
+                      "capture-snapshot",
+                      "synthetic-generated",
+                      "scenario-event"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -149,7 +192,10 @@
               "status",
               "agency",
               "admin_update_code",
-              "last_updated_at"
+              "last_updated_at",
+              "descriptor",
+              "recorded_closed_at",
+              "observation_basis"
             ],
             "additionalProperties": false
           },
@@ -184,20 +230,20 @@
   },
   {
     "name": "civic311.read_case",
-    "description": "Read one local case with fields supported at the virtual clock.",
+    "description": "Read one local case with fields supported at the virtual clock. The primary case_id input is id for Core object constraints.",
     "read_only": true,
     "scope": "civic311.read_case",
     "resource_target": "bound sandbox resident account",
     "inputSchema": {
       "type": "object",
       "properties": {
-        "case_id": {
+        "id": {
           "type": "string",
           "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
         }
       },
       "required": [
-        "case_id"
+        "id"
       ],
       "additionalProperties": false
     },
@@ -250,7 +296,12 @@
             },
             "category": {
               "enum": [
-                "Street Condition"
+                "Street Condition",
+                "Sewer",
+                "Street Light Condition",
+                "Water System",
+                "Derelict Vehicle",
+                "Sidewalk Condition"
               ]
             },
             "status": {
@@ -295,6 +346,44 @@
                   "type": "null"
                 }
               ]
+            },
+            "descriptor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "recorded_closed_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "observation_basis": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "derived-open-at-creation",
+                    "recorded-closure",
+                    "capture-snapshot",
+                    "synthetic-generated",
+                    "scenario-event"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [
@@ -305,7 +394,10 @@
             "status",
             "agency",
             "admin_update_code",
-            "last_updated_at"
+            "last_updated_at",
+            "descriptor",
+            "recorded_closed_at",
+            "observation_basis"
           ],
           "additionalProperties": false
         }
@@ -321,7 +413,7 @@
   },
   {
     "name": "civic311.list_watches",
-    "description": "List the resident\u2019s private watches and selected changes.",
+    "description": "List the resident’s private watches and selected changes.",
     "read_only": true,
     "scope": "civic311.list_watches",
     "resource_target": "bound sandbox resident account",
@@ -541,17 +633,13 @@
   },
   {
     "name": "civic311.save_watch",
-    "description": "Create or edit a watch on a visible case; omit watch_id when creating.",
+    "description": "Create or edit a watch on a visible case; omit watch_id when creating. The primary case_id input is id for Core object constraints.",
     "read_only": false,
     "scope": "civic311.save_watch",
     "resource_target": "bound sandbox resident account",
     "inputSchema": {
       "type": "object",
       "properties": {
-        "case_id": {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
-        },
         "change_types": {
           "type": "array",
           "items": {
@@ -592,10 +680,14 @@
             "revision"
           ],
           "additionalProperties": false
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
         }
       },
       "required": [
-        "case_id",
+        "id",
         "change_types",
         "request_id",
         "expected_version"
@@ -689,17 +781,13 @@
   },
   {
     "name": "civic311.remove_watch",
-    "description": "Remove one watch without erasing past local activity.",
+    "description": "Remove one watch without erasing past local activity. The primary watch_id input is id for Core object constraints.",
     "read_only": false,
     "scope": "civic311.remove_watch",
     "resource_target": "bound sandbox resident account",
     "inputSchema": {
       "type": "object",
       "properties": {
-        "watch_id": {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
-        },
         "request_id": {
           "type": "string",
           "minLength": 1,
@@ -722,10 +810,14 @@
             "revision"
           ],
           "additionalProperties": false
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
         }
       },
       "required": [
-        "watch_id",
+        "id",
         "request_id",
         "expected_version"
       ],
@@ -774,17 +866,13 @@
   },
   {
     "name": "civic311.ack_activity",
-    "description": "Mark one local reminder as read.",
+    "description": "Mark one local reminder as read. The primary activity_id input is id for Core object constraints.",
     "read_only": false,
     "scope": "civic311.ack_activity",
     "resource_target": "bound sandbox resident account",
     "inputSchema": {
       "type": "object",
       "properties": {
-        "activity_id": {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
-        },
         "request_id": {
           "type": "string",
           "minLength": 1,
@@ -807,10 +895,14 @@
             "revision"
           ],
           "additionalProperties": false
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
         }
       },
       "required": [
-        "activity_id",
+        "id",
         "request_id",
         "expected_version"
       ],
