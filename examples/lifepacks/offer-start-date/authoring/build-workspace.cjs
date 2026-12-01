@@ -1,7 +1,7 @@
 'use strict';
 // Writes the App records for this task from one hand-edited source.
 // Usage (from the repository root):
-//   node lifepacks/offer-start-date/authoring/build-workspace.cjs
+//   node examples/lifepacks/offer-start-date/authoring/build-workspace.cjs
 // It rewrites tasks/offer-start-date/environment/workspace/<app>/ and context/events/.
 // All people, companies, dates and amounts are invented.
 const fs = require('node:fs');
