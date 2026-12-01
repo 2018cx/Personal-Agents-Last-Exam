@@ -2,184 +2,216 @@
   "source": "synthetic-lending-v1",
   "real_records": 0,
   "timezone": "Asia/Shanghai",
-  "sha256": "d1337202030199eab2b4f378afb57e295d3dc516721eb51fb0060e399d6e23f9",
+  "sha256": "c41667f4ffe3ec436c297e81e4ad78dc7e16a133343e55bafe5523700766c6aa",
   "first_date": "2025-01-01",
   "last_date": "2026-12-31",
-  "distinct_dates": 265,
+  "distinct_dates": 258,
   "realism": {
     "member_count": 20,
     "monthly_hold_counts": {
-      "2025-01": 6,
-      "2025-02": 2,
-      "2025-03": 6,
-      "2025-04": 9,
-      "2025-05": 6,
-      "2025-06": 7,
-      "2025-07": 10,
-      "2025-08": 9,
-      "2025-09": 8,
-      "2025-10": 9,
-      "2025-11": 8,
-      "2025-12": 12,
-      "2026-01": 4,
-      "2026-02": 4,
-      "2026-03": 10,
-      "2026-04": 4,
-      "2026-05": 11,
-      "2026-06": 10,
-      "2026-07": 7,
-      "2026-08": 13,
-      "2026-09": 7,
-      "2026-10": 5,
-      "2026-11": 12,
-      "2026-12": 15
+      "2025-01": 16,
+      "2025-02": 10,
+      "2025-03": 13,
+      "2025-04": 17,
+      "2025-05": 16,
+      "2025-06": 15,
+      "2025-07": 18,
+      "2025-08": 16,
+      "2025-09": 14,
+      "2025-10": 19,
+      "2025-11": 14,
+      "2025-12": 14,
+      "2026-01": 16,
+      "2026-02": 13,
+      "2026-03": 15,
+      "2026-04": 18,
+      "2026-05": 17,
+      "2026-06": 14,
+      "2026-07": 16,
+      "2026-08": 16,
+      "2026-09": 17,
+      "2026-10": 13,
+      "2026-11": 16,
+      "2026-12": 20
     },
-    "next_day_pickups": 31,
-    "pickups_over_3h": 46,
+    "next_day_pickups": 10,
+    "pickups_over_3h": 15,
     "pickup_delay_minutes": [
-      42,
-      1430
+      28,
+      1382
     ],
     "desk_events_outside_open_hours": 0,
-    "automatic_expiry_cancellations": 2,
-    "desk_events_nonzero_seconds": 544,
-    "distinct_return_local_minute_offsets": 110,
-    "checkout_after_rejection_without_retry": 10,
+    "automatic_expiry_cancellations": 3,
+    "desk_events_nonzero_seconds": 1271,
+    "distinct_return_local_minute_offsets": 178,
+    "checkout_after_rejection_without_retry": 3,
     "desk_outcomes": {
-      "checkout_accepted": 121,
-      "checkout_cancelled": 10,
-      "checkout_rejected": 15,
-      "return_accepted": 120,
+      "checkout_accepted": 314,
+      "checkout_cancelled": 6,
+      "checkout_rejected": 6,
+      "return_accepted": 312,
       "return_cancelled": 4,
-      "return_rejected": 9
+      "return_rejected": 6
     },
     "waitlist_outcomes": {
-      "left": 7,
-      "promoted": 44
+      "left": 99,
+      "promoted": 46
     },
-    "waitlist_items": 24,
+    "waitlist_items": 17,
     "as_of_activity": [
       {
-        "clock": "2025-09-10",
+        "clock": "2025-03-01",
         "open_loans": 2,
         "open_waitlists": 1,
         "own_open_loans": 1,
-        "own_waitlists": 0,
+        "own_waitlists": 1,
+        "own_open_holds": 0
+      },
+      {
+        "clock": "2025-03-01T14:30:00+08:00",
+        "open_loans": 2,
+        "open_waitlists": 1,
+        "own_open_loans": 1,
+        "own_waitlists": 1,
+        "own_open_holds": 0
+      },
+      {
+        "clock": "2025-09-10",
+        "open_loans": 2,
+        "open_waitlists": 2,
+        "own_open_loans": 1,
+        "own_waitlists": 1,
         "own_open_holds": 0
       },
       {
         "clock": "2026-06-15",
+        "open_loans": 2,
+        "open_waitlists": 1,
+        "own_open_loans": 1,
+        "own_waitlists": 1,
+        "own_open_holds": 0
+      },
+      {
+        "clock": "2026-11-20",
         "open_loans": 3,
         "open_waitlists": 1,
-        "own_open_loans": 0,
+        "own_open_loans": 1,
         "own_waitlists": 1,
         "own_open_holds": 0
       },
       {
         "clock": "2026-11-20T14:30:00+08:00",
-        "open_loans": 2,
-        "open_waitlists": 2,
+        "open_loans": 3,
+        "open_waitlists": 1,
         "own_open_loans": 1,
-        "own_waitlists": 0,
+        "own_waitlists": 1,
         "own_open_holds": 0
       }
     ],
+    "continuous_member_coverage": {
+      "from": "2025-01-03T16:00:00.000Z",
+      "through": "2026-12-31T07:51:00.000Z",
+      "active_loan": {
+        "longest_gap_ms": 0,
+        "active_at_last_clock": true
+      },
+      "waitlist": {
+        "longest_gap_ms": 0,
+        "active_at_last_clock": true
+      }
+    },
     "loans_by_item": {
-      "I1": 2,
-      "I10": 1,
-      "I11": 1,
-      "I12": 5,
-      "I13": 2,
-      "I14": 4,
-      "I15": 1,
-      "I16": 1,
-      "I17": 2,
-      "I18": 1,
-      "I19": 9,
-      "I20": 1,
-      "I21": 3,
-      "I22": 2,
-      "I23": 3,
-      "I24": 4,
-      "I25": 6,
-      "I26": 2,
+      "I1": 4,
+      "I10": 5,
+      "I12": 2,
+      "I14": 1,
+      "I15": 4,
+      "I16": 4,
+      "I17": 1,
+      "I18": 3,
+      "I2": 2,
+      "I20": 3,
+      "I21": 17,
+      "I22": 16,
+      "I23": 16,
+      "I24": 2,
+      "I25": 16,
+      "I26": 16,
       "I27": 1,
-      "I28": 7,
-      "I29": 5,
-      "I3": 1,
-      "I30": 6,
-      "I31": 3,
+      "I28": 16,
+      "I29": 16,
+      "I3": 2,
+      "I30": 16,
+      "I31": 17,
       "I32": 2,
-      "I33": 4,
-      "I34": 3,
-      "I35": 2,
-      "I36": 2,
-      "I37": 3,
-      "I38": 2,
-      "I39": 3,
-      "I4": 5,
-      "I40": 1,
-      "I41": 2,
-      "I42": 2,
-      "I43": 6,
-      "I44": 3,
-      "I5": 2,
+      "I33": 16,
+      "I34": 16,
+      "I35": 1,
+      "I36": 1,
+      "I37": 16,
+      "I38": 16,
+      "I39": 16,
+      "I4": 4,
+      "I40": 3,
+      "I41": 16,
+      "I42": 16,
+      "I43": 2,
+      "I5": 1,
       "I7": 2,
-      "I8": 1,
+      "I8": 3,
       "I9": 3
     },
     "loans_by_member": {
-      "M1": 26,
-      "M10": 3,
-      "M11": 3,
-      "M12": 6,
-      "M13": 3,
-      "M14": 6,
-      "M15": 4,
+      "M1": 129,
+      "M10": 20,
+      "M11": 5,
+      "M12": 2,
+      "M13": 4,
+      "M14": 3,
+      "M15": 3,
       "M16": 4,
-      "M17": 5,
-      "M18": 5,
-      "M19": 5,
-      "M2": 5,
+      "M17": 1,
+      "M18": 1,
+      "M19": 3,
+      "M2": 2,
       "M20": 4,
-      "M3": 5,
-      "M4": 4,
-      "M5": 7,
-      "M6": 5,
-      "M7": 4,
-      "M8": 6,
-      "M9": 11
+      "M3": 21,
+      "M4": 20,
+      "M5": 19,
+      "M6": 18,
+      "M7": 19,
+      "M8": 19,
+      "M9": 17
     },
     "hold_outcomes": {
-      "cancelled": 16,
-      "checked_out": 121,
-      "expired": 56,
+      "cancelled": 19,
+      "checked_out": 314,
+      "expired": 39,
       "open": 1
     },
     "promoted_hold_outcomes": {
-      "cancelled": 10,
-      "checked_out": 6,
-      "expired": 28
+      "cancelled": 16,
+      "checked_out": 5,
+      "expired": 25
     },
-    "returned_late": 27,
+    "returned_late": 9,
     "returns_by_elapsed_full_days": {
       "0": 5,
-      "1": 13,
-      "2": 9,
-      "3": 11,
-      "4": 17,
-      "5": 21,
-      "6": 14,
-      "7": 4,
-      "8": 11,
-      "9": 5,
-      "10": 3,
-      "11": 2,
-      "12": 2,
-      "13": 3
+      "1": 5,
+      "2": 5,
+      "3": 5,
+      "4": 25,
+      "5": 85,
+      "6": 167,
+      "7": 5,
+      "8": 4,
+      "9": 3,
+      "11": 1,
+      "12": 1,
+      "13": 1
     },
-    "renewed": 16,
-    "open_loans": 1,
+    "renewed": 29,
+    "open_loans": 2,
     "open_holds": 1,
     "materialized_at": "2026-12-31T07:51:00.000Z"
   },
@@ -187,11 +219,11 @@
     "members": 20,
     "items": 44,
     "copies": 62,
-    "holds": 194,
-    "loans": 121,
-    "attempts": 279,
-    "queue": 0,
-    "queue_history": 51
+    "holds": 373,
+    "loans": 314,
+    "attempts": 648,
+    "queue": 1,
+    "queue_history": 145
   },
   "date_fields": {
     "holds": [
@@ -212,14 +244,14 @@
     ]
   },
   "field_distinct_dates": {
-    "hold_created": 168,
-    "checkout": 107,
-    "return": 105,
-    "renewal": 16,
-    "desk_requested": 211,
-    "desk_resolved": 210,
-    "queue_joined": 49,
-    "queue_ended": 49
+    "hold_created": 192,
+    "checkout": 175,
+    "return": 168,
+    "renewal": 28,
+    "desk_requested": 219,
+    "desk_resolved": 219,
+    "queue_joined": 142,
+    "queue_ended": 139
   },
   "exclusions": [
     "Copy/member/item definitions are undated. Derived hold expiry and due dates are obligations, not actual activity. Null optional dates are not counted."
@@ -228,317 +260,330 @@
     "2025-01": {
       "dates": 13,
       "events": {
-        "hold_created": 6,
-        "checkout": 5,
-        "return": 5,
-        "renewal": 1,
-        "desk_requested": 11,
-        "desk_resolved": 11,
-        "queue_joined": 1,
-        "queue_ended": 1
+        "hold_created": 16,
+        "checkout": 15,
+        "return": 13,
+        "renewal": 2,
+        "desk_requested": 29,
+        "desk_resolved": 29,
+        "queue_joined": 6,
+        "queue_ended": 5
       },
       "source": "synthetic-lending-v1"
     },
     "2025-02": {
-      "dates": 3,
+      "dates": 6,
       "events": {
-        "hold_created": 2,
-        "checkout": 1,
-        "return": 1,
-        "desk_requested": 3,
-        "desk_resolved": 3,
-        "queue_joined": 1,
-        "queue_ended": 1
+        "hold_created": 10,
+        "return": 9,
+        "checkout": 9,
+        "desk_requested": 18,
+        "desk_resolved": 18,
+        "queue_ended": 4,
+        "queue_joined": 4
       },
       "source": "synthetic-lending-v1"
     },
     "2025-03": {
-      "dates": 9,
+      "dates": 7,
       "events": {
-        "hold_created": 6,
-        "checkout": 3,
-        "return": 3,
-        "desk_requested": 7,
-        "desk_resolved": 7,
-        "queue_joined": 2,
-        "queue_ended": 2
+        "hold_created": 13,
+        "return": 12,
+        "checkout": 12,
+        "renewal": 1,
+        "desk_requested": 25,
+        "desk_resolved": 25,
+        "queue_ended": 6,
+        "queue_joined": 6
       },
       "source": "synthetic-lending-v1"
     },
     "2025-04": {
-      "dates": 15,
+      "dates": 10,
       "events": {
-        "hold_created": 9,
-        "checkout": 4,
-        "return": 4,
-        "renewal": 1,
-        "desk_requested": 10,
-        "desk_resolved": 10,
-        "queue_joined": 3,
-        "queue_ended": 3
+        "hold_created": 17,
+        "return": 12,
+        "checkout": 12,
+        "desk_requested": 26,
+        "desk_resolved": 26,
+        "queue_ended": 6,
+        "queue_joined": 6
       },
       "source": "synthetic-lending-v1"
     },
     "2025-05": {
       "dates": 12,
       "events": {
-        "hold_created": 6,
-        "checkout": 3,
-        "return": 3,
-        "renewal": 2,
-        "desk_requested": 8,
-        "desk_resolved": 8,
-        "queue_joined": 1,
-        "queue_ended": 1
+        "hold_created": 16,
+        "return": 13,
+        "checkout": 14,
+        "renewal": 1,
+        "desk_requested": 30,
+        "desk_resolved": 30,
+        "queue_ended": 6,
+        "queue_joined": 7
       },
       "source": "synthetic-lending-v1"
     },
     "2025-06": {
-      "dates": 10,
+      "dates": 8,
       "events": {
-        "hold_created": 7,
-        "checkout": 3,
-        "return": 3,
-        "desk_requested": 8,
-        "desk_resolved": 8,
-        "queue_joined": 3,
-        "queue_ended": 3
+        "hold_created": 15,
+        "return": 13,
+        "checkout": 12,
+        "renewal": 1,
+        "desk_requested": 25,
+        "desk_resolved": 25,
+        "queue_ended": 7,
+        "queue_joined": 6
       },
       "source": "synthetic-lending-v1"
     },
     "2025-07": {
-      "dates": 8,
+      "dates": 14,
       "events": {
-        "hold_created": 10,
-        "checkout": 5,
-        "return": 5,
-        "desk_requested": 11,
-        "desk_resolved": 11,
-        "queue_joined": 3,
-        "queue_ended": 3
+        "hold_created": 18,
+        "return": 13,
+        "checkout": 13,
+        "renewal": 1,
+        "desk_requested": 26,
+        "desk_resolved": 26,
+        "queue_ended": 7,
+        "queue_joined": 7
       },
       "source": "synthetic-lending-v1"
     },
     "2025-08": {
-      "dates": 9,
+      "dates": 10,
       "events": {
-        "hold_created": 9,
-        "checkout": 7,
-        "return": 7,
-        "desk_requested": 14,
-        "desk_resolved": 14,
-        "queue_joined": 3,
-        "queue_ended": 3
+        "hold_created": 16,
+        "return": 14,
+        "checkout": 15,
+        "renewal": 2,
+        "desk_requested": 30,
+        "desk_resolved": 30,
+        "queue_ended": 7,
+        "queue_joined": 7
       },
       "source": "synthetic-lending-v1"
     },
     "2025-09": {
       "dates": 8,
       "events": {
-        "hold_created": 8,
-        "checkout": 5,
-        "return": 5,
-        "renewal": 2,
-        "desk_requested": 12,
-        "desk_resolved": 12,
-        "queue_joined": 3,
-        "queue_ended": 3
+        "hold_created": 14,
+        "return": 12,
+        "checkout": 11,
+        "renewal": 1,
+        "desk_requested": 24,
+        "desk_resolved": 24,
+        "queue_ended": 6,
+        "queue_joined": 6
       },
       "source": "synthetic-lending-v1"
     },
     "2025-10": {
-      "dates": 14,
+      "dates": 11,
       "events": {
-        "hold_created": 9,
-        "checkout": 5,
-        "return": 5,
-        "desk_requested": 12,
-        "desk_resolved": 12,
-        "queue_joined": 3,
-        "queue_ended": 3
+        "hold_created": 19,
+        "return": 13,
+        "checkout": 13,
+        "renewal": 1,
+        "desk_requested": 29,
+        "desk_resolved": 29,
+        "queue_ended": 7,
+        "queue_joined": 7
       },
       "source": "synthetic-lending-v1"
     },
     "2025-11": {
-      "dates": 13,
+      "dates": 12,
       "events": {
-        "hold_created": 8,
-        "checkout": 6,
-        "return": 5,
-        "desk_requested": 13,
-        "desk_resolved": 13,
-        "queue_joined": 2,
-        "queue_ended": 2
+        "hold_created": 14,
+        "return": 13,
+        "checkout": 13,
+        "renewal": 2,
+        "desk_requested": 26,
+        "desk_resolved": 26,
+        "queue_ended": 5,
+        "queue_joined": 5
       },
       "source": "synthetic-lending-v1"
     },
     "2025-12": {
-      "dates": 16,
+      "dates": 10,
       "events": {
-        "hold_created": 12,
-        "return": 8,
-        "checkout": 9,
-        "desk_requested": 19,
-        "desk_resolved": 19,
-        "queue_joined": 5,
-        "queue_ended": 5
+        "hold_created": 14,
+        "return": 13,
+        "checkout": 13,
+        "desk_requested": 27,
+        "desk_resolved": 27,
+        "queue_ended": 6,
+        "queue_joined": 6
       },
       "source": "synthetic-lending-v1"
     },
     "2026-01": {
-      "dates": 8,
+      "dates": 9,
       "events": {
-        "hold_created": 4,
-        "return": 5,
-        "checkout": 3,
-        "desk_requested": 9,
-        "desk_resolved": 9
+        "hold_created": 16,
+        "return": 14,
+        "checkout": 14,
+        "renewal": 1,
+        "desk_requested": 29,
+        "desk_resolved": 29,
+        "queue_ended": 6,
+        "queue_joined": 6
       },
       "source": "synthetic-lending-v1"
     },
     "2026-02": {
-      "dates": 4,
+      "dates": 10,
       "events": {
-        "hold_created": 4,
-        "checkout": 2,
-        "return": 2,
-        "desk_requested": 4,
-        "desk_resolved": 4,
-        "queue_joined": 1,
-        "queue_ended": 1
+        "hold_created": 13,
+        "return": 11,
+        "checkout": 11,
+        "renewal": 1,
+        "desk_requested": 22,
+        "desk_resolved": 22,
+        "queue_ended": 5,
+        "queue_joined": 5
       },
       "source": "synthetic-lending-v1"
     },
     "2026-03": {
-      "dates": 12,
+      "dates": 10,
       "events": {
-        "hold_created": 10,
-        "checkout": 7,
-        "return": 7,
-        "desk_requested": 16,
-        "desk_resolved": 16,
-        "queue_joined": 4,
-        "queue_ended": 4
+        "hold_created": 15,
+        "return": 12,
+        "checkout": 14,
+        "renewal": 3,
+        "desk_requested": 26,
+        "desk_resolved": 26,
+        "queue_ended": 6,
+        "queue_joined": 6
       },
       "source": "synthetic-lending-v1"
     },
     "2026-04": {
-      "dates": 6,
+      "dates": 15,
       "events": {
-        "hold_created": 4,
-        "checkout": 2,
-        "return": 2,
-        "desk_requested": 6,
-        "desk_resolved": 6
+        "hold_created": 18,
+        "return": 18,
+        "checkout": 16,
+        "renewal": 1,
+        "desk_requested": 34,
+        "desk_resolved": 34,
+        "queue_ended": 7,
+        "queue_joined": 7
       },
       "source": "synthetic-lending-v1"
     },
     "2026-05": {
-      "dates": 15,
+      "dates": 10,
       "events": {
-        "hold_created": 11,
-        "checkout": 8,
-        "renewal": 2,
-        "return": 8,
-        "desk_requested": 18,
-        "desk_resolved": 18,
-        "queue_joined": 2,
-        "queue_ended": 2
+        "hold_created": 17,
+        "return": 12,
+        "checkout": 12,
+        "desk_requested": 27,
+        "desk_resolved": 27,
+        "queue_ended": 7,
+        "queue_joined": 7
       },
       "source": "synthetic-lending-v1"
     },
     "2026-06": {
-      "dates": 14,
+      "dates": 10,
       "events": {
-        "hold_created": 10,
-        "checkout": 7,
-        "return": 7,
-        "renewal": 3,
-        "desk_requested": 17,
-        "desk_resolved": 17,
-        "queue_joined": 2,
-        "queue_ended": 2
+        "hold_created": 14,
+        "return": 11,
+        "checkout": 12,
+        "renewal": 1,
+        "desk_requested": 24,
+        "desk_resolved": 24,
+        "queue_ended": 6,
+        "queue_joined": 6
       },
       "source": "synthetic-lending-v1"
     },
     "2026-07": {
-      "dates": 7,
+      "dates": 8,
       "events": {
-        "hold_created": 7,
-        "checkout": 3,
-        "return": 3,
-        "desk_requested": 6,
-        "desk_resolved": 6,
-        "queue_joined": 3,
-        "queue_ended": 3
+        "hold_created": 16,
+        "return": 13,
+        "checkout": 12,
+        "desk_requested": 27,
+        "desk_resolved": 27,
+        "queue_ended": 6,
+        "queue_joined": 6
       },
       "source": "synthetic-lending-v1"
     },
     "2026-08": {
       "dates": 15,
       "events": {
-        "hold_created": 13,
-        "checkout": 6,
-        "return": 5,
-        "renewal": 1,
-        "desk_requested": 14,
-        "desk_resolved": 14,
-        "queue_joined": 2,
-        "queue_ended": 2
+        "hold_created": 16,
+        "return": 14,
+        "checkout": 15,
+        "renewal": 3,
+        "desk_requested": 29,
+        "desk_resolved": 29,
+        "queue_ended": 6,
+        "queue_joined": 6
       },
       "source": "synthetic-lending-v1"
     },
     "2026-09": {
-      "dates": 15,
+      "dates": 13,
       "events": {
-        "hold_created": 7,
-        "return": 7,
-        "checkout": 6,
-        "renewal": 1,
-        "desk_requested": 14,
-        "desk_resolved": 14,
-        "queue_joined": 1,
-        "queue_ended": 1
+        "hold_created": 17,
+        "return": 16,
+        "checkout": 15,
+        "renewal": 2,
+        "desk_requested": 31,
+        "desk_resolved": 31,
+        "queue_ended": 6,
+        "queue_joined": 6
       },
       "source": "synthetic-lending-v1"
     },
     "2026-10": {
       "dates": 8,
       "events": {
-        "hold_created": 5,
-        "checkout": 3,
-        "return": 3,
-        "desk_requested": 7,
-        "desk_resolved": 7,
-        "queue_joined": 2,
-        "queue_ended": 2
+        "hold_created": 13,
+        "return": 12,
+        "checkout": 12,
+        "renewal": 2,
+        "desk_requested": 24,
+        "desk_resolved": 24,
+        "queue_ended": 5,
+        "queue_joined": 5
       },
       "source": "synthetic-lending-v1"
     },
     "2026-11": {
-      "dates": 13,
+      "dates": 16,
       "events": {
-        "hold_created": 12,
-        "checkout": 7,
-        "return": 5,
-        "desk_requested": 14,
-        "desk_resolved": 14,
-        "queue_joined": 3,
-        "queue_ended": 3
+        "hold_created": 16,
+        "return": 13,
+        "checkout": 14,
+        "renewal": 3,
+        "desk_requested": 28,
+        "desk_resolved": 28,
+        "queue_ended": 7,
+        "queue_joined": 7
       },
       "source": "synthetic-lending-v1"
     },
     "2026-12": {
-      "dates": 18,
+      "dates": 13,
       "events": {
-        "hold_created": 15,
-        "return": 12,
-        "checkout": 11,
-        "renewal": 3,
-        "desk_requested": 26,
-        "desk_resolved": 26,
-        "queue_joined": 1,
-        "queue_ended": 1
+        "hold_created": 20,
+        "return": 16,
+        "checkout": 15,
+        "desk_requested": 32,
+        "desk_resolved": 32,
+        "queue_joined": 6,
+        "queue_ended": 6
       },
       "source": "synthetic-lending-v1"
     }

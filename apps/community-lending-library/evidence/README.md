@@ -31,3 +31,6 @@ All implementation shots are from the local shared Web Host with sandboxed Chrom
 | 28 | Open holds above historical holds; creation dates present and expiration only on open holds. |
 | 29 | Prefix while request is pending: pending and past request tables, newest first, no internal identifiers. |
 | 30 | Full evaluation catalog, illustration and category filters in the normal UI. |
+| 31–32 | At 2025-03-01 00:00 Shanghai time, the bound member sees [one current loan](implementation/31-mar01-current-loan.png) and [one live waitlist entry](implementation/32-mar01-waitlist.png). The queue is above past holds. Separate Agent MCP reads assert both. |
+
+[111 exact Core/Agent reads](as-of-coverage.jsonl) · [Continuous interval coverage](../data/coverage-v1.json) · [Reproduction](../VALIDATION.md). The timeline starts on January 1; the continuous active interval starts on January 4 after normal ramp-up. In the JSONL, each inventory array lists unreturned loans, live queue entries, open holds and pending desk requests, in that order; `all` is the Infra snapshot and `own` is the bound Agent view.

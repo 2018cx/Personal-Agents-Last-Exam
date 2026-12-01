@@ -59,7 +59,7 @@ async function main(){
  assert.deepEqual(ok(await i.call('env.snapshot')).snapshot.data,history);
  assert.deepEqual(ok(await i.call('env.snapshot')).snapshot.receipts,{});
  assert.deepEqual(ok(await read('list_holds')).holds,holds);
- for(const clock of ['2025-01-01','2025-09-10','2026-06-15','2026-11-20','2026-12-31T15:51:00+08:00']){
+ for(const clock of ['2025-01-01','2025-03-01','2025-03-01T14:30:00+08:00','2025-09-10','2026-06-15','2026-11-20','2026-11-20T14:30:00+08:00','2026-12-31T15:51:00+08:00']){
   const profile=JSON.parse(require('node:child_process').execFileSync(process.execPath,[path.join(src,'data','generate.cjs'),'--until',clock,'--profile'],{encoding:'utf8'}));
   const {data,binding}=profile;
   assert.deepEqual(binding.objects[app],[...data.items,...data.copies,...data.holds,...data.loans,...data.attempts].map(x=>x.id));
@@ -68,10 +68,13 @@ async function main(){
   const p=ok(await i.call('env.snapshot'));
   assert.deepEqual(p.snapshot.data,data);
   assert.equal(p.snapshot.virtual_now,data.materialized_at);
-  if(['2025-09-10','2026-06-15','2026-11-20'].includes(clock)){assert.ok(data.queue.length>0);assert.ok(data.loans.some(l=>!l.returned_at));}
+  if(clock!=='2025-01-01'){
+   assert.ok(ok(await read('list_holds')).queue.length>0,clock+' member waitlist');
+   assert.ok(ok(await read('list_loans')).loans.some(l=>!l.returned_at),clock+' member active loan');
+  }
   ok(await read('search_items'));ok(await read('list_holds'));ok(await read('list_loans'));ok(await read('list_activity'));
-  if(clock.endsWith('+08:00')){assert.deepEqual(data,history);assert.deepEqual(binding,opts.binding);}
+  if(clock==='2026-12-31T15:51:00+08:00'){assert.deepEqual(data,history);assert.deepEqual(binding,opts.binding);}
  }
- console.log('PASS: versioned full-window seed in real Infra MCP; 2025 accepted, pre-floor rejected; separate Agent queried '+holds.length+' holds, '+loans.length+' loans and '+receipts.length+' attempts; owner scope, other-run isolation and reset verified. A mismatched early clock was rejected without committing; five exact-time prefixes were loaded and queried separately.');
+ console.log('PASS: versioned full-window seed in real Infra MCP; 2025 accepted, pre-floor rejected; separate Agent queried '+holds.length+' holds, '+loans.length+' loans and '+receipts.length+' attempts; owner scope, other-run isolation and reset verified. A mismatched early clock was rejected without committing; eight exact-time prefixes were loaded and queried separately.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.allSettled([i.close(),a.close(),isolated.close(),otherI.close()]);staging.cleanup();});

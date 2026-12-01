@@ -13,6 +13,7 @@ node data/provenance.cjs --check
 node data/coverage.cjs
 node tests/core.cjs
 node tests/history-core.cjs
+node tests/history-coverage.cjs
 node tests/host.cjs
 node "$PALE_RUNTIME_ROOT/cli.cjs" verify --app "$PWD" --output /tmp/lending-verify.json
 PALE_LENDING_SCREEN_DIR=/tmp/lending-screens npm run test:browser
@@ -23,3 +24,5 @@ Chromium executes actual click interactions through the shared Web Host. Use Pla
 Dates are explicitly in the fictional library's locale, Shanghai time (Asia/Shanghai, UTC+8), displayed as day month year. Member names, local shelf labels, brands, catalog descriptions, historical activity, illustrations and other in-App assets are original fiction. Public comparisons in `evidence/reference` are evidence-only, not runtime content or part of the MIT grant.
 
 Human independent dataset and final acceptance are not implied by the author's provenance check or these tests.
+
+Historical evaluation: [interval and cutoff evidence](evidence/as-of-coverage.jsonl) contains real Core loads and independent Agent readbacks. See [coverage report](data/coverage-v1.json) for interval-union assertions, source counts and hash. The approved lending rules, smoke inputs and upstream runtime are unchanged.

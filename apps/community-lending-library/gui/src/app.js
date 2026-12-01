@@ -182,7 +182,7 @@ async function show(next=page,message){
    };
    const holds=(open)=>d.holds.filter(h=>(h.status==='open')===open).sort(newest('created_at')).map(showHold);
    const queues=d.queue.map(q=>{const name=names.byItem.get(q.item_id)||'Catalog item';const view=card(titleRow(name,'Waiting'),p('Position '+q.position+' of '+q.length));action(view,'Leave waitlist for '+name,'leave_queue',{item_id:q.item_id},d.version,t,'You left this item’s waitlist.');return view;});
-   mount(panel('Open holds',rows(holds(true),'No open holds.')),panel('Past holds',rows(holds(false),'No past holds.')),panel('Your queue positions',rows(queues,'You are not waiting for any item.')));
+   mount(panel('Open holds',rows(holds(true),'No open holds.')),panel('Your queue positions',rows(queues,'You are not waiting for any item.')),panel('Past holds',rows(holds(false),'No past holds.')));
   } else if(page==='Current loans'){
    const d=await call('list_loans');const names=await catalog(d.version.epoch);if(t!==serial)return;
    const showLoan=l=>{

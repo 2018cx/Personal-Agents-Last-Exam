@@ -238,6 +238,20 @@ async function main(){
   for(const {size,color} of textStyles){assert.ok(size>=12);assert.ok(['rgb(68, 82, 104)','rgb(51, 68, 92)'].includes(color),color);}
   assert.deepEqual([...floor.errors,...holders.errors,...receipts.errors],[]);
 
+  const march=await boot('lending-march-review','prefix:2025-03-01');
+  await march.press('Current loans');await march.text('On loan now');
+  const marchLoans=(await march.agent.call(APP+'.list_loans',{})).loans.filter(l=>!l.returned_at);
+  assert.equal(marchLoans.length,1);
+  assert.ok((await march.page.getByText(when(marchLoans[0].due_at),{exact:true}).count())>0);
+  await march.screen('31-mar01-current-loan','2025-03-01 00:00 Asia/Shanghai: Mei Lin sees one current loan with its due date; independent Agent read agrees.');
+  await march.press('Holds and queue');await march.text('Your queue positions');
+  const marchQueue=(await march.agent.call(APP+'.list_holds',{})).queue;
+  assert.equal(marchQueue.length,1);
+  const queuePosition=march.page.getByText('Position '+marchQueue[0].position+' of '+marchQueue[0].length,{exact:true});
+  const queueBox=await queuePosition.boundingBox(),pastBox=await march.page.getByRole('heading',{name:'Past holds',exact:true}).boundingBox();
+  assert.ok(queueBox&&pastBox&&queueBox.y<pastBox.y&&queueBox.y+queueBox.height<850,'actionable queue above historical holds and in viewport');
+  await march.screen('32-mar01-waitlist','Same historical clock and account: Mei Lin sees one live queue entry; independent Agent read agrees.');
+  assert.deepEqual(march.errors,[]);
   if(screenDir)fs.writeFileSync(path.join(screenDir,'steps.json'),JSON.stringify(markers,null,2)+'\n');
   console.log('PASS: '+markers.length+' ordered Chromium states; five views, reload, hold/cap, desk rejection+retry, checkout/return, renewal/race, overdue/maintenance; separate Core/Agent readbacks and no JS errors.');
  }finally{

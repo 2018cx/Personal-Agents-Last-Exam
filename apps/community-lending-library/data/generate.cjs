@@ -35,6 +35,9 @@ const DAY=86400000,HOUR=3600000,MINUTE=60000, SHIFT=8*HOUR;
 const END=Date.parse('2026-12-31T15:51:00+08:00'), MID=Date.parse('2026-12-17T00:00:00+08:00');
 const members=data.members.map(m=>m.id), circulation=data.copies.filter(c=>!c.maintenance);
 const single=circulation.filter(c=>circulation.filter(k=>k.item_id===c.item_id).length===1);
+const cohortItems=single.slice(-16);
+assert.equal(cohortItems.length,16);
+const cohortIds=new Set(cohortItems.map(c=>c.id));
 let rng=0x6b6ce71;
 function random(max){rng=(Math.imul(1664525,rng)+1013904223)>>>0;return Math.floor(rng*max/2**32);}
 const pick=a=>a[random(a.length)], iso=t=>new Date(t).toISOString();
@@ -106,10 +109,10 @@ function checkout(m,t,h,opts={}){
 function slot(start,opts={}){
  plan(start,()=>{
   reconcile(state,start);
-  const pool=members.filter(m=>active(m)<2&&!overdue(m,start)&&(start<MID||!['M1','M2'].includes(m)));
+  const pool=members.filter(m=>m!=='M1'&&active(m)<2&&!overdue(m,start)&&(start<MID||!['M1','M2'].includes(m)));
   const m=opts.member||(pool.includes('M1')&&random(5)===0?'M1':pick(pool));
   if(!m||active(m)>=2||overdue(m,start))return;
-  const choices=(opts.waiter?single:circulation).filter(c=>status(c)==='available'&&!ownsItem(m,c)&&(start<MID||!['C1','C7','C8'].includes(c.id)));
+  const choices=(opts.waiter?single:circulation).filter(c=>!cohortIds.has(c.id)&&status(c)==='available'&&!ownsItem(m,c)&&(start<MID||!['C1','C7','C8'].includes(c.id)));
   const c=opts.copy||pick(choices);
   if(!c||status(c)!=='available'||ownsItem(m,c))return;
   const h=send(m,start,'confirm_hold',{item_id:c.item_id,copy_id:c.id}).hold;
@@ -117,7 +120,7 @@ function slot(start,opts={}){
   if(opts.cancel){const at=shortly(start,22,95);plan(at,()=>{if(stillOpen(h))send(m,at,'cancel_hold',{hold_id:h.id});});return;}
   let waiter;
   if(opts.waiter){
-   waiter=opts.waiterMember||pick(members.filter(k=>k!==m&&!ownsItem(k,c)&&!state.queue.some(q=>q.member_id===k&&q.item_id===c.item_id)));
+   waiter=opts.waiterMember||pick(members.filter(k=>k!==m&&k!=='M1'&&!ownsItem(k,c)&&!state.queue.some(q=>q.member_id===k&&q.item_id===c.item_id)));
    const join=shortly(start,30,65);
    if(waiter)plan(join,()=>{
     reconcile(state,join);
@@ -140,7 +143,7 @@ const weather=[4,2,5,9,6,4,11,7,5,9,6,13,5,3,8,7,10,9,5,13,7,4,10,15];
 // Seasonal footfall with weekend/outreach clusters and ordinary off-peak appointments.
 for(let month=0;month<24;month++){
  const unique=new Set();
- for(let n=0;n<weather[month];n++){
+ for(let n=0;n<Math.ceil(weather[month]*0.40);n++){
   const day=1+random(month===23?23:27), base=time(month,day,12,0);
   if(!opening(base))continue;
   const start=session(base), key=Math.floor(start/MINUTE);
@@ -154,12 +157,72 @@ for(let month=0;month<24;month++){
   });
  }
 }
-// Regular member and desk training fixtures ensure mid-period tasks have visible custody and waitlists.
-for(const [month,day,member,copy] of [[8,8,'M1','C15'],[17,13,'M5',null],[22,18,'M1','C20']]){
- const at=time(month,day,15,37,42);
- if(opening(at))slot(at,{copy:circulation.find(c=>c.id===copy),member,waiter:true,waiterMember:month===17?'M1':undefined,nextDay:true});
+// Two community workbench sessions rotate equipment through repeat borrowers.
+// Adjacent sessions overlap so members can exchange equipment in one trip.
+// The first session ramps up normally after the history floor. There is no
+// fabricated custody record or record inserted at a review clock: every
+// transition goes through the same public member or desk operation as above.
+let prior=null, index=0, day=localDay(time(0,3,12,0));
+while(day+16*HOUR<END){
+ if(!opening(day)){day+=DAY;continue;}
+ const n=index++, at=day+(12*60+18+random(100))*MINUTE+random(60)*1000;
+ const x={borrow:cohortItems[n%8],popular:cohortItems[8+(n*3)%8],lender:'M'+(3+n%8),main:null,other:null};
+ const previous=prior;prior=x;
+ function book(m,c,start,finish){
+  plan(start,()=>{assert.equal(status(c),'available');x[c===x.borrow?'holdMain':'holdOther']=send(m,start,'confirm_hold',{item_id:c.item_id,copy_id:c.id}).hold;});
+  plan(finish,()=>{
+   const main=c===x.borrow,h=x[main?'holdMain':'holdOther'];
+   const r=send(m,finish,'request_checkout',{hold_id:h.id}).attempt, desk=finish+(11+(n*7)%16)*MINUTE;
+   plan(desk,()=>{resolve(m,iso(desk),'checkout',r,'accepted');x[main?'main':'other']=state.loans.at(-1);});
+  });
+ }
+ book('M1',x.borrow,at,at+17*MINUTE);
+ book(x.lender,x.popular,at+5*MINUTE,at+25*MINUTE);
+ plan(at+55*MINUTE,()=>{send('M1',at+55*MINUTE,'join_queue',{item_id:x.popular.item_id});});
+ if(previous){
+  const memberReturn=at+61*MINUTE, otherReturn=at+66*MINUTE+(n%5)*MINUTE;
+  plan(memberReturn,()=>{
+   const l=previous.main;
+   assert.ok(memberReturn+25*MINUTE<Date.parse(l.due_at),'member turnover before due date '+n);
+   const request=send('M1',memberReturn,'request_return',{loan_id:l.id}).attempt;
+   const desk=memberReturn+(11+n%9)*MINUTE;
+   plan(desk,()=>{
+    const rejected=n%29===11;
+    resolve('M1',iso(desk),'return',request,rejected?'rejected':'accepted');
+    if(rejected){
+     const retry=desk+(31+n%13)*MINUTE, accepted=retry+16*MINUTE;
+     assert.ok(accepted<Date.parse(l.due_at)&&accepted<opening(desk)[1]);
+     plan(retry,()=>{
+      const next=send('M1',retry,'request_return',{loan_id:l.id}).attempt;
+      plan(accepted,()=>resolve('M1',iso(accepted),'return',next,'accepted'));
+     });
+    }
+   });
+  });
+  plan(otherReturn,()=>{
+   if(n%4!==0)send('M1',otherReturn,'leave_queue',{item_id:previous.popular.item_id});
+   const l=previous.other;
+   assert.ok(otherReturn+25*MINUTE<Date.parse(l.due_at),'popular copy turnover before due date '+n);
+   const request=send(previous.lender,otherReturn,'request_return',{loan_id:l.id}).attempt;
+   const desk=otherReturn+(11+n%10)*MINUTE;
+   plan(desk,()=>{
+    resolve(previous.lender,iso(desk),'return',request,'accepted');
+    if(n%4===0&&n%8===0){
+     const h=state.holds.find(h=>h.member_id==='M1'&&h.copy_id===previous.popular.id&&h.status==='open');
+     if(h){const cancel=shortly(desk,35,90);plan(cancel,()=>{if(stillOpen(h))send('M1',cancel,'cancel_hold',{hold_id:h.id});});}
+    }
+   });
+  });
+ }
+ if(n%9===3){
+  const renew=session(at,2);
+  plan(renew,()=>{if(send('M1',renew,'preview_renewal',{loan_id:x.main.id}).eligible)send('M1',renew,'confirm_renewal',{loan_id:x.main.id});});
+ }
+ // Prefer a six-day turnover; bring Monday visits forward so the old loan
+ // is not artificially overdue. Vary five/six days independently of weekday.
+ day+=(n%7===4?5:6)*DAY;
+ if(!opening(day))day-=DAY;
 }
-slot(time(23,30,14,36,19),{copy:circulation.find(c=>c.id==='C7'),member:'M1',keep:true});
 slot(END,{copy:circulation.find(c=>c.id==='C8'),member:'M2',open:true});
 while(pending.length){
  pending.sort((a,b)=>a.t-b.t);

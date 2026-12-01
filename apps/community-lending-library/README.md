@@ -4,7 +4,7 @@ Implementation and ongoing maintenance: Xiao Cui (@2018cx). The App follows
 [PALE #50](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50) at
 approved proposal revision `8dc6998b3520e093e17f73aa4263dedd36be8b98`.
 It has no dependency other than Node 18+ and PALE’s official public runtime
-1.6.0 / Core API 1.2.0. See exact runtime revisions in [validation](VALIDATION.md).61b637164e4abddf81536bb48935cdb688a69ff1`.
+1.6.0 / Core API 1.2.0. See the exact runtime baseline in [validation](VALIDATION.md).
 No network services, fees, physical handovers, external messages or runtime use
 of proprietary myTurn code or assets. Captured public comparisons live under evidence only.
 

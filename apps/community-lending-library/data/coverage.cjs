@@ -40,10 +40,10 @@ const pickups=d.loans.map(l=>{
 });
 const returnRemainders=d.loans.filter(l=>l.returned_at).map(l=>Math.floor((Date.parse(l.returned_at)-Date.parse(l.checked_out_at))/60000)%1440);
 const holdCounts=Object.fromEntries(Object.keys(months).sort().map(k=>[k,months[k].events.hold_created||0]));
-const byClock=['2025-09-10','2026-06-15','2026-11-20T14:30:00+08:00'].map(clock=>{
+const byClock=['2025-03-01','2025-03-01T14:30:00+08:00','2025-09-10','2026-06-15','2026-11-20','2026-11-20T14:30:00+08:00'].map(clock=>{
  const {data:p}=JSON.parse(require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'generate.cjs'),'--until',clock,'--profile'],{encoding:'utf8'}));
  const loans=p.loans.filter(l=>!l.returned_at), scoped=a=>a.filter(x=>x.member_id===p.member_id).length;
- assert.ok(loans.length&&p.queue.length,clock+' has a loan and a waitlist');
+ assert.ok(scoped(loans)&&scoped(p.queue),clock+' has a member loan and a waitlist');
  return {clock,open_loans:loans.length,open_waitlists:p.queue.length,own_open_loans:scoped(loans),own_waitlists:scoped(p.queue),own_open_holds:scoped(p.holds.filter(h=>h.status==='open'))};
 });
 assert.equal(afterHours.length,0);assert.ok(new Set(Object.values(holdCounts)).size>=6);
@@ -54,6 +54,28 @@ assert.ok(d.queue_history.some(a=>a.outcome==='left')&&new Set(d.queue_history.m
 const rejectedCheckout=d.attempts.filter(a=>a.operation==='checkout'&&a.status==='rejected');
 const abandonedAfterRejection=rejectedCheckout.filter(a=>!d.attempts.some(b=>b.reference_id===a.reference_id&&b.operation==='checkout'&&b.attempt>a.attempt));
 assert.ok(abandonedAfterRejection.length>0);
+// Exact interval union, independent of the review-clock and weekly samples.
+// A return/end is exclusive; a same-instant replacement leaves no gap.
+const from=Date.parse('2025-01-04T00:00:00+08:00'), to=Date.parse(d.materialized_at);
+function intervalCoverage(rows,start,end){
+ const intervals=rows.filter(r=>r.member_id===d.member_id).map(r=>[Date.parse(r[start]),r[end]?Date.parse(r[end]):to+1]).sort((a,b)=>a[0]-b[0]);
+ let right=from,largestGap=0;
+ for(const [begin,finish] of intervals){
+  if(finish<=from||begin>to)continue;
+  largestGap=Math.max(largestGap,begin-right);
+  right=Math.max(right,finish);
+ }
+ return {longest_gap_ms:Math.max(largestGap,to-right),active_at_last_clock:intervals.some(([a,b])=>a<=to&&to<b)};
+}
+const continuousMemberCoverage={
+ from:new Date(from).toISOString(), through:d.materialized_at,
+ active_loan:intervalCoverage(d.loans,'checked_out_at','returned_at'),
+ waitlist:intervalCoverage([...(d.queue_history||[]),...d.queue],'joined_at','ended_at')
+};
+for(const key of ['active_loan','waitlist']){
+ assert.equal(continuousMemberCoverage[key].longest_gap_ms,0,key+' has a historical coverage gap');
+ assert.equal(continuousMemberCoverage[key].active_at_last_clock,true,key+' absent at final evaluation clock');
+}
 const report={
  source:'synthetic-lending-v1',real_records:0,timezone,
  sha256:createHash('sha256').update(bytes).digest('hex'),
@@ -73,6 +95,7 @@ const report={
   waitlist_outcomes:countBy(d.queue_history,x=>x.outcome),
   waitlist_items:new Set(d.queue_history.map(x=>x.item_id)).size,
   as_of_activity:byClock,
+  continuous_member_coverage:continuousMemberCoverage,
   loans_by_item:countBy(d.loans,l=>d.copies.find(c=>c.id===l.copy_id).item_id),
   loans_by_member:countBy(d.loans,l=>l.member_id),
   hold_outcomes:countBy(d.holds,h=>h.status),

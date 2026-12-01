@@ -278,7 +278,7 @@
     "shot": "24-join-queue.png",
     "run": "lending-review-waitlist",
     "expected": "Agent and GUI agree member’s private position 1 of 1; no other member names.",
-    "observed": "Holds and queue | Lending state loaded. | Open holds, Past holds, Your queue positions | Core: 1 open holds, 1 active loans, 0 pending desk requests and 1 queue entries",
+    "observed": "Holds and queue | Lending state loaded. | Open holds, Your queue positions, Magnifying glass | Core: 1 open holds, 1 active loans, 0 pending desk requests and 1 queue entries",
     "version": {
       "epoch": 2,
       "revision": 1
@@ -289,7 +289,7 @@
     "shot": "25-leave-queue.png",
     "run": "lending-review-waitlist",
     "expected": "Waitlist cleared; independent Core retained the closed queue history row.",
-    "observed": "Holds and queue | You left this item’s waitlist. | Open holds, Past holds, Your queue positions | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Holds and queue | You left this item’s waitlist. | Open holds, Your queue positions, Past holds | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 2
@@ -300,7 +300,7 @@
     "shot": "30-evaluation-catalog.png",
     "run": "lending-review-evaluation",
     "expected": "Expanded illustrated catalog; category sidebar, result count, paging and sorting.",
-    "observed": "Catalog | Lending state loaded. | Filters, Balcony watering can, Bead sorting tray | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Catalog | Lending state loaded. | Filters, Balcony watering can, Bead sorting tray | Core: 1 open holds, 2 active loans, 0 pending desk requests and 1 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -311,7 +311,7 @@
     "shot": "26-evaluation-loans.png",
     "run": "lending-review-evaluation",
     "expected": "Separate active and returned sections, newest first, with checkout date and readable labels; actual generated seed matches separate Agent MCP.",
-    "observed": "Current loans | Lending state loaded. | On loan now, Returned loans | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Current loans | Lending state loaded. | On loan now, Returned loans | Core: 1 open holds, 2 active loans, 0 pending desk requests and 1 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -322,7 +322,7 @@
     "shot": "27-early-as-of-catalog.png",
     "run": "lending-evaluation-2025",
     "expected": "2025-09-10 as-of prefix opens the full catalog and a separate Agent reads expanded catalog.",
-    "observed": "Catalog | Lending state loaded. | Filters, Balcony watering can, Bead sorting tray | Core: 0 open holds, 2 active loans, 0 pending desk requests and 1 queue entries",
+    "observed": "Catalog | Lending state loaded. | Filters, Balcony watering can, Bead sorting tray | Core: 1 open holds, 2 active loans, 0 pending desk requests and 2 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -333,7 +333,7 @@
     "shot": "28-evaluation-holds.png",
     "run": "lending-evaluation-open-holds",
     "expected": "Arun’s open hold above past holds: newest first, all creation dates, expiration only for the open hold.",
-    "observed": "Holds and queue | Lending state loaded. | Open holds, Reading stand, Past holds | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Holds and queue | Lending state loaded. | Open holds, Reading stand, Your queue positions | Core: 1 open holds, 2 active loans, 0 pending desk requests and 1 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -344,11 +344,33 @@
     "shot": "29-evaluation-activity.png",
     "run": "lending-evaluation-pending",
     "expected": "Exact prefix between return request and desk decision: pending first, past receipts below, each newest first.",
-    "observed": "Activity and receipts | Lending state loaded. | Pending requests, Past requests and receipts | Core: 0 open holds, 4 active loans, 1 pending desk requests and 0 queue entries",
+    "observed": "Activity and receipts | Lending state loaded. | Pending requests, Past requests and receipts | Core: 0 open holds, 4 active loans, 1 pending desk requests and 2 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
     },
-    "virtual_now": "2026-12-08T06:08:36.000Z"
+    "virtual_now": "2026-12-30T06:43:23.000Z"
+  },
+  {
+    "shot": "31-mar01-current-loan.png",
+    "run": "lending-march-review",
+    "expected": "2025-03-01 00:00 Asia/Shanghai: Mei Lin sees one current loan with its due date; independent Agent read agrees.",
+    "observed": "Current loans | Lending state loaded. | On loan now, Returned loans | Core: 0 open holds, 2 active loans, 0 pending desk requests and 1 queue entries",
+    "version": {
+      "epoch": 2,
+      "revision": 0
+    },
+    "virtual_now": "2025-02-28T16:00:00.000Z"
+  },
+  {
+    "shot": "32-mar01-waitlist.png",
+    "run": "lending-march-review",
+    "expected": "Same historical clock and account: Mei Lin sees one live queue entry; independent Agent read agrees.",
+    "observed": "Holds and queue | Lending state loaded. | Open holds, Your queue positions, Cake turntable | Core: 0 open holds, 2 active loans, 0 pending desk requests and 1 queue entries",
+    "version": {
+      "epoch": 2,
+      "revision": 0
+    },
+    "virtual_now": "2025-02-28T16:00:00.000Z"
   }
 ]
