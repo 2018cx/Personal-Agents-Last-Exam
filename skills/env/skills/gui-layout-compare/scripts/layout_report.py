@@ -5,13 +5,14 @@ layout_compare.py calls build() when it scores. The facts come from layout_facts
 the page can show the two sides' pictures. The output folder gets index.html and a shots/ folder with copies of the
 pictures. Open index.html in a browser; the page loads nothing from elsewhere.
 
-From the top, the page shows the verdict (pass or fail, and the average score), every page's score against the pass
+From the top, the page shows the verdict (pass, fail or incomplete, and the average), every page's score against the pass
 mark, and one card per page: the reference and the candidate side by side, scrolling together, its score, and the
 structure facts of both sides with their agreement; folded, the colours and type sizes, which are not scored.
 
 A file:// page is shown by its file name only, so local paths do not end up in the report.
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -175,43 +176,49 @@ def build(ref_path, cand_path, out_dir, title, pass_mark, ceiling):
     report, summary = evaluate(ref, cand, pass_mark, ceiling)
     os.makedirs(os.path.join(out_dir, "shots"), exist_ok=True)
 
-    def copy(side, path):
+    def copy(side, name, path):
         if not path:
             return None
         base = os.path.dirname(os.path.abspath(ref_path if side == "ref" else cand_path))
         src = os.path.join(base, path)
         if not os.path.exists(src):
             return None
-        dest = f"shots/{side}-{os.path.basename(path)}"
+        # Captures from different folders often share a basename. Preserve each pair's
+        # image rather than letting a later copy silently replace an earlier one.
+        key = hashlib.sha256((name + "\0" + path).encode("utf-8")).hexdigest()
+        dest = f"shots/{side}-{key}{os.path.splitext(path)[1][:10]}"
         shutil.copyfile(src, os.path.join(out_dir, dest))
         return dest
 
     n, avg = summary["scored_pages"], summary["average"]
     passed = summary["pass"]
-    big, cls = ("Pass", "good") if passed else ("Fail", "bad")
+    big, cls = (("Incomplete", "warn") if not summary["complete"] else
+                ("Pass", "good") if passed else ("Fail", "bad"))
     lede = ("-" if avg is None else
             f"The average score of the {n} pages is {avg:.2f}; the pass mark is {pass_mark:.2f}.")
     note = "Each page scores 0 to 1: 0 is a blank page, 1 is as alike as two real pages of one type."
+    if not summary["complete"]:
+        note = (f"{n} of {summary['expected_pairs']} requested pairs could be scored. "
+                "Missing, failed or unscored pages prevent a passing run; see their reasons below.")
     above = sum(1 for r in report.values() if r["score"] is not None and r["score"] >= pass_mark)
     flagged = [x for x, r in report.items() if r["more_alike"]]
     kpis = [("Average score", "-" if avg is None else f"{avg:.2f}", f"pass mark {pass_mark:.2f}"),
-            ("Pages", str(n), "measured on both sides"),
+            ("Pages", f"{n}/{summary['expected_pairs']}", "scored pairs"),
             (f"Pages at {pass_mark:.2f} or more", f"{above}/{n}", "for orientation"),
-            ("Pairs to check", str(len(flagged)), "more alike another page")]
+            ("Pairs to check", str(len(flagged) + len(summary["unscored_pages"])), "unscored or possible mismatches")]
     kpi_html = "".join(f'<div class="kpi"><div class="micro">{E(a)}</div><div class="num">{E(b)}</div>'
                        f'<div class="sub">{E(c)}</div></div>' for a, b, c in kpis)
     cards = []
-    for name in [x for x in ref if x in report]:
-        r = report[name]
+    for name, r in report.items():
         if r["score"] is None:
             cards.append(f'<section class="card"><div class="page-head"><h3>{E(name)}</h3><span class="chip plain">'
-                         f"unscored: the reference shows no content column, card grid or list</span></div></section>")
+                         f'unscored: {E(r["unscored_reason"])}</span></div></section>')
             continue
         chips = []
         if r["more_alike"]:
             chips.append(f'<span class="chip warn">! more alike the reference page {E(r["more_alike"]["reference"])} '
                          f'({r["more_alike"]["score"]:.2f}): check the pairing</span>')
-        shots = {s: copy(s, r["shots"]["reference" if s == "ref" else "candidate"]) for s in ("ref", "app")}
+        shots = {s: copy(s, name, r["shots"]["reference" if s == "ref" else "candidate"]) for s in ("ref", "app")}
         cards.append(
             f'<section class="card" id="{E(name)}"><div class="page-head"><h3>{E(name)}</h3>{"".join(chips)}'
             f'<span class="score">{r["score"]:.2f}</span></div>'
@@ -227,7 +234,7 @@ def build(ref_path, cand_path, out_dir, title, pass_mark, ceiling):
 <div class="hero"><section class="card"><div class="micro">Verdict</div><div class="big {cls}">{E(big)}</div>
 <p class="lede">{E(lede)}</p><p class="note">{E(note)}</p></section>
 <section class="card"><div class="kpis">{kpi_html}</div></section></div>
-<section class="card chart"><h2>Page scores</h2><p class="note">The run passes when the average reaches the pass mark.
+<section class="card chart"><h2>Page scores</h2><p class="note">A complete run passes when the average reaches the pass mark.
 A page marked ! is more alike another reference page than its own: check that the pair shows the same page.</p>
 {chart(report, pass_mark)}</section>
 {"".join(cards)}
@@ -239,7 +246,8 @@ has agrees 0. The page's similarity is the mean.</li>
 <li>The score is the similarity divided by the ceiling, {ceiling:.2f}: how alike two real pages of one type with
 different content usually are. 0 is a blank page, and 1 is as alike as two real pages of one type.</li>
 <li>Colours and type sizes are listed but not scored: nearly every page agrees on them.</li>
-<li>The run passes when the average page score reaches the pass mark, {pass_mark:.2f}.</li></ul></details></section>
+<li>Every requested pair must be scored before the run can pass. A complete run passes when its average page score
+reaches the pass mark, {pass_mark:.2f}.</li></ul></details></section>
 </div><script>{SYNC}</script></body></html>
 """
     with open(os.path.join(out_dir, "index.html"), "w") as fh:

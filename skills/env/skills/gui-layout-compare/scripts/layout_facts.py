@@ -6,8 +6,8 @@
                             [--shots DIR]
 
 Each NAME=URL is one page. URL can be http(s):// or file:// (for example an MHTML page saved from a live session).
-OUT.json maps every NAME to the facts measured for it; a page that fails to load, or that shows a bot check or queue
-instead of itself, is reported and left out. Each measured page's title is printed, so a sign-in page served in its
+OUT.json maps every NAME to its measured facts or a measurement_error; a failed page stays in the comparison's
+coverage even when it fails on both sides. Each measured page's title is printed, so a sign-in page served in its
 place can be seen. Measure the reference pages into one file and the candidate pages into another, with the same
 NAME for the same page on both sides, then compare the two files with layout_compare.py.
 
@@ -18,9 +18,9 @@ server prints (http://127.0.0.1:PORT/#access=...). Without --first every page ge
 --click NAME=TEXT clicks, once page NAME has loaded, the visible button, link or tab whose text is TEXT (or, if none
 is, the first whose text contains TEXT), and measures the page once it settles again. Repeat it for more clicks on one
 page; they run in the order given. Use it for a state with no URL of its own, such as a view switched by a sidebar
-button. A page whose control is not found is reported and left out, so a wrong state is never measured.
+button. A page whose control is not found is retained as a measurement error, so a wrong state is never measured.
 
---shots DIR saves a picture of what was measured, the page's first 2400 px at the window's width, as DIR/NAME.jpg,
+--shots DIR saves a picture of what was measured, the page's first 2400 px at the window's width, as DIR/NAME-HASH.jpg,
 and records its path in OUT.json. layout_report.py shows the two sides' pictures next to each other.
 
 What is measured, all of it from getBoundingClientRect and getComputedStyle, in the page's first 2400 px, outside
@@ -55,12 +55,11 @@ works on one site and not on another.
 """
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import re
 import sys
-
-from playwright.async_api import async_playwright
 
 # pages a site serves instead of itself to a browser it does not trust; measuring them would score the bot check
 CHALLENGE = re.compile(r"just a moment|verify you are human|attention required|access denied|queue-it|"
@@ -71,10 +70,18 @@ FACTS = r"""() => {
   window.scrollTo({top: 0, left: 0, behavior: 'instant'});
   const W = innerWidth, H = innerHeight, LIMIT = 2400;
   const px = v => Math.round(parseFloat(v) || 0);
+  // Opacity is composited through ancestors but is not inherited in computed style.
+  // Cache the product so transparent app shells do not leave their children measurable.
+  const opacities = new WeakMap();
+  const opacity = n => {
+    if (!n) return 1;
+    if (!opacities.has(n)) opacities.set(n, +getComputedStyle(n).opacity * opacity(n.parentElement));
+    return opacities.get(n);
+  };
   const vis = n => {
     const r = n.getBoundingClientRect();
     const s = getComputedStyle(n);
-    return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05;
+    return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none' && opacity(n) > 0.05;
   };
   const top = r => r.top + scrollY;
   const mid = arr => arr.slice().sort((x, y) => x - y)[Math.floor(arr.length / 2)];
@@ -306,7 +313,7 @@ FACTS = r"""() => {
   const h1 = [...document.querySelectorAll('h1, h2')].filter(vis)[0];
 
   return {
-    facts_version: 8,
+    facts_version: 9,
     url: location.href,
     viewport: W,
     scroll_h: document.documentElement.scrollHeight,
@@ -360,7 +367,24 @@ async def click(page, text, settle_ms):
 
 
 def shot_name(name):
-    return re.sub(r"[^A-Za-z0-9._-]", "_", name) + ".jpg"
+    stem = re.sub(r"[^A-Za-z0-9._-]", "_", name)[:80]
+    return stem + "-" + hashlib.sha256(name.encode("utf-8")).hexdigest() + ".jpg"
+
+
+def parse_jobs(values):
+    """Reject duplicate names before a browser or output file can be opened."""
+    jobs, seen = [], set()
+    for value in values:
+        if "=" not in value:
+            raise ValueError(f"not NAME=URL: {value}")
+        name, url = value.split("=", 1)
+        if not name.strip() or not url.strip():
+            raise ValueError("NAME and URL must both be nonempty")
+        if name in seen:
+            raise ValueError(f"duplicate page NAME: {name}")
+        seen.add(name)
+        jobs.append((name, url))
+    return jobs
 
 
 async def shoot(page, path, facts):
@@ -381,6 +405,10 @@ async def load(page, url, settle_ms):
 
 async def measure(jobs, width, height, browser_name, settle_ms, first=None, clicks=None, shots=None):
     """shots: (directory to write pictures to, the same directory relative to OUT.json) or None"""
+    from playwright.async_api import async_playwright
+
+    if len({name for name, _ in jobs}) != len(jobs):
+        raise ValueError("duplicate page NAME")
     got = {}
     view = {"viewport": {"width": width, "height": height}, "device_scale_factor": 1}
     async with async_playwright() as pw:
@@ -399,6 +427,9 @@ async def measure(jobs, width, height, browser_name, settle_ms, first=None, clic
                 print(f"--first did not load: {type(e).__name__} {e}"[:200], flush=True)
             await page.close()
         for name, url in jobs:
+            # Keep every requested page in the output, including failures on both sides.
+            # Otherwise a failing workflow can disappear from the comparison's coverage.
+            failed = {"facts_version": 9, "url": url}
             page = await (shared.new_page() if shared else browser.new_page(**view))
             try:
                 await load(page, url, settle_ms)
@@ -408,13 +439,17 @@ async def measure(jobs, width, height, browser_name, settle_ms, first=None, clic
                         break
                     done.append(text)
                 if len(done) < len((clicks or {}).get(name, [])):
-                    print(f"{name}: not measured: no visible control named \"{clicks[name][len(done)]}\"", flush=True)
+                    error = f'no visible control named "{clicks[name][len(done)]}"'
+                    got[name] = {**failed, "measurement_error": error}
+                    print(f"{name}: not measured: {error}", flush=True)
                     await page.close()
                     continue
                 seen = await page.evaluate(
                     "() => (document.title + ' ' + (document.body ? document.body.innerText : '')).slice(0, 2000)")
                 if CHALLENGE.search(seen):
-                    print(f"{name}: not measured: the page is a bot check or queue, not the page itself", flush=True)
+                    error = "the page is a bot check or queue, not the page itself"
+                    got[name] = {**failed, "measurement_error": error}
+                    print(f"{name}: not measured: {error}", flush=True)
                     await page.close()
                     continue
                 got[name] = await page.evaluate(FACTS)
@@ -425,7 +460,9 @@ async def measure(jobs, width, height, browser_name, settle_ms, first=None, clic
                 after = "".join(f'  after "{t}"' for t in done)
                 print(f"{summary(name, got[name])}  title \"{title}\"{after}", flush=True)
             except Exception as e:
-                print(f"{name}: not measured: {type(e).__name__} {e}"[:200], flush=True)
+                error = f"{type(e).__name__} {e}"[:200]
+                got[name] = {**failed, "measurement_error": error}
+                print(f"{name}: not measured: {error}", flush=True)
             await page.close()
         await browser.close()
     return got
@@ -445,11 +482,10 @@ def main():
     ap.add_argument("--click", action="append", default=[], metavar="NAME=TEXT",
                     help="after page NAME loads, click the control named TEXT; repeat for more, in order")
     a = ap.parse_args()
-    jobs = []
-    for p in a.pages:
-        if "=" not in p:
-            sys.exit(f"not NAME=URL: {p}")
-        jobs.append(p.split("=", 1))
+    try:
+        jobs = parse_jobs(a.pages)
+    except ValueError as e:
+        ap.error(str(e))
     clicks = {}
     for c in a.click:
         if "=" not in c or c.split("=", 1)[0] not in dict(jobs):
@@ -463,7 +499,8 @@ def main():
     got = asyncio.run(measure(jobs, a.width, a.height, a.browser, a.settle_ms, a.first, clicks, shots))
     with open(a.out, "w") as fh:
         json.dump(got, fh, indent=1)
-    print(f"{len(got)} of {len(jobs)} pages measured -> {a.out}")
+    measured = sum("measurement_error" not in f for f in got.values())
+    print(f"{measured} of {len(jobs)} pages measured -> {a.out}")
 
 
 if __name__ == "__main__":

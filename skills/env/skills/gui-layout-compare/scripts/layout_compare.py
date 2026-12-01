@@ -4,11 +4,11 @@
     python3 layout_compare.py REFERENCE.json CANDIDATE.json [--title TITLE] [--report DIR | --no-report]
                               [--pass-mark 0.5] [--ceiling 0.97] [--json] [--quiet]
 
-Both files are written by layout_facts.py. Pages are paired by NAME; a NAME present on only one side is listed and
-skipped.
+Both files are written by layout_facts.py. Pages are paired by NAME. Missing, failed or unscored pairs make the
+run incomplete; the average of the scored pairs remains available but is not a passing result.
 
 Each page gets a score from 0 to 1: 0 is a blank page, and 1 is as alike as two real pages of one type. The run
-passes when the average score of its pages reaches --pass-mark (default 0.5).
+passes when every requested pair is scored and the average reaches --pass-mark (default 0.5).
 
 It prints each page's score and structure table, then the average and the verdict, and writes the report page
 (layout_report.py) to DIR/index.html, by default report/ beside REFERENCE.json.
@@ -37,7 +37,7 @@ import os
 import re
 import sys
 
-VERSION = 8
+VERSION = 9
 # The scored structure facts, in reading order: the frame, the content, the repeated blocks, the pictures.
 # None is a structure the page does not have.
 LAYOUT = [
@@ -119,24 +119,42 @@ def score_page(cand, ref, ceiling=CEILING):
 
 def evaluate(ref, cand, pass_mark=PASS_MARK, ceiling=CEILING):
     """per-page report and the run's summary"""
-    names = sorted(set(ref) & set(cand))
+    names = sorted(set(ref) | set(cand))
     report = {}
     for name in names:
-        score, s, rows, style = score_page(cand[name], ref[name], ceiling)
-        others = [(v, o) for o in names if o != name for v in [score_page(cand[name], ref[o], ceiling)[0]]
+        reference, candidate = ref.get(name, {}), cand.get(name, {})
+        issues = []
+        for side, pages in (("reference", ref), ("candidate", cand)):
+            if name not in pages:
+                issues.append(f"missing {side} page")
+            elif pages[name].get("measurement_error"):
+                issues.append(f"{side} measurement failed: {pages[name]['measurement_error']}")
+        if issues:
+            score, s, rows, style = None, None, [], []
+        else:
+            score, s, rows, style = score_page(candidate, reference, ceiling)
+            if score is None:
+                issues.append("the reference shows no content column, card grid or list")
+        others = [(v, o) for o in ref if o != name and score is not None and not ref[o].get("measurement_error")
+                  for v in [score_page(candidate, ref[o], ceiling)[0]]
                   if v is not None]
         best = max(others) if others else None
         more_alike = None
         if score is not None and best is not None and best[0] > score:
             more_alike = {"reference": best[1], "score": best[0]}
         report[name] = {"score": score, "similarity": s, "ceiling": ceiling, "more_alike": more_alike,
+                        "unscored_reason": "; ".join(issues) if issues else None,
                         "rows": rows, "style": style,
-                        "shots": {"reference": ref[name].get("shot"), "candidate": cand[name].get("shot")},
-                        "urls": {"reference": ref[name].get("url"), "candidate": cand[name].get("url")}}
+                        "shots": {"reference": reference.get("shot"), "candidate": candidate.get("shot")},
+                        "urls": {"reference": reference.get("url"), "candidate": candidate.get("url")}}
     scored = [n for n in names if report[n]["score"] is not None]
+    unscored = [n for n in names if report[n]["score"] is None]
     average = round(sum(report[n]["score"] for n in scored) / len(scored), 4) if scored else None
+    complete = bool(names) and not unscored
+    passed = complete and average is not None and average >= pass_mark
     summary = {"pass_mark": pass_mark, "ceiling": ceiling, "scored_pages": len(scored), "average": average,
-               "pass": average is not None and average >= pass_mark,
+               "expected_pairs": len(names), "unscored_pages": unscored, "complete": complete,
+               "pass": passed, "status": "incomplete" if not complete else "pass" if passed else "fail",
                "reference_only": sorted(set(ref) - set(cand)), "candidate_only": sorted(set(cand) - set(ref))}
     return report, summary
 
@@ -155,8 +173,19 @@ def show(key, v):
 
 
 def load(path):
+    def unique_keys(pairs):
+        value = {}
+        for key, item in pairs:
+            if key in value:
+                raise ValueError(f"duplicate JSON key: {key}")
+            value[key] = item
+        return value
+
     with open(path) as fh:
-        d = json.load(fh)
+        try:
+            d = json.load(fh, object_pairs_hook=unique_keys)
+        except ValueError as e:
+            sys.exit(f"{path}: {e}")
     old = [n for n, f in d.items() if f.get("facts_version") != VERSION]
     if old:
         sys.exit(f"{path}: {', '.join(old)} measured by an older layout_facts.py; measure again")
@@ -186,7 +215,7 @@ def main():
         return
     for name, r in report.items():
         if r["score"] is None:
-            print(f"\n{name}   unscored: the reference shows no content column, card grid or list")
+            print(f"\n{name}   unscored: {r['unscored_reason']}")
             continue
         print(f"\n{name}   {r['score']:.2f}  (similarity {r['similarity']:.3f}, ceiling {r['ceiling']:.2f})")
         if r["more_alike"]:
@@ -212,7 +241,7 @@ def main():
             print(f"\n{k.replace('_', ' ')} (not compared): {', '.join(summary[k])}")
     avg = "-" if summary["average"] is None else f"{summary['average']:.2f}"
     print(f"\naverage {avg} over {summary['scored_pages']} page(s), pass mark {summary['pass_mark']:.2f}"
-          f"  ->  {'pass' if summary['pass'] else 'fail'}")
+          f"  ->  {summary['status']}")
 
 
 if __name__ == "__main__":

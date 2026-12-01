@@ -1,6 +1,6 @@
 ---
 name: gui-layout-compare
-description: Measure in a real browser how closely an App's web pages reproduce the structure of the original product's pages (top bar, side rail, columns, cards, list rows, pictures), score each page from 0 to 1, and pass the App when the average reaches the pass mark. Use this to add measured layout evidence and a side-by-side report page to a GUI environment's PR, or to check a rebuilt page against the original while building it.
+description: Measure in a real browser how closely an App's web pages reproduce the structure of the original product's pages (top bar, side rail, columns, cards, list rows, pictures), score each page from 0 to 1, and report a layout pass when every requested pair is scored and the average reaches the pass mark. Use this to add measured layout evidence and a side-by-side report page to a GUI environment's PR, or to check a rebuilt page against the original while building it.
 ---
 
 # GUI layout comparison
@@ -10,7 +10,9 @@ out, instead of judging screenshots. Both sides answer the same questions, and a
 report page shows each pair side by side with its score, for a reviewer to look at.
 
 - **A page's score** runs from 0 to 1: 0 is a blank page, and 1 is as alike as two real pages of one type.
-- **The App passes** when the average score of its pages reaches the pass mark, 0.5 by default (`--pass-mark`).
+- **The layout run passes** when every requested pair is scored and its average reaches the pass mark, 0.5 by
+  default (`--pass-mark`). Missing, failed or unscored pairs make the result **incomplete**, even if the scored
+  subset has a high average. This is a layout result, not App acceptance.
 
 ## Sources of truth
 
@@ -46,9 +48,11 @@ repository, read them from GitHub at the PR's revision.
    - **Before screenshots exist**, at the proposal stage: take one page per GUI workflow the design plans, such as a
      list, a detail page, a seat map and each checkout step. List them in the comparison plan of the proposal's
      **Web / app construction** row.
-   - **Names:** give each pair a short NAME, the same on both sides.
+   - **Names:** give each pair a unique short NAME, the same on both sides. Duplicate names are rejected before
+     opening the browser or changing the output file. Screenshot filenames include a hash to avoid collisions.
    - **N/A:** a step the original cannot show without a real purchase or sign-in is N/A with the reason, not a
-     substitute page. A help article about a step is not that step's page.
+     substitute page. A help article about a step is not that step's page. Record justified N/A pairs in the GUI
+     evidence index and omit them from both measurement lists; do not remove failed captures of expected pages.
 
 2. **Measure both sides** at the evidence viewport, with a picture of each page for the report:
 
@@ -61,13 +65,14 @@ repository, read them from GitHub at the PR's revision.
      is measured in that session.
    - **`--click`:** a state with no URL of its own, such as a view switched by a sidebar button, takes
      `--click NAME=TEXT`: once page NAME loads, it clicks the visible button, link or tab named TEXT. Repeat it for
-     more clicks, in order. A page whose control is not found is left out.
+     more clicks, in order. A page whose control is not found is retained with a measurement error.
    - **A form or an event first:** `--click` does not fill in forms or apply Infra events. For such a state, reach it
      with a Playwright script, as the PR's own capture script does, then evaluate `FACTS` from
      `scripts/layout_facts.py` on the page and save the result, and a picture with its `shoot`, in the same JSON
      shape.
-   - **Failed pages:** a page that fails to load, or that shows a bot check or queue instead of itself, is reported
-     and left out. A sign-in or error page served in its place is not caught: check the title printed for each page
+   - **Failed pages:** a page that fails to load, or that shows a bot check or queue instead of itself, is retained
+     with `measurement_error` in the facts JSON. The comparison keeps its name and reports an incomplete run.
+     A sign-in or error page served in its place is not caught: check the title printed for each page
      and the pictures in the report, and measure again any page that is not the page.
 
 3. **Score and write the report page.**
@@ -78,11 +83,12 @@ repository, read them from GitHub at the PR's revision.
 
    For each page it prints the score, and each compared structure with the candidate value, the reference value and
    their agreement; the worst rows show what to fix. When a page is more alike another reference page than its own,
-   it says so: check that the pair shows the same page. The last line gives the average and whether it passes.
+   it says so: check that the pair shows the same page. The last line gives the average and pass, fail or incomplete.
 
    The same command writes the report page, `report/index.html` beside `reference.json` (`--report DIR` puts it
    elsewhere): the verdict and the average, every page's score, and one card per pair with the two pictures side by
-   side (they scroll together) and its structure table. It loads nothing from elsewhere; open it in a browser. Look
+   side (they scroll together) and its structure table. Missing or failed pairs have a card explaining the reason.
+   It loads nothing from elsewhere; open it in a browser. Look
    through the pictures: they show at once a pair whose state went wrong. Add `--json` to print the results as JSON
    instead of text.
 
@@ -103,7 +109,8 @@ The structure facts, all from what the browser laid out:
 | picture share | the share of the page covered by images, video, maps and stretched background images |
 
 Blocks and text count within the first 2400 px, outside the site footer, which repeats on every page of a site, and
-not where an ancestor's `overflow: hidden` cuts them away, as with a carousel's other slides. A block's kind is its
+not where an ancestor's `overflow: hidden` cuts them away, as with a carousel's other slides. Elements whose
+combined opacity through their ancestors is at most 0.05 are excluded. A block's kind is its
 tag and first class: the items of a list share it, a page's sections do not.
 
 - **Agreement.** Only the structures at least one of the two pages has are compared. One on both pages agrees by
@@ -112,6 +119,10 @@ tag and first class: the items of a list share it, a page's sections do not.
 - **Score.** The similarity divided by the ceiling, `--ceiling`, default 0.97: how alike two real pages of one type
   with different content usually are. Capped at 1. A blank page has none of the reference's structures, so it
   scores 0. A reference with no content column, card grid or list is unscored.
+- **Coverage.** All names from both files appear in the report. The average still uses scored pairs only, but
+  a missing, failed or unscored pair prevents a passing run. JSON output includes `status`, `complete`,
+  `expected_pairs` and `unscored_pages`, alongside the existing average and Boolean `pass`. Facts version 9
+  requires remeasuring older captures because ancestor-opacity visibility changed.
 - **Colours and type sizes** are listed but not scored: nearly every page agrees on them, so they would lift any pair.
 
 ## Where the results go in the PR
@@ -161,3 +172,12 @@ tag and first class: the items of a list share it, a page's sections do not.
 - A page that scrolls inside an inner container is measured in full, but its picture shows the window only.
 - One viewport per run; measure again with `--width` and `--height` for other sizes, the same on both sides.
 - Pages that keep loading or animating may need a longer `--settle-ms`.
+
+## Regression checks
+
+From the repository root, run `python3 -m unittest discover -s tests -p 'test_gui_layout_compare.py' -v` for coverage,
+report images and duplicate-name checks. The **GUI layout comparison tests** workflow also installs the pinned
+dependency from `tests/gui_layout_compare/requirements.txt` and runs
+`python3 tests/gui_layout_compare/browser_checks.py` in Chromium. These browser fixtures check ancestor opacity,
+visible descendants, failed captures and distinct screenshots. To use installed Google Chrome locally, set
+`LAYOUT_BROWSER_CHANNEL=chrome` for the browser-check command.
