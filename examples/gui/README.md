@@ -8,6 +8,8 @@ Self-contained graphical environments. Each directory here is a normal PALE pack
 
 ## Styles and the host
 
+Lyra needs the web host change on `proposal/web-host-static-root`: an opt-in static `root`, a `public` directory, and an `index.html` fallback when `spa` is true. That change is not in this branch. Until it lands, the command below cannot serve the built site.
+
 The web host Content-Security-Policy is `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:`. An inline `<style>` block, a `style` attribute, and `element.style` are refused. A `data:` image is refused too.
 
 Every app gets `/` (the page), `/app.js` (the controller), `/shared/client.js`, and `/shared/style.css`. An app may also declare, on the `pale.web` extension:
