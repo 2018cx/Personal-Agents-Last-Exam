@@ -85,18 +85,17 @@ test('reviewer renderer exposes route, price, and seat hooks as text',()=>{
  assert.equal(held.amount_cents,3600);
 });
 
-test('the controller adopts gui/src/style.css and does not set inline styles',()=>{
- const css=fs.readFileSync(path.join(__dirname,'../gui/src/style.css'),'utf8').trim();
- const app=fs.readFileSync(path.join(__dirname,'../gui/src/app.js'),'utf8');
- const match=app.match(/const MARQUEE_CSS = ("(?:\\.|[^"\\])*");/);
- assert.ok(match);
- assert.equal(JSON.parse(match[1]),css);
- assert.match(app,/new CSSStyleSheet\(\)/);
- assert.match(app,/replaceSync\(MARQUEE_CSS\)/);
- assert.match(app,/document\.adoptedStyleSheets/);
- assert.match(app,/createElementNS\('http:\/\/www.w3.org\/2000\/svg'/);
- assert.doesNotMatch(app,/\.style\b|setAttribute\('style'/);
+test('the page links the declared stylesheet and favicon and does not inline CSS',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../gui/index.html'),'utf8');
+ const app=fs.readFileSync(path.join(__dirname,'../gui/src/app.js'),'utf8');
+ const gui=JSON.parse(fs.readFileSync(path.join(__dirname,'../contribution/gui.json'),'utf8'));
+ const web=gui.extensions.find(e=>e.namespace==='pale.web').data;
+ assert.equal(web.style,'gui/src/style.css');
+ assert.equal(web.icon,'gui/favicon.svg');
+ assert.match(html,/href="\/style\.css"/);
+ assert.match(html,/href="\/favicon\.svg"/);
  assert.doesNotMatch(html,/<style|style=/i);
- assert.doesNotMatch(html,/href="\/style\.css"|favicon/);
+ assert.doesNotMatch(app,/CSSStyleSheet|adoptedStyleSheets|replaceSync|\.style\b|setAttribute\('style'/);
+ assert.ok(fs.existsSync(path.join(__dirname,'../gui/src/style.css')));
+ assert.ok(fs.existsSync(path.join(__dirname,'../gui/favicon.svg')));
 });

@@ -4,15 +4,20 @@ Self-contained graphical environments that contributors can run beside the share
 
 | Example | What it shows |
 | --- | --- |
-| [marquee](marquee/README.md) | A small cinema board: hash routes, Agent-backed state, seat holds, and a constructable stylesheet. |
+| [marquee](marquee/README.md) | A small cinema board: hash routes, Agent-backed state, seat holds, and a same-origin stylesheet. |
 
-## Why the page styles itself
+## Styles and icons
 
-The web host Content-Security-Policy is `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:`. That blocks an inline `<style>` block, a `style` attribute, and `element.style`. It also blocks a `data:` favicon, because `img-src` does not include `data:`.
+The web host Content-Security-Policy is `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:`. An inline `<style>` block, a `style` attribute, and `element.style` are refused. A `data:` favicon is refused too, because `img-src` does not include `data:`.
 
-The host serves only four paths: `/` (the page), `/app.js` (the controller), `/shared/client.js`, and `/shared/style.css`. It does not serve `gui/src/style.css`, an SVG favicon, or any other package file. A `<link rel="stylesheet">` to an app file 404s.
+Every app gets four paths: `/` (the page), `/app.js` (the controller), `/shared/client.js`, and `/shared/style.css`. An app may also declare two optional files on the `pale.web` extension:
 
-Marquee therefore keeps `gui/src/style.css` as the stylesheet source and copies that text into `gui/src/app.js`. The controller builds `new CSSStyleSheet()`, calls `replaceSync`, and assigns `document.adoptedStyleSheets`. Constructable stylesheets are allowed under `style-src 'self'`. The bulb mark is an SVG element created in the page, not a fetched file. There is no favicon link; a browser request for `/favicon.ico` 404s.
+```json
+"style": "gui/src/style.css",
+"icon": "gui/favicon.svg"
+```
+
+The host then serves those package files at `/style.css` and `/favicon.svg`. The page links them. It does not inline the CSS. Marquee is the example. Apps that omit `style` and `icon` keep the original four paths.
 
 From the repository root:
 
