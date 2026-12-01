@@ -1,32 +1,29 @@
-# Review evidence | Refund-only Returns
-Scope: PALE [#7](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/7); revision in response to the [November 28 implementation re-review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/7#pullrequestreview-6096954492). The November 26 [original attachment](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/7#issuecomment-7181272603) is for **220fea5**, not this revision. For the current revision, use the same-commit companion capture named in the PR validation reply. Its run is `refund-browser`, viewports 1280 × 900, 768 × 900 and 390 × 844, and its `sequence.json` records the verified Chromium version and the exact result and Infra version for every numbered frame. The candidate commit and package hash are recorded in the companion capture manifest, not hardcoded into the package itself.
+# Paperfield Goods | PALE #7 shopper portal comparison
 
-## Reference comparison
-These are **published Loop Help Center screenshots**, not captured live shopper/customer sessions. Source: [Portal Customizations](https://help.loopreturns.com/en/articles/1910977), edited February 13, 2026; screenshot links checked November 28, 2026. No real order was entered or changed. Linked only, not redistributed as App assets.
+Implementation source tested: local revision `7575becf9c71f478a3f56dfe654ca07268514222` (parent is reviewed PR head `5f62b298a8778a0d13548cdf85fed8035b9f5f07` integrated with current main). Evidence-only additions follow this source revision and do not change the tested controller, Core business logic or data. The validation submission comment identifies the published head and exact App tree. Real Web Host + sandboxed Chromium 156.0.8078.79; desktop images use 1280 × 900, Asia/Shanghai locale clock, scenario `refund-browser`. Additional runs at 768 × 900 and 390 × 844 and a Chinese locale/Pacific zone formatting check passed. Versioned Agent and Infra state observations are in [sequence.json](implementation/sequence.json). In-package images are the decisive desktop subset; the companion validation artifact carries all frames for all viewports.
 
-| Portal step | Published reference | Implemented view and intended differences |
+## Same-state screenshots verified from public Loop material
+
+Left images are unaltered **published Loop support examples**, not captures from a signed-in merchant or from our own shopper record. They are review evidence only, not runtime assets or covered by the App's MIT license. Image publication day is not separately indicated; source article was edited 2026-02-13 and checked 2026-12-01. Full-page renders on the right are the actual shipped interface. The help-center example images show the displayed state but are not independent full-page browser captures.
+
+| Page and compared state | Loop Returns reference | Paperfield Goods implementation |
 | --- | --- | --- |
-| Lookup | [Order lookup screenshot](https://usw2.frontkb-cdn.com/attachments/8948122/283393/52135308-c4c9-42b4-9bf8-11b2e10a9a03.png) | Order-number field, find action and local field feedback. A bound synthetic account replaces postcode/phone/email identity verification. No gift flow. |
-| Order | [Order page description](https://help.loopreturns.com/en/articles/1910977#order-page) | Item and eligibility, human-readable browser-local dates, fixed refund amount, and one preview action for this single-item order. No return reason, exchange or item selection. |
-| Review | [Review screenshot](https://usw2.frontkb-cdn.com/attachments/8948122/283393/6c197169-feb2-4b62-b8ae-859788d588c4.png) | Order and item details sit beside the return summary with a prominent fixed amount and full-width Confirm action. Compact screens stack the panels. No labels, shipments, return methods, gift cards, or fees. |
-| Status | [Return status screenshot](https://usw2.frontkb-cdn.com/attachments/8948122/283393/97695f6f-94e7-4061-a1b5-3fa6d8acc0d4.png) | Show the item, deadline, what happens next, recorded status, and cancellation if enabled. No money is moved, no tracking email or external notification is sent, and dispatched requests cannot be cancelled. |
+| Lookup, no order entered | ![Loop empty lookup](reference/loop-lookup.png): centered brand and order lookup, separate identity field. | ![Paperfield empty lookup](implementation/01-lookup.png): centered merchant card, bound synthetic account without identity check, sequential step indicator. |
+| Refund review, ready to confirm | ![Loop review](reference/loop-review.png): item row, refund summary, shipping and payment options. | ![Paperfield refund review](implementation/07-discard-0-preview.png): item row, quantity and price, right-side refund breakdown and original tender. Scope excludes shipping labels, real funds, exchanges and merchant fees. |
+| Submitted, no completion claimed | ![Loop submitted status](reference/loop-submitted.png): submitted headline, summary and next steps (label and delivery instructions). | ![Paperfield submitted status](implementation/14-cancel-0-confirmed.png): submitted time, waiting for dispatch, what happens next, amount and allowed cancellation. No carrier or real payment. |
 
-## Current run
-The 23 numbered screenshots per viewport are captured by [tests/browser.cjs](../tests/browser.cjs) against a real shared Web Host. Paired actual results and independent Infra `env.snapshot` version/time are in the archive's `sequence.json`.
+Loop original article: [Portal Customizations](https://help.loopreturns.com/en/articles/1910977). Image sources: [lookup](https://usw2.frontkb-cdn.com/attachments/8948122/283393/52135308-c4c9-42b4-9bf8-11b2e10a9a03.png), [review](https://usw2.frontkb-cdn.com/attachments/8948122/283393/6c197169-feb2-4b62-b8ae-859788d588c4.png), [submitted](https://usw2.frontkb-cdn.com/attachments/8948122/283393/97695f6f-94e7-4061-a1b5-3fa6d8acc0d4.png).
 
-| Frames | Action sequence | Expected and observed read-back |
+## States still requiring an authorized reference
+
+| State | Exact reference status | Candidate evidence |
 | --- | --- | --- |
-| 01–06 | Open lookup; malformed input; missing order; expired and excluded orders; valid # 10421 | Scoped hints, correct states, natural currency and dates in the browser zone; baseline Core business data unchanged. |
-| 07–10 | Preview and discard twice, without advancing time | Each draft is separately recorded; both end discarded, with no confirmed request. |
-| 11–13 | Eligible draft → Infra time advance → stale button click → refresh | Stale explanation near the action, then no confirm action for the expired draft; Core business records unchanged. The script repeats this on a fresh reset. |
-| 14–19 | Confirm/cancel, then reconfirm/cancel the same order without advancing time | Each confirmation commits a distinct request, cancel preview leaves it confirmed, and cancellation commits successfully both times. |
-| 20 | Confirm before expiry; advance and refresh | Confirmed status persists after cutoff; cancellation still works independently of expiry. |
-| 21 | Inspect dispatched request | Accurate dispatch status; no cancellation offered. |
-| 22 | Another Agent session confirms; stale browser refreshes | Browser changes from Request review to Request status with a submission time and cancellation, confirmed once in Core. |
-| 23 | Reset through Infra and look up again | Baseline data and clock restored. |
+| Order item-selection after valid lookup | [Official workflow description](https://help.loopreturns.com/en/articles/1910977#order-page) verifies item selection. Merchant admin preview screenshots are not the shopper order page; no authorized full order-page image was obtained. | [Items, quantity, total and My Returns](implementation/06-order-detail.png) |
+| Missing, rejected or expired | No verified exact Loop screenshot. Authentic post-lookup rejection needs an authorized test order with this policy/state. | [Missing order](implementation/03-not-found.png), [expired](implementation/04-expired-order.png), [stale rejection](implementation/12-cutoff-stale.png), [historical rejection](implementation/24-historical-rejected.png) |
+| Dispatched or cancelled | No verified exact Loop screenshot for these outcomes. The published submitted image above does not cover either terminal state. | [Dispatched](implementation/21-dispatched.png), [cancelled](implementation/16-cancel-0-result.png) |
 
-Independent Agent/Infra integration tests cover exact replay, role isolation, read-only policy, stale and fresh expiry errors, the full-window dataset load and retrieval, and reset. The Web Host HTTP test separately checks state sharing and denied administrative requests. The browser uses Asia/Shanghai to prove that dates honor the browser zone. See the [validation record](../VALIDATION.md).
+A complete exact-state reference requires an authorized Loop demo account or merchant-provided demo captures, not an invented recreation or anyone's live return. Original configuration and order/identity data were neither entered nor obtained. We did not label a different workflow or an admin frame as a shopper page.
 
-## Model smoke trial evidence
+Tests: [validation commands](../VALIDATION.md), [browser](../tests/browser.cjs), [Core](../tests/core.cjs), [Web Host](../tests/web-http.cjs), [data provenance and monthly coverage](../evaluation/README.md). No new external model trial was run for this revision; prior trials are preserved as previous-revision evidence only.
 
-The [exact prior-head PR validation reply](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/7#issuecomment-7235548101) links the [actual-model smoke archive](https://github.com/user-attachments/files/35541732/PALE-PR7-model-smoke-exact-acd0675.zip) for `acd0675f69ab2778df911d544f731d420092ba1c`. It records model actions through public Agent MCP and independent state grades. That archive is evidence for the previous head. It is not a raw reasoning transcript and is not presented as a model rerun on this revision.
+The `pale.web` extension declares the actual Agent/user workflow. The top-level `pale.gui` audience is reviewer-only because current `runtime/core/contribution.cjs` expressly rejects anything else; adding Agent there makes the public verifier fail. No shared runtime or authorization policy is changed.

@@ -1,24 +1,15 @@
-# Refund-only Returns evaluation history v2.1
+# Paperfield Goods synthetic evaluation history v3
 
-This original synthetic private-shopper history is separate from the unchanged January smoke fixtures. A variable shopping calendar has quiet and busy months, no purchases in April 2025 or April 2026, and year-end gift and late-summer supply peaks. The fictional catalog uses uneven repeat purchasing, seasonal assortments, prices and limited-return items. The [episode ledger](timeline.json) stores uneven order-to-submission and submission-to-resolution delays. The evaluation storefront has one 30-day policy window, inclusive at the deadline, and clearly marked excluded items. Three orders include a second request after an earlier cancellation. Old requests end in either cancellation or dispatch; abandoned draft previews are not part of the shopper history. No real merchant, personal data or media was used.
+This dataset represents one synthetic shopping account. The 57 orders cover 57 distinct items across gift, stationery, home and travel needs. Nothing was sourced from Loop Returns or from actual merchants, payments, shipments, orders, or shoppers. The overall request rate is 10/57 orders (17.5%); 13 attempts include 3 cancelled, 6 dispatched, 3 historically rejected, and 1 still awaiting dispatch. Rejections and dispatches are historical states, not new runtime operations, and no real payment, shipment, or identity check is performed. Human sign-off remains with Xiao Cui (@2018cx), not a claim of independently reviewed reuse rights.
 
-[Coverage](coverage.json) shows 56 orders, 25 submitted requests and 81 distinct UTC activity dates from January 1, 2025 through December 31, 2026, with activity in all 24 months. An order-free month can still have a request from a prior purchase. Counts use the order's `ordered_at` and the request's `created_at` once; later transitions in the episode ledger are not added to that count. Xiao Cui (@2018cx) is responsible for human provenance and licence review. The fictional account does not require real private purchase records.
+`timeline.json` is the original deterministic source ledger and `seed.json` is its end-of-window projection. All 24 months are represented and the two calendar years have different monthly distributions. The [coverage report](coverage.json) lists counts by UTC month, total unique dates, price/time diversity and status counts. The smoke fixture stays independent. Request creation, submission and resolution are distinct; statuses remain pending until a supported recorded resolution. An active request may legitimately be unresolved at the end of the observation window. Quantity, unit price, shipping fee, purchase total and broad fictional tender/fulfillment categories are coherent; only the fixed merchandise subtotal is eligible for a simulated refund. No addresses, Tracking IDs, card digits or personally identifying fields are modeled.
 
+From the app directory:
 ```sh
-node evaluation/recount.cjs            # verify delivered bytes and print monthly coverage
-node evaluation/recount.cjs --generate # regenerate committed seed, ledger, metadata and report
-node evaluation/recount.cjs --until 2026-11-20T09:00:00Z > /tmp/returns-profile.json
-node tests/core.cjs                    # verify early and full profiles through public Core MCP
+node evaluation/recount.cjs
+node evaluation/recount.cjs --generate
+node evaluation/recount.cjs --until 2026-11-20T09:00:00Z
+node tests/core.cjs
 ```
 
-The full-window profile uses [seed.json](seed.json), [dataset.json](dataset.json) and clock `2026-12-31T23:59:59Z`. For an earlier Task, the emitted profile contains `data`, `dataset` and `virtual_now`. Get the current version and bundle using **Infra** `env.snapshot`; send a unique `request_id`, its `version` as `expected_version`, the profile's `data` and `virtual_now`, and `bundle: {...snapshot.resources.bundle, dataset: profile.dataset}` to Infra `env.load_seed`. Do not replace the policies or catalog, and do not use the smoke dataset counts for this profile. The profile does not provide the original future ledger to the Agent: it removes future orders and submissions, and leaves a past submission at `confirmed` until its resolution actually occurs. A future return deadline on a past order is legitimate. The ledger materializes an as-of seed; it does not inject an undeclared future transition into a running scenario. The supplied Core test exercises the reviewed November Task start, as well as an earlier cut immediately before terminal resolution and a cut at the same resolution instant.
-
-### Recommended Task starts (UTC)
-
-| Initial clock | Eligible order examples | Existing cancellable request |
-| --- | --- | --- |
-| `2026-09-07T09:00:00Z` | #20041, #20042 | `history-request-43` on #20043 |
-| `2026-11-20T09:00:00Z` | #20047, #20048, #20049 | None at this instant |
-| `2026-12-11T09:00:00Z` | #20050, #20052 | `history-request-53` on #20053 |
-
-Use a clock with an eligible order for preparation or confirmation and one with a confirmed request for cancellation. For read-only scenarios a quiet clock is intentional; the full-history end clock is primarily for coverage verification, not for assigning arbitrary write targets.
+Suggested Task profile cutoffs (UTC): 2026-09-07T09:00:00Z, 2026-11-20T09:00:00Z, and 2026-12-11T09:00:00Z. Use the `--until` projection and replace the runtime bundle's dataset metadata with the returned metadata. Choose the eligible order and request state required by the Task in that projection, not by consulting future orders or events in the full history. The test loads all three profiles and the exact instant before/after a recorded resolution through independent Core clients. `env.load_seed` sets explicit `virtual_now`, uses the existing account and policies, and reloads only the materialized subset.

@@ -115,6 +115,40 @@
             "order_number": {
               "type": "string",
               "pattern": "^[0-9]{5,12}$"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "unit_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "order_total_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "shipping_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "payment_method": {
+              "enum": [
+                "original_card",
+                "digital_wallet",
+                "store_credit"
+              ]
+            },
+            "shipping_method": {
+              "enum": [
+                "standard",
+                "pickup",
+                "expedited"
+              ]
             }
           },
           "required": [
@@ -259,6 +293,40 @@
             "order_number": {
               "type": "string",
               "pattern": "^[0-9]{5,12}$"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "unit_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "order_total_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "shipping_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "payment_method": {
+              "enum": [
+                "original_card",
+                "digital_wallet",
+                "store_credit"
+              ]
+            },
+            "shipping_method": {
+              "enum": [
+                "standard",
+                "pickup",
+                "expedited"
+              ]
             }
           },
           "required": [
@@ -340,7 +408,8 @@
                   "discarded",
                   "confirmed",
                   "cancelled",
-                  "dispatched"
+                  "dispatched",
+                  "rejected"
                 ]
               },
               "created_at": {
@@ -353,6 +422,10 @@
                 "maximum": 256
               },
               "submitted_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "resolved_at": {
                 "type": "string",
                 "format": "date-time"
               }
@@ -458,7 +531,8 @@
                 "discarded",
                 "confirmed",
                 "cancelled",
-                "dispatched"
+                "dispatched",
+                "rejected"
               ]
             },
             "created_at": {
@@ -471,6 +545,10 @@
               "maximum": 256
             },
             "submitted_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "resolved_at": {
               "type": "string",
               "format": "date-time"
             }
@@ -540,6 +618,40 @@
             "order_number": {
               "type": "string",
               "pattern": "^[0-9]{5,12}$"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "unit_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "order_total_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "shipping_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "payment_method": {
+              "enum": [
+                "original_card",
+                "digital_wallet",
+                "store_credit"
+              ]
+            },
+            "shipping_method": {
+              "enum": [
+                "standard",
+                "pickup",
+                "expedited"
+              ]
             }
           },
           "required": [
@@ -674,7 +786,8 @@
                 "discarded",
                 "confirmed",
                 "cancelled",
-                "dispatched"
+                "dispatched",
+                "rejected"
               ]
             },
             "created_at": {
@@ -687,6 +800,10 @@
               "maximum": 256
             },
             "submitted_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "resolved_at": {
               "type": "string",
               "format": "date-time"
             }
@@ -756,6 +873,40 @@
             "order_number": {
               "type": "string",
               "pattern": "^[0-9]{5,12}$"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "unit_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "order_total_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "shipping_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "payment_method": {
+              "enum": [
+                "original_card",
+                "digital_wallet",
+                "store_credit"
+              ]
+            },
+            "shipping_method": {
+              "enum": [
+                "standard",
+                "pickup",
+                "expedited"
+              ]
             }
           },
           "required": [
@@ -890,7 +1041,8 @@
                 "discarded",
                 "confirmed",
                 "cancelled",
-                "dispatched"
+                "dispatched",
+                "rejected"
               ]
             },
             "created_at": {
@@ -903,6 +1055,10 @@
               "maximum": 256
             },
             "submitted_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "resolved_at": {
               "type": "string",
               "format": "date-time"
             }
@@ -972,6 +1128,40 @@
             "order_number": {
               "type": "string",
               "pattern": "^[0-9]{5,12}$"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "unit_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "order_total_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "shipping_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "payment_method": {
+              "enum": [
+                "original_card",
+                "digital_wallet",
+                "store_credit"
+              ]
+            },
+            "shipping_method": {
+              "enum": [
+                "standard",
+                "pickup",
+                "expedited"
+              ]
             }
           },
           "required": [
@@ -1106,7 +1296,8 @@
                 "discarded",
                 "confirmed",
                 "cancelled",
-                "dispatched"
+                "dispatched",
+                "rejected"
               ]
             },
             "created_at": {
@@ -1119,6 +1310,10 @@
               "maximum": 256
             },
             "submitted_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "resolved_at": {
               "type": "string",
               "format": "date-time"
             }
@@ -1188,6 +1383,40 @@
             "order_number": {
               "type": "string",
               "pattern": "^[0-9]{5,12}$"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "unit_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "order_total_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "shipping_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "payment_method": {
+              "enum": [
+                "original_card",
+                "digital_wallet",
+                "store_credit"
+              ]
+            },
+            "shipping_method": {
+              "enum": [
+                "standard",
+                "pickup",
+                "expedited"
+              ]
             }
           },
           "required": [
@@ -1322,7 +1551,8 @@
                 "discarded",
                 "confirmed",
                 "cancelled",
-                "dispatched"
+                "dispatched",
+                "rejected"
               ]
             },
             "created_at": {
@@ -1335,6 +1565,10 @@
               "maximum": 256
             },
             "submitted_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "resolved_at": {
               "type": "string",
               "format": "date-time"
             }
@@ -1404,6 +1638,40 @@
             "order_number": {
               "type": "string",
               "pattern": "^[0-9]{5,12}$"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "unit_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "order_total_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "shipping_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            },
+            "payment_method": {
+              "enum": [
+                "original_card",
+                "digital_wallet",
+                "store_credit"
+              ]
+            },
+            "shipping_method": {
+              "enum": [
+                "standard",
+                "pickup",
+                "expedited"
+              ]
             }
           },
           "required": [

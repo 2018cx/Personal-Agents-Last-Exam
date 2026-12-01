@@ -22,7 +22,16 @@ layout.replaceSync(`
 #app .form-error:empty { display:none; }
 #app .result { padding:12px 16px; border:1px solid #68a688; border-radius:8px; background:#eef8f1; color:#12593b; font-weight:650; font-size:16px; margin:0 0 18px; }
 #app .result[hidden] { display:none; }
-#app .lookup-panel { max-width:32rem; }
+#app .lookup-panel { max-width:34rem; margin:24px auto; }
+#app .lookup-panel h2 { text-align:center; }
+#app .steps,#app .progress { display:flex; flex-wrap:wrap; list-style:none; gap:10px; padding:0; margin:12px 0 18px; }
+#app .steps li,#app .progress li { padding:8px 12px; border-top:3px solid #d8d2e9; flex:1 1 110px; font-size:14px; }
+#app .steps [aria-current],#app .progress [aria-current] { color:#382686; font-weight:700; border-color:#624bd2; }
+#app .line-item { display:grid; grid-template-columns:1fr auto; gap:7px; padding:14px 0; border-bottom:1px solid #d8d2e9; margin-bottom:8px; }
+#app .history { margin:18px 0; }
+#app .history-list { display:grid; gap:12px; }
+#app .history-list .row-bottom { margin-bottom:4px; }
+#app .utility { margin:14px 0 0; }
 #app .portal-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:start; gap:clamp(12px,2vw,22px); }
 #app .portal-card { background:white; min-width:0; border:1px solid #dfdbea; border-radius:12px; padding:clamp(14px,2vw,24px); }
 #app .portal-summary { background:#f7f4ff; }
@@ -38,7 +47,7 @@ document.adoptedStyleSheets=[...document.adoptedStyleSheets,layout];
 const root=document.querySelector('#app'),stage=el('section',{'aria-label':'Refund request workspace'}),status=el('p',{role:'status','aria-live':'polite',class:'result'}),nav=el('nav',{class:'actions','aria-label':'Navigation'});
 status.hidden=true;
 root.replaceChildren(
- el('header',{class:'toolbar'},el('div',{class:'brand'},el('span',{class:'brand-mark','aria-hidden':'true'},'↶'),el('div',{},el('h1',{},'Refund-only Returns'),el('small',{},'Paperfield Goods · fictional storefront')))),
+ el('header',{class:'toolbar'},el('div',{class:'brand'},el('span',{class:'brand-mark','aria-hidden':'true'},'↶'),el('div',{},el('h1',{},'Paperfield Goods'),el('small',{},'Returns portal · demonstration')))),
  el('section',{class:'detail'},el('article',{},nav,status,stage)));
 let csrf,tools=new Set(),orderId=null,orderNumberValue='',requestId=null,view='Order lookup',generation=0;
 const app='refund-only-returns.';
@@ -56,27 +65,52 @@ async function call(op,args){
  return r;
 }
 const eligibility=(o,requests)=>requests.some(q=>q.status==='dispatched')?'Request already dispatched':({eligible:'Eligible for refund request',expired:'Return deadline passed',ineligible:'Not eligible',already_requested:'An active request already exists'})[o.eligibility];
-const fmtTime=new Intl.DateTimeFormat(navigator.languages,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
-const date=x=>fmtTime.format(new Date(x));
-const money=o=>new Intl.NumberFormat(navigator.languages,{style:'currency',currency:o.currency,currencyDisplay:'narrowSymbol'}).format(o.refund_minor/100);
+const fmtDate=new Intl.DateTimeFormat(navigator.languages,{year:'numeric',month:'short',day:'numeric'});
+const fmtTime=new Intl.DateTimeFormat(navigator.languages,{hour:'numeric',minute:'2-digit'});
+const fmtZone=new Intl.DateTimeFormat(navigator.languages,{timeZoneName:'short'});
+const date=x=>{const d=new Date(x);return fmtDate.format(d)+' · '+fmtTime.format(d)+' '+(fmtZone.formatToParts(d).find(p=>p.type==='timeZoneName')?.value??'');};
+const money=(o,n=o.refund_minor)=>new Intl.NumberFormat(navigator.languages,{style:'currency',currency:o.currency,currencyDisplay:'narrowSymbol'}).format(n/100);
 const orderNumber=o=>o.order_number?'#'+o.order_number:o.id;
 const requestName=q=>q.attempt?'Request '+q.attempt:'Refund request';
-const statusName=s=>({draft:'Preview',confirmed:'Confirmed',cancelled:'Cancelled',discarded:'Discarded preview',dispatched:'Dispatched'})[s];
+const statusName=s=>({draft:'Preview',confirmed:'Confirmed',cancelled:'Cancelled',discarded:'Discarded preview',dispatched:'Dispatched',rejected:'Rejected'})[s];
 const field=(k,v)=>el('div',{class:'metadata-line'},el('span',{},k),el('strong',{},v));
 const guidance=o=>!o.refundable?'This item is excluded by the store’s return policy. Check your order confirmation or look up a different order.':o.deadline_passed?'The refund request window for this item has closed. Check your order confirmation or look up another order.':'';
+const item=(o)=>el('div',{class:'line-item'},el('div',{},el('strong',{},o.item_name),el('small',{},'Quantity '+(o.quantity??1)+' · '+money(o,o.unit_minor??o.refund_minor)+' each')),el('strong',{},money(o)));
+const payment=o=>({original_card:'Original card',digital_wallet:'Original digital wallet',store_credit:'Original store credit'})[o.payment_method]??'Original payment method';
 const details=(o,requests=[])=>el('section',{class:'portal-card','aria-label':'Order summary'},
- el('h3',{},o.item_name),
+ el('h3',{},'Items in your order'),
  el('div',{class:'tags'},el('span',{class:'tag'},eligibility(o,requests))),
- field('Order number',orderNumber(o)),field('Ordered',date(o.ordered_at)),field('Return deadline',date(o.return_deadline)),
+ item(o),field('Order number',orderNumber(o)),field('Ordered',date(o.ordered_at)),field('Return deadline',date(o.return_deadline)),
+ field('Order total',money(o,o.order_total_minor??o.refund_minor)),
+ o.shipping_method?field('Fulfillment',({standard:'Standard delivery',expedited:'Expedited delivery',pickup:'Store pickup'})[o.shipping_method]):null,
  guidance(o)&&el('p',{class:'quiet'},guidance(o))||null);
-const amount=o=>[el('div',{class:'quiet'},'Fixed refund amount'),el('div',{class:'amount'},money(o))];
+const amount=o=>[field('Item subtotal',money(o)),field('Shipping in order',money(o,o.shipping_minor??0)),
+ field('Refund fees',money(o,0)),
+ el('div',{class:'quiet'},'Refund total'),el('div',{class:'amount'},money(o)),
+ field('Refund goes to',payment(o)),el('p',{class:'quiet'},'Simulated only. No payment is issued.')];
 const nextBlock=message=>el('div',{class:'next'},el('h3',{},'What happens next'),el('p',{},message));
+const steps=['Order lookup','Order detail','Request review','Request status'];
 function enterView(target){
- view=target;document.title=target+' · Refund-only Returns';
- for(const n of nav.querySelectorAll('button[data-view]')){
-  if(n.dataset.view===target)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');
- }
+ view=target;document.title=target+' · Paperfield Goods';
+ const previous=target==='Order detail'?'Order lookup':target==='Request review'||target==='Request status'?'Order detail':null;
+ nav.replaceChildren(previous?btn('Back',()=>render(previous)):null,
+  el('ol',{class:'steps','aria-label':'Return steps'},steps.map((n,i)=>el('li',{'aria-current':n===target?'step':null},(i+1)+'. '+n))));
  const h=el('h2',{tabindex:'-1'},target);stage.replaceChildren(h);return h;
+}
+function progress(q){
+ const terminal=['dispatched','cancelled','rejected'].includes(q.status);
+ const step=(label,time,current)=>el('li',{'aria-current':current?'step':null},el('strong',{},label),
+  el('small',{},time?date(time):'Time not recorded'));
+ if(q.status==='discarded')return el('ol',{class:'progress','aria-label':'Return progress'},step('Preview opened',q.created_at,false),step('Preview discarded',null,true));
+ return el('ol',{class:'progress','aria-label':'Return progress'},step('Submitted',q.submitted_at,!terminal),
+  terminal?step(statusName(q.status),q.resolved_at,true):el('li',{},el('strong',{},'Awaiting dispatch'),el('small',{},'Dispatch has not been recorded.')));
+}
+function returnsHistory(requests){
+ const entries=requests.filter(x=>x.status!=='draft');
+ return el('section',{class:'portal-card history','aria-label':'My returns'},el('h3',{},'My returns'),
+  entries.length?el('div',{class:'history-list'},entries.map(x=>el('div',{},
+   el('div',{class:'row-bottom'},el('strong',{},statusName(x.status)),el('small',{},date(x.resolved_at??x.submitted_at??x.created_at))),
+   btn('View '+requestName(x).toLowerCase()+' · '+statusName(x.status).toLowerCase(),()=>{requestId=x.id;return render('Request status');})))):el('p',{class:'quiet'},'No previous return requests for this order.'));
 }
 const permittedErrors=new Set(['preview_exists','return_expired','ineligible','already_requested','already_dispatched','not_draft','not_confirmed','capacity_reached','not_found','permission_denied']);
 const explain=e=>e.code==='stale_version'?'The workspace changed. Refresh and review before retrying.':permittedErrors.has(e.code)?e.message:'Could not complete that action. Refresh and check the current request.';
@@ -106,7 +140,7 @@ async function render(target=view,notice='',moveFocus=true){
   const error=el('p',{id:'order-error',class:'form-error','aria-live':'polite'});
   const invalid=s=>{input.setAttribute('aria-invalid','true');error.textContent=s;};
   input.addEventListener('input',()=>{input.removeAttribute('aria-invalid');error.textContent='';});
-  const form=el('form',{class:'fields lookup-panel'},el('div',{class:'field'},el('label',{for:'order-id'},'Order number'),input,el('small',{id:'order-help'},'Use the number from your order confirmation or Task instructions. A leading # is optional.'),error),el('div',{class:'actions'},el('button',{type:'submit',class:'primary'},'Find order')));
+  const form=el('form',{class:'fields'},el('div',{class:'field'},el('label',{for:'order-id'},'Order number'),input,el('small',{id:'order-help'},'Use the number from your order confirmation. A leading # is optional.'),error),el('div',{class:'actions'},el('button',{type:'submit',class:'primary'},'Find order')));
   form.addEventListener('submit',async e=>{
    e.preventDefault();const id=input.value.trim().replace(/^#\s*/,'');
    if(!/^(?:[0-9]{5,12}|[A-Za-z][A-Za-z0-9_-]{0,79})$/.test(id)){invalid('Enter a valid order number without internal spaces.');return;}
@@ -116,7 +150,7 @@ async function render(target=view,notice='',moveFocus=true){
    catch(e){if(op===generation)invalid(e.code==='not_found'?'No order matched that number in this account. Check it and try again.':explain(e));}
    finally{button.disabled=false;}
   });
-  stage.append(form);if(notice)say(notice);if(moveFocus)h.focus();return;
+  stage.replaceChildren(el('div',{class:'portal-card lookup-panel'},h,form));if(notice)say(notice);if(moveFocus)h.focus();return;
  }
  if(!orderId)return render('Order lookup','Find an order first.');
  try{
@@ -126,8 +160,7 @@ async function render(target=view,notice='',moveFocus=true){
    const draft=r.requests.find(x=>x.status==='draft');
    if(draft)bar.append(btn('Review preview',()=>{requestId=draft.id;return render('Request review');}));
    else if(r.order.eligibility==='eligible')write(bar,'Prepare refund preview','prepare_preview',{order_id:orderId},r.version,token,async x=>{requestId=x.request.id;await render('Request review','Preview prepared. Nothing has been submitted.');});
-   bar.append(...r.requests.filter(x=>x.status!=='draft').map(x=>btn('View '+requestName(x).toLowerCase()+' · '+statusName(x.status).toLowerCase(),()=>{requestId=x.id;return render('Request status');})));
-   stage.append(el('div',{class:'portal-grid'},details(r.order,r.requests),el('section',{class:'portal-card portal-summary','aria-label':'Refund summary'},el('h3',{},'Refund summary'),amount(r.order),el('p',{class:'quiet'},r.policy.summary),bar)));
+   stage.append(el('div',{class:'portal-grid'},details(r.order,r.requests),el('section',{class:'portal-card portal-summary','aria-label':'Refund summary'},el('h3',{},'Refund summary'),amount(r.order),el('p',{class:'quiet'},r.policy.summary),bar)),returnsHistory(r.requests));
   }else{
    if(!requestId)return render('Order detail','Open a preview or request first.');
    const r=await call('read_request',{refund_request_id:requestId});if(token!==generation)return;
@@ -147,7 +180,8 @@ async function render(target=view,notice='',moveFocus=true){
    const next={
     confirmed:'You can cancel this request before dispatch. No payment was issued.',
     cancelled:'No action is needed. If this order is still eligible, you can start a new request.',
-    discarded:'This preview was never submitted. Open Order detail to start again.',
+    discarded:'This preview was never submitted. Go back to the order to start again.',
+    rejected:'This historical request was not approved. Review the store policy before attempting a new request.',
     dispatched:'Dispatched requests cannot be cancelled.'
    };
    const review=target==='Request review';
@@ -155,7 +189,7 @@ async function render(target=view,notice='',moveFocus=true){
     el('h3',{},r.order.item_name),
     el('div',{class:'tags'},el('span',{class:'tag'},statusName(q.status))),
     field('Order number',orderNumber(r.order)),field('Return deadline',date(r.order.return_deadline)),
-    field(q.submitted_at?'Submitted':'Request opened',date(q.submitted_at??q.created_at)),
+    progress(q),
     nextBlock(next[q.status]??'Open the preview to continue.'));
    const right=el('section',{class:'portal-card portal-summary','aria-label':'Refund summary'},
     el('h3',{},review?'Return summary':'Refund summary'),amount(r.order),
@@ -163,6 +197,7 @@ async function render(target=view,notice='',moveFocus=true){
     bar);
    stage.append(el('div',{class:'portal-grid'},left,right));
   }
+  stage.append(el('div',{class:'utility'},btn('Refresh status',()=>render(view,'',false))));
   if(notice)say(notice);if(moveFocus)h.focus();
  }catch(e){if(token===generation){stage.append(el('p',{class:'form-error'},explain(e)));if(moveFocus)h.focus();}}
 }
@@ -171,10 +206,6 @@ async function start(){
  if(access)history.replaceState(null,'',location.pathname);
  ({csrf}=await http('/session',access?{token:access}:undefined));
  tools=new Set((await http('/api/tools')).tools.map(t=>t.name));
- for(const label of ['Order lookup','Order detail','Request review','Request status']){
-  const b=btn(label,()=>render(label));b.dataset.view=label;nav.append(b);
- }
- nav.append(btn('Refresh view',()=>render(view,'',false)));
  await render(view,'',false);
 }
 start().catch(()=>say('Could not open this session. Use the access link from the Web Host.'));

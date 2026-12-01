@@ -1,7 +1,7 @@
 # Refund-only Returns v1 validation
 Scope: [PALE #7](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/7), approved plan commit `eae4dd2625981deb4776fe2ba452717fb4e41e03`. Implementation and maintenance: Xiao Cui (@2018cx). The approved proposal is unchanged; there are no sibling Apps or integrations.
 
-The shared runtime is Core API 1.2.0 / runtime 1.6.0. The compatibility baselines are current main at `25d559778696dff849bb88fcca03f325185f2599` and the pinned `61b637164e4abddf81536bb48935cdb688a69ff1`. The companion validation capture records the exact candidate, runtime, browser and Node versions and check outputs.
+The shared runtime is Core API 1.2.0 / runtime 1.6.0. The compatibility baselines are current main at `b4c340d3981a0d0cf21ed8fef99ab320f659c07c` and the pinned `61b637164e4abddf81536bb48935cdb688a69ff1`. The companion validation capture records the exact candidate, runtime, browser and Node versions and check outputs.
 
 From the App directory:
 ```sh

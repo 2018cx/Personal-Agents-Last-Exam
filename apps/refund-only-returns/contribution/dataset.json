@@ -39,6 +39,6 @@
   "review": {
     "status": "pending",
     "reviewer": null,
-    "notes": "Smoke fixtures are hand-authored; the evaluation dataset is independently generated. Xiao Cui (@2018cx) is responsible for human provenance and license review; no reviewer approval is asserted."
+    "notes": "Independent original fictional fixtures; no external shopper, store, payment or parcel records, outside source assets, or private data. Xiao Cui (@2018cx) owns the human provenance and license sign-off, which is pending."
   }
 }

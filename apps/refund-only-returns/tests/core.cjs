@@ -73,7 +73,11 @@ async function main(){
  a.deepEqual(repeated.snapshot.data.requests.filter(r=>r.order_id==='order-1').map(r=>r.attempt),[1,2,3,4,5]);
  const {profileAt,fullClock}=require('../evaluation/recount.cjs');
  const timeline=require('../evaluation/timeline.json'),coverage=require('../evaluation/coverage.json');
- a.equal(coverage.missing_months.length,0);a.ok(Object.values(coverage.monthly).some(m=>m.orders===0));
+ a.equal(coverage.missing_months.length,0);
+ a.ok(coverage.return_order_fraction<0.2);a.equal(coverage.unique_products,timeline.orders.length);
+ const volumes=Object.values(coverage.monthly).map(m=>m.orders);
+ a.notDeepEqual(volumes.slice(0,12),volumes.slice(12));
+ a.ok(coverage.utc_order_hours.length>=14);
  a.ok(Math.max(...Object.values(coverage.monthly).map(m=>m.orders))>=4);
  const e=timeline.episodes.find(e=>e.outcome==='dispatched');
  const profiles=[['full-window',fullClock],['task-start','2026-11-20T09:00:00Z'],
@@ -96,7 +100,7 @@ async function main(){
   if(run==='full-window'){
    a.deepEqual(data,require('../evaluation/seed.json'));a.deepEqual(dataset,require('../evaluation/dataset.json'));
    a.equal(data.orders[0].ordered_at.slice(0,10),'2025-01-01');a.equal(data.orders.at(-1).ordered_at.slice(0,10),'2026-12-31');
-   a.deepEqual([...new Set(data.requests.map(q=>q.status))].sort(),['cancelled','dispatched']);
+   a.deepEqual([...new Set(data.requests.map(q=>q.status))].sort(),['cancelled','confirmed','dispatched','rejected']);
    a.ok(data.orders.every(x=>Date.parse(x.return_deadline)-Date.parse(x.ordered_at)===30*86400000));
    const repeat=data.requests.filter(q=>q.attempt===2);a.equal(repeat.length,3);
    for(const row of repeat){
@@ -104,21 +108,22 @@ async function main(){
     a.equal(previous.status,'cancelled');a.ok(Date.parse(previous.submitted_at)<Date.parse(row.submitted_at));
    }
    for(const qv of data.requests){
-    a.equal(exp(await call(ea,'read_request',q(qv.id))).request.submitted_at,qv.submitted_at);
+    a.deepEqual(exp(await call(ea,'read_request',q(qv.id))).request,qv);
    }
   }
-  if(run==='task-start'){
+  if(['task-start','useful-sept','useful-dec'].includes(run)){
    const someday=timeline.orders.find(x=>Date.parse(x.ordered_at)>Date.parse(cut));
    exp(await call(ea,'read_order',o('#'+someday.order_number)),'not_found');
    a.ok(data.requests.every(x=>Date.parse(x.submitted_at)<=Date.parse(cut)));
-   a.equal(exp(await call(ea,'read_order',o('#20048'))).order.eligibility,'eligible');
+   const eligible=data.orders.filter(x=>x.refundable&&Date.parse(x.return_deadline)>=Date.parse(cut)&&!data.requests.some(r=>r.order_id===x.id&&['confirmed','dispatched'].includes(r.status)));
+   a.ok(eligible.length>0);
+   a.equal(exp(await call(ea,'read_order',o('#'+eligible[0].order_number))).order.eligibility,'eligible');
   }
-  if(run==='useful-sept'||run==='useful-dec'){
-   const [orderNumber,requestId]=run==='useful-sept'?['#20041','history-request-43']:['#20052','history-request-53'];
-   a.equal(exp(await call(ea,'read_order',o(orderNumber))).order.eligibility,'eligible');
-   a.equal(exp(await call(ea,'read_request',q(requestId))).request.status,'confirmed');
+  if(run==='during-pending'||run==='after-resolution'){
+   const r=exp(await call(ea,'read_request',q(e.id))).request;
+   a.equal(r.status,run==='during-pending'?'confirmed':'dispatched');
+   if(run==='during-pending')a.equal(r.resolved_at,undefined);else a.equal(r.resolved_at,e.resolved_at);
   }
-  if(run==='during-pending'||run==='after-resolution')a.equal(exp(await call(ea,'read_request',q(e.id))).request.status,run==='during-pending'?'confirmed':'dispatched');
   exp(await ev.call('env.reset',{expected_version:current.version}),'ready');
   a.deepEqual((await snap(ev)).snapshot.data,data);
  }
