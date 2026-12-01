@@ -46,8 +46,8 @@
       "id": "pale-runtime",
       "kind": "core",
       "version": "1.6.0",
-      "revision": "52eb897fb4e924274fbc769e4568a04aca44b472",
-      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/52eb897fb4e924274fbc769e4568a04aca44b472/runtime",
+      "revision": "b2f76acc6459fc149d12583eb57554dca94cc0f0",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/b2f76acc6459fc149d12583eb57554dca94cc0f0/runtime",
       "content_snapshot": {
         "algorithm": "sha256",
         "roots": [
@@ -55,7 +55,7 @@
           "package.json",
           "LICENSE"
         ],
-        "sha256": "46c2d7bf7f054baa2ce4977eb2c1818622f6ce34be7fde3b9b9def2e18093259"
+        "sha256": "72fd43c752aca36cf4ee7541c83a3790b52802e61ff27300a70f077014a4b858"
       }
     },
     {
