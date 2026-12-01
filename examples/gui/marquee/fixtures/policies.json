@@ -1,0 +1,20 @@
+{
+  "scenario": {
+    "allow": [
+      "marquee.showtimes.list",
+      "marquee.showtimes.get",
+      "marquee.holds.list"
+    ],
+    "constraints": {}
+  },
+  "sandbox": {
+    "allow": [
+      "marquee.showtimes.list",
+      "marquee.showtimes.get",
+      "marquee.holds.list",
+      "marquee.holds.create",
+      "marquee.holds.release"
+    ],
+    "constraints": {}
+  }
+}

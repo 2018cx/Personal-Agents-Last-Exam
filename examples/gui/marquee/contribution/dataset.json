@@ -1,0 +1,64 @@
+{
+  "schema_version": "pale.dataset.v1",
+  "dataset_id": "marquee-minimal",
+  "version": "1.0.0",
+  "description": "Minimal synthetic cinema board for the Marquee GUI example. Films, theatres, and prices are invented. This is not an evaluation task.",
+  "record_source_ids": [
+    "authored"
+  ],
+  "sources": [
+    {
+      "source_id": "authored",
+      "kind": "synthetic",
+      "description": "Hand-authored showtimes for a fictional theatre. No external collection.",
+      "uri": null,
+      "license": "MIT",
+      "usage": "permitted",
+      "collection": null,
+      "generation": {
+        "method": "manual",
+        "tool": "PALE fixture authoring",
+        "tool_version": "1.0.0",
+        "seed": null,
+        "parameters": {}
+      }
+    },
+    {
+      "source_id": "ui-generated",
+      "kind": "synthetic",
+      "description": "Programmatically drawn header mark. Geometric bulbs only; no wordmark, photograph, or external font.",
+      "uri": null,
+      "license": "MIT",
+      "usage": "permitted",
+      "collection": null,
+      "generation": {
+        "method": "deterministic pixel drawing",
+        "tool": "Python stdlib PNG encoder",
+        "tool_version": "1",
+        "seed": 0,
+        "parameters": {
+          "width": 64,
+          "height": 64,
+          "app": "marquee"
+        }
+      }
+    }
+  ],
+  "transformations": [
+    "Normalized timestamps to America/Los_Angeles offsets. Records and the header asset are declared separately."
+  ],
+  "expected_counts": {
+    "records": 2,
+    "assets": 1
+  },
+  "quality_policy": {
+    "duplicate_records": "reject",
+    "duplicate_assets": "reject",
+    "missing_assets": "allow_declared"
+  },
+  "review": {
+    "status": "pending",
+    "reviewer": null,
+    "notes": "Automated checks do not replace human review of realism, variation, and reuse permissions."
+  }
+}
