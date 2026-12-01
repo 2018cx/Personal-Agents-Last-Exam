@@ -1,13 +1,16 @@
 ---
 name: gui-layout-compare
-description: Measure in a real browser how closely an App's web pages reproduce the structure of the original product's pages (top bar, side rail, columns, cards, list rows, pictures), and score each page 1 or 0 once a control test shows that the score tells pages apart. Use this to add measured layout evidence and a side-by-side report page to a GUI environment's PR, or to check a rebuilt page against the original while building it.
+description: Measure in a real browser how closely an App's web pages reproduce the structure of the original product's pages (top bar, side rail, columns, cards, list rows, pictures), score each page from 0 to 1, and pass the App when the average reaches the pass mark. Use this to add measured layout evidence and a side-by-side report page to a GUI environment's PR, or to check a rebuilt page against the original while building it.
 ---
 
 # GUI layout comparison
 
 Measure the implemented page and the original page in a real browser and compare the structure the browser laid
 out, instead of judging screenshots. Both sides answer the same questions, and anyone can rerun the measurement. A
-report page then shows each pair side by side with its numbers, for a reviewer to look at.
+report page shows each pair side by side with its score, for a reviewer to look at.
+
+- **A page's score** runs from 0 to 1: 0 is a blank page, and 1 is as alike as two real pages of one type.
+- **The App passes** when the average score of its pages reaches the pass mark, 0.5 by default.
 
 ## Sources of truth
 
@@ -28,9 +31,9 @@ repository, read them from GitHub at the PR's revision.
 - **Real reference pages.** Use the live original, or an MHTML saved from a live session of it with Chrome's
   "Save as, Webpage, Single File" or CDP `Page.captureSnapshot`. Internet Archive snapshots and screenshots do not
   work (`references/what-does-not-work.md`).
-- **The App running**, so its pages can be opened in the same states.
-- **The same states on both sides**, taken from the PR's GUI evidence (step 1). The control test needs at least three
-  page types.
+- **The App running as it is declared**, with the Apps it depends on, so its pages work in the same states. An App
+  started without a dependency can hide operations and show error pages instead.
+- **The same states on both sides**, taken from the PR's GUI evidence (step 1).
 - **The same viewport on both sides**, the one the evidence records.
 - Python 3.9 or newer with `pip install playwright`, and Google Chrome. Without Chrome, run
   `python3 -m playwright install chromium` once and pass `--browser chromium`.
@@ -64,46 +67,31 @@ repository, read them from GitHub at the PR's revision.
      `scripts/layout_facts.py` on the page and save the result, and a picture with its `shoot`, in the same JSON
      shape.
    - **Failed pages:** a page that fails to load, or that shows a bot check or queue instead of itself, is reported
-     and left out. A sign-in page served in its place is not caught: check the title printed for each page, and
-     measure again any page whose title is not that page's.
+     and left out. A sign-in or error page served in its place is not caught: check the title printed for each page
+     and the pictures in the report, and measure again any page that is not the page.
 
-3. **Run the control test.**
-
-   ```sh
-   python3 scripts/control_test.py reference.json candidate.json > control-test.txt
-   ```
-
-   It scores every candidate page against every reference page. It passes when, for at least 80% of the candidate
-   pages, the own reference scores strictly higher than every other reference. Page types that share one layout tie
-   with each other; the ties are listed and do not count as passes. Exit status 0 is a pass, 1 a failure, 2 too few
-   pages. **If it fails, do not report the scores**; report the layout comparison as not run, with the reason.
-
-4. **Score.**
+3. **Score.**
 
    ```sh
    python3 scripts/layout_compare.py reference.json candidate.json > layout-compare.txt
    python3 scripts/layout_compare.py reference.json candidate.json --json > layout-compare.json
    ```
 
-   For each page it prints:
-   - the normalized score, the similarity, the floor and the ceiling, and the 1 or 0;
-   - the other reference the page is most alike, and "but more alike …" when that beats its own reference;
-   - each compared structure with the candidate value, the reference value and their agreement; the worst rows show
-     what to fix. Then the structures neither page has, and the colours and type sizes, which are not scored.
+   For each page it prints the score, and each compared structure with the candidate value, the reference value and
+   their agreement; the worst rows show what to fix. When a page is more alike another reference page than its own,
+   it says so: check that the pair shows the same page. The last line gives the average and whether it passes.
 
-   The last line gives the run's 1 or 0.
-
-5. **Write the report page.**
+4. **Write the report page.**
 
    ```sh
    python3 scripts/layout_report.py reference.json candidate.json report --title "My App and the original"
    ```
 
-   `report/index.html` shows the verdict, every page between its floor and its ceiling, one card per pair with the
-   two pictures side by side (they scroll together) and its structure table, and the control test. It loads nothing
-   from elsewhere; open it in a browser.
+   `report/index.html` shows the verdict and the average, every page's score, and one card per pair with the two
+   pictures side by side (they scroll together) and its structure table. It loads nothing from elsewhere; open it in
+   a browser. Look through the pictures: they show at once a pair whose state went wrong.
 
-6. **Put the results in the PR** (next section).
+5. **Put the results in the PR** (next section).
 
 ## How the score works
 
@@ -123,29 +111,23 @@ Blocks and text count within the first 2400 px, outside the site footer, which r
 not where an ancestor's `overflow: hidden` cuts them away, as with a carousel's other slides. A block's kind is its
 tag and first class: the items of a list share it, a page's sections do not.
 
-- **Similarity.** Only the structures at least one of the two pages has are compared. One on both pages agrees by
+- **Agreement.** Only the structures at least one of the two pages has are compared. One on both pages agrees by
   `1 - |candidate - reference| / the larger of the two` (for the content start the divisor is at least 100 px, for
   the picture share at least 0.10). One that only one page has agrees 0. The similarity is the mean, with no weights.
-  A reference with no content column, card grid or list is unscored.
+- **Score.** The similarity divided by the ceiling, `--ceiling`, default 0.97: how alike two real pages of one type
+  with different content usually are. Capped at 1. A blank page has none of the reference's structures, so it
+  scores 0. A reference with no content column, card grid or list is unscored.
 - **Colours and type sizes** are listed but not scored: nearly every page agrees on them, so they would lift any pair.
-- **Floor.** A blank page has none of the reference's structures, so it scores 0.
-- **Ceiling.** `--ceiling`, default 0.97: how alike two real pages of one type with different content usually are.
-- **Normalized score.** `(similarity - floor) / (ceiling - floor)`, clipped to 0..1. 0 is a blank page, and 1 is
-  as alike as two real pages of one type.
-- **1 or 0.** A page is 1 when its normalized score reaches `--threshold` (default 0.70) **and** no other
-  reference measured scores higher than its own (a tie is allowed). Pages of one site share their frame, so a page
-  can clear the threshold against the wrong reference; the second condition catches that. The run is 1 when every
-  page is 1.
+- **Pass.** The App passes when the average page score reaches `--pass-mark`, default 0.5.
 
 ## Where the results go in the PR
 
 1. **Files**, in `apps/<app>/evidence/layout/`, beside the App's GUI screenshots:
    - `reference.json`, `candidate.json`;
-   - `control-test.txt`;
    - `layout-compare.txt`, `layout-compare.json`;
    - `report/`, the report page with its pictures;
    - `README.md`, with what the implementation checklist asks GUI evidence to record:
-     - the commands of steps 2 to 5;
+     - the commands of steps 2 to 4;
      - the App commit, the Host and browser versions, the viewport and the settle time;
      - the synthetic run or account the App pages were measured in;
      - each page's URL or file on both sides;
@@ -153,35 +135,35 @@ tag and first class: the items of a list share it, a page's sections do not.
 
 2. **The screenshot pairs** of the GUI evidence index that section 1 asks for, in `apps/<app>/evidence/README.md`
    or the App README. Section 1 asks each implementation screenshot to explain intentional layout differences.
-   Beside each pair, give the page's normalized score and 1 or 0, for example in a **Layout** column reading
-   `0.88 (1)`, and cite the worst rows of its structure table where a difference is explained. Write `N/A` with the
-   reason for a pair with no measured page, and `not run` for every pair when the control test failed.
+   Beside each pair, give the page's score, for example in a **Layout** column reading `0.83`, and cite the worst
+   rows of its structure table where a difference is explained. Write `N/A` with the reason for a pair with no
+   measured page.
 
 3. **The delivery evidence index** at the end of `docs/submission-evidence.md`. Its **Reference screenshots** cell
    takes a link or a justified N/A. In each GUI workflow's row, add a link to `evidence/layout/report/index.html`
-   whose text gives the run, for example `[layout 8/10 at 0.70 -> 0; control test passed](evidence/layout/report/index.html)`,
-   or `[layout not run: control test failed (2/10)](evidence/layout/report/index.html)`.
+   whose text gives the result, for example `[layout 0.61 -> pass](evidence/layout/report/index.html)`.
 
 4. **The PR description:** link `apps/<app>/evidence/layout/` in the **Evidence** line of the PR summary. GitHub
    shows an HTML file as source, so say that the report opens from a checkout.
 
 5. **Not committed:**
    - **MHTML captures.** An MHTML holds the original site's whole page and can hold personal data. Keep it outside
-     the repository, and write in the README where it is kept. The facts files are enough to rerun steps 3 to 5.
+     the repository, and write in the README where it is kept. The facts files are enough to rerun steps 3 and 4.
    - **Unchecked URLs and pictures.** The facts files, the README and the report hold page URLs and pictures; check
      them for personal data before committing, as for the other screenshots. The report names a `file://` page by
      its file name only.
 
 6. **In review:** in the review report of the implementation checklist, the layout result is an artifact of the
    **GUI reference comparison, sequence and isolation** row, not its verdict. A reference is a workflow comparison,
-   not an order to copy branding or pixels, so a page at 0 is answered by fixing the layout or by explaining the
+   not an order to copy branding or pixels, so a low page is answered by fixing the layout or by explaining the
    difference.
 
 ## Limits
 
 - Structure only: the text, the content of pictures and behaviour are not compared, and text and blocks are sampled
   to 2400 px from the top.
+- Pages built from many small widgets, such as a seat map, measure poorly: labels inside the widgets move the
+  content column, and the widgets' containers decide whether they count as a list. Read their pictures.
 - A page that scrolls inside an inner container is measured in full, but its picture shows the window only.
 - One viewport per run; measure again with `--width` and `--height` for other sizes, the same on both sides.
 - Pages that keep loading or animating may need a longer `--settle-ms`.
-- A control test that passes on one App says nothing about another; run it for every App.

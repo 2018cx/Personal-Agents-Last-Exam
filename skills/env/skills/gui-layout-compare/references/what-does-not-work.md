@@ -1,7 +1,7 @@
 # What does not work, and why
 
-Each of these looked reasonable and failed: a candidate page did not reliably score highest against the reference it
-was built from (the control test, `scripts/control_test.py`), or pages that look nothing alike scored high.
+Each of these looked reasonable and failed: a candidate page could not be told apart from the other pages of its
+site, or pages that look nothing alike scored high.
 
 ## Comparing screenshots
 
@@ -30,14 +30,13 @@ Use the live original page, or an MHTML saved from a live session of it.
 ## Scoring colours and type sizes
 
 Page colour, text colour and type sizes agree on nearly every pair of pages. Counted with the structure, they lifted
-pages that look nothing alike: a page with the reference's colours and type sizes and no layout at all scored 0.44 on
-the normalized scale. `layout_compare.py` lists them beside the structure and leaves them out of the score.
+pages that look nothing alike: a page with the reference's colours and type sizes and no layout at all scored 0.44.
+`layout_compare.py` lists them beside the structure and leaves them out of the score.
 
 ## Counting blocks anywhere on the page
 
 A site's footer repeats on every page. Counted as the page's cards, its link columns made every page of one site
-look alike, and the control test could not tell them apart. Repeated blocks and text now count only in the first
-2400 px and outside the footer.
+look alike. Repeated blocks and text now count only in the first 2400 px and outside the footer.
 
 ## Counting a structure neither page has as agreement
 

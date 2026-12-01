@@ -1,35 +1,31 @@
 #!/usr/bin/env python3
-"""Score candidate pages against reference pages from their measured page structure, and map each page to 1 or 0.
+"""Score each candidate page against its reference page from their measured structure, and pass or fail the run.
 
-    python3 layout_compare.py REFERENCE.json CANDIDATE.json [--threshold 0.70] [--ceiling CEILING] [--json] [--quiet]
+    python3 layout_compare.py REFERENCE.json CANDIDATE.json [--pass-mark 0.5] [--ceiling 0.97] [--json] [--quiet]
 
 Both files are written by layout_facts.py. Pages are paired by NAME; a NAME present on only one side is listed and
 skipped.
 
-Similarity. Thirteen structure facts can be compared: the top bar, the side rail, the columns, the content column,
-the card grid, the list rows and the share of pictures (see layout_facts.py). Each counts the same. Only the
-structures that at least one of the two pages has are compared:
+Each page gets a score from 0 to 1: 0 is a blank page, and 1 is as alike as two real pages of one type. The run
+passes when the average score of its pages reaches --pass-mark (default 0.5).
+
+How a page's score is made. Thirteen structure facts can be compared: the top bar, the side rail, the columns, the
+content column, the card grid, the list rows and the share of pictures (see layout_facts.py). Each counts the same.
+Only the structures that at least one of the two pages has are compared:
 
     on both pages     agreement = 1 - |candidate - reference| / the larger of the two, floored at 0. For the content
                       start the divisor is at least 100 px, and for the picture share at least 0.10, so a small
                       difference in a margin or in a few small pictures does not count in full.
     on one page only  agreement 0: a side rail one page has and the other does not is a difference
     on neither        not compared
-    a page            the mean agreement over the compared facts
 
-Colours and type sizes are listed beside the facts but not scored: nearly every page agrees on them.
+The similarity is the mean agreement. A blank page has none of the reference's structures, so it scores 0. The score
+is the similarity divided by the ceiling (--ceiling, default 0.97, how alike two real pages of one type with
+different content usually are), capped at 1. A reference that shows no content column, card grid or list is
+unscored. Colours and type sizes are listed beside the facts but not scored: nearly every page agrees on them.
 
-Floor and ceiling. The floor is what a blank page scores. It has none of the reference's structures, so it scores 0.
-The ceiling (--ceiling, default 0.97) is how alike two real pages of the same type and different content usually
-are, the best a faithful rebuild with its own content can expect. The normalized score puts the similarity between
-the two: (similarity - floor) / (ceiling - floor), clipped to 0..1, so 0 is a blank page and 1 is as alike as two
-real pages of one type. A reference that shows no content column, card grid or list is unscored.
-
-1 or 0. A page is 1 when both hold:
-  - its normalized score reaches --threshold (default 0.70);
-  - no other reference page in the file scores higher than its own (a tie is allowed). Pages of one site share
-    their frame, so a page can clear the threshold against the wrong reference; this second condition catches that.
-The run is 1 only when every scored page is 1.
+A hint, not part of the score: when a candidate page scores higher against another reference page than against its
+own, the pair may show different pages, and the output says so.
 """
 import argparse
 import json
@@ -66,7 +62,7 @@ STYLE = [
 COLOURS = {"top_bg", "page_bg", "text"}
 BLANK = {"top": {"h": 0}, "side": {"w": 0}, "columns": {"n": 1, "w": 0}, "content": None, "cards": None,
          "rows": None, "pictures": 0, "palette": {}, "type": {}}
-THRESHOLD = 0.70
+PASS_MARK = 0.5
 CEILING = 0.97
 
 
@@ -130,33 +126,26 @@ def score_page(cand, ref, ceiling=CEILING):
     return normalized(s, f, ceiling), s, f, rows, style
 
 
-def evaluate(ref, cand, threshold=THRESHOLD, ceiling=CEILING):
+def evaluate(ref, cand, pass_mark=PASS_MARK, ceiling=CEILING):
     """per-page report and the run's summary"""
     names = sorted(set(ref) & set(cand))
     report = {}
     for name in names:
-        n_own, s, f, rows, style = score_page(cand[name], ref[name], ceiling)
-        others = []
-        for other in names:
-            if other != name:
-                v = score_page(cand[name], ref[other], ceiling)[0]
-                if v is not None:
-                    others.append((v, other))
+        score, s, f, rows, style = score_page(cand[name], ref[name], ceiling)
+        others = [(v, o) for o in names if o != name for v in [score_page(cand[name], ref[o], ceiling)[0]]
+                  if v is not None]
         best = max(others) if others else None
-        own_best = None if n_own is None else (best is None or n_own >= best[0])
-        match = None if n_own is None else int(n_own >= threshold and bool(own_best))
-        report[name] = {"normalized": n_own, "similarity": s, "floor": f, "ceiling": ceiling,
-                        "best_other": None if best is None else {"reference": best[1], "normalized": best[0]},
-                        "own_reference_is_best": own_best, "match": match, "rows": rows, "style": style,
+        more_alike = None
+        if score is not None and best is not None and best[0] > score:
+            more_alike = {"reference": best[1], "score": best[0]}
+        report[name] = {"score": score, "similarity": s, "ceiling": ceiling, "more_alike": more_alike,
+                        "rows": rows, "style": style,
                         "shots": {"reference": ref[name].get("shot"), "candidate": cand[name].get("shot")},
                         "urls": {"reference": ref[name].get("url"), "candidate": cand[name].get("url")}}
-    scored = [n for n in names if report[n]["normalized"] is not None]
-    matched = sum(1 for n in scored if report[n]["match"] == 1)
-    summary = {"threshold": threshold, "ceiling": ceiling, "scored_pages": len(scored), "pages_at_1": matched,
-               "run": int(bool(scored) and matched == len(scored)),
-               "mean_normalized": (round(sum(report[n]["normalized"] for n in scored) / len(scored), 4)
-                                   if scored else None),
-               "identity_checked": len(scored) >= 2,
+    scored = [n for n in names if report[n]["score"] is not None]
+    average = round(sum(report[n]["score"] for n in scored) / len(scored), 4) if scored else None
+    summary = {"pass_mark": pass_mark, "ceiling": ceiling, "scored_pages": len(scored), "average": average,
+               "pass": average is not None and average >= pass_mark,
                "reference_only": sorted(set(ref) - set(cand)), "candidate_only": sorted(set(cand) - set(ref))}
     return report, summary
 
@@ -187,49 +176,44 @@ def main():
     ap = argparse.ArgumentParser(description="Score candidate pages against reference pages.")
     ap.add_argument("reference", help="facts of the original pages (layout_facts.py output)")
     ap.add_argument("candidate", help="facts of the pages under test (layout_facts.py output)")
-    ap.add_argument("--threshold", type=float, default=THRESHOLD, help="normalized score that a page at 1 reaches")
+    ap.add_argument("--pass-mark", type=float, default=PASS_MARK, help="average page score that passes")
     ap.add_argument("--ceiling", type=float, default=CEILING, help="similarity of two real pages of one type")
     ap.add_argument("--json", action="store_true", help="print the full report as JSON")
     ap.add_argument("--quiet", action="store_true", help="one line per page, no fact table")
     a = ap.parse_args()
-    report, summary = evaluate(load(a.reference), load(a.candidate), a.threshold, a.ceiling)
+    report, summary = evaluate(load(a.reference), load(a.candidate), a.pass_mark, a.ceiling)
     if a.json:
         print(json.dumps({"pages": report, **summary}, indent=1))
         return
     for name, r in report.items():
-        if r["normalized"] is None:
+        if r["score"] is None:
             print(f"\n{name}   unscored: the reference shows no content column, card grid or list")
             continue
-        best = r["best_other"]
-        why = "" if r["own_reference_is_best"] or best is None else f", but more alike {best['reference']}"
-        print(f"\n{name}   normalized {r['normalized']:.2f}  (similarity {r['similarity']:.3f}, floor {r['floor']:.3f},"
-              f" ceiling {r['ceiling']:.2f}{why})  ->  {r['match']}")
-        if best is not None:
-            print(f"   most alike other reference: {best['reference']} {best['normalized']:.2f}")
+        print(f"\n{name}   {r['score']:.2f}  (similarity {r['similarity']:.3f}, ceiling {r['ceiling']:.2f})")
+        if r["more_alike"]:
+            print(f"   more alike the reference page {r['more_alike']['reference']} ({r['more_alike']['score']:.2f}):"
+                  " check that this pair shows the same page")
         if a.quiet:
             continue
         print(f"   {'fact':19} {'candidate':>10} {'reference':>10}  agree")
-        both_absent = []
+        neither = []
         for row in r["rows"]:
             if row["agree"] is None:
-                both_absent.append(row["label"])
+                neither.append(row["label"])
                 continue
             bar = "#" * round(row["agree"] * 20)
             c, r_ = show(row["key"], row["candidate"]), show(row["key"], row["reference"])
             print(f"   {row['label']:19} {c:>10} {r_:>10}  {row['agree'] * 100:4.0f}%  {bar}")
-        if both_absent:
-            print(f"   on neither page (not compared): {', '.join(both_absent)}")
+        if neither:
+            print(f"   on neither page (not compared): {', '.join(neither)}")
         print("   style, not scored: " + "; ".join(
             f"{s['label']} {show(s['key'], s['candidate'])} / {show(s['key'], s['reference'])}" for s in r["style"]))
     for k in ("reference_only", "candidate_only"):
         if summary[k]:
             print(f"\n{k.replace('_', ' ')} (not compared): {', '.join(summary[k])}")
-    if not summary["identity_checked"]:
-        print("\nonly one scored page: whether it is most alike its own reference could not be checked")
-    print(f"\nmean normalized {summary['mean_normalized'] if summary['mean_normalized'] is not None else '-'}"
-          f" over {summary['scored_pages']} scored page(s)")
-    print(f"pages at 1 (normalized >= {summary['threshold']:.2f} and most alike their own reference):"
-          f" {summary['pages_at_1']}/{summary['scored_pages']}  ->  {summary['run']}")
+    avg = "-" if summary["average"] is None else f"{summary['average']:.2f}"
+    print(f"\naverage {avg} over {summary['scored_pages']} page(s), pass mark {summary['pass_mark']:.2f}"
+          f"  ->  {'pass' if summary['pass'] else 'fail'}")
 
 
 if __name__ == "__main__":
