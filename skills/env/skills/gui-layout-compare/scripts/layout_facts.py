@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Ask a real browser how pages are laid out, and write the measurements to a JSON file.
+
+    python3 layout_facts.py OUT.json NAME=URL [NAME=URL ...] [--width 1336] [--height 950]
+                            [--browser chrome|chromium] [--settle-ms 1200]
+
+Each NAME=URL is one page. URL can be http(s):// or file:// (for example an MHTML page saved from a live
+session). OUT.json maps every NAME to the facts measured for it; a page that fails to load is reported and left
+out. Measure the reference pages into one file and the candidate pages into another, with the same NAME for the
+same page on both sides, then compare the two files with layout_compare.py.
+
+What is measured, all of it from getBoundingClientRect and getComputedStyle:
+
+    header        the bar at the top of the page: its height and its background colour
+    content       the main column: the left and right edge of the page's text, at the 5th and 95th percentile,
+                  so a single full-bleed banner does not count as the column
+    grid          the largest group of same-shaped repeated blocks 150-520 px wide (cards, listings, posters):
+                  how many sit side by side, the block's width and height, and the gap between blocks
+    rows          the same for repeated blocks wider than 520 px (search results that span the column)
+    type          the font family and the pixel size of the body text and of the first heading
+    palette       the page background, the text colour and the most used link colour
+
+The measuring code knows nothing about any framework or site: no selectors written for one page, nothing that
+works on one site and not on another.
+"""
+import argparse
+import asyncio
+import json
+import sys
+
+from playwright.async_api import async_playwright
+
+FACTS = r"""() => {
+  const px = v => Math.round(parseFloat(v) || 0);
+  const vis = n => {
+    const r = n.getBoundingClientRect();
+    const s = getComputedStyle(n);
+    return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05;
+  };
+
+  // The header: the top-most bar that spans the page, either a <header> / role=banner or anything fixed or
+  // sticky at the top. The shortest such bar wins, so a tall hero section below it is not taken for it.
+  let header = null;
+  for (const n of document.querySelectorAll('header, [role=banner], div, nav')) {
+    if (!vis(n)) continue;
+    const r = n.getBoundingClientRect();
+    const s = getComputedStyle(n);
+    const spans = r.width > innerWidth * 0.85;
+    const atTop = r.top <= 2;
+    const bar = r.height >= 32 && r.height <= 220;
+    if (spans && atTop && bar && (n.tagName === 'HEADER' || s.position === 'fixed' || s.position === 'sticky'
+        || n.getAttribute('role') === 'banner')) {
+      if (!header || r.height < header.h) header = {h: Math.round(r.height), bg: s.backgroundColor};
+    }
+  }
+
+  // Repeated blocks, in two classes kept apart on purpose: a grid of cards and a list of wide rows are both
+  // real layouts but not each other. One detector choosing between them can pick a row of small icons on one
+  // page and the product cards on the other, and the score then measures the detector, not the pages.
+  //   cards: 150 to 520 px wide
+  //   rows:  wider than 520 px
+  const group = (lo, hi) => {
+    let best = null;
+    for (const p of document.querySelectorAll('*')) {
+      const kids = [...p.querySelectorAll(':scope > *')].filter(vis);
+      if (kids.length < 3) continue;
+      const boxes = kids.map(k => k.getBoundingClientRect())
+                        .filter(r => r.width >= lo && r.width <= hi && r.height >= 80);
+      if (boxes.length < 3) continue;
+      const w = boxes.map(b => b.width).sort((a, b) => a - b)[Math.floor(boxes.length / 2)];
+      const same = boxes.filter(b => Math.abs(b.width - w) <= Math.max(4, w * 0.06));
+      if (same.length < 3) continue;
+      const score = same.length * Math.min(w, 400);
+      if (best && score <= best._score) continue;
+      const top = same.filter(b => Math.abs(b.top - same[0].top) < 12);
+      const xs = [...new Set(top.map(b => Math.round(b.left)))].sort((a, b) => a - b);
+      const h = same.map(b => b.height).sort((a, b) => a - b)[Math.floor(same.length / 2)];
+      const pr = p.getBoundingClientRect();
+      best = {_score: score, cols: xs.length || 1, tile_w: Math.round(w), tile_h: Math.round(h),
+              gap: xs.length > 1 ? Math.round(xs[1] - xs[0] - w) : null, count: same.length,
+              box: {x: Math.round(pr.left), w: Math.round(pr.width)}};
+    }
+    if (best) delete best._score;
+    return best;
+  };
+  const grid = group(150, 520);
+  const rows = group(521, innerWidth);
+  const gridbox = (grid && grid.box) || (rows && rows.box) || null;
+
+  // The content column: the extent of the page's text leaves; failing that, whatever holds the repeated blocks.
+  let content = null;
+  const lefts = [], rights = [];
+  for (const n of document.querySelectorAll('p, h1, h2, h3, h4, span, a, li, td, th, label, button, div')) {
+    if (n.children.length || !(n.textContent || '').trim()) continue;   // leaves with text only
+    if (!vis(n)) continue;
+    const r = n.getBoundingClientRect();
+    if (r.width < 8 || r.top > 2400) continue;
+    if (r.left < -4 || r.right > innerWidth + 4) continue;   // off-canvas menus and carousel overhang
+    lefts.push(r.left);
+    rights.push(r.right);
+  }
+  if (lefts.length >= 12) {
+    lefts.sort((a, b) => a - b);
+    rights.sort((a, b) => a - b);
+    const q = (arr, f) => arr[Math.floor((arr.length - 1) * f)];
+    const x0 = q(lefts, 0.05), x1 = q(rights, 0.95);
+    content = {x: Math.round(x0), w: Math.round(x1 - x0), from: 'text extent'};
+  } else if (gridbox) {
+    content = Object.assign({from: 'tile parent'}, gridbox);
+  }
+
+  const body = getComputedStyle(document.body);
+  const h1 = [...document.querySelectorAll('h1, h2')].filter(vis)[0];
+  const links = {};
+  for (const a of [...document.querySelectorAll('a')].filter(vis).slice(0, 200)) {
+    const c = getComputedStyle(a).color;
+    links[c] = (links[c] || 0) + 1;
+  }
+  const link = Object.entries(links).sort((a, b) => b[1] - a[1])[0];
+
+  return {
+    url: location.href,
+    viewport: innerWidth,
+    scroll_h: document.documentElement.scrollHeight,
+    header: header,
+    content: content,
+    grid: grid,
+    rows: rows,
+    type: {family: body.fontFamily.split(',')[0].replace(/["']/g, ''),
+           body_px: px(body.fontSize),
+           heading_px: h1 ? px(getComputedStyle(h1).fontSize) : null},
+    palette: {page_bg: body.backgroundColor, text: body.color, link: link ? link[0] : null},
+    counts: {elements: document.querySelectorAll('*').length,
+             images: document.querySelectorAll('img').length,
+             links: document.querySelectorAll('a').length}
+  };
+}"""
+
+
+def summary(name, f):
+    g, rw, c, h = f["grid"], f["rows"], f["content"], f["header"]
+    return (f"{name}: header {h['h'] if h else '-'}  content {c['x'] if c else '-'}+{c['w'] if c else '-'}"
+            f"  cards {g['cols'] if g else '-'}x{g['tile_w'] if g else '-'}"
+            f"  rows {rw['count'] if rw else '-'}x{rw['tile_w'] if rw else '-'}")
+
+
+async def measure(jobs, width, height, browser_name, settle_ms):
+    got = {}
+    async with async_playwright() as pw:
+        if browser_name == "chrome":
+            browser = await pw.chromium.launch(channel="chrome", headless=True)
+        else:
+            browser = await pw.chromium.launch(headless=True)
+        for name, url in jobs:
+            page = await browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
+            try:
+                await page.goto(url, wait_until="domcontentloaded", timeout=90000)
+                try:
+                    await page.wait_for_load_state("networkidle", timeout=20000)
+                except Exception:
+                    pass  # pages that keep polling never go idle; measure them as they are
+                await page.evaluate("document.fonts.ready")
+                await page.wait_for_timeout(settle_ms)
+                got[name] = await page.evaluate(FACTS)
+                print(summary(name, got[name]), flush=True)
+            except Exception as e:
+                print(f"{name}: not measured: {type(e).__name__} {e}"[:200], flush=True)
+            await page.close()
+        await browser.close()
+    return got
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Measure page layouts in a real browser.")
+    ap.add_argument("out", help="JSON file to write")
+    ap.add_argument("pages", nargs="+", help="NAME=URL, one per page")
+    ap.add_argument("--width", type=int, default=1336, help="viewport width in CSS px (same on both sides)")
+    ap.add_argument("--height", type=int, default=950, help="viewport height in CSS px")
+    ap.add_argument("--browser", choices=["chrome", "chromium"], default="chrome",
+                    help="chrome = the installed Google Chrome; chromium = Playwright's own build")
+    ap.add_argument("--settle-ms", type=int, default=1200, help="wait after load before measuring")
+    a = ap.parse_args()
+    jobs = []
+    for p in a.pages:
+        if "=" not in p:
+            sys.exit(f"not NAME=URL: {p}")
+        jobs.append(p.split("=", 1))
+    got = asyncio.run(measure(jobs, a.width, a.height, a.browser, a.settle_ms))
+    with open(a.out, "w") as fh:
+        json.dump(got, fh, indent=1)
+    print(f"{len(got)} of {len(jobs)} pages measured -> {a.out}")
+
+
+if __name__ == "__main__":
+    main()
