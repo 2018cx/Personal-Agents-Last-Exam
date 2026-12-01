@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 """Write a report page that shows each reference page next to its candidate page, with the scores.
 
-layout_compare.py writes this page when it scores. To write it again on its own:
-
-    python3 layout_report.py REFERENCE.json CANDIDATE.json OUT_DIR [--title TITLE] [--pass-mark 0.5] [--ceiling 0.97]
-
-Both files are written by layout_facts.py, with --shots so that the page can show the two sides' pictures. OUT_DIR
-gets index.html and a shots/ folder with copies of the pictures. Open index.html in a browser, or serve OUT_DIR with
-any static file server; the page loads nothing from elsewhere.
+layout_compare.py calls build() when it scores. The facts come from layout_facts.py, measured with --shots so that
+the page can show the two sides' pictures. The output folder gets index.html and a shots/ folder with copies of the
+pictures. Open index.html in a browser; the page loads nothing from elsewhere.
 
 From the top, the page shows the verdict (pass or fail, and the average score), every page's score against the pass
 mark, and one card per page: the reference and the candidate side by side, scrolling together, its score, and the
@@ -15,7 +11,6 @@ structure facts of both sides with their agreement; folded, the colours and type
 
 A file:// page is shown by its file name only, so local paths do not end up in the report.
 """
-import argparse
 import datetime
 import html
 import json
@@ -24,7 +19,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from layout_compare import CEILING, PASS_MARK, evaluate, load, show  # noqa: E402
+from layout_compare import evaluate, load, show  # noqa: E402
 
 E = html.escape
 
@@ -250,19 +245,3 @@ different content usually are. 0 is a blank page, and 1 is as alike as two real 
     with open(os.path.join(out_dir, "index.html"), "w") as fh:
         fh.write(page)
     return os.path.join(out_dir, "index.html")
-
-
-def main():
-    ap = argparse.ArgumentParser(description="Write a side-by-side report page of a layout comparison.")
-    ap.add_argument("reference")
-    ap.add_argument("candidate")
-    ap.add_argument("out_dir")
-    ap.add_argument("--title", default="Reference and candidate pages")
-    ap.add_argument("--pass-mark", type=float, default=PASS_MARK)
-    ap.add_argument("--ceiling", type=float, default=CEILING)
-    a = ap.parse_args()
-    print("wrote", build(a.reference, a.candidate, a.out_dir, a.title, a.pass_mark, a.ceiling))
-
-
-if __name__ == "__main__":
-    main()

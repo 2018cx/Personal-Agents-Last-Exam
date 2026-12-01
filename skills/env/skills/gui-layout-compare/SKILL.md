@@ -10,7 +10,7 @@ out, instead of judging screenshots. Both sides answer the same questions, and a
 report page shows each pair side by side with its score, for a reviewer to look at.
 
 - **A page's score** runs from 0 to 1: 0 is a blank page, and 1 is as alike as two real pages of one type.
-- **The App passes** when the average score of its pages reaches the pass mark, 0.5 by default.
+- **The App passes** when the average score of its pages reaches the pass mark, 0.5 by default (`--pass-mark`).
 
 ## Sources of truth
 
@@ -113,7 +113,6 @@ tag and first class: the items of a list share it, a page's sections do not.
   with different content usually are. Capped at 1. A blank page has none of the reference's structures, so it
   scores 0. A reference with no content column, card grid or list is unscored.
 - **Colours and type sizes** are listed but not scored: nearly every page agrees on them, so they would lift any pair.
-- **Pass.** The App passes when the average page score reaches `--pass-mark`, default 0.5.
 
 ## Where the results go in the PR
 

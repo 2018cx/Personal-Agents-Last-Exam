@@ -23,7 +23,7 @@ Only the structures that at least one of the two pages has are compared:
     on one page only  agreement 0: a side rail one page has and the other does not is a difference
     on neither        not compared
 
-The similarity is the mean agreement. A blank page has none of the reference's structures, so it scores 0. The score
+The similarity is the mean agreement; a blank page has none of the reference's structures, so it scores 0. The score
 is the similarity divided by the ceiling (--ceiling, default 0.97, how alike two real pages of one type with
 different content usually are), capped at 1. A reference that shows no content column, card grid or list is
 unscored. Colours and type sizes are listed beside the facts but not scored: nearly every page agrees on them.
@@ -65,8 +65,6 @@ STYLE = [
     ("heading_px", "heading size", lambda f: f["type"].get("heading_px")),
 ]
 COLOURS = {"top_bg", "page_bg", "text"}
-BLANK = {"top": {"h": 0}, "side": {"w": 0}, "columns": {"n": 1, "w": 0}, "content": None, "cards": None,
-         "rows": None, "pictures": 0, "palette": {}, "type": {}}
 PASS_MARK = 0.5
 CEILING = 0.97
 
@@ -113,22 +111,10 @@ def similarity(cand, ref):
     return round(sum(compared) / len(compared), 4), rows, style
 
 
-def floor(ref):
-    """the similarity of a blank page"""
-    return similarity(BLANK, ref)[0]
-
-
-def normalized(sim, flo, ceiling=CEILING):
-    if sim is None or flo is None or ceiling <= flo:
-        return None
-    return round(max(0.0, min(1.0, (sim - flo) / (ceiling - flo))), 4)
-
-
 def score_page(cand, ref, ceiling=CEILING):
-    """(normalized score or None, similarity, floor, per-fact rows, per-style rows)"""
+    """(score or None, similarity, per-fact rows, per-style rows)"""
     s, rows, style = similarity(cand, ref)
-    f = floor(ref)
-    return normalized(s, f, ceiling), s, f, rows, style
+    return (None if s is None else round(min(1.0, s / ceiling), 4)), s, rows, style
 
 
 def evaluate(ref, cand, pass_mark=PASS_MARK, ceiling=CEILING):
@@ -136,7 +122,7 @@ def evaluate(ref, cand, pass_mark=PASS_MARK, ceiling=CEILING):
     names = sorted(set(ref) & set(cand))
     report = {}
     for name in names:
-        score, s, f, rows, style = score_page(cand[name], ref[name], ceiling)
+        score, s, rows, style = score_page(cand[name], ref[name], ceiling)
         others = [(v, o) for o in names if o != name for v in [score_page(cand[name], ref[o], ceiling)[0]]
                   if v is not None]
         best = max(others) if others else None

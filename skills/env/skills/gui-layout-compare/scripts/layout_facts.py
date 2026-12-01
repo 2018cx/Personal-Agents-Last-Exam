@@ -43,10 +43,10 @@ away, such as a carousel's other slides:
     pictures      the share of the page covered by images, video, canvas, frames, SVG and background images
                   stretched over their box, each at least 100 px on each side; not a repeating texture or a fixed
                   layer over the whole window
-    type          the font family and the pixel size of the body text and of the first heading
-    palette       the page colour, the text colour and the most used link colour. The page colour is what
-                  shows behind the content: the deepest opaque background among the root element, the body
-                  and the wrappers that fill the page, or the browser's white when none paints one
+    type          the pixel size of the body text and of the first heading
+    palette       the page colour and the text colour. The page colour is what shows behind the content: the
+                  deepest opaque background among the root element, the body and the wrappers that fill the page,
+                  or the browser's white when none paints one
 
 A block's children are its laid-out children: a display: contents wrapper is looked through.
 
@@ -261,7 +261,7 @@ FACTS = r"""() => {
         const firstLine = rs.filter(r => Math.abs(r.top - rs[0].top) < 12);
         const xs = [...new Set(firstLine.map(r => Math.round(r.left)))];
         best = {score, cols: xs.length || 1, w: Math.round(w), h: Math.round(mid(rs.map(r => r.height))),
-                count: rs.length, els: same.map(([k]) => k)};
+                els: same.map(([k]) => k)};
       }
     }
     return best;
@@ -304,12 +304,6 @@ FACTS = r"""() => {
 
   const body = getComputedStyle(document.body);
   const h1 = [...document.querySelectorAll('h1, h2')].filter(vis)[0];
-  const links = {};
-  for (const a of [...document.querySelectorAll('a')].filter(vis).slice(0, 200)) {
-    const c = getComputedStyle(a).color;
-    links[c] = (links[c] || 0) + 1;
-  }
-  const link = Object.entries(links).sort((x, y) => y[1] - x[1])[0];
 
   return {
     facts_version: 8,
@@ -320,16 +314,11 @@ FACTS = r"""() => {
     side: {w: side},
     columns: {n: cols, w: colW},
     content: content,
-    cards: cardGroup ? {cols: cardGroup.cols, w: cardGroup.w, h: cardGroup.h, count: cardGroup.count} : null,
-    rows: rowGroup ? {w: rowGroup.w, h: rowGroup.h, count: rowGroup.count, cells: cells} : null,
+    cards: cardGroup ? {cols: cardGroup.cols, w: cardGroup.w, h: cardGroup.h} : null,
+    rows: rowGroup ? {w: rowGroup.w, h: rowGroup.h, cells: cells} : null,
     pictures: Math.round(pictures * 1000) / 1000,
-    type: {family: body.fontFamily.split(',')[0].replace(/["']/g, ''),
-           body_px: px(body.fontSize),
-           heading_px: h1 ? px(getComputedStyle(h1).fontSize) : null},
-    palette: {page_bg: pageBg, text: body.color, link: link ? link[0] : null},
-    counts: {elements: document.querySelectorAll('*').length,
-             images: document.querySelectorAll('img').length,
-             links: document.querySelectorAll('a').length}
+    type: {body_px: px(body.fontSize), heading_px: h1 ? px(getComputedStyle(h1).fontSize) : null},
+    palette: {page_bg: pageBg, text: body.color}
   };
 }"""
 
