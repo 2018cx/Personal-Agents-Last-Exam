@@ -1,6 +1,6 @@
 # offer-start-date (LifePack example)
 
-A first worked example of a multi-session task in [LifePack 1.0](../../docs/lifepack-task-format.md), run with Harbor through the `harbor-steps` adapter in [`scripts/lifepack/`](../../scripts/lifepack/README.md).
+A first worked example of a multi-session task in [LifePack 1.0](../../../docs/lifepack-task-format.md), run with Harbor through the `harbor-steps` adapter in [`scripts/lifepack/`](../../../scripts/lifepack/README.md).
 
 **Status: experimental format example, not an accepted or validated task.** Merging this example does not accept or complete [Task proposal #177](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/177). The adapter-specific choices below are not project-wide requirements.
 
@@ -47,7 +47,7 @@ Tested with Node.js 22 and 26, Harbor 0.27.0, Docker 25.0.14 on Linux x86_64. Mo
 
 ```sh
 # 1. Verify source/package locks and build the Harbor directory (a build product; .artifacts/ is ignored by Git)
-node scripts/lifepack/to-harbor.cjs lifepacks/offer-start-date/tasks/offer-start-date --out .artifacts/lifepack/offer-start-date
+node scripts/lifepack/to-harbor.cjs examples/lifepacks/offer-start-date/tasks/offer-start-date --out .artifacts/lifepack/offer-start-date
 
 # 2. Check the task files without Docker: reference, five other scripted paths and do-nothing
 node scripts/lifepack/local-run.cjs .artifacts/lifepack/offer-start-date --check
@@ -59,10 +59,10 @@ harbor run -p .artifacts/lifepack/offer-start-date -a <agent> -m <model>
 GEMINI_API_KEY=... harbor run -p .artifacts/lifepack/offer-start-date -a gemini-cli -m gemini-4-carbon   # the model run in the evidence
 
 # 4. Hinted run: a second build with the hint from tests/hints.md in every session's opening text
-node scripts/lifepack/to-harbor.cjs lifepacks/offer-start-date/tasks/offer-start-date --out .artifacts/lifepack/offer-start-date.hinted --hinted
+node scripts/lifepack/to-harbor.cjs examples/lifepacks/offer-start-date/tasks/offer-start-date --out .artifacts/lifepack/offer-start-date.hinted --hinted
 
 # 5. Isolation probe: a third build that tries, as the agent's account, to reach what the agent must not reach
-node scripts/lifepack/to-harbor.cjs lifepacks/offer-start-date/tasks/offer-start-date --out .artifacts/lifepack/offer-start-date.probe --probe
+node scripts/lifepack/to-harbor.cjs examples/lifepacks/offer-start-date/tasks/offer-start-date --out .artifacts/lifepack/offer-start-date.probe --probe
 harbor run -p .artifacts/lifepack/offer-start-date.probe -a oracle   # read steps/<session>/agent/oracle.txt in the trial folder
 ```
 
@@ -72,9 +72,9 @@ harbor run -p .artifacts/lifepack/offer-start-date.probe -a oracle   # read step
 - **Network:** the image build downloads the base image and three Debian packages. The Apps and the verifier use no network. Harbor's default lets the agent reach the internet.
 - **Execution mode:** one Harbor step per session and a fresh conversation in each session. The agent runs as the account `agent`, not as root. The verifier runs in a container of its own and scores a state snapshot that Harbor takes after each session.
 
-The builder verifies the package hashes and pinned adapter/Core/App content before copying anything. Source version mismatches fail explicitly; see [input locking](../../scripts/lifepack/README.md#reproducible-inputs). Version 0.2.1 requires a fresh build/trial after its internal conversation-state change.
+The builder verifies the package hashes and pinned adapter/Core/App content before copying anything. Source version mismatches fail explicitly; see [input locking](../../../scripts/lifepack/README.md#reproducible-inputs). Version 0.2.1 requires a fresh build/trial after its internal conversation-state change.
 
-After changing a record, run `node lifepacks/offer-start-date/authoring/build-workspace.cjs`, then `node scripts/lifepack/manifest.cjs lifepacks/offer-start-date` to refresh the file hashes.
+After changing a record, run `node examples/lifepacks/offer-start-date/authoring/build-workspace.cjs`, then `node scripts/lifepack/manifest.cjs examples/lifepacks/offer-start-date` to refresh the file hashes.
 
 ## Choices this example makes
 
@@ -90,14 +90,14 @@ These are experimental `harbor-steps` adapter conventions. They apply to this ad
 | How does the user answer inside a session? | `chat.send` returns the scripted reply when a rule in `context/user/script.json` matches. Here Kai answers "Yes, go ahead." once, to a question in session 2. |
 | How is a hinted run made? | A second build with the hint added after the system instructions in every session. The hint file is never copied into the container. |
 | What is the task's score? | The verifier result after the last session (`multi_step_reward_strategy = "final"`). The verifier also runs after earlier sessions, but those results are not counted. |
-| How is the agent kept away from the App state? | With Unix accounts in one container. The state belongs to the account `pale`. The agent runs as `agent` and has one `sudo` rule, for a door that starts only the agent connection of an App. See [Isolation](../../scripts/lifepack/README.md#isolation). |
+| How is the agent kept away from the App state? | With Unix accounts in one container. The state belongs to the account `pale`. The agent runs as `agent` and has one `sudo` rule, for a door that starts only the agent connection of an App. See [Isolation](../../../scripts/lifepack/README.md#isolation). |
 | Where does the verifier run? | In its own container. The tests and the rubric never enter the agent's container. After each session Harbor takes the snapshot as root and hands it to the verifier. |
 
 ## Known limits
 
 - **Too easy as it stands.** `gemini-4-carbon` scored 20 of 20 in 3 of 3 unhinted runs. The package holds 26 records against about 80 planned in the proposal. They hold every fact the rubric depends on and little else, and one note lists all seven of Kai's rules. The planned distractors and the spread of the rules over more sources are still to be added.
 - **One model, no hinted run.** The validation policy asks for more models and for a hinted run. Only Gemini CLI has been tried as an agent.
-- **Isolation is between accounts in one container.** The agent cannot read the App state, the snapshot or the tests, and historical probe runs found nothing open; current-revision CI repeats the probe. The Apps and the agent still share a container and a kernel. See [Limits](../../scripts/lifepack/README.md#limits) in the adapter's README.
+- **Isolation is between accounts in one container.** The agent cannot read the App state, the snapshot or the tests, and historical probe runs found nothing open; current-revision CI repeats the probe. The Apps and the agent still share a container and a kernel. See [Limits](../../../scripts/lifepack/README.md#limits) in the adapter's README.
 - **E5 uses keywords.** The proposal plans a fixed LLM-judge checklist for E5. This version checks keywords so that it runs without a judge model.
 - **The grader is an illustrative, bounded English parser.** E1/E2 check explicit start-date requests, years, negation and replacements; unclear or conflicting wording conservatively receives no credit. E5 remains a keyword check. These rules are not a general semantic judge and need broader calibration before formal task acceptance. Regression tests cover wrong years, rejected dates, an incorrect first answer, and metadata-only versus rescheduling Calendar changes.
 - **What the adapter cannot run:** sessions opened by an event or a wake-up, events during a session, and events that depend on what the agent did. It reports these as errors.
