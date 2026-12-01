@@ -1,6 +1,6 @@
 ---
 name: gui-layout-compare
-description: Measure how closely an App's web pages reproduce the layout of the original product's pages. A real browser reports fourteen layout facts for both sides (header, content column, card grid, result rows, type sizes, colours). Each page gets a 0-1 score between a blank-page floor and a ceiling, and a 1 or 0. A control test decides whether the scores can be reported. Use this to add measured layout evidence to a GUI environment's PR, or to check a rebuilt page against the original while building it.
+description: Measure in a real browser how closely an App's web pages reproduce the layout of the original product's pages, and score each page 1 or 0 once a control test shows that the score tells pages apart. Use this to add measured layout evidence to a GUI environment's PR, or to check a rebuilt page against the original while building it.
 ---
 
 # GUI layout comparison
@@ -9,9 +9,19 @@ Measure the implemented page and the original page in a real browser and compare
 screenshots. The browser reports the boxes it laid out, so both sides answer the same question, and anyone can
 rerun the measurement.
 
-This adds a measured comparison to the GUI evidence of `docs/submission-evidence.md` (section 1). It does not
-replace the reference and implementation screenshots or the ordered demonstration, and it says nothing about whether
-controls work.
+## Sources of truth
+
+Read these from the repository the PR targets. They change over time, so follow what they say now.
+
+- `docs/submission-evidence.md`: section 1, the GUI evidence and its index; the delivery evidence index.
+- `docs/review/app-implementation-checklist.md`: the GUI reference comparison, and what GUI evidence records.
+- `proposals/templates/environment-proposal.md`: where a proposal plans the comparison.
+- `proposals/templates/pr-summary.md`: where a PR links its evidence.
+
+This skill adds a measurement to the reference comparison. It does not replace the reference and implementation
+screenshots or the ordered demonstration, it says nothing about whether controls work, and it adds no acceptance
+rule. If this skill and those files disagree, follow the files. If the working directory is not a clone of the
+repository, read them from GitHub at the PR's revision.
 
 ## What you need
 
@@ -108,35 +118,36 @@ The facts, all from `getBoundingClientRect` and `getComputedStyle`:
    - `reference.json`, `candidate.json`;
    - `control-test.txt`;
    - `layout-compare.txt`, `layout-compare.json`;
-   - `README.md`, giving how to rerun:
-     - the App commit;
-     - the browser and its version, the viewport and the settle time;
+   - `README.md`, with what the implementation checklist asks GUI evidence to record:
+     - the commands of steps 2 to 4;
+     - the App commit, the Host and browser versions, the viewport and the settle time;
+     - the synthetic run or account the App pages were measured in;
      - each page's URL or file on both sides;
      - each reference's source URL and capture date.
 
-2. **The GUI evidence index** that section 1 of `docs/submission-evidence.md` asks for, in
-   `apps/<app>/evidence/README.md` or the App README:
-   - **Screenshot pairs:** where the index pairs a reference screenshot with its implementation screenshot, add a
-     **Layout** column with that page's normalized score and 1 or 0, for example `0.88 (1)`, or `N/A` with the
-     reason.
-   - **Delivery evidence index** (the table at the end of `docs/submission-evidence.md`): in each GUI workflow's
-     row, add to the **Reference screenshots** cell a link to `evidence/layout/` and the run, for example
-     `layout 8/10 at 0.70 -> 0; control test passed`.
-   - **Failed control test:** write `not run` in the Layout column, and
-     `layout: not run, control test failed (k/n)` in the Reference screenshots cell.
+2. **The screenshot pairs** of the GUI evidence index that section 1 asks for, in `apps/<app>/evidence/README.md`
+   or the App README. Section 1 asks each implementation screenshot to explain intentional layout differences.
+   Beside each pair, give the page's normalized score and 1 or 0, for example in a **Layout** column reading
+   `0.88 (1)`, and cite the worst rows of its fact table where a difference is explained. Write `N/A` with the
+   reason for a pair with no measured page, and `not run` for every pair when the control test failed.
 
-3. **The PR description:** link `apps/<app>/evidence/layout/` in the **Evidence** line of the PR summary
-   (`proposals/templates/pr-summary.md`).
+3. **The delivery evidence index** at the end of `docs/submission-evidence.md`. Its **Reference screenshots** cell
+   takes a link or a justified N/A. In each GUI workflow's row, add a link to `evidence/layout/` whose text gives the
+   run, for example `[layout 8/10 at 0.70 -> 0; control test passed](evidence/layout/)`, or
+   `[layout not run: control test failed (2/10)](evidence/layout/)`.
 
-4. **Not committed:**
+4. **The PR description:** link `apps/<app>/evidence/layout/` in the **Evidence** line of the PR summary.
+
+5. **Not committed:**
    - **MHTML captures.** An MHTML holds the original site's whole page and can hold personal data. Keep it outside
      the repository, and write in the README where it is kept. The facts files are enough to rerun steps 3 and 4.
-   - **Unchecked URLs.** The facts files hold measurements and page URLs only; check the URLs for personal data
-     before committing.
+   - **Unchecked URLs.** The facts files and the README hold page URLs; check them for personal data before
+     committing.
 
-5. **Reading it in review:** the 1 or 0 is this skill's verdict on layout, not a PALE acceptance rule. A reference
-   is a workflow comparison, not an order to copy branding or pixels. A page at 0 is answered by fixing the layout
-   or by explaining the difference, using the rows of its fact table.
+6. **In review:** in the review report of the implementation checklist, the layout result is an artifact of the
+   **GUI reference comparison, sequence and isolation** row, not its verdict. A reference is a workflow comparison,
+   not an order to copy branding or pixels, so a page at 0 is answered by fixing the layout or by explaining the
+   difference.
 
 ## Limits
 
