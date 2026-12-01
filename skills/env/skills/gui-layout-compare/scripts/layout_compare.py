@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score candidate pages against reference pages from their measured layout facts, one number per page.
 
-    python3 layout_compare.py REFERENCE.json CANDIDATE.json [--json] [--quiet] [--min-facts 7]
+    python3 layout_compare.py REFERENCE.json CANDIDATE.json [--threshold 0.90] [--json] [--quiet] [--min-facts 7]
 
 Both files are written by layout_facts.py. Pages are paired by NAME; a NAME present on only one side is listed
 and skipped. Every fact is a number, so the score is the plainest one available:
@@ -16,6 +16,10 @@ within about a tenth on average. The table shows which fact costs what. There is
 A page with fewer than --min-facts facts on both sides is reported as unscored rather than as similar: the few
 facts every modern page shares (body text size, dark text on white, a centred column) would otherwise make any
 two pages look alike.
+
+Each scored page is also mapped to 1 or 0: 1 when its similarity reaches --threshold (default 0.90, measurements
+that agree to within about a tenth on average), 0 below it. The run is 1 only when every scored page is 1.
+control_test.py reports whether the threshold separates right pairings from wrong ones on the pages measured.
 """
 import argparse
 import json
@@ -40,6 +44,7 @@ FACTS = [
 ]
 COLOURS = {"header_bg", "page_bg", "text"}
 MIN_FACTS = 7
+THRESHOLD = 0.90
 
 
 def rgb(s):
@@ -106,22 +111,27 @@ def main():
     ap.add_argument("--json", action="store_true", help="print the full report as JSON")
     ap.add_argument("--quiet", action="store_true", help="one line per page, no fact table")
     ap.add_argument("--min-facts", type=int, default=MIN_FACTS)
+    ap.add_argument("--threshold", type=float, default=THRESHOLD, help="similarity that maps a page to 1")
     a = ap.parse_args()
     ref, cand = load(a.reference), load(a.candidate)
     names = sorted(set(ref) & set(cand))
     report = {}
     for name in names:
         s, rows, n = score_page(cand[name], ref[name], a.min_facts)
-        report[name] = {"similarity": s, "facts_compared": n, "facts": rows}
+        report[name] = {"similarity": s, "match": None if s is None else int(s >= a.threshold), "facts_compared": n,
+                        "facts": rows}
     scored = [report[n]["similarity"] for n in names if report[n]["similarity"] is not None]
     overall = round(sum(scored) / len(scored), 4) if scored else None
+    matched = sum(1 for n in names if report[n]["match"] == 1)
+    all_match = int(bool(scored) and matched == len(scored))
     only = {"reference_only": sorted(set(ref) - set(cand)), "candidate_only": sorted(set(cand) - set(ref))}
     if a.json:
-        print(json.dumps({"pages": report, "mean_similarity": overall, "scored_pages": len(scored), **only}, indent=1))
+        print(json.dumps({"pages": report, "threshold": a.threshold, "pages_matching": matched, "scored_pages": len(scored),
+                          "all_match": all_match, "mean_similarity": overall, **only}, indent=1))
         return
     for name in names:
         r = report[name]
-        sim = "unscored" if r["similarity"] is None else f"{r['similarity']:.3f}"
+        sim = "unscored" if r["similarity"] is None else f"{r['similarity']:.3f}  ->  {r['match']}"
         print(f"\n{name}   similarity {sim}  over {r['facts_compared']} facts")
         if a.quiet:
             continue
@@ -137,6 +147,7 @@ def main():
             print(f"\n{k.replace('_', ' ')} (not compared): {', '.join(v)}")
     print(f"\nmean similarity {overall if overall is not None else '-'} over {len(scored)} scored page(s)"
           f" of {len(names)} paired")
+    print(f"pages at or above {a.threshold:.2f}: {matched}/{len(scored)}  ->  {all_match}")
 
 
 if __name__ == "__main__":

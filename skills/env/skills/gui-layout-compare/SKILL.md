@@ -83,6 +83,11 @@ would make any two pages look alike.
    and a return flight list, for example) tie with each other; ties are listed and are not failures of the method.
    Exit status 0 is a pass, 1 a failure, 2 too few pages.
 
+   It also checks the 1/0 threshold on the same pairs. It counts how many right and wrong pairings reach the
+   threshold, and prints the band in which any threshold separates them on these pages. If the default 0.90 lets
+   a wrong pairing through or fails a right one, use a threshold inside that band with `--threshold`, the same one
+   for scoring. If there is no such band, report the similarities without a 1/0.
+
 5. **Score.**
 
    ```sh
@@ -93,6 +98,10 @@ would make any two pages look alike.
    1.00 means the page is laid out to the same measurements as the reference; 0.90 means the measurements agree
    to within about a tenth on average. The table shows candidate and reference values and the agreement for every
    fact, so the fix for a low score is usually readable from its worst rows.
+
+   Each scored page is also mapped to 1 or 0: 1 when its similarity reaches the threshold (`--threshold`,
+   default 0.90), 0 below it. The run is 1 only when every scored page is 1. The last line gives both, for example
+   `pages at or above 0.90: 3/3  ->  1`. Use the threshold the control test checked.
 
 6. **Put the results in the PR's evidence** (see the next section).
 
@@ -107,8 +116,9 @@ comparison goes beside those screenshots:
    - `control-test.txt`, the output of `control_test.py`;
    - `layout-compare.txt` and `layout-compare.json`, the outputs of `layout_compare.py` without and with `--json`.
 2. **Index.** In the evidence index, on the row of each GUI workflow, add a link to `evidence/layout/` next to the
-   screenshot pair it measures. Next to the link, write the pages compared, their similarity and the control test
-   result, for example `layout: home 0.96, results 0.93, item 0.91; control test passed 3/3`.
+   screenshot pair it measures. Next to the link, write the pages compared, their similarity and 1/0, the
+   threshold and the control test result, for example
+   `layout: home 0.96 (1), results 0.93 (1), item 0.88 (0); 2/3 at 0.90 -> 0; control test passed`.
 3. **How to rerun.** Next to the files, write down:
    - the App commit;
    - the browser and its version, the viewport and the settle time;
