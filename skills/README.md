@@ -14,7 +14,7 @@ Agent skills for Personal Agents' Last Exam, grouped into three categories. Each
 | :--- | :--- | :--- |
 | `pale-env:env-proposal-review` | Environment | Turns an environment proposal review into feedback the author can act on: runs the agent checklist, lists what the human reviewer still has to decide, applies the reviewer's answers and writes the author feedback, with a script that checks cited lines and quotations. |
 | `pale-env:app-delivery-review` | Environment | Reviews completed Apps against the four implementation sections, reproducing business/MCP checks, GUI reference comparisons and workflow sequences, real dependency demonstrations and applicable historical-date evidence. |
-| `pale-env:gui-layout-compare` | Environment | Measures how closely an App's web pages reproduce the original product's layout: a real browser reports twelve layout facts for both sides, a per-fact comparison gives a 0-1 score with a row-by-row table, and a control test decides whether the score can be trusted. |
+| `pale-env:gui-layout-compare` | Environment | Measures how closely an App's web pages reproduce the original product's layout. A real browser reports layout facts for both sides, each page gets a 0-1 score between a blank-page floor and a ceiling and a 1 or 0, and a control test decides whether the scores can be reported. Says where the results go in the PR's GUI evidence. |
 | `pale-task:task-proposal` | Task | Drafts, completes or upgrades a Task Track proposal. It writes a draft from the contributor's story or old proposal, asks for the details that are usually missing, and runs an advisory checker against the task template. It does not block submission. |
 
 The General category is ready for skills.

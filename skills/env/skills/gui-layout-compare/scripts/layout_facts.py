@@ -4,10 +4,11 @@
     python3 layout_facts.py OUT.json NAME=URL [NAME=URL ...] [--width 1336] [--height 950]
                             [--browser chrome|chromium] [--settle-ms 1200] [--first URL]
 
-Each NAME=URL is one page. URL can be http(s):// or file:// (for example an MHTML page saved from a live
-session). OUT.json maps every NAME to the facts measured for it; a page that fails to load is reported and left
-out. Measure the reference pages into one file and the candidate pages into another, with the same NAME for the
-same page on both sides, then compare the two files with layout_compare.py.
+Each NAME=URL is one page. URL can be http(s):// or file:// (for example an MHTML page saved from a live session).
+OUT.json maps every NAME to the facts measured for it; a page that fails to load, or that shows a bot check or queue
+instead of itself, is reported and left out. Each measured page's title is printed, so a sign-in page served in its
+place can be seen. Measure the reference pages into one file and the candidate pages into another, with the same
+NAME for the same page on both sides, then compare the two files with layout_compare.py.
 
 --first URL opens URL once before the pages and measures every page in that same browser context, so a session it
 sets up (cookies, storage) carries over. A PALE App on the shared Web Host needs this: pass the access URL the
@@ -30,9 +31,14 @@ works on one site and not on another.
 import argparse
 import asyncio
 import json
+import re
 import sys
 
 from playwright.async_api import async_playwright
+
+# pages a site serves instead of itself to a browser it does not trust; measuring them would score the bot check
+CHALLENGE = re.compile(r"just a moment|verify you are human|attention required|access denied|queue-it|"
+                       r"checking your browser|are you a robot", re.I)
 
 FACTS = r"""() => {
   const px = v => Math.round(parseFloat(v) || 0);
@@ -180,8 +186,15 @@ async def measure(jobs, width, height, browser_name, settle_ms, first=None):
             page = await (shared.new_page() if shared else browser.new_page(**view))
             try:
                 await load(page, url, settle_ms)
+                seen = await page.evaluate(
+                    "() => (document.title + ' ' + (document.body ? document.body.innerText : '')).slice(0, 2000)")
+                if CHALLENGE.search(seen):
+                    print(f"{name}: not measured: the page is a bot check or queue, not the page itself", flush=True)
+                    await page.close()
+                    continue
                 got[name] = await page.evaluate(FACTS)
-                print(summary(name, got[name]), flush=True)
+                title = (await page.title()).strip()[:60]
+                print(f"{summary(name, got[name])}  title \"{title}\"", flush=True)
             except Exception as e:
                 print(f"{name}: not measured: {type(e).__name__} {e}"[:200], flush=True)
             await page.close()

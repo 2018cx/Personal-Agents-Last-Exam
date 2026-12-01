@@ -149,7 +149,8 @@ def evaluate(ref, cand, threshold=THRESHOLD, ceiling=CEILING, min_facts=MIN_FACT
     matched = sum(1 for n in scored if report[n]["match"] == 1)
     summary = {"threshold": threshold, "ceiling": ceiling, "scored_pages": len(scored), "pages_at_1": matched,
                "run": int(bool(scored) and matched == len(scored)),
-               "mean_normalized": round(sum(report[n]["normalized"] for n in scored) / len(scored), 4) if scored else None,
+               "mean_normalized": (round(sum(report[n]["normalized"] for n in scored) / len(scored), 4)
+                                   if scored else None),
                "identity_checked": len(scored) >= 2,
                "reference_only": sorted(set(ref) - set(cand)), "candidate_only": sorted(set(cand) - set(ref))}
     return report, summary
