@@ -85,3 +85,15 @@ test('no suitable alternative can be reported without changing constraints or bu
  assert.deepEqual(list(s),[]);assert.deepEqual(s,prior);
  fail(()=>tool(s,'confirm_reservation',{reservation_id:r.id}),'slot_unavailable');assert.equal(s.bookings.length,8);
 });
+test('manageable projection agrees with writes at the virtual start boundary',()=>{
+ const s=d(),r=tool(s,'select_slot',{slot_id:'S1'}).reservation;
+ const {booking:b,slot}=tool(s,'confirm_reservation',{reservation_id:r.id});
+ const read=c=>tool(s,'get_booking',{booking_id:b.id},c);
+ assert.equal(read(ctx(new Date(Date.parse(slot.start)-1).toISOString())).manageable,true);
+ const at=ctx(slot.start), prior=structuredClone(s);
+ assert.equal(read(at).manageable,false);
+ assert.equal(tool(s,'list_slots',{},at).bookings.find(x=>x.booking.id===b.id).manageable,false);
+ fail(()=>tool(s,'cancel_booking',{booking_id:b.id},at),'slot_started');
+ fail(()=>tool(s,'reschedule_booking',{booking_id:b.id,slot_id:'S4'},at),'slot_started');
+ assert.deepEqual(s,prior);
+});

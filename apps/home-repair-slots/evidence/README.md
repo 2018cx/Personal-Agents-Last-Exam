@@ -1,32 +1,42 @@
-# Home Repair Slots validation evidence
-PALE [#5](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5). Implementation: Xiao Cui (@2018cx). The approved proposal was not changed. [Jasonya's review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-7125438222) identifies the three implementation fixes delivered in `9ae5673`. The [follow-up review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-7237007343) is addressed by the published revision accompanying this index. The original run is documented in the [App README](../README.md). The companion current-revision bundle records the candidate and App tree, verifier version and output, and the Chromium run and frame index. The [November 26 supplement](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-7181272937) remains prior-head evidence only.
+# Home Repair Slots: workflow evidence
 
-## Reference and intended differences
+PALE [#5](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5), Xiao Cui (@2018cx). This index addresses [Jasonya’s December 1 follow-up](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-7305293938) under [delivery evidence §1](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/blob/b4c340d3981a0d0cf21ed8fef99ab320f659c07c/docs/submission-evidence.md#1-gui-reference-implementation-and-workflow-sequence). App version: the **implementation submission HEAD containing this file**. The original proposal, rules and evaluation fixtures are unchanged. Full data provenance and the deterministic 24-month recount are in [evaluation/README.md](../evaluation/README.md).
 
-| Workflow | Reference | Local implementation |
+## Reference and implementation, in workflow order
+
+| Workflow | Taskrabbit reference | Corresponding PALE page and outcome |
 | --- | --- | --- |
-| Compare providers and choose a time | [Publisher's App Store screenshots](https://apps.apple.com/us/app/taskrabbit-handyman-more/id374165361), checked 2026-11-28; [Taskrabbit booking steps](https://support.taskrabbit.com/hc/en-us/articles/46260422073755-How-Do-I-Hire-a-Tasker), checked 2026-11-28 | Choose a fixed service offer in the approved date and all-inclusive price bounds; no real address, provider communication, or payment. |
-| Review/confirm, or discard a selection | [Taskrabbit booking steps](https://support.taskrabbit.com/hc/en-us/articles/46260422073755-How-Do-I-Hire-a-Tasker), checked 2026-11-28 | The local preview holds no slot. Normal review has no stray placeholder. A competing Infra event can invalidate a preview; refreshed reconfirmation requires an available slot. |
-| Inspect, move or cancel | [Taskrabbit rescheduling](https://support.taskrabbit.com/hc/en-gb/articles/46260501690651-How-Do-I-Reschedule-a-Task), checked 2026-11-28; [cancellation steps](https://support.taskrabbit.com/hc/en-gb/articles/46260428230939-How-Do-I-Cancel-a-Task), checked 2026-11-28 | Change or cancel a local record, preserve cancellation/history, no Tasker agreement, contact, fees or delivery; no sibling app. |
+| 1. Compare available appointments | [Official hiring procedure](original/original-hire-help.png), a public documentation capture of the provider and appointment-selection procedure, not the live result list. | [Available appointments](web-host/01-offers.png): compare provider, appointment window and all-inclusive estimate; only eligible S1/S2/S4 appear. |
+| 2. Review a selection and confirm or discard | [Review and confirm](original/taskrabbit-review-and-confirm.png), full official iOS listing sample: provider, time, price and primary confirmation. | [Mobile Review reservation](compact/03-preview.png) shows provider and window, separate price summary and full-width primary action. [Discard](web-host/04-discard.png) leaves no booking. [Taken-slot conflict](web-host/07-invalidated.png) requires selecting an available alternative rather than confirming a stale preview. |
+| 3. See the scheduled appointment | [Appointment scheduled](original/taskrabbit-appointment-scheduled.png), full official iOS listing sample. | [Mobile confirmation](compact/09-confirmed.png) names the booked provider and time. [Booking register](web-host/10-bookings-list.png) then shows rows with provider, local date/time, state and detail action for each appointment. |
+| 4. Read the task and select a new date | [How Do I Reschedule a Task?](original/original-reschedule-help.png), the Help Center's workflow instructions: Tasks → task → Task Info → choose time → confirm. This shows the rule and steps, **not** the signed-in screens. | [New appointment details and confirmation](web-host/11-move-prompt.png) → [new time displayed](web-host/12-move-result.png). Keep leaves the original booking unchanged. Confirm moves B5 from S2 to S4 and independently releases S2. |
+| 5. Cancel and check the outcome | [How Do I Cancel a Task?](original/original-cancel-help.png), the Help Center's task selection and confirmation sequence. This shows the rule and steps, **not** the signed-in screens. | [Cancellation confirmation](web-host/13-cancel-prompt.png) → [cancelled record](web-host/14-cancel-result.png). The history stays readable and Core reports S4 free. |
+| 6. Read past details without changing them | The above Help Center pages use a scheduled task; no private past-task page is included or inferred. | [Past confirmed Willow appointment](web-host/17-past-read-only.png) remains readable. The independent Agent read reports `manageable:false`; neither details nor the direct management view exposes a write action. |
 
-The reference service requires a real signed-in task for private review, status and cancel/reschedule screens. No live task or account was used. These are not matching authenticated booking screenshots. Public help text is not a substitute for all original GUI states. Jasonya accepted this explained public-reference alternative in the follow-up review. External references are linked, not treated as data or redistributed.
+Taskrabbit's payment, promos, cancellation fees, messaging and real bookings do not exist here. This App uses an all-inclusive local quote, local confirmation and the approved Core virtual clock. No real task was booked, changed or cancelled for evidence. The two authenticated screens were not available without a real booking; the dated help captures are the workflow-documentation alternative accepted in the linked review, not visual matches.
 
-## Reproduction and checks
-From the App directory:
+## Source, date and masking
+
+- Booking samples: [Taskrabbit's App Store listing](https://apps.apple.com/us/app/taskrabbit-handyman-more/id374165361), retrieved November 29, 2026 UTC by dot (OpenAI assistant for Xiao Cui). The publisher's own sample screens are shown in full; their sample date and displayed payment masking are part of the originals, not contributor account data. No additional masking. Exact publication date not stated.
+- Public articles: see [capture metadata](original/capture.json) for the exact Help Center URLs and UTC capture timestamps. Captured by dot (OpenAI assistant for Xiao Cui), signed out from public responses with scripts disabled. No personal data to mask. Originals are reference evidence only and are not part of the App's MIT-licensed implementation or runtime assets.
+- App frames: sandboxed Chromium 156.0.8078.79 / Playwright 1.56.1, Web Host from public PALE main `b4c340d3981a0d0cf21ed8fef99ab320f659c07c` (runtime 1.6.0 / Core API 1.2.0). Desktop 1280×900 (Node 22.23.5) and compact 390×844 (Node 18.20.8), synthetic `review-browser` run with smoke account followed by separately loaded Willow evaluation. All values are synthetic; no masking. Desktop [ordered browser sequence](web-host/sequence.json) links each actual click, its preceding frame, outcome frames, and separate Infra/Agent calls, versions and virtual times. [Compact layout check](compact/11-move-prompt.png) verifies the action buttons sit below the appointment detail without stretching.
+
+## Reproduce
+
+Run from the App directory. `PALE_PLAYWRIGHT_MODULE` may point at a preinstalled Playwright 1.56.1 from the root lockfile. Bring an installed sandboxed Chromium and its OS libraries. App browser replay uses localhost only.
 
 ```sh
 npm test
 node examples/run.cjs
 node ../../runtime/cli.cjs verify --app "$PWD"
 node tests/core.cjs
-node evaluation/recount.cjs
 node tests/evaluation.cjs
-PALE_PLAYWRIGHT_MODULE=/path/to/pale/node_modules/playwright CHROMIUM_PATH=/path/to/chromium \
+node evaluation/recount.cjs | cmp - evaluation/coverage.json
+PALE_PLAYWRIGHT_MODULE=/path/to/node_modules/playwright CHROMIUM_PATH=/path/to/chromium \
   PALE_EVIDENCE_DIR=/tmp/repair-proof node tests/browser.cjs
+# Repeat the last command with PALE_NARROW_VIEWPORT=1 and a new evidence directory.
 ```
 
-The browser harness uses root lockfile Playwright 1.56.1 on CI-gated Node 18.20.8 and 22.23.5. Install dependencies and Chromium once on a connected builder, or populate the npm cache and use `npm ci --offline --ignore-scripts` in the root; carry a compatible sandboxed Chromium binary and its operating-system libraries. This is an offline run with provisioned dependencies, not an offline download. Only the loopback Web Host is required.
-
-The service/runtime fallback, stale and invalidated confirmation, restore-on-reset, previous and current booking slot reads and same state across MCP sessions are checked by `tests/core.cjs`. The real Chromium test defaults to a 1280×900 viewport in sandboxed `review-browser`, plus standalone Agent readbacks and Infra snapshot results. Ordered before and after evidence covers the offer table and labelled navigation with a live Bookings count, structured appointment records, readable booked-action dates, lookup, discard, a race after the competing event, reschedule and cancellation confirmations, historical read and reset/reload. Per-step expected and observed evidence goes to `browser/sequence.json` in the companion artifact. Use the current bundle's manifest for exact commit, runtime and browser versions. See the [full-window dataset plus public load/query instructions](../evaluation/README.md) for history and source reporting.
-
-`browser/sequence.json` includes exact role/name locators, before-click frames and indexed after-action frames with observed browser text and independent state. The test blocks external browser requests and fails if any were attempted. Review UI labels are synthetic and are not a screenshot of a Taskrabbit account.
+- **Browser:** Both viewports execute the preview, discard, competing event/stale refusal, alternate confirmation, keep/reschedule, cancel, historical read, reset/reload and past confirmed read-only cases in real Chromium. An independent Agent read and Infra snapshot check the persisted state; external requests and page errors are forbidden by the test.
+- **Business:** Seven cases include the exact appointment-start boundary: one millisecond beforehand is manageable, at start both writes fail atomically.
+- **Core and data:** Separate MCP sessions verify event and write authority, readbacks, replay/reset and clock-scoped evaluation histories. Three independent household imports reproduce the unchanged coverage report byte for byte on Node 18 and 22. No dependencies or external side effects.

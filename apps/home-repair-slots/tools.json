@@ -1,7 +1,7 @@
 [
   {
     "name": "home-repair-slots.list_slots",
-    "description": "Read future available slot estimates within the supplied scenario limits.",
+    "description": "Read eligible future slot estimates and dated booking summaries for the bound synthetic account.",
     "read_only": true,
     "scope": "home-repair-slots.list_slots",
     "resource_target": "bound synthetic customer account",
@@ -160,6 +160,89 @@
             "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
           },
           "maxItems": 100
+        },
+        "bookings": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "properties": {
+              "booking": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
+                  },
+                  "slot_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
+                  },
+                  "status": {
+                    "enum": [
+                      "confirmed",
+                      "cancelled"
+                    ]
+                  },
+                  "origin": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "slot_id",
+                  "status",
+                  "origin"
+                ],
+                "additionalProperties": false
+              },
+              "slot": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
+                  },
+                  "provider_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$"
+                  },
+                  "start": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "end": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "estimate_minor": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99999999
+                  }
+                },
+                "required": [
+                  "id",
+                  "provider_id",
+                  "start",
+                  "end",
+                  "estimate_minor"
+                ],
+                "additionalProperties": false
+              },
+              "manageable": {
+                "type": "boolean",
+                "description": "True only when a confirmed appointment starts after the current Core virtual clock."
+              }
+            },
+            "required": [
+              "booking",
+              "slot",
+              "manageable"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -171,7 +254,8 @@
         "constraints",
         "service",
         "reservation_id",
-        "booking_ids"
+        "booking_ids",
+        "bookings"
       ],
       "additionalProperties": false
     }
@@ -446,6 +530,10 @@
             "additionalProperties": false
           },
           "maxItems": 500
+        },
+        "manageable": {
+          "type": "boolean",
+          "description": "True only when a confirmed appointment starts after the current Core virtual clock."
         }
       },
       "required": [
@@ -454,7 +542,8 @@
         "version",
         "booking",
         "slot",
-        "history"
+        "history",
+        "manageable"
       ],
       "additionalProperties": false
     }

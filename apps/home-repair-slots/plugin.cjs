@@ -70,17 +70,19 @@ function handleTool(ctx,d,name,a){
  const tool=name.slice(APP.length+1);
  const wrap=result=>({data:d,result});
  const details=(k,x)=>({[k]:x,slot:publicSlot(find(d.slots,x.slot_id))});
+ const manageable=b=>b.status==='confirmed'&&future(find(d.slots,b.slot_id),ctx.virtual_now);
  switch(tool){
   case 'list_slots':return wrap({
    slots:d.slots.filter(s=>future(s,ctx.virtual_now)&&!s.taken&&!conflict(d,s.id)&&allowed(d,s)).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)||a.id.localeCompare(b.id)).map(publicSlot),
-   providers:d.providers,constraints:d.constraints,service:d.service,reservation_id:(current(d)||(d.reservations.at(-1)?.status==='invalidated'?d.reservations.at(-1):null))?.id||null,booking_ids:d.bookings.map(x=>x.id)
+   providers:d.providers,constraints:d.constraints,service:d.service,reservation_id:(current(d)||(d.reservations.at(-1)?.status==='invalidated'?d.reservations.at(-1):null))?.id||null,booking_ids:d.bookings.map(x=>x.id),
+   bookings:d.bookings.map(b=>({...details('booking',b),manageable:manageable(b)}))
   });
   case 'get_reservation':return wrap(details('reservation',openRecord(d,a.reservation_id,'reservation')));
   case 'get_booking':{
    const b=openRecord(d,a.booking_id,'booking');
    // Project only this bound account's booking events. No changes to stored seeds or write receipts.
    const history=d.history.filter(h=>h.object_id===b.id&&['confirm_reservation','reschedule_booking','cancel_booking'].includes(h.operation));
-   return wrap({...details('booking',b),history});
+   return wrap({...details('booking',b),manageable:manageable(b),history});
   }
   case 'select_slot':{
    const s=candidate(d,a.slot_id,ctx.virtual_now);

@@ -104,13 +104,7 @@ from 2025-01-01 through 2026-10-21 (UTC+08:00). The first task session is still
 2027-01-12; historical slots are excluded from availability and do not change
 the S1/S2/S4 scenario or the first generated booking ID B5.
 
-Review regression on 2026-11-24: six business tests and the example passed;
-the public verifier passed 37 checks and both local stages. The Core test
-from the App directory passed without an environment override and started
-an independent Infra session using the App launcher. The browser replay
-passed on Chromium Headless Shell 156.0.8078.79 with its sandbox enabled,
-Playwright 1.62.1, and Node 24.22.3, with no page JavaScript errors. The pinned
-proposal baseline and upstream main have identical `runtime/` trees.
+Current regression commands and tested runtime, Node and Chromium versions are in the [evidence index](evidence/README.md). The booking list projects providers, appointment dates and statuses. Core derives `manageable` from booking status and its virtual clock; past confirmations are read-only and the write-side rules remain authoritative.
 
 ### Full-window evaluation delivery
 The eight dated actions above describe the original small smoke fixture. A separate, versioned [evaluation package](evaluation/README.md) now delivers 68 synthetic booking actions on 44 distinct dates across all 24 months, with three separately bound households from 2025-01-01 to 2026-12-31. The package includes deterministic provenance, machine-readable monthly/source counts, and an independent Core load/query/reset test. The original smoke bytes and approved proposal are unchanged.

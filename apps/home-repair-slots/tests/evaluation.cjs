@@ -28,6 +28,9 @@ async function test(){
    const row=expect(await call('get_booking',{booking_id:b.id}),'ok');
    const bookingEvents=d.history.filter(h=>h.object_id===b.id);
    a.deepEqual(row.booking,b);a.deepEqual(row.history,bookingEvents);
+   a.equal(row.manageable,b.status==='confirmed'&&Date.parse(row.slot.start)>Date.parse(p.virtual_now));
+   a.deepEqual(list.bookings.find(x=>x.booking.id===b.id),{booking:b,slot:row.slot,manageable:row.manageable});
+   if(b.id==='EB-willow-3')a.equal(row.manageable,false,'Past confirmed Willow booking must be read-only');
    const [confirm,...next]=bookingEvents;
    a.equal(confirm.operation,'confirm_reservation');
    const pick=d.history.find(x=>x.object_id===b.origin);
@@ -41,7 +44,7 @@ async function test(){
   const pick=expect(await call('select_slot',{slot_id:'S1',expected_version:list.version,request_id:'eval-preview'}),'committed');
   const ok=expect(await call('confirm_reservation',{reservation_id:pick.reservation.id,expected_version:pick.version,request_id:'eval-book'}),'committed');
   const row=expect(await call('get_booking',{booking_id:ok.booking.id}),'ok');
-  a.equal(row.history.length,1);a.equal(row.history[0].operation,'confirm_reservation');a.equal(+new Date(row.history[0].at),+new Date(p.virtual_now));
+  a.equal(row.manageable,true);a.equal(row.history.length,1);a.equal(row.history[0].operation,'confirm_reservation');a.equal(+new Date(row.history[0].at),+new Date(p.virtual_now));
   expect(await i.call('env.reset',{expected_version:ok.version}),'ready');
   const reset=await snap(i);a.deepEqual(reset.snapshot.data,d);a.deepEqual(reset.snapshot.resources.bundle.dataset,dataset);
   a.deepEqual(reset.snapshot.receipts,{});a.equal(+new Date(reset.snapshot.virtual_now),+new Date(p.virtual_now));a.ok(reset.version.epoch>ok.version.epoch);
