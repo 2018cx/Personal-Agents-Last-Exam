@@ -56,6 +56,9 @@ repository, read them from GitHub at the PR's revision.
 
    - **`--first`:** a PALE App on the shared Web Host needs its access URL, as the server prints it, so every page
      is measured in that session.
+   - **`--click`:** a state with no URL of its own, such as a view switched by a sidebar button, takes
+     `--click NAME=TEXT`: once page NAME loads, it clicks the visible button, link or tab named TEXT. Repeat it for
+     more clicks, in order. A page whose control is not found is left out.
    - **Failed pages:** a page that fails to load, or that shows a bot check or queue instead of itself, is reported
      and left out. A sign-in page served in its place is not caught: check the title printed for each page, and
      measure again any page whose title is not that page's.
@@ -98,7 +101,7 @@ The facts, all from `getBoundingClientRect` and `getComputedStyle`:
 | cards across, card width, card height, gap between cards | the largest group of same-shaped repeated blocks 150-520 px wide |
 | result row width, result row height | the same for repeated blocks wider than 520 px |
 | body text size, heading size | CSS px |
-| page colour, text colour | computed colours |
+| page colour, text colour | what shows behind the content, and the body's text colour |
 
 - **Similarity.** A size scores `1 - |candidate - reference| / the larger of the two`, and a colour scores by RGB
   distance. A fact the reference has and the candidate lacks scores 0. The page's similarity is the mean over the

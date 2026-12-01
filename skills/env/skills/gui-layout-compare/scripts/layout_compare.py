@@ -161,7 +161,9 @@ def short(v):
         return "-"
     if isinstance(v, str):
         m = rgb(v)
-        return "#%02x%02x%02x" % tuple(int(x) for x in m) if m else v[:12]
+        if m:
+            return "#%02x%02x%02x" % tuple(int(x) for x in m)
+        return "transparent" if v.startswith("rgb") else v[:12]
     return f"{v:g}"
 
 
