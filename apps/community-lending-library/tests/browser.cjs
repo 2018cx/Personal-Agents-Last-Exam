@@ -5,6 +5,9 @@ const root=process.env.PALE_RUNTIME_ROOT||path.resolve(__dirname,'../../../runti
 const {prepare}=require(path.join(root,'prepare.cjs')),{start}=require(path.join(root,'web/server.cjs')),{Client}=require(path.join(root,'client.cjs'));
 const {build}=require('../fixtures/scenarios.cjs');
 const screenDir=process.env.PALE_LENDING_SCREEN_DIR;
+const {datasetFor}=require('../data/provenance.cjs');
+const when=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',dateStyle:'medium',timeStyle:'short'}).format(new Date(t))+' (Shanghai time)';
+
 async function main(){
  const p=prepare(path.resolve(__dirname,'..')),stateDir=p.root+'/visual',hosts=[],clients=[];
  let browser;
@@ -22,7 +25,7 @@ async function main(){
    const prefix=preset.startsWith('prefix:')?JSON.parse(require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'../data/generate.cjs'),'--until',preset.slice(7),'--profile'])):null;
    const {profile,...seed}=prefix|| (d?{data:structuredClone(d),binding:structuredClone(require('../data/evaluation-binding-v1.json')),virtual_now:d.materialized_at}:build(preset));
    if(member){seed.data.member_id=member;seed.binding.accounts[0].owner_person_id=member;}
-   const loaded=await infra.call('env.load_seed',{...seed,bundle:d||prefix?{...before.snapshot.resources.bundle,dataset:require('../data/dataset-v1.json')}:before.snapshot.resources.bundle,expected_version:before.version,request_id:run+'-seed'});
+   const loaded=await infra.call('env.load_seed',{...seed,bundle:{...before.snapshot.resources.bundle,dataset:d||prefix?datasetFor(seed.data):datasetFor(seed.data,before.snapshot.resources.bundle.dataset)},expected_version:before.version,request_id:run+'-seed'});
    assert.equal(loaded.status,'ready',JSON.stringify(loaded));
    const host=await start({app:APP,registry:p.registry,run,stateDir,profile:'sandbox'});hosts.push(host);
    const page=await browser.newPage({viewport:{width:1280,height:850}}),errors=[];
@@ -36,7 +39,7 @@ async function main(){
    };
    const screen=async(id,expected)=>{
     const name=id+'.png',s=await data();
-    if(screenDir){fs.mkdirSync(screenDir,{recursive:true});await page.screenshot({path:path.join(screenDir,name),fullPage:true});}
+    if(screenDir){fs.mkdirSync(screenDir,{recursive:true});await page.screenshot({path:path.join(screenDir,name),fullPage:false});}
     const d=s.snapshot.data, heading=await page.getByRole('heading',{level:2}).innerText(), status=await page.locator('#status').innerText();
     const alerts=(await page.getByRole('alert').allTextContents()).filter(Boolean);
     const visible=(await page.locator('article h3').allTextContents()).slice(0,3).join(', ');
@@ -52,11 +55,29 @@ async function main(){
   const noChange=async before=>{const after=await data();assert.deepEqual(after.snapshot.data,before.snapshot.data);assert.deepEqual(after.version,before.version);};
   assert.equal(await page.locator('.attachment-grid .record').count(),8);
   await text('Signed in as Mei Lin');
+  assert.equal(await page.getByRole('button',{name:'Item',exact:true}).count(),0);
+  assert.equal(await page.locator('canvas.cover').count(),8);
+  await press('List view');await page.locator('.item-grid.is-list').waitFor();
+  await press('Grid view'); await page.locator('.item-grid:not(.is-list)').waitFor();
+  const opening=()=>page.locator('.item-grid button').allTextContents();
+  const normal=await opening();assert.deepEqual(normal,normal.slice().sort((a,b)=>a.localeCompare(b)));
+  await page.getByLabel('Sort results').selectOption('reverse');
+  await page.locator('.item-grid button').first().filter({hasText:normal.at(-1)}).waitFor();
+  assert.deepEqual(await opening(),normal.slice().reverse());
+  await page.getByLabel('Sort results').selectOption('name');
+  await page.locator('.item-grid button').first().filter({hasText:normal[0]}).waitFor();
+
+
  await screen('01-catalog','8 named cards with available/maintenance summary.');
   await page.getByRole('searchbox',{name:'Search catalog'}).fill('Measuring');
   await press('Search');await text('Measuring tape');
   assert.equal(await page.locator('.attachment-grid .record').count(),1);
   await press('Open Measuring tape');await text('Copy 1');
+  const month=await page.locator('.availability-calendar strong').innerText();
+  await press('Next month');assert.notEqual(await page.locator('.availability-calendar strong').innerText(),month);
+  await press('Previous month');assert.equal(await page.locator('.availability-calendar strong').innerText(),month);
+  assert.equal(await page.getByRole('img',{name:'Illustration of Measuring tape'}).count(),1);
+  await text('Specification');
   await screen('02-item','Named item with availability badges and copy-specific hold controls.');
   await press('Preview hold for Copy 1');await text('Hold only Measuring tape');
   await screen('03-preview','One-day C1 preview, no write yet.');
@@ -74,11 +95,11 @@ async function main(){
   assert.equal(await page.getByRole('button',{name:'Join waitlist',exact:true}).count(),0);
   assert.ok((await read('list_holds')).holds.some(h=>h.copy_id==='C4'&&h.status==='open'));
   await screen('06b-already-held','Member already holds C4; same unavailable item has no join waitlist control.');
-  await press('Holds and queue');await text('Hold H1 · Catalog ID C4');await text('Magnifying glass');
+  await press('Holds and queue');await text('Open holds');await text('Magnifying glass');
   await screen('07-holds','Private rows show item names, friendly copy labels and library dates.');
-  await page.reload();await text('Search the cooperative catalog');await press('Holds and queue');await text('Hold H2 · Catalog ID C1');
+  await page.reload();await text('Search the cooperative catalog');await press('Holds and queue');await text('Measuring tape');
   await screen('08-reload','Confirmed hold survives page reload on the same Core run.');
-  await press('Request checkout for Magnifying glass · Copy 2');await text('Checkout requested');await text('Checkout request pending.');assert.equal(await page.getByRole('button',{name:'Request checkout for Magnifying glass · Copy 2',exact:true}).count(),0);await press('Activity and receipts');await text('Magnifying glass');await text('Attempt 2');await text('· Checkout');
+  await press('Request checkout for Magnifying glass · Copy 2');await text('Checkout requested');await text('Checkout request pending.');assert.equal(await page.getByRole('button',{name:'Request checkout for Magnifying glass · Copy 2',exact:true}).count(),0);await press('Activity and receipts');await text('Magnifying glass');await text('Checkout');
   assert.equal((await read('list_loans')).loans.length,0);
   await screen('09-pending-checkout','Notification pending with no Agent-visible loan before desk response.');
   const rejection=await data();
@@ -90,7 +111,7 @@ async function main(){
   await screen('10-desk-rejection','Rejected receipt shown with unchanged holds/loans; no implicit checkout.');
   await press('Holds and queue');await press('Request checkout for Magnifying glass · Copy 2');await text('Checkout requested');
   await desk('checkout',3,'accepted','browser-checkout');
-  await press('Current loans');await text('Loan L2 · Catalog ID C4');await text('On loan');
+  await press('Current loans');await text('Loan date');await text('On loan');
   const originalLoan=(await read('list_loans')).loans[0];assert.equal(originalLoan.id,'L2');
   await screen('11-loan','Accepted replacement opens one loan; independent Agent sees L2.');
   await press('Preview renewal for Magnifying glass · Copy 2');await text('Proposed due:');
@@ -108,11 +129,11 @@ async function main(){
   await press('Refresh');await text('Returned');
   assert.ok((await read('list_loans')).loans[0].returned_at);
   await screen('15-returned','Refreshed view reflects independent desk acceptance; loan closed.');
-  await press('Activity and receipts');await text('Desk receipt browser-checkout');await text('Desk receipt browser-return');
+  await press('Activity and receipts');await text('Checkout');await text('Return');assert.equal(await page.getByText(/browser-checkout|browser-return|Attempt [0-9]|Catalog ID/).count(),0);
   await screen('16-receipts','Named checkout/return desk receipts after independent events.');
   assert.deepEqual(errors,[]);
   const race=await boot('lending-review-stale','renewal-race');
-  await race.press('Current loans');await race.text('Loan L1');
+  await race.press('Current loans');await race.text('Loan date');
   await race.press('Preview renewal for Magnifying glass · Copy 1');await race.text('Proposed due:');
   await race.screen('17-eligible-before-queue','Loan renewal eligible and only previewed.');
   const oldDue=(await race.data()).snapshot.data.loans.find(l=>l.id==='L1').due_at;
@@ -167,43 +188,50 @@ async function main(){
   await queue.screen('25-leave-queue','Waitlist cleared; independent Core retained the closed queue history row.');
   assert.deepEqual(queue.errors,[]);
   const evaluation=await boot('lending-review-evaluation','evaluation');
-  await evaluation.press('Current loans');await evaluation.text('On loan now');await evaluation.text('Returned loans');await evaluation.text('Checked out');
+  assert.ok((await evaluation.agent.call(APP+'.search_items')).items.length>=30);
+  await evaluation.screen('30-evaluation-catalog','Expanded illustrated catalog; category sidebar, result count, paging and sorting.');
+  const firstCategory=evaluation.page.locator('.filter-panel > div button').first();
+  if(await firstCategory.count()){const name=(await firstCategory.innerText()).split(' · ')[0];await firstCategory.click();await evaluation.page.locator('.filter-panel button[aria-pressed="true"]').filter({hasText:name}).waitFor();assert.ok(await evaluation.page.locator('.item-grid .record').count()>0);}
+  await evaluation.press('Current loans');await evaluation.text('On loan now');await evaluation.text('Returned loans');await evaluation.text('Loan date');
+  assert.equal(await evaluation.page.getByRole('table').count(),2);
   const persisted=(await evaluation.agent.call(APP+'.list_loans')).loans;
   const newest=(a,b)=>Date.parse(b.checked_out_at)-Date.parse(a.checked_out_at);
   for(const [heading,rows] of [['On loan now',persisted.filter(l=>!l.returned_at)],['Returned loans',persisted.filter(l=>l.returned_at)]]){
    const section=evaluation.page.locator('section').filter({has:evaluation.page.getByRole('heading',{name:heading,exact:true})});
-   const ids=(await section.locator('small[data-supporting-text]').allTextContents()).map(s=>s.split(' ')[1]);
-   assert.deepEqual(ids,rows.sort(newest).map(l=>l.id));assert.ok(ids.length);
+   const dates=await section.locator('tbody tr td:nth-child(2)').allTextContents();
+   assert.deepEqual(dates,rows.sort(newest).map(l=>when(l.checked_out_at)));assert.ok(dates.length);
   }
   const fontSizes=await evaluation.page.locator('article button,article small[data-supporting-text]').evaluateAll(nodes=>nodes.map(n=>parseFloat(getComputedStyle(n).fontSize)));
   assert.ok(fontSizes.length>0&&fontSizes.every(f=>f>=12),JSON.stringify(fontSizes));
   await evaluation.screen('26-evaluation-loans','Separate active and returned sections, newest first, with checkout date and readable labels; actual generated seed matches separate Agent MCP.');
   assert.deepEqual(evaluation.errors,[]);
   const floor=await boot('lending-evaluation-2025','prefix:2025-09-10');
-  assert.equal((await floor.agent.call(APP+'.search_items',{})).items.length,8);
-  await floor.screen('27-early-as-of-catalog','2025-09-10 as-of prefix opens the full catalog and a separate Agent reads all eight items.');
-  const holders=await boot('lending-evaluation-open-holds','evaluation','M2');
+  assert.ok((await floor.agent.call(APP+'.search_items',{})).items.length>=30);
+  await floor.screen('27-early-as-of-catalog','2025-09-10 as-of prefix opens the full catalog and a separate Agent reads expanded catalog.');
+  const full=require('../data/evaluation-v1.json');
+  const withHold=full.holds.find(h=>h.status==='open'&&full.holds.some(p=>p.member_id===h.member_id&&p.status!=='open'))?.member_id;
+  assert.ok(withHold,'evaluation data has a member with open and historical holds');
+  const holders=await boot('lending-evaluation-open-holds','evaluation',withHold);
   await holders.press('Holds and queue');await holders.text('Open holds');await holders.text('Past holds');
   const holdRows=(await holders.agent.call(APP+'.list_holds',{})).holds;
-  const sortedIds=(items,key)=>items.sort((a,b)=>Date.parse(b[key])-Date.parse(a[key])||b.id.localeCompare(a.id,undefined,{numeric:true})).map(x=>x.id);
   const sections=label=>holders.page.locator('section').filter({has:holders.page.getByRole('heading',{name:label,exact:true})});
   for(const [label,isOpen] of [['Open holds',true],['Past holds',false]]){
-   const section=sections(label), ids=(await section.locator('small[data-supporting-text]').allTextContents()).map(x=>x.split(' ')[1]);
-   assert.deepEqual(ids,sortedIds(holdRows.filter(h=>(h.status==='open')===isOpen),'created_at'));
-   assert.ok(ids.length);assert.equal((await section.getByText(/^Created /).count())+(await section.getByText(/ · Created /).count()),ids.length);
-   assert.equal(await section.getByText(/^Expires /).count(),isOpen?ids.length:0);
+   const section=sections(label), created=await section.getByText(/ · Created /).allTextContents();
+   const expected=holdRows.filter(h=>(h.status==='open')===isOpen).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)||b.id.localeCompare(a.id,undefined,{numeric:true}));
+   assert.deepEqual(created.map(x=>x.split(' · Created ')[1]),expected.map(h=>when(h.created_at)));
+   if(isOpen)assert.ok(expected.length);assert.equal(await section.getByText(/^Expires /).count(),isOpen?expected.length:0);
   }
   assert.ok((await sections('Open holds').boundingBox()).y<(await sections('Past holds').boundingBox()).y);
   await holders.screen('28-evaluation-holds','Arun’s open hold above past holds: newest first, all creation dates, expiration only for the open hold.');
-  const full=require('../data/evaluation-v1.json');
   const pendingAt=full.attempts.filter(r=>r.member_id==='M1'&&r.status==='accepted'&&r.operation==='return').at(-1).requested_at;
   const receipts=await boot('lending-evaluation-pending','prefix:'+pendingAt);
   await receipts.press('Activity and receipts');await receipts.text('Past requests and receipts');await receipts.text('Pending requests');
   const ownAttempts=(await receipts.agent.call(APP+'.list_activity',{})).attempts;
   for(const [label,pending] of [['Pending requests',true],['Past requests and receipts',false]]){
    const section=receipts.page.locator('section').filter({has:receipts.page.getByRole('heading',{name:label,exact:true})});
-   const ids=(await section.locator('small[data-supporting-text]').allTextContents()).map(x=>x.split(' ')[1]);
-   assert.deepEqual(ids,sortedIds(ownAttempts.filter(r=>(r.status==='pending')===pending),'requested_at'));assert.ok(ids.length);
+   const dates=await section.locator('tbody tr td:nth-child(3)').allTextContents();
+   const expected=ownAttempts.filter(r=>(r.status==='pending')===pending).sort((a,b)=>Date.parse(b.requested_at)-Date.parse(a.requested_at)||b.id.localeCompare(a.id,undefined,{numeric:true}));
+   assert.deepEqual(dates,expected.map(r=>when(r.requested_at)));assert.ok(dates.length);
   }
   await receipts.screen('29-evaluation-activity','Exact prefix between return request and desk decision: pending first, past receipts below, each newest first.');
   const textStyles=await receipts.page.locator('#status, article .row-top strong, article small[data-supporting-text]').evaluateAll(nodes=>nodes.map(n=>({size:parseFloat(getComputedStyle(n).fontSize),color:getComputedStyle(n).color})));

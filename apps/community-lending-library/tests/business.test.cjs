@@ -95,7 +95,7 @@ test('FIFO terminal history is internal and equal in projection vs committed res
  assert.deepEqual(call(next,'list_holds',{},later).result.queue,[]);
 });
 
-test('waitlist denies the current borrower and maintenance-only items without leaking other due dates',()=>{
+test('waitlist denies the current borrower and maintenance-only items without attributing a public due date to another borrower',()=>{
  const m2=data();m2.member_id='M2';
  const ownCtx={...ctx(),binding:{...binding,accounts:[{...binding.accounts[0],owner_person_id:'M2'}]}};
  const req=call(m2,'get_item',{item_id:'I2'},ownCtx).result;
@@ -106,4 +106,15 @@ test('waitlist denies the current borrower and maintenance-only items without le
  assert.throws(()=>send(m2,{item_id:'I6',member_id:'M3',sequence:12},'queue_join'),{code:'not_circulating'});
  assert.deepEqual(call(m2,'search_items',{query:'I6'},ownCtx).result.items,[]);
  assert.equal(call(m2,'list_holds',{},ownCtx).result.member_name,'Arun Patel');
+});
+
+test('authored catalog metadata and labelled copy schedules are publicly useful without disclosing borrower identity',()=>{
+ const src=data(), r=call(src,'get_item',{item_id:'I2'}).result;
+ assert.equal(r.item.category,'Learning');assert.equal(r.item.subcategory,'Optics');
+ assert.ok(r.item.specification&&r.item.storage_location&&r.item.tags.length);
+ const borrowedCopy=r.copies.find(c=>c.id==='C3');
+ assert.equal(r.item.next_due_at,src.loans.find(l=>l.copy_id==='C3').due_at);
+ assert.equal(borrowedCopy.due_at,r.item.next_due_at);
+ assert.match(borrowedCopy.accession,/^YL-\d{2}-\d{3}$/);
+ assert.ok(!('member_id' in borrowedCopy)&&!('your_due_at' in borrowedCopy));
 });

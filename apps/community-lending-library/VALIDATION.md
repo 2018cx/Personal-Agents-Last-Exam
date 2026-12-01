@@ -1,25 +1,25 @@
 # Community Lending Library implementation validation
 
-Follow-up to [the review of 3933b37](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50#pullrequestreview-6096954924). The approved proposal and runtime are unchanged. See the [ordered GUI and reference evidence](evidence/README.md) and [evaluation dataset report](data/README.md).
+[Re-review of c5b9551](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50#pullrequestreview-6122131375). The approved proposal and PALE runtime source are unchanged by this app patch. Main verified at `b4c340d3981a0d0cf21ed8fef99ab320f659c07c` (Runtime 1.6.0 / Core API 1.2.0). See [ordered browser evidence](evidence/README.md), [data generation and recount](data/README.md), and the [revision manifest](evidence/revision.json).
 
-| Check | Result |
-| --- | --- |
-| App-only tests and example | Eight business tests cover custody, bindings, date floor, temporal histories and the six shifted fixture presets. The sample queue update shows counts without exposing other members. |
-| Official public verifier | Passes against Runtime 1.6.0 / Core API 1.2.0 at current main `25d559778696dff849bb88fcca03f325185f2599` and baseline `61b637164e4abddf81536bb48935cdb688a69ff1`. The evidence ZIP records the verified candidate tree/digests and reports. |
-| Independent live MCP | Exact desk receipt IDs, cancelled attempts, stale renewal, rejection/return, nonmutating reads, FIFO at expiry, and reset; full 24-month seed loads through Infra, reads through a separate bound Agent, and resets. Five exact-time snapshots were loaded and queried; a mismatched earlier clock failed before committing. |
-| Real local Web Host plus Chromium | 31 ordered screenshots across eight sandbox runs, all five business views, including rejection, stale renewal, overdue/maintenance, cap and waitlist, no duplicate waitlist action for a held item, member-scoped due dates, separate active/past loan, hold and activity lists, and the early-clock evaluation catalog. Separate MCP verifies actual applied state. No page JS errors. |
-
-From the App directory, use an absolute public runtime path:
+From the App directory, set an absolute path to an official runtime checkout:
 
 ```sh
 export PALE_RUNTIME_ROOT=/absolute/path/to/runtime
 npm test
 node examples/run.cjs
-npm run history
-npm run test:core
+node data/generate.cjs --check
+node data/provenance.cjs --check
+node data/coverage.cjs
+node tests/core.cjs
+node tests/history-core.cjs
 node tests/host.cjs
 node "$PALE_RUNTIME_ROOT/cli.cjs" verify --app "$PWD" --output /tmp/lending-verify.json
 PALE_LENDING_SCREEN_DIR=/tmp/lending-screens npm run test:browser
 ```
 
-`tests/browser.cjs` uses Playwright from `PALE_PLAYWRIGHT_MODULE` (or the standard `playwright` import) and optionally the Chromium/Headless Shell executable supplied in `CHROMIUM_PATH`. It enables Chromium's sandbox; do not disable it to work around unsupported host permissions. All browser and Core test activity involves synthetic local state. The reference comparison is to public myTurn materials only.
+Chromium executes actual click interactions through the shared Web Host. Use Playwright via `PALE_PLAYWRIGHT_MODULE` or normal module resolution and optionally point `CHROMIUM_PATH` to a sandbox-capable Chromium binary; the tests enable its sandbox. The browser receives business messages only through the shared Agent MCP. A separate Infra connection verifies mutations, stale or rejected no-ops, cutoff handling and store isolation; a second Agent connection verifies visible records. The browser script saves PNGs and emits exact per-frame timestamps/revisions and visible outcomes. None of the tests accesses or changes actual myTurn accounts or library records.
+
+Dates are explicitly in the fictional library's locale, Shanghai time (Asia/Shanghai, UTC+8), displayed as day month year. Member names, local shelf labels, brands, catalog descriptions, historical activity, illustrations and other in-App assets are original fiction. Public comparisons in `evidence/reference` are evidence-only, not runtime content or part of the MIT grant.
+
+Human independent dataset and final acceptance are not implied by the author's provenance check or these tests.

@@ -25,10 +25,11 @@
     }
   ],
   "transformations": [
-    "Synthetic identifiers, FIFO ordinals, and explicit offset timestamps."
+    "Core counts members, catalog items, copies, holds, loans, desk attempts, and live and terminal waitlist rows.",
+    "As-of profiles require recomputed expected_counts.records matching the loaded prefix; use data/provenance.cjs."
   ],
   "expected_counts": {
-    "records": 12,
+    "records": 27,
     "assets": 0
   },
   "quality_policy": {
@@ -39,6 +40,6 @@
   "review": {
     "status": "pending",
     "reviewer": null,
-    "notes": "Author provenance check: all demo data are original fictional records; no myTurn data, media, identifiers or personal information was imported. MIT applies to original fixture bytes. Independent realism review remains open."
+    "notes": "Author provenance check: original fictional data (MIT); no third-party catalog, imagery, accounts, or private records. Maintainer review status is not self-certified."
   }
 }

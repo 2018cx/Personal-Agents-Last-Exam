@@ -58,7 +58,8 @@ const hasCirculation=(d,id)=>itemCopies(d,id).some(c=>!c.maintenance);
 const available=(d,id)=>itemCopies(d,id).filter(c=>copyStatus(d,c)==='available').sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
 function summary(d,id,m){
  const x=need(lookup(d.items,id)), queue=forItem(d,id),pos=queue.findIndex(q=>own(q,m));
- return {...x,available:available(d,id).length,queue_length:queue.length,your_position:pos<0?null:pos+1, your_active_loan:borrowed(d,id,m), has_circulating_copy:hasCirculation(d,id)};
+ const copyIds=new Set(itemCopies(d,id).map(c=>c.id)), dates=d.loans.filter(l=>current(l)&&copyIds.has(l.copy_id)).map(l=>l.due_at).sort((a,b)=>epoch(a)-epoch(b));
+ return {...x,next_due_at:dates[0]??null,available:available(d,id).length,queue_length:queue.length,your_position:pos<0?null:pos+1, your_active_loan:borrowed(d,id,m), has_circulating_copy:hasCirculation(d,id)};
 }
 function createId(d,k,prefix,list,max=700){
  if(list.length>=max)fail('capacity_reached','Local fixture state limit reached.');
@@ -162,7 +163,7 @@ function handleTool(ctx,orig,name,a){
    const q=(a.query||'').trim().toLowerCase();
    return read({now,items:d.items.filter(i=>i.name.toLowerCase().includes(q)).map(i=>summary(d,i.id,m))});
   }
-  case 'get_item':return read({now,item:summary(d,a.item_id,m),copies:itemCopies(d,a.item_id).map(c=>{const loan=d.loans.find(l=>l.copy_id===c.id&&current(l)&&own(l,m));return {id:c.id,status:copyStatus(d,c),...(loan?{your_due_at:loan.due_at}:{})};})});
+  case 'get_item':return read({now,item:summary(d,a.item_id,m),copies:itemCopies(d,a.item_id).map(c=>{const loan=d.loans.find(l=>l.copy_id===c.id&&current(l));return {id:c.id,accession:c.accession,status:copyStatus(d,c),...(loan?{due_at:loan.due_at}:{}),...(own(loan,m)?{your_due_at:loan.due_at}:{})};})});
   case 'list_holds':return read({now,member_name:lookup(d.members,m).name,holds:d.holds.filter(h=>own(h,m)).map(h=>({...publicRow(h),checkout_pending:d.attempts.some(r=>pending(r)&&r.operation==='checkout'&&r.reference_id===h.id)})),queue:d.queue.filter(q=>own(q,m)).map(q=>({item_id:q.item_id,position:summary(d,q.item_id,m).your_position,length:forItem(d,q.item_id).length}))});
   case 'list_loans':return read({now,loans:d.loans.filter(x=>own(x,m)).map(x=>({...publicRow(x),overdue:due(x,t)}))});
   case 'list_activity':return read({now,attempts:d.attempts.filter(x=>own(x,m)).map(publicRow)});
@@ -209,4 +210,4 @@ function handleTool(ctx,orig,name,a){
   default:fail('invalid_arguments','Unknown lending tool.');
  }
 }
-module.exports={reconcile,validateSeed,applyEvent,handleTool,objects:d=>[...d.items,...d.copies,...d.holds,...d.loans,...d.attempts].map(x=>x.id),records:d=>d.copies,references:()=>[]};
+module.exports={reconcile,validateSeed,applyEvent,handleTool,objects:d=>[...d.items,...d.copies,...d.holds,...d.loans,...d.attempts].map(x=>x.id),records:d=>['members','items','copies','holds','loans','attempts','queue','queue_history'].flatMap(k=>d[k]||[]),references:()=>[]};

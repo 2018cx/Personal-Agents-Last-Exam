@@ -26,11 +26,53 @@ for(const a of d.attempts){add('desk_requested',a.requested_at);add('desk_resolv
 for(const q of [...d.queue,...d.queue_history]){add('queue_joined',q.joined_at);add('queue_ended',q.ended_at);}
 assert.equal(Object.keys(months).length,24);
 const sorted=[...overall].sort();assert.equal(sorted[0],'2025-01-01');assert.equal(sorted.at(-1),'2026-12-31');
+const members=new Set(d.members.map(m=>m.id));
+const hour=t=>new Date(Date.parse(t)+8*3600000).getUTCHours();
+const shift=t=>new Date(Date.parse(t)+8*3600000), seconds=t=>shift(t).getUTCSeconds();
+const automaticExpiry=a=>a.operation==='checkout'&&a.status==='cancelled'&&d.holds.find(h=>h.id===a.reference_id)?.expires_at===a.resolved_at;
+const desk=d.attempts.flatMap(a=>[a.requested_at,automaticExpiry(a)?null:a.resolved_at].filter(Boolean));
+const afterHours=desk.filter(t=>{
+ const day=shift(t).getUTCDay();return day===1||hour(t)<10||hour(t)>=(day===0||day===6?17:19);
+});
+const pickups=d.loans.map(l=>{
+ const h=d.holds.find(x=>x.status==='checked_out'&&x.member_id===l.member_id&&x.copy_id===l.copy_id&&Date.parse(x.created_at)<=Date.parse(l.checked_out_at)&&Date.parse(l.checked_out_at)<Date.parse(x.expires_at));
+ assert.ok(h,l.id);return {previousDay:date(h.created_at)!==date(l.checked_out_at),delay:Math.floor((Date.parse(l.checked_out_at)-Date.parse(h.created_at))/60000),hold:h.id};
+});
+const returnRemainders=d.loans.filter(l=>l.returned_at).map(l=>Math.floor((Date.parse(l.returned_at)-Date.parse(l.checked_out_at))/60000)%1440);
+const holdCounts=Object.fromEntries(Object.keys(months).sort().map(k=>[k,months[k].events.hold_created||0]));
+const byClock=['2025-09-10','2026-06-15','2026-11-20T14:30:00+08:00'].map(clock=>{
+ const {data:p}=JSON.parse(require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'generate.cjs'),'--until',clock,'--profile'],{encoding:'utf8'}));
+ const loans=p.loans.filter(l=>!l.returned_at), scoped=a=>a.filter(x=>x.member_id===p.member_id).length;
+ assert.ok(loans.length&&p.queue.length,clock+' has a loan and a waitlist');
+ return {clock,open_loans:loans.length,open_waitlists:p.queue.length,own_open_loans:scoped(loans),own_waitlists:scoped(p.queue),own_open_holds:scoped(p.holds.filter(h=>h.status==='open'))};
+});
+assert.equal(afterHours.length,0);assert.ok(new Set(Object.values(holdCounts)).size>=6);
+assert.ok(pickups.some(x=>x.previousDay)&&pickups.some(x=>x.delay>180));
+assert.ok(d.attempts.some(a=>a.operation==='return'&&a.status==='rejected'));
+assert.ok(d.attempts.some(a=>a.status==='cancelled'));
+assert.ok(d.queue_history.some(a=>a.outcome==='left')&&new Set(d.queue_history.map(a=>a.item_id)).size>4);
+const rejectedCheckout=d.attempts.filter(a=>a.operation==='checkout'&&a.status==='rejected');
+const abandonedAfterRejection=rejectedCheckout.filter(a=>!d.attempts.some(b=>b.reference_id===a.reference_id&&b.operation==='checkout'&&b.attempt>a.attempt));
+assert.ok(abandonedAfterRejection.length>0);
 const report={
  source:'synthetic-lending-v1',real_records:0,timezone,
  sha256:createHash('sha256').update(bytes).digest('hex'),
  first_date:sorted[0],last_date:sorted.at(-1),distinct_dates:overall.size,
  realism:{
+  member_count:members.size,
+  monthly_hold_counts:holdCounts,
+  next_day_pickups:pickups.filter(x=>x.previousDay).length,
+  pickups_over_3h:pickups.filter(x=>x.delay>180).length,
+  pickup_delay_minutes:[Math.min(...pickups.map(x=>x.delay)),Math.max(...pickups.map(x=>x.delay))],
+  desk_events_outside_open_hours:afterHours.length,
+  automatic_expiry_cancellations:d.attempts.filter(automaticExpiry).length,
+  desk_events_nonzero_seconds:desk.filter(x=>seconds(x)!==0).length,
+  distinct_return_local_minute_offsets:new Set(returnRemainders).size,
+  checkout_after_rejection_without_retry:abandonedAfterRejection.length,
+  desk_outcomes:countBy(d.attempts,x=>x.operation+'_'+x.status),
+  waitlist_outcomes:countBy(d.queue_history,x=>x.outcome),
+  waitlist_items:new Set(d.queue_history.map(x=>x.item_id)).size,
+  as_of_activity:byClock,
   loans_by_item:countBy(d.loans,l=>d.copies.find(c=>c.id===l.copy_id).item_id),
   loans_by_member:countBy(d.loans,l=>l.member_id),
   hold_outcomes:countBy(d.holds,h=>h.status),

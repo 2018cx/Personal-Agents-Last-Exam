@@ -23,42 +23,122 @@
     {
       "id": "I1",
       "name": "Measuring tape",
-      "description": "Fictional lending-library catalog item."
+      "category": "Home workshop",
+      "subcategory": "Measuring",
+      "brand": "Harbor Workshop",
+      "specification": "5 m × 25 mm",
+      "accessories": "Belt clip",
+      "storage_location": "Tools wall A2",
+      "description": "A wide retracting tape with metric markings, useful for measuring furniture and doorway clearances.",
+      "tags": [
+        "Measuring",
+        "Home workshop"
+      ]
     },
     {
       "id": "I2",
       "name": "Magnifying glass",
-      "description": "Fictional lending-library catalog item."
+      "category": "Learning",
+      "subcategory": "Optics",
+      "brand": "Paper Crane",
+      "specification": "90 mm 3× lens",
+      "accessories": "Padded sleeve",
+      "storage_location": "Learning shelf B1",
+      "description": "The large round glass comfortably covers a map legend or a small block of print without needing batteries.",
+      "tags": [
+        "Optics",
+        "Learning"
+      ]
     },
     {
       "id": "I3",
       "name": "Jigsaw puzzle",
-      "description": "Fictional lending-library catalog item."
+      "category": "Leisure",
+      "subcategory": "Puzzles",
+      "brand": "Lantern Games",
+      "specification": "750 pieces, 61 × 46 cm",
+      "accessories": "Reference poster",
+      "storage_location": "Games shelf C3",
+      "description": "A rainy-night streetscape with trams, reflections and awnings clustered by color. Check the corner insert before packing.",
+      "tags": [
+        "Puzzles",
+        "Leisure"
+      ]
     },
     {
       "id": "I4",
       "name": "Board game",
-      "description": "Fictional lending-library catalog item."
+      "category": "Leisure",
+      "subcategory": "Tabletop",
+      "brand": "Lantern Games",
+      "specification": "2–5 players, ages 10+",
+      "accessories": "Rulebook, score pad and token bags",
+      "storage_location": "Games shelf C2",
+      "description": "Players trade ferry tickets and plan harbor routes; a full round runs about forty minutes.",
+      "tags": [
+        "Tabletop",
+        "Leisure"
+      ]
     },
     {
       "id": "I5",
       "name": "Reading stand",
-      "description": "Fictional lending-library catalog item."
+      "category": "Learning",
+      "subcategory": "Reading aids",
+      "brand": "Paper Crane",
+      "specification": "Adjustable bamboo, 32 cm",
+      "accessories": "Two page clips",
+      "storage_location": "Learning shelf B2",
+      "description": "A folding stand with five angles and spring page clips, suitable for textbooks and large recipe books.",
+      "tags": [
+        "Reading aids",
+        "Learning"
+      ]
     },
     {
       "id": "I6",
       "name": "Knit guide",
-      "description": "Fictional lending-library catalog item."
+      "category": "Crafts",
+      "subcategory": "Textiles",
+      "brand": "Thread House",
+      "specification": "A5 spiral manual",
+      "accessories": "Swatch chart",
+      "storage_location": "Craft shelf D1",
+      "description": "A compact visual introduction to casting on, repairing dropped stitches and joining the next ball of yarn.",
+      "tags": [
+        "Textiles",
+        "Crafts"
+      ]
     },
     {
       "id": "I7",
       "name": "Plant pot",
-      "description": "Fictional lending-library catalog item."
+      "category": "Outdoors",
+      "subcategory": "Gardening",
+      "brand": "Willow Yard",
+      "specification": "Glazed ceramic, 24 cm",
+      "accessories": "Drip tray",
+      "storage_location": "Garden rack G1",
+      "description": "A deep planter with a glazed foot and separate saucer for a nursery plant or balcony herbs.",
+      "tags": [
+        "Gardening",
+        "Outdoors"
+      ]
     },
     {
       "id": "I8",
       "name": "Craft ruler",
-      "description": "Fictional lending-library catalog item."
+      "category": "Crafts",
+      "subcategory": "Measuring",
+      "brand": "Thread House",
+      "specification": "30 cm clear acrylic",
+      "accessories": "Protective envelope",
+      "storage_location": "Craft shelf D4",
+      "description": "Transparent ruler marked with seam allowance guides; the gridded edge lines up corners when patchworking.",
+      "tags": [
+        "Measuring",
+        "Crafts"
+      ]
     }
   ],
   "copies": [
@@ -66,73 +146,73 @@
       "id": "C1",
       "item_id": "I1",
       "maintenance": false,
-      "accession": "synthetic-C1"
+      "accession": "YL-24-178"
     },
     {
       "id": "C2",
       "item_id": "I1",
       "maintenance": false,
-      "accession": "synthetic-C2"
+      "accession": "YL-24-235"
     },
     {
       "id": "C3",
       "item_id": "I2",
       "maintenance": false,
-      "accession": "synthetic-C3"
+      "accession": "YL-24-292"
     },
     {
       "id": "C4",
       "item_id": "I2",
       "maintenance": false,
-      "accession": "synthetic-C4"
+      "accession": "YL-24-152"
     },
     {
       "id": "C5",
       "item_id": "I3",
       "maintenance": false,
-      "accession": "synthetic-C5"
+      "accession": "YL-24-209"
     },
     {
       "id": "C6",
       "item_id": "I3",
       "maintenance": false,
-      "accession": "synthetic-C6"
+      "accession": "YL-24-266"
     },
     {
       "id": "C7",
       "item_id": "I4",
       "maintenance": false,
-      "accession": "synthetic-C7"
+      "accession": "YL-24-126"
     },
     {
       "id": "C8",
       "item_id": "I5",
       "maintenance": false,
-      "accession": "synthetic-C8"
+      "accession": "YL-24-183"
     },
     {
       "id": "C9",
       "item_id": "I6",
       "maintenance": true,
-      "accession": "synthetic-C9"
+      "accession": "YL-24-240"
     },
     {
       "id": "C10",
       "item_id": "I7",
       "maintenance": false,
-      "accession": "synthetic-C10"
+      "accession": "YL-24-297"
     },
     {
       "id": "C11",
       "item_id": "I8",
       "maintenance": false,
-      "accession": "synthetic-C11"
+      "accession": "YL-24-157"
     },
     {
       "id": "C12",
       "item_id": "I8",
       "maintenance": true,
-      "accession": "synthetic-C12"
+      "accession": "YL-24-214"
     }
   ],
   "holds": [

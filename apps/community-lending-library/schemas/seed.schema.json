@@ -49,6 +49,45 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 300
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "subcategory": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "brand": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "specification": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "accessories": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "storage_location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "maxItems": 8
           }
         },
         "required": [
@@ -58,7 +97,7 @@
         ],
         "additionalProperties": false
       },
-      "maxItems": 40
+      "maxItems": 80
     },
     "copies": {
       "type": "array",

@@ -61,7 +61,7 @@ async function main(){
  }
  const fresh=c('infra','clock-and-seed');await fresh.initialize();const f0=await fresh.call('env.snapshot');
  const d=structuredClone(f0.snapshot.data);d.queue.push({item_id:'I2',member_id:'M3',sequence:12,joined_at:at0});d.next_sequence=13;
- const f1=ok(await fresh.call('env.load_seed',{data:d,bundle:f0.snapshot.resources.bundle,virtual_now:at0,expected_version:f0.version,request_id:'fixture-custom'}),'ready');
+ const f1=ok(await fresh.call('env.load_seed',{data:d,bundle:{...f0.snapshot.resources.bundle,dataset:require('../data/provenance.cjs').datasetFor(d,f0.snapshot.resources.bundle.dataset)},virtual_now:at0,expected_version:f0.version,request_id:'fixture-custom'}),'ready');
  const advanced=ok(await fresh.call('env.advance_time',{expected_version:f1.version,request_id:'cross-expiry',virtual_now:'2026-12-11T15:00:00+08:00'}),'committed');
  const fA=c('agent','clock-and-seed');await fA.initialize();
  assert.equal(ok(await fA.call(A+'.list_holds')).holds[0].status,'expired');

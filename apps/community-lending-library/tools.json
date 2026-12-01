@@ -92,6 +92,56 @@
               },
               "has_circulating_copy": {
                 "type": "boolean"
+              },
+              "category": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "subcategory": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "brand": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "specification": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "accessories": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "storage_location": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "maxItems": 8
+              },
+              "next_due_at": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -106,7 +156,7 @@
             ],
             "additionalProperties": false
           },
-          "maxItems": 40
+          "maxItems": 80
         },
         "now": {
           "type": "string",
@@ -125,7 +175,7 @@
   },
   {
     "name": "community-lending-library.get_item",
-    "description": "Read item details, copy statuses and the bound member’s own current due dates.",
+    "description": "Read item details and copy availability; copy due dates are shown without other borrowers’ identities.",
     "read_only": true,
     "scope": "community-lending-library.get_item",
     "resource_target": "Bound synthetic member",
@@ -215,6 +265,56 @@
             },
             "has_circulating_copy": {
               "type": "boolean"
+            },
+            "category": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "subcategory": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "brand": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "specification": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "accessories": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "storage_location": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "maxItems": 8
+            },
+            "next_due_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [
@@ -249,6 +349,15 @@
               "your_due_at": {
                 "type": "string",
                 "format": "date-time"
+              },
+              "due_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "accession": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
               }
             },
             "required": [
@@ -1104,6 +1213,56 @@
             },
             "has_circulating_copy": {
               "type": "boolean"
+            },
+            "category": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "subcategory": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "brand": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "specification": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "accessories": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "storage_location": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "maxItems": 8
+            },
+            "next_due_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [
@@ -1247,6 +1406,56 @@
             },
             "has_circulating_copy": {
               "type": "boolean"
+            },
+            "category": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "subcategory": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "brand": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "specification": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "accessories": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "storage_location": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "maxItems": 8
+            },
+            "next_due_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [

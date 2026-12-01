@@ -5,7 +5,7 @@ const app='community-lending-library';
 const root=process.env.PALE_RUNTIME_ROOT||path.resolve(__dirname,'../../../runtime');
 const {prepare}=require(path.join(root,'prepare.cjs')),{Client}=require(path.join(root,'client.cjs'));
 const src=path.resolve(__dirname,'..'), staging=prepare(src), history=require('../data/evaluation-v1.json');
-const provenance=require('../data/dataset-v1.json'), report=require('../data/coverage-v1.json');
+const provenance=require('../data/dataset-v1.json'),{datasetFor,count}=require('../data/provenance.cjs'), report=require('../data/coverage-v1.json');
 const base=require('../fixtures/minimal.json'), binding=require('../data/evaluation-binding-v1.json');
 const state=path.join(staging.root,'history-test'), run='lending-evaluation-proof';
 const make=(role,id=run)=>new Client(app,role,id,state,'history-'+role,{registry:staging.registry,...(role==='infra'?{initialProfile:'sandbox'}:{})});
@@ -29,7 +29,9 @@ async function main(){
  assert.equal(snapshots.snapshot.resources.quality.automated_pass,true);
  assert.equal(snapshots.snapshot.data.queue_history.length,report.seeded_rows.queue_history);
  assert.equal(Object.keys(report.months).length,24);
- assert.equal(new Set(history.loans.map(l=>l.copy_id)).size,10);
+ assert.ok(new Set(history.loans.map(l=>l.copy_id)).size>=32);
+ assert.equal(snapshots.snapshot.resources.quality.counts.records,count(history));
+ assert.equal(provenance.expected_counts.records,count(history));
  assert.ok(history.loans.some(l=>l.returned_at&&Date.parse(l.returned_at)>Date.parse(l.due_at)));
  assert.ok(history.holds.some(h=>h.status==='expired'));
  const promoted=history.queue_history.filter(q=>q.outcome==='promoted').map(q=>history.holds.find(h=>h.member_id===q.member_id&&h.created_at===q.ended_at)?.status);
@@ -62,10 +64,11 @@ async function main(){
   const {data,binding}=profile;
   assert.deepEqual(binding.objects[app],[...data.items,...data.copies,...data.holds,...data.loans,...data.attempts].map(x=>x.id));
   const old=ok(await i.call('env.snapshot'));
-  ok(await i.call('env.load_seed',{...profile,bundle,expected_version:old.version,request_id:'prefix-'+clock}),'ready');
+  ok(await i.call('env.load_seed',{...profile,bundle,expected_version:old.version,request_id:'prefix-'+clock,bundle:{...bundle,dataset:datasetFor(data)}}),'ready');
   const p=ok(await i.call('env.snapshot'));
   assert.deepEqual(p.snapshot.data,data);
   assert.equal(p.snapshot.virtual_now,data.materialized_at);
+  if(['2025-09-10','2026-06-15','2026-11-20'].includes(clock)){assert.ok(data.queue.length>0);assert.ok(data.loans.some(l=>!l.returned_at));}
   ok(await read('search_items'));ok(await read('list_holds'));ok(await read('list_loans'));ok(await read('list_activity'));
   if(clock.endsWith('+08:00')){assert.deepEqual(data,history);assert.deepEqual(binding,opts.binding);}
  }

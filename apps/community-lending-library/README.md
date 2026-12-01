@@ -4,9 +4,9 @@ Implementation and ongoing maintenance: Xiao Cui (@2018cx). The App follows
 [PALE #50](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50) at
 approved proposal revision `8dc6998b3520e093e17f73aa4263dedd36be8b98`.
 It has no dependency other than Node 18+ and PALE’s official public runtime
-1.6.0 / Core API 1.2.0, baseline `61b637164e4abddf81536bb48935cdb688a69ff1`.
-No network services, fees, physical handovers, external messages or mirrors
-of proprietary myTurn code/assets.
+1.6.0 / Core API 1.2.0. See exact runtime revisions in [validation](VALIDATION.md).61b637164e4abddf81536bb48935cdb688a69ff1`.
+No network services, fees, physical handovers, external messages or runtime use
+of proprietary myTurn code or assets. Captured public comparisons live under evidence only.
 
 ## Verify
 
@@ -27,7 +27,7 @@ printf '%s\n' '{"schema_version":1,"initial_time":"2026-12-10T09:00:00+08:00","a
 node runtime/web/server.cjs --app community-lending-library --registry lending-local.registry.json --profile sandbox --run lending-demo --state-dir /tmp/lending-demo-state
 ```
 
-Open the URL printed by the host. Catalog, Item, Holds and queue, Current loans,
+Open the URL printed by the host. Catalog, its item-detail route, Holds and queue, Current loans,
 and Activity and receipts share the fixed Agent MCP state. The `scenario`
 profile is read only; `sandbox` enables the business writes. Tools use the
 `community-lending-library.` prefix:
@@ -96,7 +96,7 @@ See [validation evidence](VALIDATION.md) for the checked cases and limits.
 Load the original fictional evaluation seed with the documented coverage and
 commands in [data/README.md](data/README.md). It is separate from the six smoke
 presets and covers January 2025 through December 2026. Member-facing views
-show item names, friendly copy labels and library-local dates; queue-history
+show item names, accession labels where relevant, and Shanghai-local dates; queue-history
 member IDs and renewal event timestamps remain available only through Infra.
 
 [GUI evidence and myTurn reference mapping](evidence/README.md) identify
