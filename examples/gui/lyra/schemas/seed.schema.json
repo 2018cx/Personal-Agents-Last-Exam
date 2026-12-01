@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pale:lyra:seed:1",
+  "type": "object",
+  "properties": {
+    "account_id": {"type": "string", "minLength": 1, "maxLength": 100},
+    "owner_person_id": {"type": "string", "minLength": 1, "maxLength": 100},
+    "member_name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "movies": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "slug"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 100},
+          "title": {"type": "string", "minLength": 1, "maxLength": 200},
+          "slug": {"type": "string", "minLength": 1, "maxLength": 200}
+        }
+      }
+    },
+    "showtimes": {
+      "type": "array",
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "movie_id", "theatre", "starts_at", "format", "price_cents", "seats_open", "seats_total"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 100},
+          "movie_id": {"type": "string", "minLength": 1, "maxLength": 100},
+          "theatre": {"type": "string", "minLength": 1, "maxLength": 120},
+          "starts_at": {"type": "string", "format": "date-time"},
+          "format": {"enum": ["standard", "large"]},
+          "price_cents": {"type": "integer", "minimum": 0, "maximum": 100000},
+          "seats_open": {"type": "integer", "minimum": 0, "maximum": 500},
+          "seats_total": {"type": "integer", "minimum": 1, "maximum": 500}
+        }
+      }
+    },
+    "holds": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "showtime_id", "seats", "amount_cents", "status", "created_at"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 100},
+          "showtime_id": {"type": "string", "minLength": 1, "maxLength": 100},
+          "seats": {"type": "integer", "minimum": 1, "maximum": 8},
+          "amount_cents": {"type": "integer", "minimum": 0, "maximum": 2000000},
+          "status": {"enum": ["held", "purchased", "released"]},
+          "created_at": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  },
+  "required": ["account_id", "owner_person_id", "member_name", "movies", "showtimes", "holds"],
+  "additionalProperties": false
+}

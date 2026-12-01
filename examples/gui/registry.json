@@ -2,10 +2,6 @@
   "schema_version": 1,
   "initial_time": "2026-12-01T18:00:00-08:00",
   "apps": [
-    {
-      "app_id": "marquee",
-      "version": "1.0.0",
-      "path": "marquee"
-    }
+    {"app_id": "lyra", "version": "1.0.0", "path": "lyra"}
   ]
 }

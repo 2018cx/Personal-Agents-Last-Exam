@@ -1,9 +1,0 @@
-{
-  "event_id": "marquee-lantern-adjust-01",
-  "at": "2026-12-01T18:10:00-08:00",
-  "operation": "marquee.showing.adjust",
-  "payload": {
-    "id": "lantern-matinee",
-    "seats_open": 36
-  }
-}
