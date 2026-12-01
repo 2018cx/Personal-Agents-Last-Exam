@@ -108,3 +108,49 @@ test('initial-profile remains a trusted Infra-only startup option',async()=>{
     assert.equal(fs.existsSync(path.join(stateDir,'invalid-profile','mail.json')),false);
   }finally{fs.rmSync(stateDir,{recursive:true,force:true});}
 });
+
+test('declared static root, public files and SPA fallback stay inside those trees',async()=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pale-web-static-'));
+  const appDir=path.join(dir,'notes');
+  fs.cpSync(path.join(__dirname,'../../apps/notes'),appDir,{recursive:true});
+  const guiPath=path.join(appDir,'contribution/gui.json');
+  const gui=JSON.parse(fs.readFileSync(guiPath,'utf8'));
+  const web=gui.extensions.find(e=>e.namespace==='pale.web').data;
+  Object.assign(web,{style:'gui/extra.css',icon:'public/favicon.svg',root:'dist',public:'public',spa:true});
+  fs.writeFileSync(guiPath,JSON.stringify(gui,null,2)+'\n');
+  fs.mkdirSync(path.join(appDir,'dist/assets'),{recursive:true});
+  fs.mkdirSync(path.join(appDir,'public'),{recursive:true});
+  fs.writeFileSync(path.join(appDir,'dist/index.html'),'<!doctype html><title>built</title>');
+  fs.writeFileSync(path.join(appDir,'dist/assets/app.js'),'built-script');
+  fs.writeFileSync(path.join(appDir,'public/poster.txt'),'poster');
+  fs.writeFileSync(path.join(appDir,'public/favicon.svg'),'<svg xmlns="http://www.w3.org/2000/svg"></svg>');
+  fs.writeFileSync(path.join(appDir,'gui/extra.css'),'body{color:black}');
+  fs.writeFileSync(path.join(appDir,'secret.txt'),'secret');
+  fs.writeFileSync(path.join(dir,'registry.json'),JSON.stringify({schema_version:1,initial_time:'2026-11-18T09:00:00-08:00',apps:[{app_id:'notes',version:'1.0.0',path:'notes'}]},null,2)+'\n');
+  const stateDir=path.join(dir,'state');
+  let host;
+  try{
+    host=await start({app:'notes',registry:path.join(dir,'registry.json'),run:'static-root',stateDir});
+    const get=route=>fetch(host.url+route);
+    const script=await get('/assets/app.js');
+    assert.equal(script.status,200);
+    assert.match(script.headers.get('content-type'),/^text\/javascript/);
+    assert.equal(await script.text(),'built-script');
+    const poster=await get('/poster.txt');
+    assert.equal(poster.status,200);
+    assert.equal(await poster.text(),'poster');
+    const route=await get('/showtimes/evening');
+    assert.equal(route.status,200);
+    assert.match(route.headers.get('content-type'),/^text\/html/);
+    assert.equal(await route.text(),'<!doctype html><title>built</title>');
+    assert.equal((await get('/missing.js')).status,401);
+    const escaped=await get('/%2e%2e/secret.txt');
+    assert.notEqual(escaped.status,200);
+    assert.notEqual(await escaped.text(),'secret');
+    assert.equal(await (await get('/style.css')).text(),'body{color:black}');
+    assert.match(await (await get('/favicon.svg')).text(),/<svg/);
+    const home=await get('/');
+    assert.equal(home.status,200);
+    assert.match(await home.text(),/Notes/);
+  }finally{await host?.close();fs.rmSync(dir,{recursive:true,force:true});}
+});
