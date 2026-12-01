@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """Check that the layout score recognises the page it is scoring, before any score is reported.
 
-    python3 control_test.py REFERENCE.json CANDIDATE.json [--pass-share 0.8] [--threshold 0.90] [--min-facts 7]
+    python3 control_test.py REFERENCE.json CANDIDATE.json [--pass-share 0.8] [--threshold 0.70] [--ceiling 0.97]
+                            [--min-facts 7]
 
-Every candidate page is scored against every reference page, not only its own. The question is whether a
-candidate scores highest against the reference it was built from, or higher against some other page. A score
-that cannot tell those apart is not measuring similarity, whatever its value.
+Every candidate page is scored against every reference page, not only its own, with the normalized score of
+layout_compare.py. The question is whether a candidate scores highest against the reference it was built from, or
+higher against some other page. A score that cannot tell those apart is not measuring similarity, whatever its
+value.
 
 The test needs at least three scored page pairs of different page types (home, search results, a detail page,
 and so on). Two page types that share one layout (an outbound and a return flight list, say) are expected to
 tie with each other; ties are listed apart and do not count as wins. The test passes when the own reference is
 the strict best for at least --pass-share of the candidate pages.
 
-It also checks the 1/0 threshold of layout_compare.py on the same pairs: how many right pairings reach it and how
+It also checks the threshold of layout_compare.py on the same pairs: how many right pairings reach it and how
 many wrong ones do (pairs that tie at the top, the shared layouts above, are left out), and the band between the
 highest wrong pairing and the lowest right one, where any threshold separates the two on these pages.
 
@@ -23,7 +25,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from layout_compare import MIN_FACTS, THRESHOLD, load, score_page  # noqa: E402
+from layout_compare import CEILING, MIN_FACTS, THRESHOLD, load, score_page  # noqa: E402
 
 
 def main():
@@ -32,11 +34,12 @@ def main():
     ap.add_argument("candidate")
     ap.add_argument("--pass-share", type=float, default=0.8)
     ap.add_argument("--min-facts", type=int, default=MIN_FACTS)
-    ap.add_argument("--threshold", type=float, default=THRESHOLD, help="the 1/0 threshold to check")
+    ap.add_argument("--threshold", type=float, default=THRESHOLD, help="the threshold to check")
+    ap.add_argument("--ceiling", type=float, default=CEILING)
     a = ap.parse_args()
     ref, cand = load(a.reference), load(a.candidate)
     names = sorted(set(ref) & set(cand))
-    sim = lambda c, r: score_page(cand[c], ref[r], a.min_facts)[0]
+    sim = lambda c, r: score_page(cand[c], ref[r], a.min_facts, a.ceiling)[0]
     scored = [n for n in names if sim(n, n) is not None]
     unscored = [n for n in names if n not in scored]
     if unscored:

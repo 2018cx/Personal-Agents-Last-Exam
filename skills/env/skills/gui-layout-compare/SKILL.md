@@ -26,10 +26,21 @@ and it says nothing about whether controls work.
 | body text size, heading size | in CSS px |
 | page colour, text colour | from the computed styles |
 
-`scripts/layout_compare.py` scores each fact as `1 - |candidate - reference| / the larger of the two` (colours by
-RGB distance), and a page as the mean over the facts both sides reported. There are no weights. A page with fewer
-than seven facts on both sides is reported as unscored, because the handful of facts every modern page shares
-would make any two pages look alike.
+`scripts/layout_compare.py` turns the facts into a score per page:
+
+- **Similarity.** Each fact the reference reports scores `1 - |candidate - reference| / the larger of the two`
+  (colours by RGB distance). A fact the reference has and the candidate lacks (no header bar, no card grid)
+  scores 0. A page's similarity is the mean over the reference's facts, with no weights. A reference with fewer
+  than seven facts is unscored: it did not render enough of itself.
+- **Floor and ceiling.** The floor is the similarity of a blank page in the reference's own background colour:
+  it matches the background and nothing else. The ceiling (`--ceiling`, default 0.97) is how alike two real pages
+  of the same type and different content usually are, the best a rebuild with its own content can expect.
+- **Normalized score.** `(similarity - floor) / (ceiling - floor)`, clipped to 0..1. 0 is a blank page, 1 is as
+  alike as two real pages of one type.
+- **1 or 0.** A page is 1 when its normalized score reaches the threshold (`--threshold`, default 0.70) **and** it
+  is most alike its own reference: its score against its own reference is not below its score against any other
+  reference page measured. Pages of one site share a header, fonts and colours, so a page can clear the threshold
+  against the wrong reference; the second condition catches that. The run is 1 only when every page is 1.
 
 ## Setup
 
@@ -83,10 +94,9 @@ would make any two pages look alike.
    and a return flight list, for example) tie with each other; ties are listed and are not failures of the method.
    Exit status 0 is a pass, 1 a failure, 2 too few pages.
 
-   It also checks the 1/0 threshold on the same pairs. It counts how many right and wrong pairings reach the
-   threshold, and prints the band in which any threshold separates them on these pages. If the default 0.90 lets
-   a wrong pairing through or fails a right one, use a threshold inside that band with `--threshold`, the same one
-   for scoring. If there is no such band, report the similarities without a 1/0.
+   It also counts, at the threshold, how many right and wrong pairings reach it, and prints the band in which a
+   threshold alone would separate them on these pages. Wrong pairings above the threshold are expected on one
+   site, because its pages share a frame; the "most alike its own reference" condition of the 1/0 handles them.
 
 5. **Score.**
 
@@ -95,13 +105,11 @@ would make any two pages look alike.
    python3 scripts/layout_compare.py reference.json candidate.json --json   # for a report
    ```
 
-   1.00 means the page is laid out to the same measurements as the reference; 0.90 means the measurements agree
-   to within about a tenth on average. The table shows candidate and reference values and the agreement for every
-   fact, so the fix for a low score is usually readable from its worst rows.
-
-   Each scored page is also mapped to 1 or 0: 1 when its similarity reaches the threshold (`--threshold`,
-   default 0.90), 0 below it. The run is 1 only when every scored page is 1. The last line gives both, for example
-   `pages at or above 0.90: 3/3  ->  1`. Use the threshold the control test checked.
+   Each page line gives the normalized score, the similarity, the floor and the ceiling, the other reference the
+   page is most alike, and the page's 1 or 0. A page that is more alike another reference says so ("but more alike
+   movies"). The table shows candidate and reference values and the agreement for every fact, so the fix for a low
+   score is usually readable from its worst rows. The last line gives the run, for example
+   `pages at 1 (normalized >= 0.70 and most alike their own reference): 3/3  ->  1`.
 
 6. **Put the results in the PR's evidence** (see the next section).
 
@@ -118,7 +126,7 @@ comparison goes beside those screenshots:
 2. **Index.** In the evidence index, on the row of each GUI workflow, add a link to `evidence/layout/` next to the
    screenshot pair it measures. Next to the link, write the pages compared, their similarity and 1/0, the
    threshold and the control test result, for example
-   `layout: home 0.96 (1), results 0.93 (1), item 0.88 (0); 2/3 at 0.90 -> 0; control test passed`.
+   `layout: home 0.86 (1), results 0.78 (1), item 0.64 (0); 2/3 at 0.70 -> 0; control test passed`.
 3. **How to rerun.** Next to the files, write down:
    - the App commit;
    - the browser and its version, the viewport and the settle time;
