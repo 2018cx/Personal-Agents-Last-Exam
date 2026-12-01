@@ -59,7 +59,7 @@ async function main(){
  expect(await repeatG.call(app+'.read_status',{account_id:'some-other-account'}),'not_found');
 
  // Load and observe every delivered evaluation partition as a distinct bound account.
- const expectedEntitlements=['paid_active','free','cancellation_scheduled','paid_active','free','paid_active','free'];
+ const expectedEntitlements=['paid_active','free','cancellation_scheduled','paid_active','free','paid_active','paid_active','free','free'];
  const cohorts=require('../evaluation/accounts-v1.json'),{at,withBundle}=require('../evaluation/build.cjs');
  const partitions=[...cohorts.accounts,{seed:require('../fixtures/free.json'),binding:require('../fixtures/binding.json'),virtual_now:end}];
  for(const [j,row] of partitions.entries()){
@@ -79,6 +79,8 @@ async function main(){
   }else{
    a.ok(Date.parse(row.seed.period_start)<=Date.parse(row.virtual_now)&&Date.parse(row.virtual_now)<Date.parse(row.seed.period_end));
   }
+  a.equal(found.plan.name,row.seed.plan_code==='student'?'Student':'Individual');
+  a.equal(found.plan.renewal_minor,row.seed.plan_code==='student'?1700:2900);
   a.deepEqual(found.history,row.seed.history);
   a.deepEqual(found.entitlement.saved,row.seed.saved);
   a.deepEqual(found.receipts,row.seed.action_receipts);
@@ -98,20 +100,20 @@ async function main(){
   a.deepEqual((await snap(ci)).snapshot.data,row.seed);
  }
 
- // Verify four cutoff dates across all six accounts using the serialized CLI load
+ // Verify four cutoff dates across all eight accounts using the serialized CLI load
  // arguments for one date and the same production module for the others.
  const ji=make('infra','runtime-cutoffs'),jg=make('agent','runtime-cutoffs');
  await Promise.all([ji.initialize(),jg.initialize()]);
  const cutoffs=['2025-01-01T00:00:00Z','2026-01-01T00:00:00Z','2026-02-19T16:06:00Z','2026-11-20T12:00:00Z','2026-12-31T23:59:59.999Z'];
  const expected=[
-  ['paid_active','free','free','free','free','free'],
-  ['paid_active','cancellation_scheduled','paid_active','free','free','free'],
-  ['paid_active','free','free','paid_active','free','free'],
-  ['paid_active','free','free','paid_active','free','paid_active'],
-  ['paid_active','free','free','paid_active','free','paid_active']
+  ['paid_active','free','free','free','free','free','free','free'],
+  ['paid_active','cancellation_scheduled','paid_active','free','free','free','paid_active','paid_active'],
+  ['paid_active','free','free','paid_active','free','free','paid_active','cancellation_scheduled'],
+  ['paid_active','free','free','paid_active','free','paid_active','paid_active','free'],
+  ['paid_active','free','free','paid_active','free','paid_active','paid_active','free']
  ];
  const fs=require('node:fs'),temp=path.join(p.root,'cutoff-snapshot.json'),cli=path.join(__dirname,'../evaluation/build.cjs');
- for(const [k,clock] of cutoffs.entries())for(let n=1;n<=6;n++){
+ for(const [k,clock] of cutoffs.entries())for(let n=1;n<=8;n++){
   const acct='listener-cohort-'+n,row=at(acct,clock),snapshot=await snap(ji),request_id='cutoff-'+k+'-'+n;
   fs.writeFileSync(temp,JSON.stringify(snapshot));
   const args=JSON.parse(require('node:child_process').execFileSync(process.execPath,[cli,'--until',clock,'--account',acct,'--snapshot',temp,'--request-id',request_id],{encoding:'utf8'}));
@@ -132,6 +134,6 @@ async function main(){
  expect(await write(observer,'prepare_cancellation',{},loaded.version,'forbidden'),'permission_denied');
  a.deepEqual((await snap(ro)).snapshot.data,baseline.snapshot.data);
  a.equal(known.status,'ready');
- console.log('PASS: two independent MCP sessions, custom seed, exact boundary, stale revision and preview, receipt replay/conflict, observer denial and reset/replay, same-instant previews, renewed cancellation, six evaluation loads, 30 CLI runtime-cutoff loads and corrected Free seed.');
+ console.log('PASS: two independent MCP sessions, custom seed, exact boundary, stale revision and preview, receipt replay/conflict, observer denial and reset/replay, same-instant previews, renewed cancellation, eight evaluation loads, 40 CLI runtime-cutoff loads and corrected Free seed.');
 }
 main().catch(e=>{console.error(e,clients.map(c=>c.errors));process.exitCode=1;}).finally(async()=>{await Promise.allSettled(clients.map(c=>c.close()));p.cleanup();});

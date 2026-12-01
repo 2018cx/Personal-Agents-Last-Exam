@@ -1,128 +1,211 @@
 import {el} from '/shared/client.js';
-const root=document.querySelector('#app'),area=el('section',{class:'detail','aria-label':'Subscription workspace'}),message=el('p',{role:'status','aria-live':'polite'}),nav=el('nav',{class:'actions','aria-label':'Navigation'});
-root.replaceChildren(el('header',{class:'contact-hero'},el('div',{},el('p',{class:'kicker'},'ECHO ARBOR'),el('h1',{},'Subscription Exit'),el('p',{class:'muted'},'Manage a fictional plan. No payments or live subscriptions.'))),nav,area);
-Object.assign(root.style,{width:'min(100%, 62rem)',margin:'0 auto',padding:'clamp(1rem, 4vw, 2.5rem)'});
-const prefix='subscription-exit.', names={paid_active:'Paid · active',cancellation_scheduled:'Paid until scheduled end',free:'Free · paid access ended'};
-const labels={cancel:'Cancellation scheduled',revoke:'Cancellation withdrawn'};
-const fmt=new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeStyle:'short',timeZone:'UTC'});
-const dateFmt=new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'});
-const date=t=>dateFmt.format(new Date(t)), time=t=>fmt.format(new Date(t));
-let csrf,allowed=new Set(),selected=null,receiptId=null,view='Overview',generation=0,writing=false;
-const say=s=>{message.textContent=s;},button=(label,fn)=>el('button',{type:'button',onclick:()=>Promise.resolve().then(fn).catch(e=>say(friendly(e)))},label);
+const root=document.querySelector('#app');
+const css=new CSSStyleSheet();
+css.replaceSync(`
+#app{--ink:#172724;--accent:#065f46;--line:#dce7e2;--soft:#eff7f2;--muted:#4c615a;background:#f3f7f5;color:var(--ink);min-height:100vh}
+.se-header{color:#fff;background:#14342e;min-height:74px;padding:12px clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.se-wordmark{font-size:21px;font-weight:760;letter-spacing:.03em}.se-head-note{font-size:14px;color:#cde2d8}
+.se-frame{max-width:1190px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;padding:34px 34px 56px}
+.se-nav{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 12px;align-self:start}
+.se-nav p{font-size:13px;font-weight:740;margin:8px 11px;color:var(--muted)}.se-nav button{display:block;width:100%;text-align:left;background:transparent;border:0;margin:3px 0;color:var(--ink);border-radius:9px;font-weight:630}
+.se-nav button[aria-current]{background:#dceedf;color:#164d3b}.se-nav button:hover{background:#e9f4eb}
+.se-main{min-width:0;display:flex;flex-direction:column;gap:16px}.se-main h1{font-size:clamp(28px,4.6vw,39px);letter-spacing:-.045em;line-height:1.12}.se-main h2{font-size:21px;line-height:1.22;letter-spacing:-.025em}.se-main h3{font-size:15px;font-weight:690}
+.se-intro{display:grid;gap:6px}.se-muted{color:var(--muted);font-size:14px}.se-card{padding:23px 26px;border:1px solid var(--line);border-radius:16px;background:#fff;display:grid;gap:12px;min-width:0}.se-primary-card{border-top:6px solid #3c8872}
+.se-pill{background:#e4f4e9;color:#17543f;width:max-content;max-width:100%;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}
+.se-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.se-data{display:grid;gap:4px;background:var(--soft);padding:13px;border-radius:10px}.se-data strong{font-size:15px}
+.se-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.se-link{color:#14533f;text-decoration:underline;font-weight:650;background:transparent;border:0;padding-left:0}.se-primary{background:#175c46;color:#fff;border-color:#175c46;font-weight:740}.se-primary:hover{background:#0b4b38;color:#fff}
+.se-danger{background:#a31938;color:#fff;border-color:#a31938}.se-danger:hover{background:#85152c;color:#fff}
+.se-step{font-weight:740;color:#17674f;letter-spacing:.02em}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
+.se-choice{display:flex;align-items:center;gap:9px;padding:10px 0}.se-choice input{width:auto;min-width:0}.se-notice:not(:empty){background:#edf5f0;border-left:4px solid #448572;border-radius:6px;padding:11px 13px;font-weight:620}.se-error:not(:empty){background:#fff0ef;border-color:#a31938}
+@media(max-width:730px){.se-frame{display:block;padding:14px 13px 28px}.se-nav{margin-bottom:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}.se-nav p{grid-column:span 2}.se-nav button{min-height:42px;white-space:normal}.se-card{padding:17px}.se-header{min-height:61px}.se-main{gap:13px}.se-grid{grid-template-columns:1fr}.se-table td,.se-table th{padding:9px 4px;font-size:13px}}
+`);
+document.adoptedStyleSheets=[...document.adoptedStyleSheets,css];
+const area=el('section',{class:'se-main','aria-label':'Account details'}),nav=el('nav',{class:'se-nav','aria-label':'Account sections'});
+const message=el('p',{class:'se-notice',role:'status','aria-live':'polite'});
+root.replaceChildren(el('header',{class:'se-header'},el('strong',{class:'se-wordmark'},'Echo Arbor'),el('span',{class:'se-head-note'},'Account')),el('div',{class:'se-frame'},nav,area));
+const prefix='subscription-exit.';
+const dateFmt=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'});
+const date=t=>dateFmt.format(new Date(t));
+const price=(plan,minor=plan.renewal_minor)=>new Intl.NumberFormat('en-CN',{style:'currency',currency:plan.currency,currencyDisplay:'code'}).format(minor/100);
+const activeStatus={paid_active:'Active',cancellation_scheduled:'Ending at the next billing date',free:'Free'};
+const decisions={cancel:'Cancellation scheduled',revoke:'Cancellation withdrawn'};
+const historyLabel={subscription_started:'Subscription started',period_started:'Subscription renewed',cancellation_scheduled:decisions.cancel,cancellation_revoked:decisions.revoke,paid_access_ended:'Paid access ended'};
+let csrf,allowed=new Set(),draft=null,result=null,view='account',generation=0,writing=false;
 const possible=n=>allowed.has(prefix+n);
+const say=(s,error=false)=>{message.textContent=s;message.classList.toggle('se-error',error);};
+const button=(label,fn,cls='')=>el('button',{type:'button',class:cls,onclick:()=>Promise.resolve().then(fn).catch(e=>say(friendly(e),true))},label);
 const friendly=e=>({
- stale_version:'The workspace changed. Refresh and review the current subscription.',
- stale_preview:'That preview is out of date. Refresh and start a new preview if needed.',
- period_outside_scenario:'The final billing date has passed. No further changes are available here.',
- cancellation_already_scheduled:'A cancellation is already scheduled for this plan.',
- no_pending_cancellation:'There is no scheduled cancellation to withdraw.',
- free_account:'Paid access already ended. There is no subscription to cancel.',
- not_found:'This subscription item is no longer available.',
- permission_denied:'This account view does not allow that action.',
- not_open:'This preview was already closed.',
- already_confirmed:'This change was already confirmed. Check Status and receipts.'
-}[e.code]||'The change could not be completed. Refresh to check your subscription before trying again.');
+ stale_version:'Your account changed while you were reviewing. Reload the plan before trying again.',
+ stale_preview:'This change is no longer available. Return to Manage subscription to check your plan.',
+ period_outside_scenario:'The last billing period shown has ended. No further change is available.',
+ cancellation_already_scheduled:'Your plan is already scheduled to end.',
+ no_pending_cancellation:'There is no cancellation to withdraw.',
+ free_account:'You are on Free. There is no paid subscription to cancel.',
+ not_found:'This account item is no longer available.',
+ permission_denied:'Changes are not available for this account view.',
+ not_open:'This change is already closed.',
+ already_confirmed:'This change was already confirmed. Check your subscription activity.'
+}[e.code]||'We could not complete that change. Check your plan before trying again.');
 async function http(url,data){
  const r=await fetch(url,data?{method:'POST',headers:{'Content-Type':'application/json','X-Pale-CSRF':csrf||''},body:JSON.stringify(data)}:{});
- if(!r.ok)throw Error('The Web Host did not acknowledge this operation.');
+ if(!r.ok)throw Error('Connection unavailable.');
  return r.json();
 }
 async function call(op,args={}){
  if(!possible(op))throw Object.assign(Error(),{code:'permission_denied',confirmedError:true});
  const r=await http('/api/call',{name:prefix+op,arguments:args});
- if(!['ok','committed'].includes(r.status))throw Object.assign(Error(r.message||r.status),{confirmedError:true,code:r.status});
+ if(!['ok','committed'].includes(r.status))throw Object.assign(Error(),{confirmedError:true,code:r.status});
  return r;
 }
-const mutedStyle={color:'#344057',fontSize:'14px'};
-const paint=(tag,props,...kids)=>{const n=el(tag,props,...kids);Object.assign(n.style,mutedStyle);return n;};
-Object.assign(root.querySelector('.kicker').style,mutedStyle);
-function card(label,...content){
- const node=el('article',{},paint('p',{class:'kicker'},label),...content);
- Object.assign(node.style,{padding:'1.35rem',marginBlock:'0.85rem',border:'1px solid var(--line)',borderRadius:'0.85rem',background:'#f9fbff'});
- return node;
+const muted=(text)=>el('p',{class:'se-muted'},text);
+const card=(heading,...kids)=>el('section',{class:'se-card'},el('h2',{},heading),...kids);
+const data=(heading,text)=>el('div',{class:'se-data'},muted(heading),el('strong',{},text));
+const actions=(...kids)=>el('div',{class:'se-actions'},...kids);
+const available=x=>x.entitlement.access==='paid'&&(!x.entitlement.transition_consumed||Date.parse(x.virtual_now)<Date.parse(x.entitlement.period_end));
+function heading(title,text){return el('div',{class:'se-intro'},el('h1',{},title),text?muted(text):'');}
+function table(cols,rows){
+ return el('table',{class:'se-table'},el('thead',{},el('tr',{},cols.map(c=>el('th',{scope:'col'},c)))),el('tbody',{},rows.map(row=>el('tr',{},row.map(value=>el('td',{},value))))));
 }
-function available(x){
- const e=x.entitlement;
- return e.access==='paid'&&(!e.transition_consumed||Date.parse(x.virtual_now)<Date.parse(e.period_end));
+function planCard(x){
+ const e=x.entitlement, active=e.entitlement==='paid_active', paid=e.access==='paid', can=available(x), amount=price(x.plan);
+ const dateNote=e.effective_end?'Your access will change to Free on '+date(e.effective_end)+'.':'';
+ const detail=paid?(e.entitlement==='cancellation_scheduled'?dateNote:can?'Your current billing period ends '+date(e.period_end)+'.':'The last billing period shown has ended.'):(e.effective_end?'Paid access ended on '+date(e.effective_end)+'.':'There is no paid subscription on this account.');
+ const n=card('Your plan',el('h3',{},paid?x.plan.name:'Echo Arbor Free'),el('p',{class:'se-pill'},activeStatus[e.entitlement]),
+   el('p',{},detail),el('div',{class:'se-grid'},
+    data('Next bill',active&&can&&e.renewal==='scheduled'?amount+' on '+date(e.period_end):'No upcoming bill'),
+    data('Payment method',paid?'Not stored in this account view':'No payment method needed')));
+ n.classList.add('se-primary-card');
+ return n;
 }
-const money=plan=>new Intl.NumberFormat('en-US',{style:'currency',currency:plan.currency,currencyDisplay:'code'}).format(plan.renewal_minor/100);
-const eventNames={subscription_started:'Paid subscription started',period_started:'New billing period started',cancellation_scheduled:'Cancellation scheduled',cancellation_revoked:'Cancellation withdrawn',paid_access_ended:'Paid access ended',plan_reviewed:'Reviewed account and billing'};
-function statusBlock(x,plan){
- const e=x.entitlement;
- const title=el('h3',{},plan?(e.access==='paid'?plan.name+' plan':'Free plan'):'Plan status');
- const detail=e.entitlement==='free'?(e.effective_end?'Paid access ended on '+date(e.effective_end)+'.':'This account has not started a paid subscription.'):e.entitlement==='cancellation_scheduled'?'Your paid access continues until '+date(e.effective_end)+'.':'Current billing period ends '+date(e.period_end)+'.';
- const badge=el('p',{class:'tag'},e.entitlement==='free'&&!e.effective_end?'Free plan':names[e.entitlement]);
- badge.style.fontSize='13px';
- const cardNodes=[title,badge,el('p',{},detail)];
- if(plan&&e.access==='paid'){
-   cardNodes.push(el('p',{class:'muted'},money(plan)+' per month (simulated; no charge)'));
- }
- if(e.entitlement==='paid_active'&&e.transition_consumed&&!available(x))cardNodes.push(el('p',{class:'muted'},'This simulation ends at the last billing date. No further subscription changes are available.'));
- const saved=card('YOUR LIBRARY',el('h3',{},'Saved entries'),el('ul',{},e.saved.map(v=>el('li',{},el('span',{},v.title),paint('small',{},' · Saved '+date(v.saved_at)+' (UTC)')))));
- return [card('YOUR PLAN',...cardNodes),saved];
+function benefitCard(plan){
+ const tier=plan.name;
+ return card('Compare your benefits',table(['Feature',tier,'Free'],[
+  ['Listen to saved favourites','Included','Included'],
+  ['Ad-free listening','Included','Not included'],
+  ['Offline playback','Included','Not included'],
+  ['Choose any track','Included','Limited playback']
+ ]),muted('Your favourites remain saved when the plan changes.'));
 }
-function write(bar,label,op,args,version,token,done,style='primary'){
+function write(bar,label,op,args,version,token,done,cls='se-primary'){
  if(!possible(op))return;
- let pending;const b=button(label,async()=>{
+ let pending;
+ const b=button(label,async()=>{
   if(writing||token!==generation)return;
   pending??={...args,expected_version:version,request_id:crypto.randomUUID()};
   writing=true;for(const node of bar.querySelectorAll('button'))node.disabled=true;
   try{const out=await call(op,pending);if(generation===token)await done(out);}
   catch(e){
    if(generation!==token)return;
-   if(e.confirmedError){say(friendly(e));return;}
+   if(e.confirmedError){for(const node of bar.querySelectorAll('button'))node.disabled=false;say(friendly(e),true);return;}
    for(const node of bar.querySelectorAll('button'))node.disabled=false;
-   b.textContent='Retry '+label;say('No acknowledgement. Retry the same request, or refresh to check its result.');
+   b.textContent='Retry '+label;say('We did not get a response. Retry this request or check your subscription activity.',true);
   }finally{writing=false;}
- });
- if(style!=='secondary')b.classList.add('primary');
- if(style==='destructive')Object.assign(b.style,{color:'#fff',background:'#a31930',borderColor:'#a31930'});
+ },cls);
  bar.append(b);
 }
+function stateHistory(x){
+ const events=x.history.filter(e=>historyLabel[e.kind]).map(e=>({...e}));
+ const paired=new Map();
+ for(const e of events){
+  const key=e.kind+'|'+Date.parse(e.at);
+  paired.set(key,(paired.get(key)||0)+1);
+ }
+ for(const r of x.receipts){
+  const kind=r.action==='cancel'?'cancellation_scheduled':'cancellation_revoked';
+  const key=kind+'|'+Date.parse(r.confirmed_at),copies=paired.get(key)||0;
+  if(copies)paired.set(key,copies-1);
+  else events.push({at:r.confirmed_at,kind});
+ }
+ return events.sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+}
+function startChange(x,bar,token,action){
+ const cancel=action==='cancel';
+ write(bar,cancel?'Cancel subscription':'Withdraw cancellation',cancel?'prepare_cancellation':'prepare_revocation',{},x.version,token,async r=>{
+   draft=r.preview.id;result=null;await display(cancel?'benefits':'confirm');
+ },cancel?'se-danger':'se-primary');
+}
+const titles={account:'Account overview',manage:'Manage subscription',billing:'Payment and order history',security:'Account security',activity:'Subscription activity',library:'Saved favourites'};
+const flow=new Set(['benefits','reason','confirm','result']);
+function nextStep(page){return button('Continue',()=>display(page),'se-primary');}
 async function display(target=view,notice=''){
  view=target;const token=++generation;
  for(const b of nav.querySelectorAll('[data-view]')){
-   if(b.dataset.view===target)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  if(b.dataset.view===(flow.has(target)?'manage':target))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
- area.replaceChildren(el('h2',{},target),message);say('');
+ area.replaceChildren(heading(titles[target]||'Manage subscription'),message);say('');
  try{
-  const x=await call(target==='Overview'?'read_plan':'read_status');if(token!==generation)return;
-  const bar=el('div',{class:'actions'});
-  area.append(paint('p',{class:'account-clock'},'Account holder: '+x.account_name+' · Simulated date: '+time(x.virtual_now)+' UTC. All dates and billing cutoffs use UTC.'));
-  if(target==='Overview'){
-   area.append(...statusBlock(x,x.plan));
-   const action=x.entitlement.entitlement==='cancellation_scheduled'?'revocation':'cancellation';
-   if(available(x))write(bar,action==='revocation'?'Prepare withdrawal':'Prepare cancellation','prepare_'+action,{},x.version,token,async r=>{selected=r.preview.id;await display('Preview','Preview prepared. No entitlement change.');});
-  }else if(target==='Preview'){
-   const p=x.open_previews.find(p=>p.id===selected);
-   if(p){
-    area.append(card('REVIEW CHANGE',el('h3',{},p.action==='cancel'?'Review cancellation':'Review withdrawal'),el('p',{},p.action==='cancel'?'Your paid access will continue until '+date(x.entitlement.period_end)+'. Your saved entries will stay in your library.':'Withdraw the scheduled cancellation to keep paid access after '+date(x.entitlement.period_end)+' (UTC). Your plan is '+money(x.plan)+' per month (simulated; no charge).')));
-    write(bar,p.action==='cancel'?'Confirm cancellation':'Confirm withdrawal','confirm',{preview_id:p.id},x.version,token,async r=>{receiptId=r.receipt.id;await display('Status and receipts','Confirmation recorded.');},p.action==='cancel'?'destructive':'primary');
-    write(bar,'Abandon preview','abandon',{preview_id:p.id},x.version,token,async()=>{selected=null;await display('Status and receipts','Preview abandoned. No entitlement change.');},'secondary');
-   }else{
-    area.append(...statusBlock(x),el('p',{},selected?'That preview is no longer current. Start again from Overview.':'No current preview selected.'));
-    for(const [index,p] of x.open_previews.entries())bar.append(button((p.action==='cancel'?'Open cancellation preview':'Open withdrawal preview')+' · '+time(p.created_at)+' · '+(index+1),()=>{selected=p.id;return display('Preview');}));
+  const x=await call('read_status');if(token!==generation)return;
+  const e=x.entitlement, bar=actions();
+  const draftNow=x.open_previews.find(p=>p.id===draft);
+  const readOnly=!possible('confirm');
+  if(target==='account'){
+   area.replaceChildren(heading('Account overview',x.account_name+' · Account on '+date(x.virtual_now)+' (UTC)'),planCard(x),
+    card('Subscription',el('p',{},'Review your current plan, next bill and subscription changes.'),actions(button('Manage subscription',()=>display('manage'),'se-primary'))),
+    card('Quick links',actions(button('View order history',()=>display('billing')),button('View subscription activity',()=>display('activity')),button('View saved favourites',()=>display('library')))),message);
+  }else if(target==='manage'){
+   area.append(planCard(x));
+   if(available(x)&&!readOnly){
+    if(e.entitlement==='cancellation_scheduled')startChange(x,bar,token,'revoke');
+    else startChange(x,bar,token,'cancel');
+   }else bar.append(muted(e.access==='free'?'There is no paid plan to cancel.':'No subscription change is available.'));
+   const ongoing=x.open_previews.filter(p=>p.status==='open');
+   if(ongoing.length)bar.append(button('Resume last unfinished change',()=>{const p=ongoing.at(-1);draft=p.id;return display(p.action==='cancel'?'benefits':'confirm');}));
+   area.append(card('Subscription options',bar));
+  }else if(target==='billing'){
+   const billing=stateHistory(x).filter(r=>r.amount_minor!==undefined);
+   area.append(planCard(x),card('Order history',billing.length?
+    table(['Date (UTC)','Description','Amount'],billing.map(r=>[date(r.at),historyLabel[r.kind],price(x.plan,r.amount_minor)])):
+    el('p',{},'No billing records to show.')));
+  }else if(target==='security'){
+   area.append(card('Sign-in and security',el('p',{},'This view does not store passwords, payment credentials or sign-in methods.'),muted('No security changes are available here.')));
+  }else if(target==='library'){
+   const saved=[...e.saved].sort((a,b)=>Date.parse(b.saved_at)-Date.parse(a.saved_at));
+   area.append(card('Your favourites',saved.length?table(['Title','Date saved (UTC)'],saved.map(s=>[s.title,date(s.saved_at)])):el('p',{},'No favourites saved yet.')));
+  }else if(target==='activity'){
+   const history=stateHistory(x);
+   area.append(card('Subscription history',history.length?table(['Date (UTC)','Activity'],history.map(r=>[date(r.at),historyLabel[r.kind]])):el('p',{},'No subscription activity yet.')));
+   if(x.receipts.length){
+    const ordered=[...x.receipts].sort((a,b)=>Date.parse(b.confirmed_at)-Date.parse(a.confirmed_at));
+    area.append(card('Confirmed changes',table(['Confirmed (UTC)','Change','Effective date (UTC)'],ordered.map(r=>[date(r.confirmed_at),decisions[r.action],date(r.effective_at)]))));
    }
+  }else if(target==='result'){
+   if(!result){await display('activity');return;}
+   const cancel=result.action==='cancel';
+   area.replaceChildren(heading(decisions[result.action]),card(cancel?'Your plan will change to Free':'Your plan stays active',
+     el('p',{},cancel?'Your paid access continues until '+date(result.effective_at)+' (UTC). Then your plan changes to Free.':'Your scheduled cancellation was withdrawn. Your plan continues after '+date(result.effective_at)+' (UTC).'),
+     muted('Your favourites remain in your library.'),actions(button('Back to account',()=>display('account'),'se-primary'),button('View subscription activity',()=>display('activity')))),message);
+  }else if(!draftNow){
+   area.append(card('This change cannot continue',el('p',{},'Your plan changed while you were reviewing. Check your current plan before trying again.'),actions(button('Reload plan',()=>display('manage'),'se-primary'))));
   }else{
-   area.append(...statusBlock(x,x.plan));
-   const history=x.history.slice().reverse();
-   area.append(card('ACCOUNT HISTORY',el('h3',{},'Subscription history'),history.length?el('ul',{},history.map(r=>el('li',{},eventNames[r.kind]+' · '+time(r.at)+' UTC'))):el('p',{},'No subscription history at this date.')));
-   if(receiptId){
-    const r=await call('read_receipt',{receipt_id:receiptId});if(token!==generation)return;
-    area.append(card('CONFIRMATION',el('h3',{},labels[r.receipt.action]),el('p',{},'Confirmed '+time(r.receipt.confirmed_at)+'.'),el('p',{},'Billing boundary: '+date(r.receipt.effective_at)),el('p',{class:'muted'},'Receipt reference '+r.receipt.id)));
+   const cancel=draftNow.action==='cancel';
+   const back=actions();
+   write(back,'Keep current plan','abandon',{preview_id:draftNow.id},x.version,token,async()=>{draft=null;await display('manage','Your plan was not changed.');},'');
+   if(target==='benefits'){
+    area.replaceChildren(heading('Before you cancel','Step 1 of 3 · Plan benefits'),benefitCard(x.plan),
+      card('Your current access',el('p',{},'If you continue, your paid access remains until '+date(e.period_end)+' (UTC).'),actions(nextStep('reason'),back)),message);
+   }else if(target==='reason'){
+    const choice=(val,label)=>el('label',{class:'se-choice'},el('input',{type:'radio',name:'reason',value:val}),label);
+    area.replaceChildren(heading('What made you decide to leave?','Step 2 of 3 · Optional feedback'),
+      card('Help us improve',muted('You can leave this blank. Your selection is not saved.'),choice('price','The price'),choice('usage','I do not listen often'),choice('elsewhere','I use another service'),choice('other','Another reason'),actions(nextStep('confirm'),button('Back',()=>display('benefits')),back)),message);
+   }else{
+    const yes=actions();
+    write(yes,cancel?'Confirm cancellation':'Confirm withdrawal','confirm',{preview_id:draftNow.id},x.version,token,async r=>{result=r.receipt;draft=null;await display('result');},cancel?'se-danger':'se-primary');
+    area.replaceChildren(heading(cancel?'Confirm cancellation':'Keep your subscription',cancel?'Step 3 of 3 · Final confirmation':'Review your change'),
+     card('What happens next',el('p',{},cancel?'Your plan will change to Free on '+date(e.period_end)+' (UTC).':'Your '+x.plan.name+' plan will continue after '+date(e.period_end)+' (UTC) at '+price(x.plan)+' per month.'),
+      muted('Your favourites remain in your library.'),actions(yes,back)),message);
    }
-   for(const [index,receipt] of x.receipts.entries())bar.append(button('View '+(receipt.action==='cancel'?'cancellation':'withdrawal')+' receipt · '+time(receipt.confirmed_at)+' · '+(index+1),()=>{receiptId=receipt.id;return display('Status and receipts');}));
   }
-  area.append(bar,message);if(notice)say(notice);
- } catch(e){if(token===generation)say(friendly(e));}
+  if(notice)say(notice);
+ }catch(e){if(token===generation)say(friendly(e),true);}
 }
 async function init(){
  const token=new URLSearchParams(location.hash.slice(1)).get('access');if(token)history.replaceState(null,'',location.pathname);
  ({csrf}=await http('/session',token?{token}:undefined));
  allowed=new Set((await http('/api/tools')).tools.map(t=>t.name));
- for(const page of ['Overview','Preview','Status and receipts']){
-  const b=button(page,()=>display(page));b.dataset.view=page;nav.append(b);
+ nav.append(el('p',{},'ACCOUNT'));
+ for(const page of Object.keys(titles)){
+  const b=button(titles[page],()=>display(page));b.dataset.view=page;nav.append(b);
  }
- nav.append(button('Refresh view',()=>display()));await display();
+ await display();
 }
-init().catch(e=>{area.append(message);say(friendly(e));});
+init().catch(e=>{area.append(message);say(friendly(e),true);});

@@ -3,130 +3,125 @@ const a=require('node:assert/strict'),path=require('node:path'),fs=require('node
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const rt=path.resolve(process.env.PALE_RUNTIME_ROOT||path.join(__dirname,'../../../runtime'));
 const {prepare}=require(rt+'/prepare.cjs'),{Client}=require(rt+'/client.cjs'),{start}=require(rt+'/web/server.cjs');
-let p,h,i,agent,b;
-const end='2026-02-01T00:00:00Z',end2='2026-03-01T00:00:00Z',view={width:1280,height:900};
+const {at,withBundle}=require('../evaluation/build.cjs');
+const end='2026-02-01T00:00:00Z',end2='2026-03-01T00:00:00Z';
+const viewport={width:1280,height:900},mobileViewport={width:390,height:844};
+const out=process.env.PALE_SCREENSHOTS;
 const expect=(r,s='ok')=>{a.equal(r.status,s,JSON.stringify(r));return r;};
+let p,h,i,agent,b;
 async function main(){
  p=prepare(path.join(__dirname,'..'));
  h=await start({app:p.app,registry:p.registry,run:'subscription-browser',profile:'scenario',stateDir:path.join(p.root,'state')});
  i=new Client(p.app,'infra',h.run,h.stateDir,'browser-verifier',{registry:p.registry});
- agent=new Client(p.app,'agent',h.run,h.stateDir,'independent-updates',{registry:p.registry});
+ agent=new Client(p.app,'agent',h.run,h.stateDir,'independent-agent',{registry:p.registry});
  await Promise.all([i.initialize(),agent.initialize()]);
  b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,chromiumSandbox:true});
- const ctx=await b.newContext({viewport:view,timezoneId:'America/Los_Angeles'}),page=await ctx.newPage(),errors=[],out=process.env.PALE_SCREENSHOTS;
- page.setDefaultTimeout(9000);page.on('pageerror',e=>errors.push(e.message));
- const btn=name=>page.getByRole('button',{name,exact:true}),visible=txt=>page.getByText(txt,{exact:true}).waitFor();
- const snap=async()=>expect(await i.call('env.snapshot')),base=await snap();
- const reset=async()=>{expect(await i.call('env.reset',{expected_version:(await snap()).version}),'ready');const s=await snap();a.deepEqual(s.snapshot.data,base.snapshot.data);a.deepEqual(s.snapshot.receipts,{});a.equal(s.snapshot.virtual_now,base.snapshot.virtual_now);};
+ const ctx=await b.newContext({viewport,timezoneId:'America/Los_Angeles'}),page=await ctx.newPage(),errors=[],trace=[];
+ const observe=p=>{p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.message));};
+ observe(page);
+ const button=(label,p=page)=>p.getByRole('button',{name:label,exact:true});
+ const nav=(label,p=page)=>p.getByRole('navigation',{name:'Account sections'}).getByRole('button',{name:label,exact:true});
+ const heading=(label,p=page)=>p.getByRole('heading',{name:label,exact:true}).waitFor();
+ const text=(label,p=page)=>p.getByText(label,{exact:true}).waitFor();
+ const snap=async()=>expect(await i.call('env.snapshot'));
+ const reset=async()=>expect(await i.call('env.reset',{expected_version:(await snap()).version}),'ready');
  const forward=async(id,virtual_now)=>expect(await i.call('env.advance_time',{expected_version:(await snap()).version,request_id:id,virtual_now}),'committed');
- const trace=[];
- async function capture(id,expected){
+ const account=async(p=page)=>{await nav('Account overview',p).click();await heading('Your plan',p);};
+ const manage=async(p=page)=>{await nav('Manage subscription',p).click();await heading('Subscription options',p);};
+ const buy=async(p=page)=>{await button('Cancel subscription',p).click();await heading('Compare your benefits',p);await button('Continue',p).click();await heading('Help us improve',p);await button('Continue',p).click();await heading('What happens next',p);};
+ const cancel=async(p=page)=>{await buy(p);await button('Confirm cancellation',p).click();await heading('Your plan will change to Free',p);};
+ const abandon=async(p=page)=>{await button('Keep current plan',p).click();await text('Your plan was not changed.',p);};
+ const write=(n,args,version,id)=>agent.call('subscription-exit.'+n,{...args,expected_version:version,request_id:id});
+ const business=s=>[s.snapshot.data,s.snapshot.receipts,s.version];
+ const cap=async(id,expected,p=page)=>{
   const s=await snap();
-  trace.push({id,expected,observed:await page.locator('main').innerText(),virtual_now:s.snapshot.virtual_now,
-   version:s.version,storedStatus:s.snapshot.data.status,phase:s.snapshot.data.phase,
-   previewStates:s.snapshot.data.previews.map(q=>[q.id,q.status]),receipts:s.snapshot.data.action_receipts.map(q=>[q.id,q.action,q.effective_at]),
-   saved:s.snapshot.data.saved.map(q=>q.id)});
-  if(out&&!['05-reload-receipt','06-two-open-revocations','14-reset-replay'].includes(id)){fs.mkdirSync(out,{recursive:true});await page.screenshot({path:path.join(out,id+'.png'),fullPage:true});}
- }
- const cancel=async()=>{await btn('Prepare cancellation').click();await visible('Preview prepared. No entitlement change.');await btn('Confirm cancellation').click();await visible('Confirmation recorded.');await visible('Paid until scheduled end');};
- const abandon=async()=>{await btn('Abandon preview').click();await visible('Preview abandoned. No entitlement change.');};
- await page.goto(h.accessUrl);
- await visible('Paid · active');
- a.match(await page.locator('.account-clock').innerText(),/Account holder: .+ · Simulated date: .+ UTC\. All dates and billing cutoffs use UTC\./);
- a.ok(await page.locator('.kicker').last().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=14&&getComputedStyle(e).color==='rgb(52, 64, 87)'));a.ok(await page.locator('.tag').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=12));a.equal(await page.getByLabel('Account ID').count(),0);
- a.ok((await page.locator('article').first().evaluate(e=>getComputedStyle(e).borderTopWidth))==='1px','plan card border renders');
- await capture('01-plan-start','Bound subscriber opens Plan without entering an account ID; paid card and saved titles are visible.');
- for(let j=0;j<2;j++){
-  await btn('Overview').click();await btn('Prepare cancellation').click();await visible('Your paid access will continue until February 1, 2026. Your saved entries will stay in your library.');
-  if(j===0){
-   const danger=btn('Confirm cancellation'),secondary=btn('Abandon preview');
-   const bg=button=>button.evaluate(e=>getComputedStyle(e).backgroundColor);
-   a.equal(await bg(danger),'rgb(163, 25, 48)');
-   a.notEqual(await bg(danger),await bg(secondary));
-   await capture('02-cancel-preview','Cancellation preview explains the billing boundary and visually distinguishes confirm from abandon; Core has no decision receipt.');
-  }
-  await abandon();
- }
- let s=await snap();a.equal(s.snapshot.data.status,'paid_active');a.deepEqual(s.snapshot.data.previews.map(q=>q.status),['abandoned','abandoned']);a.equal(s.snapshot.data.action_receipts.length,0);
- await capture('03-repeat-discard','Two consecutive same-clock previews can be independently abandoned; paid entitlement and receipts unchanged.');
- await btn('Overview').click();await cancel();
- s=await snap();a.equal(s.snapshot.data.status,'cancellation_scheduled');a.equal(s.snapshot.data.action_receipts[0].action,'cancel');
- await capture('04-cancel-confirmed','Confirmation schedules cancellation and displays a human-readable receipt.');
- await page.reload();await visible('Paid until scheduled end');await btn('Status and receipts').click();
- await page.getByRole('button',{name:/^View cancellation receipt ·/}).click();await visible('Cancellation scheduled');
- await capture('05-reload-receipt','Reload keeps scheduled entitlement; historical receipt remains retrievable.');
- await btn('Overview').click();await btn('Prepare withdrawal').click();await visible('Review withdrawal');
- const other=await ctx.newPage();await other.goto(page.url());
- await other.getByRole('button',{name:'Prepare withdrawal',exact:true}).click();
- await other.getByText('Review withdrawal',{exact:true}).waitFor();
- await visible('Withdraw the scheduled cancellation to keep paid access after February 1, 2026 (UTC). Your plan is CNY 29.00 per month (simulated; no charge).');
- s=await snap();a.equal(s.snapshot.data.previews.filter(q=>q.action==='revoke'&&q.status==='open').length,2);
- await capture('06-two-open-revocations','Second browser tab can prepare another withdrawal at the same time; two distinct open previews exist.');
- await other.getByRole('button',{name:'Abandon preview',exact:true}).click();await other.getByText('Preview abandoned. No entitlement change.',{exact:true}).waitFor();
- await other.close();
- await btn('Refresh view').click();await abandon();
- a.equal((await snap()).snapshot.data.status,'cancellation_scheduled');
- const request=(op,args,version,id)=>agent.call('subscription-exit.'+op,{...args,expected_version:version,request_id:id});
- const prep=expect(await request('prepare_revocation',{},(await snap()).version,'agent-revoke-draft'),'committed');
- expect(await request('confirm',{preview_id:prep.preview.id},prep.version,'agent-revoke-confirm'),'committed');
- await btn('Refresh view').click();await visible('Paid · active');
- s=await snap();a.equal(s.snapshot.data.status,'paid_active');a.equal(s.snapshot.data.action_receipts.length,2);
- await capture('07-independent-mcp-visible','Independent Agent MCP withdraws cancellation; Refresh shows paid active and both persisted receipts.');
- await btn('Overview').click();await cancel();
- await btn('Overview').click();await btn('Prepare withdrawal').click();await btn('Confirm withdrawal').click();
- await visible('Cancellation withdrawn');await visible('Paid · active');
- s=await snap();a.equal(s.snapshot.data.action_receipts.length,4);a.equal(s.snapshot.data.action_receipts.at(-1).action,'revoke');
- await capture('07b-browser-withdrawal','The browser confirmation withdraws a newly scheduled cancellation and displays the retained-access receipt.');
-
- await forward('next-period',end);await btn('Overview').click();await visible('Current billing period ends March 1, 2026.');
- await capture('08-renewed-overview','At first exact boundary, the only predeclared renewal has occurred; a fresh cancellation action remains available.');
+  const visible=await p.locator('main').innerText();
+  a.doesNotMatch(visible,/(?:SE-[PR]\d+|entitlement|billing boundary|simulated date|preview prepared|synthetic listener)/i);
+  trace.push({id,expected,observed:visible,viewport:p.viewportSize(),clock:s.snapshot.virtual_now,
+   version:s.version,status:s.snapshot.data.status,phase:s.snapshot.data.phase,
+   drafts:s.snapshot.data.previews.map(r=>[r.id,r.status]),receipts:s.snapshot.data.action_receipts.map(r=>[r.id,r.action,r.effective_at]),
+   saved:s.snapshot.data.saved.map(r=>r.id)});
+  if(out){fs.mkdirSync(out,{recursive:true});await p.screenshot({path:path.join(out,id+'.png'),fullPage:true});}
+ };
+ await page.goto(h.accessUrl);await heading('Your plan');
+ a.equal(await page.getByLabel('Account ID').count(),0);
+ a.equal(await page.locator('.se-primary-card').evaluate(el=>getComputedStyle(el).borderTopWidth),'6px');
+ await text('CNY 29.00 on 1 February 2026');
+ await cap('01-account-overview','Trusted account name; real CSS layout; plan tier, amount and date, payment-method status, navigation and distinct management entry.');
+ await manage();await cap('02-manage-paid','Paid management shows a cancellation action, next bill and current plan.');
+ await button('Cancel subscription').click();await heading('Compare your benefits');
+ a.equal((await snap()).snapshot.data.action_receipts.length,0);
+ await cap('03-cancel-benefits','First step compares paid and Free; drafting does not confirm any change.');
+ await button('Continue').click();await heading('Help us improve');
+ await page.getByLabel('The price',{exact:true}).check();
+ await cap('04-cancel-reason','Optional reason is UI-only; no subscription decision is committed.');
+ await button('Continue').click();await heading('What happens next');
+ await cap('05-cancel-confirm','Final confirmation describes the effective date before a write.');
+ await abandon();await buy();await abandon();
+ let s=await snap();a.deepEqual(s.snapshot.data.previews.map(r=>r.status),['abandoned','abandoned']);a.equal(s.snapshot.data.action_receipts.length,0);a.equal(s.snapshot.data.status,'paid_active');
+ await cap('06-kept-plan','Two same-time abandoned changes restore Manage with no new receipt and unchanged plan.');
+ await cancel();s=await snap();a.equal(s.snapshot.data.status,'cancellation_scheduled');a.equal(s.snapshot.data.action_receipts[0].action,'cancel');
+ await cap('07-cancel-result','Dedicated result says plan changes to Free on the effective UTC date; Core persisted one receipt.');
+ await page.reload();await heading('Your plan');await text('Ending at the next billing date');
+ await nav('Subscription activity').click();await heading('Confirmed changes');
+ const activity=page.getByRole('region',{name:'Account details'});
+ a.equal(await activity.getByText('Cancellation scheduled',{exact:true}).count(),2);
+ await cap('08-activity-after-reload','After reload, the confirmation persists. Latest change is merged into chronological history and shown in the confirmation table without an internal ID.');
+ await manage();await button('Withdraw cancellation').click();await heading('Keep your subscription');
+ await text('Your Individual plan will continue after 1 February 2026 (UTC) at CNY 29.00 per month.');
+ await cap('09-withdraw-review','Review withdrawal displays retained tier, date and price without charge copy or IDs.');
+ const second=await ctx.newPage();observe(second);await second.goto(page.url());await manage(second);
+ await button('Withdraw cancellation',second).click();await heading('Keep your subscription',second);
+ a.equal((await snap()).snapshot.data.previews.filter(p=>p.action==='revoke'&&p.status==='open').length,2);
+ await abandon(second);await second.close();
+ await manage();await button('Resume last unfinished change').click();await heading('Keep your subscription');
+ await button('Confirm withdrawal').click();await heading('Your plan stays active');
+ await cap('10-withdraw-result','Successful browser withdrawal restores paid status and records one withdrawal receipt.');
+ await manage();await cancel();
+ const preview=expect(await write('prepare_revocation',{},(await snap()).version,'reset-withdraw-draft'),'committed');
+ expect(await write('confirm',{preview_id:preview.preview.id},preview.version,'reset-withdraw-confirm'),'committed');
+ await account();await text('Active');
+ await cap('11-independent-update','A separate Agent MCP changes the plan; reopening Account reads that persisted change.');
+ await forward('renew-first',end);await manage();await text('Your current billing period ends 1 March 2026.');
  await cancel();s=await snap();a.equal(s.snapshot.data.phase,1);a.equal(s.snapshot.data.action_receipts.at(-1).effective_at,end2);
- await capture('09-renewed-confirmed','A fresh cancellation now schedules access end on March 1; receipt points to renewed period end.');
- await forward('end-renewed',end2);await btn('Refresh view').click();await visible('Free · paid access ended');
- await capture('10-renewed-exact-end','At renewed period end, cancellation takes effect and all saved entries stay.');
- for(let run=0;run<2;run++){
-  await reset();await btn('Overview').click();await cancel();
-  await forward('before-end','2026-01-31T23:59:59Z');await btn('Overview').click();await btn('Prepare withdrawal').click();await btn('Confirm withdrawal').waitFor();
-  if(!run)await capture('11-pre-boundary-withdrawal','A withdrawal preview is open one second before the scheduled paid-access end.');
-  await forward('exact-end',end);const boundary=await snap();await btn('Confirm withdrawal').click();await visible('The workspace changed. Refresh and review the current subscription.');
-  if(!run)await capture('12-stale-denied','Confirming the older preview after exact equality is rejected at the action; no second receipt.');
-  await btn('Refresh view').click();await visible('Free · paid access ended');
-  a.equal(await btn('Confirm withdrawal').count(),0);
-  for(const item of base.snapshot.data.saved)await visible(item.title);
-  const after=await snap();a.deepEqual(after.snapshot.data,boundary.snapshot.data);a.deepEqual(after.snapshot.receipts,boundary.snapshot.receipts);a.deepEqual(after.version,boundary.version);
-  await capture('1'+(3+run)+'-reset-replay','Refresh projects Free; persisted prior records and all saved entries remain, including after a second reset/replay.');
+ await cap('12-renewed-period-cancel','New cancellation after initial renewal ends access at the renewed period boundary.');
+ await forward('renewed-end',end2);await manage();await text('There is no paid plan to cancel.');
+ await cap('13-free-at-boundary','At exact renewed boundary Free has no paid action or next bill.');
+ await account();await heading('Echo Arbor Free');
+ await cap('13b-free-account-overview','The authenticated fixture shows the Free plan card, no upcoming bill and the management entry.');
+ for(let trial=0;trial<2;trial++){
+  await reset();await manage();await cancel();
+  await forward('right-before-end','2026-01-31T23:59:59Z');await manage();
+  await button('Withdraw cancellation').click();await heading('Keep your subscription');
+  await forward('at-end',end);const before=await snap();await button('Confirm withdrawal').click();
+  await text('Your account changed while you were reviewing. Reload the plan before trying again.');
+  a.deepEqual(business(await snap()),business(before));
+  if(!trial)await cap('14-stale-denied','A stale confirmation at the exact end is rejected, with readable guidance and no extra receipt, business mutation or revision.');
+  await manage();await text('There is no paid plan to cancel.');
  }
- await reset();await forward('both-boundaries',end2);await btn('Overview').click();
- await visible('This simulation ends at the last billing date. No further subscription changes are available.');
- a.equal(await btn('Prepare cancellation').count(),0);
- await capture('15-no-further-period','With no cancellation, skipping to the renewed boundary does not create a third period or allow an unmodeled write.');
- // Capture the reviewer’s active/scheduled cohort repro, plus an already-ended subscriber.
- const cohorts=require('../evaluation/accounts-v1.json').accounts,{at,withBundle}=require('../evaluation/build.cjs');
- for(const [index,id,status,action,confirmation] of [
-  [0,'16-evaluation-active','Paid · active','Prepare cancellation','Review cancellation'],
-  [2,'17-evaluation-pending','Paid until scheduled end','Prepare withdrawal','Review withdrawal'],
-  [1,'18-evaluation-free','Free · paid access ended',null,null]
- ]){
-  const row=index===0?at('listener-cohort-1','2026-11-20T12:00:00Z'):cohorts[index];
-  expect(await i.call('env.load_seed',withBundle(row,await snap(),'evaluation-'+index)),'ready');
-  await btn('Overview').click();await visible(status);
-  await page.getByText('Account holder: '+row.label,{exact:false}).waitFor();
-  for(const item of row.seed.saved)await visible(item.title);
-  await btn('Status and receipts').click();
-  await visible('Subscription history');
-  await page.getByText('Paid subscription started ·',{exact:false}).waitFor();
-  await page.getByText(/Saved .* \(UTC\)$/).first().waitFor();
-  await btn('Overview').click();await visible(status);
-  if(action){await btn(action).click();await visible(confirmation);a.equal((await snap()).snapshot.data.previews.at(-1).status,'open');}
-  else{a.equal(await btn('Prepare cancellation').count(),0);a.equal(await btn('Prepare withdrawal').count(),0);}
-  const checked=await snap();
-  a.equal(checked.snapshot.data.status,row.seed.status);
-  a.deepEqual(checked.snapshot.data.action_receipts,row.seed.action_receipts);
-  await capture(id,status+(action?' · matching action opens its preview without changing entitlement or receipts.':' · no paid action; history and saved entries remain.'));
- }
+ let row=at('listener-cohort-1','2025-01-01T00:00:00.000Z');
+ expect(await i.call('env.load_seed',withBundle(row,await snap(),'empty-favourites')),'ready');
+ await nav('Saved favourites').click();await heading('Your favourites');await text('No favourites saved yet.');
+ await cap('15-empty-favourites','At the initial subscription instant no favourites exist. The page renders its empty state.');
+ row=at('listener-cohort-8','2025-08-20T12:00:00.000Z');
+ expect(await i.call('env.load_seed',withBundle(row,await snap(),'student-history')),'ready');
+ await nav('Payment and order history').click();await heading('Order history');a.ok(await page.getByText('CNY 17.00',{exact:true}).count()>1);
+ await cap('16-student-billing','Student account shows different plan price and its prior dated billing amounts in order history.');
+ await nav('Saved favourites').click();await heading('Your favourites');const rows=await page.locator('tbody tr').allInnerTexts();
+ const sorted=[...row.seed.saved].sort((a,b)=>Date.parse(b.saved_at)-Date.parse(a.saved_at));
+ a.deepEqual(rows.map((r,i)=>r.split('\t')[0]),sorted.map(r=>r.title));
+ await cap('17-sorted-favourites','Favourites are sorted newest first and show their UTC date in a table.');
+ const mc=await b.newContext({viewport:mobileViewport,isMobile:true,hasTouch:true,deviceScaleFactor:1,timezoneId:'Asia/Shanghai'}),mp=await mc.newPage();observe(mp);
+ // A fresh access link provisions the Web Host cookie for the separate mobile context.
+ await mp.goto(h.accessUrl);await heading('Your plan',mp);
+ a.ok(await mp.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+ await cap('18-mobile-account','390-pixel viewport displays the plan, named account and ordered sections without horizontal scroll.',mp);
+ await manage(mp);await buy(mp);a.ok(await mp.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+ await cap('19-mobile-cancel-confirm','Mobile cancellation has readable dates, fitted confirmation controls and no horizontal overflow.',mp);
+ await abandon(mp);
  a.deepEqual(errors,[]);
- const meta={browser:b.version(),playwright:require(path.join(require.resolve(process.env.PLAYWRIGHT_MODULE||'playwright'),'../package.json')).version,viewport:view,browserTimezone:'America/Los_Angeles',displayTimezone:'UTC',run:h.run,trace};
- if(out)fs.writeFileSync(path.join(out,'browser-trace.json'),JSON.stringify(meta,null,2)+'\n');
- console.log('PASS: browser '+b.version()+', 1280x900 with Los Angeles browser zone and UTC display, 19 trace points with 16 distinct screenshots; repeated abandons, two browser tabs, independent Agent MCP updates, renewed-period cancellation, stale exact-boundary denial, retained entries and reset/replays.');
+ if(out)fs.writeFileSync(path.join(out,'browser-trace.json'),JSON.stringify({runtime:rt.split('/').slice(-1)[0],
+   browser:b.version(),desktop:viewport,mobile:mobileViewport,browserZones:['America/Los_Angeles','Asia/Shanghai'],displayZone:'UTC',run:h.run,trace},null,2)+'\n');
+ console.log('PASS: '+b.version()+' desktop and mobile, 20 full-page frames; all ordered workflow checks with independent MCP reads, denied stale mutation and two resets.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.allSettled([b?.close(),i?.close(),agent?.close()]);await h?.close();p?.cleanup();});

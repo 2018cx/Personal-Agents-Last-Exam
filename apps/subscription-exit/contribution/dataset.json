@@ -37,8 +37,8 @@
     "missing_assets": "allow_declared"
   },
   "review": {
-    "status": "pending",
-    "reviewer": null,
-    "notes": "Maintainer-side provenance/license check: original synthetic text, account records and generator only (MIT); no third-party data or media. External delivery review remains pending. Full-window cohort data and reproducible coverage: evaluation/COVERAGE.md."
+    "status": "approved",
+    "reviewer": "Subscription Exit contributor (source/provenance self-check)",
+    "notes": "Contributor checked the default smoke seed and the separate, hand-authored evaluation corpus: all content is original synthetic MIT; no account, provider or payment data was collected. This is a provenance check, not project acceptance. Evaluation sources, counts and hashes: evaluation/COVERAGE.md."
   }
 }

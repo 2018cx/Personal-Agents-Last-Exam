@@ -249,6 +249,11 @@
                   "paid_access_ended",
                   "plan_reviewed"
                 ]
+              },
+              "amount_minor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999
               }
             },
             "required": [
@@ -365,6 +370,13 @@
           },
           "maxItems": 128,
           "minItems": 0
+        },
+        "plan_code": {
+          "type": "string",
+          "enum": [
+            "individual",
+            "student"
+          ]
         }
       },
       "required": [
@@ -489,6 +501,11 @@
                   "paid_access_ended",
                   "plan_reviewed"
                 ]
+              },
+              "amount_minor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999
               }
             },
             "required": [
@@ -605,6 +622,13 @@
           },
           "maxItems": 128,
           "minItems": 0
+        },
+        "plan_code": {
+          "type": "string",
+          "enum": [
+            "individual",
+            "student"
+          ]
         }
       },
       "required": [
