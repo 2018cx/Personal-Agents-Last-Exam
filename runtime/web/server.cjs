@@ -32,7 +32,11 @@ async function start({app,registry=path.join(root,'apps.registry.json'),run='web
     try{
       if(req.headers.host!==new URL(origin).host)return json(res,403,{error:'Invalid Host'});
       const u=new URL(req.url,origin);
-      if(u.search || (req.headers.origin&&req.headers.origin!==origin))return json(res,403,{error:'Origin not allowed'});
+      // Query parameters belong to App document routing, never to Host APIs or shared assets.
+      const hostRoute=/^\/(?:api|session|shared)(?:\/|$)/.test(decodeURIComponent(u.pathname));
+      const documentGet=req.method==='GET'&&!hostRoute&&(u.pathname==='/'||
+        (web.root&&(path.extname(u.pathname).toLowerCase()==='.html'||(web.spa===true&&!path.extname(u.pathname)))));
+      if((u.search&&!documentGet)||(req.headers.origin&&req.headers.origin!==origin))return json(res,403,{error:'Origin not allowed'});
       if(req.method==='POST'&&(req.headers.origin!==origin||!String(req.headers['content-type']||'').startsWith('application/json')))return json(res,403,{error:'Same-origin JSON required'});
       const authenticated=String(req.headers.cookie||'').split(';').some(x=>x.trim()===cookieName+'='+cookie);
       if(req.method==='POST'&&u.pathname==='/session'){
@@ -54,7 +58,6 @@ async function start({app,registry=path.join(root,'apps.registry.json'),run='web
         const [file,type]=staticFiles[u.pathname];res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'});return res.end(fs.readFileSync(file));
       }
       // Host endpoints are never supplied by App files or client-side routing.
-      const hostRoute=/^\/(?:api|session|shared)(?:\/|$)/.test(decodeURIComponent(u.pathname));
       if(req.method==='GET'&&web.root&&!hostRoute){
         const dirs=[inside(web.root)];
         if(typeof web.public==='string')dirs.push(inside(web.public));
@@ -75,6 +78,7 @@ async function start({app,registry=path.join(root,'apps.registry.json'),run='web
           const file=published(dir,u.pathname==='/'?'/index.html':u.pathname);
           if(!file)continue;
           const type=mime[path.extname(file).toLowerCase()]||'application/octet-stream';
+          if(u.search&&type!=='text/html')return json(res,403,{error:'Query parameters are only supported for App documents'});
           const text=type.startsWith('text/')||type.includes('javascript')||type.includes('json')||type.includes('svg');
           res.writeHead(200,{'Content-Type':type+(text?'; charset=utf-8':''),'Cache-Control':'no-store'});
           return res.end(fs.readFileSync(file));
