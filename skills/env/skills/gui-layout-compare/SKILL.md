@@ -70,28 +70,23 @@ repository, read them from GitHub at the PR's revision.
      and left out. A sign-in or error page served in its place is not caught: check the title printed for each page
      and the pictures in the report, and measure again any page that is not the page.
 
-3. **Score.**
+3. **Score and write the report page.**
 
    ```sh
-   python3 scripts/layout_compare.py reference.json candidate.json > layout-compare.txt
-   python3 scripts/layout_compare.py reference.json candidate.json --json > layout-compare.json
+   python3 scripts/layout_compare.py reference.json candidate.json --title "My App and the original" > layout-compare.txt
    ```
 
    For each page it prints the score, and each compared structure with the candidate value, the reference value and
    their agreement; the worst rows show what to fix. When a page is more alike another reference page than its own,
    it says so: check that the pair shows the same page. The last line gives the average and whether it passes.
 
-4. **Write the report page.**
+   The same command writes the report page, `report/index.html` beside `reference.json` (`--report DIR` puts it
+   elsewhere): the verdict and the average, every page's score, and one card per pair with the two pictures side by
+   side (they scroll together) and its structure table. It loads nothing from elsewhere; open it in a browser. Look
+   through the pictures: they show at once a pair whose state went wrong. Add `--json` to print the results as JSON
+   instead of text.
 
-   ```sh
-   python3 scripts/layout_report.py reference.json candidate.json report --title "My App and the original"
-   ```
-
-   `report/index.html` shows the verdict and the average, every page's score, and one card per pair with the two
-   pictures side by side (they scroll together) and its structure table. It loads nothing from elsewhere; open it in
-   a browser. Look through the pictures: they show at once a pair whose state went wrong.
-
-5. **Put the results in the PR** (next section).
+4. **Put the results in the PR** (next section).
 
 ## How the score works
 
@@ -124,10 +119,10 @@ tag and first class: the items of a list share it, a page's sections do not.
 
 1. **Files**, in `apps/<app>/evidence/layout/`, beside the App's GUI screenshots:
    - `reference.json`, `candidate.json`;
-   - `layout-compare.txt`, `layout-compare.json`;
+   - `layout-compare.txt`;
    - `report/`, the report page with its pictures;
    - `README.md`, with what the implementation checklist asks GUI evidence to record:
-     - the commands of steps 2 to 4;
+     - the commands of steps 2 and 3;
      - the App commit, the Host and browser versions, the viewport and the settle time;
      - the synthetic run or account the App pages were measured in;
      - each page's URL or file on both sides;
@@ -148,7 +143,7 @@ tag and first class: the items of a list share it, a page's sections do not.
 
 5. **Not committed:**
    - **MHTML captures.** An MHTML holds the original site's whole page and can hold personal data. Keep it outside
-     the repository, and write in the README where it is kept. The facts files are enough to rerun steps 3 and 4.
+     the repository, and write in the README where it is kept. The facts files are enough to rerun step 3.
    - **Unchecked URLs and pictures.** The facts files, the README and the report hold page URLs and pictures; check
      them for personal data before committing, as for the other screenshots. The report names a `file://` page by
      its file name only.

@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Score each candidate page against its reference page from their measured structure, and pass or fail the run.
 
-    python3 layout_compare.py REFERENCE.json CANDIDATE.json [--pass-mark 0.5] [--ceiling 0.97] [--json] [--quiet]
+    python3 layout_compare.py REFERENCE.json CANDIDATE.json [--title TITLE] [--report DIR | --no-report]
+                              [--pass-mark 0.5] [--ceiling 0.97] [--json] [--quiet]
 
 Both files are written by layout_facts.py. Pages are paired by NAME; a NAME present on only one side is listed and
 skipped.
 
 Each page gets a score from 0 to 1: 0 is a blank page, and 1 is as alike as two real pages of one type. The run
 passes when the average score of its pages reaches --pass-mark (default 0.5).
+
+It prints each page's score and structure table, then the average and the verdict, and writes the report page
+(layout_report.py) to DIR/index.html, by default report/ beside REFERENCE.json.
 
 How a page's score is made. Thirteen structure facts can be compared: the top bar, the side rail, the columns, the
 content column, the card grid, the list rows and the share of pictures (see layout_facts.py). Each counts the same.
@@ -29,6 +33,7 @@ own, the pair may show different pages, and the output says so.
 """
 import argparse
 import json
+import os
 import re
 import sys
 
@@ -180,8 +185,16 @@ def main():
     ap.add_argument("--ceiling", type=float, default=CEILING, help="similarity of two real pages of one type")
     ap.add_argument("--json", action="store_true", help="print the full report as JSON")
     ap.add_argument("--quiet", action="store_true", help="one line per page, no fact table")
+    ap.add_argument("--title", default="Reference and candidate pages", help="title of the report page")
+    ap.add_argument("--report", metavar="DIR", help="where to write the report page (default: report/ by REFERENCE)")
+    ap.add_argument("--no-report", action="store_true", help="do not write the report page")
     a = ap.parse_args()
     report, summary = evaluate(load(a.reference), load(a.candidate), a.pass_mark, a.ceiling)
+    if not a.no_report:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from layout_report import build
+        out = a.report or os.path.join(os.path.dirname(os.path.abspath(a.reference)), "report")
+        print("report:", build(a.reference, a.candidate, out, a.title, a.pass_mark, a.ceiling), file=sys.stderr)
     if a.json:
         print(json.dumps({"pages": report, **summary}, indent=1))
         return

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Write a report page that shows each reference page next to its candidate page, with the scores.
 
+layout_compare.py writes this page when it scores. To write it again on its own:
+
     python3 layout_report.py REFERENCE.json CANDIDATE.json OUT_DIR [--title TITLE] [--pass-mark 0.5] [--ceiling 0.97]
 
 Both files are written by layout_facts.py, with --shots so that the page can show the two sides' pictures. OUT_DIR
