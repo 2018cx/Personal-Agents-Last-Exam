@@ -66,8 +66,6 @@
       "data": {
         "page": "gui/index.html",
         "controller": "gui/src/app.js",
-        "style": "gui/src/style.css",
-        "icon": "gui/favicon.svg",
         "audience": [
           "agent",
           "user"

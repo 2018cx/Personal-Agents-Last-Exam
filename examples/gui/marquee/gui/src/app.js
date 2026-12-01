@@ -1,5 +1,11 @@
 import {el} from '/shared/client.js';
-// Business page for the Marquee example. The host serves this file and forwards Agent tools only.
+// The host serves this file and /shared/style.css only. gui/src/style.css is inlined
+// below so a constructable stylesheet can adopt it without another URL.
+const MARQUEE_CSS = "body[data-app=\"marquee\"] {\n  margin: 0;\n  background: #0b1020;\n  color: #f4efe4;\n  font-family: system-ui, \"Segoe UI\", sans-serif;\n  --ink: #f4efe4;\n  --muted: #b7ad9a;\n  --amber: #f5c16c;\n  --line: #2a3348;\n  --panel: #141a2b;\n}\nbody[data-app=\"marquee\"] #app {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px 20px 64px;\n  min-height: 100vh;\n  background: #0b1020;\n}\nbody[data-app=\"marquee\"] a {\n  color: var(--ink);\n  text-decoration: none;\n}\nbody[data-app=\"marquee\"] .marquee-bar {\n  display: flex;\n  justify-content: space-between;\n  align-items: end;\n  gap: 16px;\n  border-bottom: 1px solid var(--line);\n  padding-bottom: 16px;\n}\nbody[data-app=\"marquee\"] .brand {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  font-size: 1.6rem;\n  letter-spacing: 0.04em;\n}\nbody[data-app=\"marquee\"] .bulbs {\n  width: 64px;\n  height: 28px;\n  display: block;\n  flex: none;\n}\nbody[data-app=\"marquee\"] .marquee-bar p,\nbody[data-app=\"marquee\"] .kicker,\nbody[data-app=\"marquee\"] .show-card span {\n  color: var(--muted);\n}\nbody[data-app=\"marquee\"] nav {\n  display: flex;\n  gap: 16px;\n  margin: 16px 0;\n}\nbody[data-app=\"marquee\"] nav a[aria-current=\"page\"] {\n  color: var(--amber);\n}\nbody[data-app=\"marquee\"] #status {\n  min-height: 1.4em;\n  background: transparent;\n  color: var(--muted);\n  height: auto;\n  padding: 0 0 12px;\n}\nbody[data-app=\"marquee\"] #status[data-error=\"true\"] {\n  color: #ffb4a8;\n  background: transparent;\n}\nbody[data-app=\"marquee\"] .show-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 16px;\n}\nbody[data-app=\"marquee\"] .show-card,\nbody[data-app=\"marquee\"] article,\nbody[data-app=\"marquee\"] .hold-list li {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  background: var(--panel);\n  border: 1px solid var(--line);\n  border-radius: 16px;\n  padding: 16px;\n  color: inherit;\n}\nbody[data-app=\"marquee\"] .price {\n  color: var(--amber);\n  font-size: 1.2rem;\n}\nbody[data-app=\"marquee\"] .hold-list {\n  list-style: none;\n  padding: 0;\n  display: grid;\n  gap: 12px;\n}\nbody[data-app=\"marquee\"] .hold-list li {\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n}\nbody[data-app=\"marquee\"] form {\n  display: flex;\n  gap: 12px;\n  align-items: end;\n  margin-top: 8px;\n}\nbody[data-app=\"marquee\"] label {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  font-size: 0.9rem;\n}\nbody[data-app=\"marquee\"] input,\nbody[data-app=\"marquee\"] button {\n  font: inherit;\n  border-radius: 10px;\n  border: 1px solid var(--line);\n  background: #0b1020;\n  color: var(--ink);\n  padding: 8px 12px;\n}\nbody[data-app=\"marquee\"] button {\n  background: var(--amber);\n  color: #1b1408;\n  border: 0;\n  cursor: pointer;\n}\nbody[data-app=\"marquee\"] button:hover {\n  background: var(--amber);\n  filter: brightness(0.95);\n  color: #1b1408;\n}\nbody[data-app=\"marquee\"] button:disabled {\n  opacity: 0.6;\n  cursor: progress;\n}\nbody[data-app=\"marquee\"] .back,\nbody[data-app=\"marquee\"] .empty {\n  color: var(--muted);\n}";
+const marqueeSheet = new CSSStyleSheet();
+marqueeSheet.replaceSync(MARQUEE_CSS);
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, marqueeSheet];
+
 
 const money=cents=>{const abs=Math.abs(cents);return (cents<0?'-':'')+'$'+Math.floor(abs/100)+'.'+String(abs%100).padStart(2,'0');};
 const when=iso=>new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(iso));
@@ -48,6 +54,12 @@ async function write(name,args){
  }finally{busy=false;render();}
 }
 
+function bulbs(){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('class','bulbs');svg.setAttribute('viewBox','0 0 64 28');svg.setAttribute('aria-hidden','true');
+ for(const cx of [8,24,40,56]){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',String(cx));c.setAttribute('cy','14');c.setAttribute('r','4');c.setAttribute('fill','#f5c16c');svg.append(c);}
+ return svg;
+}
 function card(show){
  return el('a',{class:'show-card',href:'#/showtime/'+show.id,'data-showtime-id':show.id,'data-price-cents':String(show.price_cents),'data-seats-open':String(show.seats_open)},
   el('span',{class:'kicker'},show.format+' · screen '+show.screen),
@@ -93,7 +105,7 @@ function render(){
  document.body.dataset.app='marquee';
  const main=page.id==='showtime'?detail(page.showtimeId):page.id==='holds'?holdList():board();
  root.replaceChildren(
-  el('header',{class:'marquee-bar'},el('a',{class:'brand',href:'#/board'},el('span',{class:'bulbs','aria-hidden':'true'}),el('span',{},'Marquee')),el('p',{},'North Wharf')),
+  el('header',{class:'marquee-bar'},el('a',{class:'brand',href:'#/board'},bulbs(),el('span',{},'Marquee')),el('p',{},'North Wharf')),
   el('nav',{'aria-label':'Marquee'},el('a',{href:'#/board','aria-current':page.id==='board'?'page':false},'Now showing'),el('a',{href:'#/holds','aria-current':page.id==='holds'?'page':false},'Holds')),
   status,
   el('main',{},main));

@@ -38,11 +38,8 @@ body[data-app="marquee"] .brand {
 body[data-app="marquee"] .bulbs {
   width: 64px;
   height: 28px;
-  background:
-    radial-gradient(circle at 8px 14px, var(--amber) 0 4px, transparent 5px),
-    radial-gradient(circle at 24px 14px, var(--amber) 0 4px, transparent 5px),
-    radial-gradient(circle at 40px 14px, var(--amber) 0 4px, transparent 5px),
-    radial-gradient(circle at 56px 14px, var(--amber) 0 4px, transparent 5px);
+  display: block;
+  flex: none;
 }
 body[data-app="marquee"] .marquee-bar p,
 body[data-app="marquee"] .kicker,

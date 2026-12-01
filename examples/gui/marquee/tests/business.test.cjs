@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {fixture}=require('./harness.cjs'),plugin=require('../plugin.cjs');
 const view=require('../gui/src/view.js');
 
@@ -83,4 +83,20 @@ test('reviewer renderer exposes route, price, and seat hooks as text',()=>{
  assert.match(page,/data-route="showtime"/);
  assert.match(page,/\$36\.00/);
  assert.equal(held.amount_cents,3600);
+});
+
+test('the controller adopts gui/src/style.css and does not set inline styles',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'../gui/src/style.css'),'utf8').trim();
+ const app=fs.readFileSync(path.join(__dirname,'../gui/src/app.js'),'utf8');
+ const match=app.match(/const MARQUEE_CSS = ("(?:\\.|[^"\\])*");/);
+ assert.ok(match);
+ assert.equal(JSON.parse(match[1]),css);
+ assert.match(app,/new CSSStyleSheet\(\)/);
+ assert.match(app,/replaceSync\(MARQUEE_CSS\)/);
+ assert.match(app,/document\.adoptedStyleSheets/);
+ assert.match(app,/createElementNS\('http:\/\/www.w3.org\/2000\/svg'/);
+ assert.doesNotMatch(app,/\.style\b|setAttribute\('style'/);
+ const html=fs.readFileSync(path.join(__dirname,'../gui/index.html'),'utf8');
+ assert.doesNotMatch(html,/<style|style=/i);
+ assert.doesNotMatch(html,/href="\/style\.css"|favicon/);
 });
