@@ -46,8 +46,43 @@ async function start({app,registry=path.join(root,'apps.registry.json'),run='web
         return json(res,200,{csrf});
       }
       const staticFiles={'/':[page,'text/html'],'/app.js':[controller,'text/javascript'],'/shared/client.js':[path.join(__dirname,'client.js'),'text/javascript'],'/shared/style.css':[path.join(__dirname,'style.css'),'text/css']};
+      // Optional same-origin files. style-src and img-src are 'self', so an App
+      // cannot put CSS or a favicon inline or on another origin.
+      if(typeof web.style==='string')staticFiles['/style.css']=[inside(web.style),'text/css'];
+      if(typeof web.icon==='string')staticFiles['/favicon.svg']=[inside(web.icon),'image/svg+xml'];
       if(req.method==='GET'&&staticFiles[u.pathname]){
         const [file,type]=staticFiles[u.pathname];res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'});return res.end(fs.readFileSync(file));
+      }
+      // Host endpoints are never supplied by App files or client-side routing.
+      const hostRoute=/^\/(?:api|session|shared)(?:\/|$)/.test(decodeURIComponent(u.pathname));
+      if(req.method==='GET'&&web.root&&!hostRoute){
+        const dirs=[inside(web.root)];
+        if(typeof web.public==='string')dirs.push(inside(web.public));
+        const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.gif':'image/gif','.ico':'image/x-icon','.woff':'font/woff','.woff2':'font/woff2','.json':'application/json','.txt':'text/plain','.map':'application/json','.mp4':'video/mp4'};
+        function published(dir,urlPath){
+          let rel;try{rel=decodeURIComponent(urlPath);}catch{return null;}
+          if(rel.includes('\0')||rel.includes('\\'))return null;
+          const parts=rel.split('/').filter(Boolean);
+          if(parts.some(p=>p==='..'||p==='.'))return null;
+          const rootDir=fs.realpathSync(dir),abs=path.resolve(rootDir,...parts);
+          if(abs!==rootDir&&!abs.startsWith(rootDir+path.sep))return null;
+          if(!fs.existsSync(abs))return null;
+          const resolved=fs.realpathSync(abs);
+          if(resolved!==rootDir&&!resolved.startsWith(rootDir+path.sep))return null;
+          return fs.statSync(resolved).isFile()?resolved:null;
+        }
+        for(const dir of dirs){
+          const file=published(dir,u.pathname==='/'?'/index.html':u.pathname);
+          if(!file)continue;
+          const type=mime[path.extname(file).toLowerCase()]||'application/octet-stream';
+          const text=type.startsWith('text/')||type.includes('javascript')||type.includes('json')||type.includes('svg');
+          res.writeHead(200,{'Content-Type':type+(text?'; charset=utf-8':''),'Cache-Control':'no-store'});
+          return res.end(fs.readFileSync(file));
+        }
+        if(web.spa===true&&!path.extname(u.pathname)){
+          const index=published(dirs[0],'/index.html');
+          if(index){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(fs.readFileSync(index));}
+        }
       }
       if(!authenticated)return json(res,401,{error:'Access link required'});
       if(req.method==='GET'&&u.pathname==='/api/tools'){
