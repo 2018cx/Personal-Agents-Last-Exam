@@ -35,7 +35,7 @@ Environment and Task are the two contribution tracks. Tasks use reusable environ
 
 The public App runtime and experimental LifePack adapter are available now; broader scheduling and user-harness capabilities remain under development.
 
-`examples/apps/` contains reference Apps, and `examples/lifepacks/` contains worked task packages. The LifePack example is **experimental and does not count as an accepted benchmark task**. [`apps/tasks/`](apps/tasks/) is the personal to-do App.
+`examples/apps/` contains reference Apps, and `examples/lifepacks/` contains LifePack format examples. [`apps/tasks/`](apps/tasks/) is the personal to-do App.
 
 <a name="environment-domains"></a>
 
