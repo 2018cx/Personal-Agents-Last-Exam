@@ -126,6 +126,9 @@ test('declared static root, public files and SPA fallback stay inside those tree
   fs.writeFileSync(path.join(appDir,'public/favicon.svg'),'<svg xmlns="http://www.w3.org/2000/svg"></svg>');
   fs.writeFileSync(path.join(appDir,'gui/extra.css'),'body{color:black}');
   fs.writeFileSync(path.join(appDir,'secret.txt'),'secret');
+  fs.writeFileSync(path.join(appDir,'secret.html'),'private-html-secret');
+  fs.writeFileSync(path.join(dir,'outside-app.html'),'outside-html-secret');
+  fs.symlinkSync(path.join(appDir,'secret.html'),path.join(appDir,'dist/leak.html'));
   fs.writeFileSync(path.join(dir,'outside-app.txt'),'outside-app-secret');
   fs.symlinkSync(path.join(appDir,'secret.txt'),path.join(appDir,'dist/leak.txt'));
   fs.symlinkSync(path.join(dir,'outside-app.txt'),path.join(appDir,'public/outside.txt'));
@@ -155,6 +158,21 @@ test('declared static root, public files and SPA fallback stay inside those tree
     assert.equal(route.status,200);
     assert.match(route.headers.get('content-type'),/^text\/html/);
     assert.equal(await route.text(),'<!doctype html><title>built</title>');
+    // Reloading an App date/filter route serves the document without interpreting its query.
+    for(const route of ['/showtimes/evening?date=2026-12-03','/index.html?date=2026-12-03']){
+      const response=await get(route);assert.equal(response.status,200,route);
+      assert.match(response.headers.get('content-type'),/^text\/html/);
+      assert.equal(await response.text(),'<!doctype html><title>built</title>');
+    }
+    assert.equal((await get('/?date=2026-12-03')).status,200);
+    // Allowing document queries must still apply the same publication/confinement checks.
+    for(const route of ['/leak.html?date=x','/escape/outside-app.html?date=x','/%2e%2e%2fsecret.html?date=x']){
+      const response=await get(route);assert.notEqual(response.status,200,route);
+      assert.doesNotMatch(await response.text(),/private-html-secret|outside-html-secret/,route);
+    }
+    for(const route of ['/assets/app.js?v=1','/poster.txt?v=1','/app.js?v=1','/style.css?v=1','/favicon.svg?v=1'])assert.equal((await get(route)).status,403,route);
+    assert.equal((await fetch(host.url+'/showtimes/evening?date=2026-12-03',{headers:{Origin:'https://untrusted.invalid'}})).status,403);
+    assert.equal((await fetch(host.url+'/showtimes/evening?date=2026-12-03',{method:'POST',headers:{Origin:host.url,'Content-Type':'application/json'},body:'{}'})).status,403);
     assert.equal((await get('/missing.js')).status,401);
     const escaped=await get('/%2e%2e/secret.txt');
     assert.notEqual(escaped.status,200);
@@ -173,6 +191,12 @@ test('declared static root, public files and SPA fallback stay inside those tree
     assert.equal(tools.status,200);
     assert.match(tools.headers.get('content-type'),/^application\/json/);
     assert.ok((await tools.json()).tools.some(tool=>tool.name==='notes.list'));
+    for(const route of ['/api/tools?date=x','/api/call?date=x','/session?date=x','/session/unknown?date=x','/shared/client.js?date=x','/a%70i/tools?date=x','/api%2ftools?date=x']){
+      assert.equal((await get(route)).status,403,route);
+      assert.equal((await fetch(host.url+route,{headers:{Cookie:cookie}})).status,403,route);
+    }
+    assert.equal((await fetch(host.url+'/session?date=x',{method:'POST',headers:{Origin:host.url,'Content-Type':'application/json'},body:JSON.stringify({token:new URLSearchParams(host.accessUrl.split('#')[1]).get('access')})})).status,403);
+    assert.equal((await fetch(host.url+'/api/call?date=x',{method:'POST',headers:{Origin:host.url,'Content-Type':'application/json',Cookie:cookie,'X-Pale-CSRF':(await login.json()).csrf},body:JSON.stringify({name:'notes.list',arguments:{}})})).status,403);
     for(const route of ['/api/unknown','/session/unknown','/shared/unknown','/a%70i/tools','/api%2ftools']){
       assert.equal((await get(route)).status,401,route);
       assert.equal((await fetch(host.url+route,{headers:{Cookie:cookie}})).status,404,route);
