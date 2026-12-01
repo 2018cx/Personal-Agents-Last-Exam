@@ -17,7 +17,7 @@ node runtime/web/server.cjs --app lyra --registry examples/gui/registry.json --r
 
 With no `--port`, the host binds an ephemeral port and prints the access link. `--port 4173` pins it. Agent tools cover movie and showtime reads, a checkout quote, a seat hold, and purchase confirmation. The website keeps its own browser cart and uses the same adult price, $1.89 convenience fee, and 9.5% tax.
 
-Rebuild the hosted page after a UI edit with `npm install && npm run build` in this directory. The host reads `dist/` and `public/`.
+`dist/` is committed, so a fresh clone serves without installing or building. Rebuild it after a UI edit with `npm install && npm run build` in this directory. The host reads `dist/` and `public/`.
 
 ## Run it locally
 
