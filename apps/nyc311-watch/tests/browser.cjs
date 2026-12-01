@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),path=require('node:path'),os=require('node:os'),fs=require('node:fs'),{spawn}=require('node:child_process');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const {june:anchor,since}=require('./history.cjs');
 const {runtime,early,observed,closure,agency,accept,business,stable,session,snap,apply,advance,load}=require('./session.cjs');
 const run='browser';
 const output=process.env.PALE_EVIDENCE_DIR||fs.mkdtempSync(path.join(os.tmpdir(),'civic311-browser-'));
@@ -88,18 +89,18 @@ async function urlFrom(child){
   await click('Refresh');await see('No local reminders.');assert.deepEqual(await activity(),[]);assert.equal((await read()).status,'unknown');
   await shot('reset');
   const evaluation=require('../data/evaluation-v1.json');
-  accept(await i.call('env.load_seed',{data:evaluation,bundle:{dataset:require('../data/dataset.json'),catalog:require('../contribution/assets.catalog.json'),blobs:{}},virtual_now:'2026-06-02T12:00:00-04:00',request_id:'evaluation-browser',expected_version:(await snap(i)).version}),'ready');
+  accept(await i.call('env.load_seed',{data:evaluation,bundle:{dataset:require('../data/dataset.json'),catalog:require('../contribution/assets.catalog.json'),blobs:{}},virtual_now:since(anchor.created_at,10),request_id:'evaluation-browser',expected_version:(await snap(i)).version}),'ready');
   await page.reload();await ready();await shot('evaluation-lookup');
   const first=await page.getByRole('button',{name:/^Open R/}).first().textContent();
   await click('Next cases');await ready();
   assert.notEqual(await page.getByRole('button',{name:/^Open R/}).first().textContent(),first);await shot('evaluation-page-two');
   await click('Previous cases');await ready();
   assert.equal(await page.getByRole('button',{name:/^Open R/}).first().textContent(),first);
-  await page.getByRole('textbox',{name:'Local case ID'}).fill('R202606-01');await click('Search cases');await click('Open R202606-01');
-  await see('Derived at request creation');await see('Sewer Backup');await shot('evaluation-derived-open');
-  await advance(i,'2026-06-02T14:35:00-04:00','evaluation-projected-close');await click('Refresh');
+  await page.getByRole('textbox',{name:'Local case ID'}).fill(anchor.case_id);await click('Search cases');await click('Open '+anchor.case_id);
+  await see('Derived at request creation');await see(anchor.descriptor);await shot('evaluation-derived-open');
+  await advance(i,anchor.recorded_closed_at,'evaluation-projected-close');await click('Refresh');
   await see('City-recorded closure date');await see('Agency closed');await shot('evaluation-recorded-close');
-  assert.equal(accept(await business(a,'read_case',{id:'R202606-01'})).item.status,'closed');
+  assert.equal(accept(await business(a,'read_case',{id:anchor.case_id})).item.status,'closed');
   assert.equal((await activity()).length,0);
 
   assert.deepEqual(errors,[]);

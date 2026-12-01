@@ -51,7 +51,7 @@ See [GUI](gui/README.md) and [validation index](VALIDATION.md).
 
 ### Current history, authority, and evidence details
 
-For v1.1 the initial `open` status is a **derived** creation marker, with a
+For v1.1.1, the evaluation is limited to Street Condition and the initial `open` status is a **derived** creation marker, with a
 capture-agency backfill, not proof of an agency's status at that historical
 time. A city's eligible recorded closure becomes a separate timestamped
 observation, not a proof of physical repair. The current source snapshot is

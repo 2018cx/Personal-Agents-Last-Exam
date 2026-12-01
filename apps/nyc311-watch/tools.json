@@ -94,12 +94,7 @@
               },
               "category": {
                 "enum": [
-                  "Street Condition",
-                  "Sewer",
-                  "Street Light Condition",
-                  "Water System",
-                  "Derelict Vehicle",
-                  "Sidewalk Condition"
+                  "Street Condition"
                 ]
               },
               "status": {
@@ -296,12 +291,7 @@
             },
             "category": {
               "enum": [
-                "Street Condition",
-                "Sewer",
-                "Street Light Condition",
-                "Water System",
-                "Derelict Vehicle",
-                "Sidewalk Condition"
+                "Street Condition"
               ]
             },
             "status": {
@@ -413,7 +403,7 @@
   },
   {
     "name": "civic311.list_watches",
-    "description": "List the resident’s private watches and selected changes.",
+    "description": "List the resident\u2019s private watches and selected changes.",
     "read_only": true,
     "scope": "civic311.list_watches",
     "resource_target": "bound sandbox resident account",

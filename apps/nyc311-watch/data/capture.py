@@ -8,7 +8,7 @@ API = "https://data.cityofnewyork.us/resource/erm2-nwe9.json"
 TERMS = "https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje"
 COLS = "unique_key,created_date,closed_date,borough,complaint_type,descriptor,agency,status"
 BOROUGHS = ["BRONX", "BROOKLYN", "MANHATTAN", "QUEENS", "STATEN ISLAND"]
-CATEGORIES = ["Street Condition", "Sewer", "Street Light Condition", "Water System", "Derelict Vehicle", "Sidewalk Condition"]
+CATEGORIES = ["Street Condition"]
 # Snapshot status normalization, not an inference of past transitions.
 STATUS = {"open":"open","assigned":"in_progress","in progress":"in_progress","pending":"in_progress","started":"in_progress","closed":"closed"}
 # Enrollment cutoff is frozen to the original capture day; HTTP observations below are actual.
@@ -124,14 +124,14 @@ def main():
     record("2026-12",list(decembers(dec,n)),False,{"reason":"Outside frozen municipal enrollment window; seasonal synthetic data only."})
     seed=dict(account_id="resident-demo",cases=cases,watches=[],activity=[],events=[])
     blob=jsonbytes(seed)
-    manifest=dict(dataset="erm2-nwe9",terms=TERMS,source_timezone=str(TZ),cutoff=CUTOFF.isoformat(),normalized_sha256=sha(blob),previous_normalized_sha256=old_hash,evaluation_version="1.1.0",records=len(cases),months=counts)
+    manifest=dict(dataset="erm2-nwe9",terms=TERMS,source_timezone=str(TZ),cutoff=CUTOFF.isoformat(),normalized_sha256=sha(blob),previous_normalized_sha256=old_hash,evaluation_version="1.1.1",records=len(cases),months=counts)
     meta=json.loads((OUT/"dataset.json").read_text())
-    meta["version"]="1.1.0"
+    meta["version"]="1.1.1"
     meta["description"]="Timestamped real NYC Open Data snapshots and explicitly marked derived history; December 2026 separately labeled synthetic."
-    meta["sources"][0]["description"]="Six queried municipal problem types, allowlisted historical fields only; source identifiers are not redistributed."
+    meta["sources"][0]["description"]="Municipal Street Condition only, allowlisted historical fields only; source identifiers are not redistributed."
     meta["sources"][0]["collection"]={"method":"Deterministic monthly random samples from Socrata allowlist queries in capture-v1.json; November anchor oversample (up to five), no raw files distributed.","collected_at":max(capture["response_received_at"] for _,_,capture in sets)}
     meta["sources"][1]["description"]="Seasonal synthetic December cases; never municipal reports."
-    meta["sources"][1]["generation"]={"method":"Draw borough/category/descriptor/hour/agency jointly from eligible December 2025 empirical rows with replacement, choose calendar day and minute/second uniformly.","tool":"data/capture.py","tool_version":"1.1.0","seed":SEED+240,"parameters":{"timezone":str(TZ),"source_month":"2025-12","target_month":"2026-12"}}
+    meta["sources"][1]["generation"]={"method":"Draw borough/category/descriptor/hour/agency jointly from eligible December 2025 empirical rows with replacement, choose calendar day and minute/second uniformly.","tool":"data/capture.py","tool_version":"1.1.1","seed":SEED+240,"parameters":{"timezone":str(TZ),"source_month":"2025-12","target_month":"2026-12"}}
     meta["transformations"]=["Monthly uniform sampling without replacement (local seeds 2681101 + zero-based month); allocation round(18*sqrt(eligible_month_volume/median_eligible_volume)), bounded [12,28].","Five latest-month open anchors at most; November 20 onward and no recorded closure, sampled separate from the remainder.","Release-local case IDs; no municipal IDs or free-text, address or coordinates. Fixed classification descriptor when allowlisted.","Derived open at creation is a modeling assumption (historical agency is backfilled from capture, not a proven historic assignment). Recorded closure time is evidence of a closure; raw capture status is only known at HTTP response time.","Synthetic-only December coverage drawn from December 2025; no cross-month fill misrepresented as real."]
     meta["expected_counts"]["records"]=len(cases)
     (OUT/"evaluation-v1.json").write_bytes(blob)

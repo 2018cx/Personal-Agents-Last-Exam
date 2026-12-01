@@ -174,12 +174,7 @@
               },
               "category": {
                 "enum": [
-                  "Street Condition",
-                  "Sewer",
-                  "Street Light Condition",
-                  "Water System",
-                  "Derelict Vehicle",
-                  "Sidewalk Condition"
+                  "Street Condition"
                 ]
               },
               "source": {
@@ -576,12 +571,7 @@
               },
               "category": {
                 "enum": [
-                  "Street Condition",
-                  "Sewer",
-                  "Street Light Condition",
-                  "Water System",
-                  "Derelict Vehicle",
-                  "Sidewalk Condition"
+                  "Street Condition"
                 ]
               },
               "source": {

@@ -1,10 +1,10 @@
-# Evaluation fixture 1.1.0
+# Evaluation fixture 1.1.1
 
 The evaluation fixture covers the 24 creation-month strata from January 2025
 through December 2026. January 2025 through November 2026 contain normalized
-NYC Open Data records from five represented municipal problem types across the five NYC
+NYC Open Data records from the approved Street Condition class across the five NYC
 boroughs. December 2026 is a separately marked *entirely synthetic* stratum,
-drawn from December 2025's joint borough/problem/descriptor/agency/hour
+drawn from December 2025's joint borough/descriptor/hour
 distribution. It is not presented as an unavailable city API response. See
 [capture-v1.json](capture-v1.json) for exact per-month counts and checksum.
 
@@ -56,7 +56,7 @@ and new/prior normalized hashes. Exact normalized replay uses the included
 fixture, with no city API access. Methods, seeds and parameters are in
 [dataset.json](dataset.json). This is not a statistically representative
 sample of all 311 requests; it is stratified by creation month and selected
-problem types, with a deliberate small late-November open-case oversample.
+Street Condition subtypes, with a deliberate small late-November open-case oversample.
 
 The public smoke verifier tests the smoke seed. Check this fixture's
 standalone loading, permissive synthetic event examples, as-of Agent reads
@@ -66,3 +66,11 @@ empty contribution catalog are included.
 [Task event examples](task-events-v1.1.json) cover closure, reopen, agency
 change, and administrative update in four 2026 months. They are authored,
 not collected, and are not in the fixture's event array.
+
+Street Condition is the reviewed inclusion rule, not just a display filter:
+all 444 rows conform. The 429 sampled municipal rows cover all five boroughs
+and the same monthly quotas vary with eligible volume (14–28 per month). The
+captured agency for these real rows is DOT; this is a source characteristic,
+not a diversification target. Cross-agency behavior is demonstrated by an
+explicit synthetic Task event against a sandbox branch, not by editing
+municipal agency values or mixing in other complaint types.

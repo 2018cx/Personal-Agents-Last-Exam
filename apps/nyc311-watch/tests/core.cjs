@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'), crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path');
+const {june:anchor,since}=require('./history.cjs');
 const {early,observed,closure,agency,accept,business,stable,session,snap,apply,advance,load}=require('./session.cjs');
 async function smoke(f){
  const infra=await f.make('infra'),a=await f.make('agent'),other=await f.make('agent','separate-run');
@@ -65,16 +66,16 @@ async function evaluation(f){
   const day=c.created_at.slice(0,10),month=day.slice(0,7);
   const row=counts[month]??={real:0,synthetic:0,days:new Set()};
   row[c.source==='nyc311-snapshot'?'real':'synthetic']++;row.days.add(day);
+  assert.equal(c.category,'Street Condition');
   assert.ok(Object.keys(c).every(k=>['borough','case_id','category','created_at','descriptor','observations','recorded_closed_at','source'].includes(k)));
  }
  assert.equal(Object.keys(counts).length,24);
  assert.deepEqual(Object.fromEntries(Object.entries(counts).map(([k,v])=>[k,[v.real,v.synthetic,v.days.size]])),Object.fromEntries(Object.entries(m.months).map(([k,v])=>[k,[v.real,v.synthetic,v.distinct_creation_dates]])));
  assert.ok(counts['2026-11'].real>=10&&counts['2026-12'].real===0);
  const infra=await f.make('infra','evaluation'),a=await f.make('agent','evaluation');
- const anchor=d.cases.find(c=>c.case_id==='R202606-01');
  assert.ok(anchor&&anchor.source==='nyc311-snapshot');
  const bundle={dataset:meta,catalog:require('../contribution/assets.catalog.json'),blobs:{}};
- const initial='2026-06-02T12:00:00-04:00';
+ const initial=since(anchor.created_at,10);
  await load(infra,initial,d,bundle);
  const current=()=>business(a,'read_case',{id:anchor.case_id});
  const obs=accept(await current()).item;
@@ -82,15 +83,15 @@ async function evaluation(f){
  const page=accept(await business(a,'search_cases',{limit:15}));assert.ok(page.total>15&&page.total<d.cases.length);assert.equal(page.next_offset,15);
  accept(await business(a,'save_watch',{id:anchor.case_id,change_types:['resolved','reopened'],request_id:'real-watch',expected_version:(await snap(infra)).version}),'committed');
  const change=(event_id,at,previous_status,new_status)=>({event_id,at,operation:'civic311.case_status_changed',payload:{case_id:anchor.case_id,previous_status,new_status}});
- accept(await apply(infra,change('june-close','2026-06-02T12:01:00-04:00','open','closed')),'committed');
- accept(await apply(infra,change('june-reopen','2026-06-02T12:02:00-04:00','closed','open')),'committed');
+ accept(await apply(infra,change('june-close',since(initial,1),'open','closed')),'committed');
+ accept(await apply(infra,change('june-reopen',since(initial,2),'closed','open')),'committed');
  assert.deepEqual(accept(await business(a,'list_activity')).items.map(x=>x.change_type),['reopened','resolved']);
- await advance(infra,'2026-06-03T00:00:00-04:00','past-source-closure');
+ await advance(infra,since(anchor.recorded_closed_at,5),'past-source-closure');
  assert.equal(accept(await current()).item.status,'open');
  assert.equal(accept(await current()).item.recorded_closed_at,null);
  accept(await infra.call('env.reset',{expected_version:(await snap(infra)).version}),'ready');
  assert.equal(accept(await current()).item.status,'open');
- await advance(infra,'2026-06-02T14:35:00-04:00','source-closure');
+ await advance(infra,anchor.recorded_closed_at,'source-closure');
  const h=accept(await current()).item;assert.equal(h.status,'closed');assert.equal(h.recorded_closed_at,anchor.recorded_closed_at);
  assert.equal(accept(await business(a,'list_activity')).items.length,0);
  await advance(infra,'2026-12-31T23:59:59-05:00','end-of-window');

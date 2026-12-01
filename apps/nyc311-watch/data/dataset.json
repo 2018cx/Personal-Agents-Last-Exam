@@ -3,7 +3,7 @@
   "description": "Timestamped real NYC Open Data snapshots and explicitly marked derived history; December 2026 separately labeled synthetic.",
   "expected_counts": {
     "assets": 0,
-    "records": 466
+    "records": 444
   },
   "quality_policy": {
     "duplicate_assets": "reject",
@@ -23,10 +23,10 @@
   "sources": [
     {
       "collection": {
-        "collected_at": "2026-12-01T01:02:03.320+00:00",
+        "collected_at": "2026-12-01T01:11:56.039+00:00",
         "method": "Deterministic monthly random samples from Socrata allowlist queries in capture-v1.json; November anchor oversample (up to five), no raw files distributed."
       },
-      "description": "Six queried municipal problem types, allowlisted historical fields only; source identifiers are not redistributed.",
+      "description": "Municipal Street Condition only, allowlisted historical fields only; source identifiers are not redistributed.",
       "generation": null,
       "kind": "collected",
       "license": "NYC Open Data Terms of Use (not MIT)",
@@ -46,7 +46,7 @@
         },
         "seed": 2681341,
         "tool": "data/capture.py",
-        "tool_version": "1.1.0"
+        "tool_version": "1.1.1"
       },
       "kind": "synthetic",
       "license": "MIT",
@@ -62,5 +62,5 @@
     "Derived open at creation is a modeling assumption (historical agency is backfilled from capture, not a proven historic assignment). Recorded closure time is evidence of a closure; raw capture status is only known at HTTP response time.",
     "Synthetic-only December coverage drawn from December 2025; no cross-month fill misrepresented as real."
   ],
-  "version": "1.1.0"
+  "version": "1.1.1"
 }
