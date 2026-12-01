@@ -46,6 +46,10 @@ async function start({app,registry=path.join(root,'apps.registry.json'),run='web
         return json(res,200,{csrf});
       }
       const staticFiles={'/':[page,'text/html'],'/app.js':[controller,'text/javascript'],'/shared/client.js':[path.join(__dirname,'client.js'),'text/javascript'],'/shared/style.css':[path.join(__dirname,'style.css'),'text/css']};
+      // Optional same-origin files. style-src and img-src are 'self', so an App
+      // cannot put CSS or a favicon inline or on another origin.
+      if(typeof web.style==='string')staticFiles['/style.css']=[inside(web.style),'text/css'];
+      if(typeof web.icon==='string')staticFiles['/favicon.svg']=[inside(web.icon),'image/svg+xml'];
       if(req.method==='GET'&&staticFiles[u.pathname]){
         const [file,type]=staticFiles[u.pathname];res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'});return res.end(fs.readFileSync(file));
       }
