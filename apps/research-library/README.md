@@ -119,3 +119,7 @@ Validated with public PALE runtime 1.6.0 / Core API 1.2.0 at pinned commit `61b6
 Leave an edit form for Field Notes open and independently apply a correct-version catalog-correction event, e.g. title “Field Notes Corrected.” The old browser confirmation is rejected; refresh shows the correction rather than the draft. Create and rename a collection to Fieldwork; add the imported record, then cancel removal. Preview just the imported record's citation and cancel saving; Infra shows no artifact. Confirm and read the returned local export ID. Exact rendered BibTeX equals preview and excludes the unselected record and private note. Infra shows `export-1` with only `import-1`. Cancel trash once, then confirm; the record disappears from active search. Restore in Trash and read its private note; remove collection membership and verify the original record remains. Reset twice using Infra, comparing business state with the original seed each time. Browser reload shows only the original active group record and empty Trash.
 
 Local evidence excludes browser bootstrap values, live run directories and private data. The UI renders text with DOM text nodes, and never serves an external resource or forwards a report.
+
+### December 2 GUI iteration
+
+[Verified live comparison and #319 status](evidence/gui-dec2/README.md).
