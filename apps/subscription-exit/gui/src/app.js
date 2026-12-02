@@ -4,25 +4,25 @@ const css=new CSSStyleSheet();
 css.replaceSync(`
 #app{--ink:#172724;--accent:#065f46;--line:#dce7e2;--soft:#eff7f2;--muted:#4c615a;background:#f3f7f5;color:var(--ink);min-height:100vh}
 .se-header{color:#fff;background:#14342e;min-height:74px;padding:12px clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;gap:18px}
-.se-wordmark{font-size:21px;font-weight:760;letter-spacing:.03em}.se-head-note{font-size:14px;color:#cde2d8}
+.se-wordmark{font-size:21px;font-weight:760;letter-spacing:.03em;display:flex;gap:10px;align-items:center}.se-mark{width:26px;height:26px;border-radius:50%;background:repeating-radial-gradient(ellipse at 46% 72%,#c7f9d3 0 1px,#14342e 2px 5px);border:2px solid #c7f9d3}.se-head-note{font-size:14px;color:#cde2d8}
 .se-frame{max-width:1190px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;padding:34px 34px 56px}
 .se-nav{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 12px;align-self:start}
-.se-nav p{font-size:13px;font-weight:740;margin:8px 11px;color:var(--muted)}.se-nav button{display:block;width:100%;text-align:left;background:transparent;border:0;margin:3px 0;color:var(--ink);border-radius:9px;font-weight:630}
-.se-nav button[aria-current]{background:#dceedf;color:#164d3b}.se-nav button:hover{background:#e9f4eb}
+.se-nav p{font-size:13px;font-weight:740;margin:8px 11px;color:var(--muted)}.se-nav a{display:block;text-decoration:none;padding:9px 12px;display:block;width:100%;text-align:left;background:transparent;border:0;margin:3px 0;color:var(--ink);border-radius:9px;font-weight:630}
+.se-nav a[aria-current]{background:#dceedf;color:#164d3b}.se-nav a:hover{background:#e9f4eb}
 .se-main{min-width:0;display:flex;flex-direction:column;gap:16px}.se-main h1{font-size:clamp(28px,4.6vw,39px);letter-spacing:-.045em;line-height:1.12}.se-main h2{font-size:21px;line-height:1.22;letter-spacing:-.025em}.se-main h3{font-size:15px;font-weight:690}
-.se-intro{display:grid;gap:6px}.se-muted{color:var(--muted);font-size:14px}.se-card{padding:23px 26px;border:1px solid var(--line);border-radius:16px;background:#fff;display:grid;gap:12px;min-width:0}.se-primary-card{border-top:6px solid #3c8872}
+.se-intro{display:grid;gap:6px}.se-muted{color:var(--muted);font-size:14px}.se-card{padding:23px 26px;border:1px solid var(--line);border-radius:16px;background:#fff;display:grid;gap:12px;min-width:0}.se-primary-card{border-top:6px solid #3c8872}.se-primary-card h3{font-size:clamp(27px,5vw,41px);letter-spacing:-.045em;line-height:1.08}.se-primary-card .se-data{background:#e8f3ec}
 .se-pill{background:#e4f4e9;color:#17543f;width:max-content;max-width:100%;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}
 .se-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.se-data{display:grid;gap:4px;background:var(--soft);padding:13px;border-radius:10px}.se-data strong{font-size:15px}
 .se-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.se-link{color:#14533f;text-decoration:underline;font-weight:650;background:transparent;border:0;padding-left:0}.se-primary{background:#175c46;color:#fff;border-color:#175c46;font-weight:740}.se-primary:hover{background:#0b4b38;color:#fff}
 .se-danger{background:#a31938;color:#fff;border-color:#a31938}.se-danger:hover{background:#85152c;color:#fff}
-.se-step{font-weight:740;color:#17674f;letter-spacing:.02em}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
+.se-track{display:flex;gap:11px;align-items:center}.se-cover{flex:none;width:36px;height:36px;border-radius:7px;display:block}.se-step{font-weight:740;color:#17674f;letter-spacing:.02em}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
 .se-choice{display:flex;align-items:center;gap:9px;padding:10px 0}.se-choice input{width:auto;min-width:0}.se-notice:not(:empty){background:#edf5f0;border-left:4px solid #448572;border-radius:6px;padding:11px 13px;font-weight:620}.se-error:not(:empty){background:#fff0ef;border-color:#a31938}
-@media(max-width:730px){.se-frame{display:block;padding:14px 13px 28px}.se-nav{margin-bottom:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}.se-nav p{grid-column:span 2}.se-nav button{min-height:42px;white-space:normal}.se-card{padding:17px}.se-header{min-height:61px}.se-main{gap:13px}.se-grid{grid-template-columns:1fr}.se-table td,.se-table th{padding:9px 4px;font-size:13px}}
+@media(max-width:730px){.se-frame{display:block;padding:14px 13px 28px}.se-nav{margin-bottom:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}.se-nav p{grid-column:span 2}.se-nav a{display:block;text-decoration:none;padding:9px 12px;min-height:42px;white-space:normal}.se-card{padding:17px}.se-header{min-height:61px}.se-main{gap:13px}.se-grid{grid-template-columns:1fr}.se-table td,.se-table th{padding:9px 4px;font-size:13px}}
 `);
 document.adoptedStyleSheets=[...document.adoptedStyleSheets,css];
 const area=el('section',{class:'se-main','aria-label':'Account details'}),nav=el('nav',{class:'se-nav','aria-label':'Account sections'});
 const message=el('p',{class:'se-notice',role:'status','aria-live':'polite'});
-root.replaceChildren(el('header',{class:'se-header'},el('strong',{class:'se-wordmark'},'Echo Arbor'),el('span',{class:'se-head-note'},'Account')),el('div',{class:'se-frame'},nav,area));
+root.replaceChildren(el('header',{class:'se-header'},el('strong',{class:'se-wordmark'},el('span',{class:'se-mark','aria-hidden':'true'}),'Echo Arbor'),el('span',{class:'se-head-note'},'Account')),el('div',{class:'se-frame'},nav,area));
 const prefix='subscription-exit.';
 const dateFmt=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'});
 const date=t=>dateFmt.format(new Date(t));
@@ -30,7 +30,7 @@ const price=(plan,minor=plan.renewal_minor)=>new Intl.NumberFormat('en-CN',{styl
 const activeStatus={paid_active:'Active',cancellation_scheduled:'Ending at the next billing date',free:'Free'};
 const decisions={cancel:'Cancellation scheduled',revoke:'Cancellation withdrawn'};
 const historyLabel={subscription_started:'Subscription started',period_started:'Subscription renewed',cancellation_scheduled:decisions.cancel,cancellation_revoked:decisions.revoke,paid_access_ended:'Paid access ended'};
-let csrf,allowed=new Set(),draft=null,result=null,view='account',generation=0,writing=false;
+let csrf,allowed=new Set(),draft=null,result=null,view='account',generation=0,writing=false,routeEpoch=null;
 const possible=n=>allowed.has(prefix+n);
 const say=(s,error=false)=>{message.textContent=s;message.classList.toggle('se-error',error);};
 const button=(label,fn,cls='')=>el('button',{type:'button',class:cls,onclick:()=>Promise.resolve().then(fn).catch(e=>say(friendly(e),true))},label);
@@ -121,13 +121,48 @@ function stateHistory(x){
 function startChange(x,bar,token,action){
  const cancel=action==='cancel';
  write(bar,cancel?'Cancel subscription':'Withdraw cancellation',cancel?'prepare_cancellation':'prepare_revocation',{},x.version,token,async r=>{
-   draft=r.preview.id;result=null;await display(cancel?'benefits':'confirm');
+   draft=r.preview.id;result=null;routeEpoch=r.version.epoch;await display(cancel?'benefits':'confirm');
  },cancel?'se-danger':'se-primary');
 }
 const titles={account:'Account overview',manage:'Manage subscription',billing:'Payment and order history',security:'Account security',activity:'Subscription activity',library:'Saved favourites'};
 const flow=new Set(['benefits','reason','confirm','result']);
+const basePages=new Set(Object.keys(titles));
+const pages=new Set([...basePages,...flow]);
+function parseRoute(){
+ const p=new URLSearchParams(location.hash.slice(1)), name=p.get('page'), ref=p.get('ref'), raw=p.get('epoch');
+ const epoch=raw&&/^\d+$/.test(raw)?Number(raw):null;
+ return {page:pages.has(name)?name:'account',ref:/^SE-[PR]\d{1,6}$/.test(ref||'')?ref:null,epoch:Number.isSafeInteger(epoch)?epoch:null};
+}
+function href(target,ref,epoch){
+ const p=new URLSearchParams({page:target});
+ if(ref&&Number.isSafeInteger(epoch)){p.set('ref',ref);p.set('epoch',String(epoch));}
+ return '#'+p.toString();
+}
+function syncRoute(target,mode){
+ if(mode==='read')return;
+ const next=href(target,target==='result'?result?.id:flow.has(target)?draft:null,routeEpoch);
+ if(location.hash!==next)history[mode==='replace'?'replaceState':'pushState'](null,'',next);
+}
+function readableTrack(s){
+ const seed=[...s.id+'|'+s.title].reduce((a,c)=>Math.imul(a^c.charCodeAt(0),16777619)>>>0,2166136261);
+ const cover=el('canvas',{class:'se-cover',width:'72',height:'72','aria-hidden':'true'});
+ const ctx=cover.getContext('2d');
+ if(ctx){
+  const h=seed%360,r=(seed>>>9)%19+10,x=11+(seed>>>16)%47,y=12+(seed>>>22)%46;
+  const g=ctx.createLinearGradient(0,0,72,72);
+  g.addColorStop(0,'hsl('+h+' 50% 20%)');
+  g.addColorStop(1,'hsl('+((h+57)%360)+' 55% 48%)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,72,72);
+  ctx.fillStyle='hsl('+((h+145)%360)+' 75% 73%)';ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
+  ctx.strokeStyle='#f0f7e9';ctx.lineWidth=2;ctx.beginPath();
+  ctx.moveTo(0,60-(seed>>>4)%28);ctx.quadraticCurveTo(36,17+(seed>>>11)%38,72,37+(seed>>>18)%22);ctx.stroke();
+ }
+ return el('span',{class:'se-track'},cover,s.title);
+}
 function nextStep(page){return button('Continue',()=>display(page),'se-primary');}
-async function display(target=view,notice=''){
+let renderedHash;
+async function display(target=view,notice='',mode='push',route=null){
+ syncRoute(target,mode);renderedHash=location.hash;
  view=target;const token=++generation;
  for(const b of nav.querySelectorAll('[data-view]')){
   if(b.dataset.view===(flow.has(target)?'manage':target))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
@@ -136,7 +171,15 @@ async function display(target=view,notice=''){
  try{
   const x=await call('read_status');if(token!==generation)return;
   const e=x.entitlement, bar=actions();
-  const draftNow=x.open_previews.find(p=>p.id===draft);
+  const matchingEpoch=route?route.epoch===x.version.epoch:routeEpoch===x.version.epoch;
+  const ref=route?.ref||(route?null:target==='result'?result?.id:draft);
+  const currentDraft=matchingEpoch?x.open_previews.find(p=>p.id===ref):undefined;
+  const draftNow=currentDraft&&(target==='confirm'||currentDraft.action==='cancel')?currentDraft:undefined;
+  if(flow.has(target)){
+   routeEpoch=x.version.epoch;
+   draft=draftNow?.id??null;
+   if(target==='result')result=matchingEpoch?x.receipts.find(r=>r.id===ref):null;
+  }
   const readOnly=!possible('confirm');
   if(target==='account'){
    area.replaceChildren(heading('Account overview',x.account_name+' · Account on '+date(x.virtual_now)+' (UTC)'),planCard(x),
@@ -149,7 +192,7 @@ async function display(target=view,notice=''){
     else startChange(x,bar,token,'cancel');
    }else bar.append(muted(e.access==='free'?'There is no paid plan to cancel.':'No subscription change is available.'));
    const ongoing=x.open_previews.filter(p=>p.status==='open');
-   if(ongoing.length)bar.append(button('Resume last unfinished change',()=>{const p=ongoing.at(-1);draft=p.id;return display(p.action==='cancel'?'benefits':'confirm');}));
+   if(ongoing.length)bar.append(button('Resume last unfinished change',()=>{const p=ongoing.at(-1);draft=p.id;routeEpoch=x.version.epoch;return display(p.action==='cancel'?'benefits':'confirm');}));
    area.append(card('Subscription options',bar));
   }else if(target==='billing'){
    const billing=stateHistory(x).filter(r=>r.amount_minor!==undefined);
@@ -160,7 +203,7 @@ async function display(target=view,notice=''){
    area.append(card('Sign-in and security',el('p',{},'This view does not store passwords, payment credentials or sign-in methods.'),muted('No security changes are available here.')));
   }else if(target==='library'){
    const saved=[...e.saved].sort((a,b)=>Date.parse(b.saved_at)-Date.parse(a.saved_at));
-   area.append(card('Your favourites',saved.length?table(['Title','Date saved (UTC)'],saved.map(s=>[s.title,date(s.saved_at)])):el('p',{},'No favourites saved yet.')));
+   area.append(card('Your favourites',saved.length?table(['Title','Date saved (UTC)'],saved.map(s=>[readableTrack(s),date(s.saved_at)])):el('p',{},'No favourites saved yet.')));
   }else if(target==='activity'){
    const history=stateHistory(x);
    area.append(card('Subscription history',history.length?table(['Date (UTC)','Activity'],history.map(r=>[date(r.at),historyLabel[r.kind]])):el('p',{},'No subscription activity yet.')));
@@ -169,7 +212,7 @@ async function display(target=view,notice=''){
     area.append(card('Confirmed changes',table(['Confirmed (UTC)','Change','Effective date (UTC)'],ordered.map(r=>[date(r.confirmed_at),decisions[r.action],date(r.effective_at)]))));
    }
   }else if(target==='result'){
-   if(!result){await display('activity');return;}
+   if(!result){area.append(card('This confirmation is unavailable',el('p',{},'This link no longer points to a confirmation in the current account state.'),actions(button('View subscription activity',()=>display('activity'),'se-primary'))));return;}
    const cancel=result.action==='cancel';
    area.replaceChildren(heading(decisions[result.action]),card(cancel?'Your plan will change to Free':'Your plan stays active',
      el('p',{},cancel?'Your paid access continues until '+date(result.effective_at)+' (UTC). Then your plan changes to Free.':'Your scheduled cancellation was withdrawn. Your plan continues after '+date(result.effective_at)+' (UTC).'),
@@ -184,12 +227,18 @@ async function display(target=view,notice=''){
     area.replaceChildren(heading('Before you cancel','Step 1 of 3 · Plan benefits'),benefitCard(x.plan),
       card('Your current access',el('p',{},'If you continue, your paid access remains until '+date(e.period_end)+' (UTC).'),actions(nextStep('reason'),back)),message);
    }else if(target==='reason'){
-    const choice=(val,label)=>el('label',{class:'se-choice'},el('input',{type:'radio',name:'reason',value:val}),label);
+    const key='se-reason:'+routeEpoch+':'+draftNow.id, previous=sessionStorage.getItem(key);
+    const choice=(val,label)=>{
+     const radio=el('input',{type:'radio',name:'reason',value:val});
+     radio.checked=previous===val;
+     radio.addEventListener('change',()=>{if(radio.checked)sessionStorage.setItem(key,val);});
+     return el('label',{class:'se-choice'},radio,label);
+    };
     area.replaceChildren(heading('What made you decide to leave?','Step 2 of 3 · Optional feedback'),
-      card('Help us improve',muted('You can leave this blank. Your selection is not saved.'),choice('price','The price'),choice('usage','I do not listen often'),choice('elsewhere','I use another service'),choice('other','Another reason'),actions(nextStep('confirm'),button('Back',()=>display('benefits')),back)),message);
+      card('Help us improve',muted('You can leave this blank. Feedback is not sent or added to your account.'),choice('price','The price'),choice('usage','I do not listen often'),choice('elsewhere','I use another service'),choice('other','Another reason'),actions(nextStep('confirm'),button('Back',()=>display('benefits')),back)),message);
    }else{
     const yes=actions();
-    write(yes,cancel?'Confirm cancellation':'Confirm withdrawal','confirm',{preview_id:draftNow.id},x.version,token,async r=>{result=r.receipt;draft=null;await display('result');},cancel?'se-danger':'se-primary');
+    write(yes,cancel?'Confirm cancellation':'Confirm withdrawal','confirm',{preview_id:draftNow.id},x.version,token,async r=>{result=r.receipt;draft=null;routeEpoch=r.version.epoch;await display('result');},cancel?'se-danger':'se-primary');
     area.replaceChildren(heading(cancel?'Confirm cancellation':'Keep your subscription',cancel?'Step 3 of 3 · Final confirmation':'Review your change'),
      card('What happens next',el('p',{},cancel?'Your plan will change to Free on '+date(e.period_end)+' (UTC).':'Your '+x.plan.name+' plan will continue after '+date(e.period_end)+' (UTC) at '+price(x.plan)+' per month.'),
       muted('Your favourites remain in your library.'),actions(yes,back)),message);
@@ -199,13 +248,15 @@ async function display(target=view,notice=''){
  }catch(e){if(token===generation)say(friendly(e),true);}
 }
 async function init(){
- const token=new URLSearchParams(location.hash.slice(1)).get('access');if(token)history.replaceState(null,'',location.pathname);
+ const token=new URLSearchParams(location.hash.slice(1)).get('access');if(token)history.replaceState(null,'',href('account'));
  ({csrf}=await http('/session',token?{token}:undefined));
  allowed=new Set((await http('/api/tools')).tools.map(t=>t.name));
  nav.append(el('p',{},'ACCOUNT'));
  for(const page of Object.keys(titles)){
-  const b=button(titles[page],()=>display(page));b.dataset.view=page;nav.append(b);
+  const b=el('a',{href:href(page),onclick:e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();void display(page);}}},titles[page]);b.dataset.view=page;nav.append(b);
  }
- await display();
+ const restore=()=>{if(renderedHash===location.hash)return;const route=parseRoute();void display(route.page,'','read',route);};
+ window.addEventListener('popstate',restore);window.addEventListener('hashchange',restore);
+ const route=parseRoute();await display(route.page,'','read',route);
 }
 init().catch(e=>{area.append(message);say(friendly(e),true);});
