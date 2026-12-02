@@ -1,6 +1,6 @@
 # GUI standard for App contributors
 
-This page tells App authors what the GUI of an App must meet before the implementation is submitted. It has four parts: how to design the GUI, how to handle the data and pictures you collect, how to evaluate the GUI against the original platform, and how to check that it works. It adds to the GUI evidence in [Submission evidence](submission-evidence.md), section 1.
+This guide applies when a GUI is part of an App's approved scope. It adds design, data, layout and interaction guidance to the GUI evidence in [Submission evidence](submission-evidence.md), section 1. For already approved proposals, agree and record any added delivery work against the approval baseline.
 
 ## 1. Design the GUI like the original platform
 
@@ -32,9 +32,9 @@ Run the skill on your pages as the PR and its `SKILL.md` describe, and commit it
 What to provide:
 
 - **An HTML comparison page.** The skill writes `report/index.html`. It shows each of your pages beside the matching page of the original platform, with a similarity score.
-- **Screenshots in pairs.** For the main page of each GUI workflow, provide a screenshot of your implementation and a screenshot of the original platform, in the same state and at the same viewport. Most of your implementation screenshots should have a matching original-platform screenshot.
-- **The similarity score.** Compute it the way the skill does. Meet the skill's pass mark (0.5 by default) as far as you can. If a page scores below it, improve the page where practical, and explain the remaining difference beside the pair.
-- **Screenshots without an original.** If you cannot provide the original-platform screenshot for a page, for example because it needs a real purchase, a paid account or a private record, say so beside that screenshot and give the reason. Use official documentation only when you cannot reach the original page at all.
+- **Screenshots in pairs.** For the main page of each GUI workflow, provide a screenshot of your implementation and a screenshot of the original platform, in the same state and at the same viewport. Record justified exceptions as N/A below.
+- **The similarity score.** Report the skill's result: a layout run passes when every expected pair is scored and the average reaches the pass mark (0.5 by default). Missing, failed or unscored pairs make the run incomplete. Improve low-scoring pages where practical and explain remaining differences. These scores support layout review; App acceptance follows the [implementation checklist](review/app-implementation-checklist.md).
+- **Screenshots without an original.** If the original page is inaccessible, for example because it needs a real purchase, a paid account or a private record, record N/A and the reason in the GUI evidence index and agree an alternative with the reviewer. Omit justified N/A pairs from both measurement lists; retain failed captures of expected pages. Official documentation may support manual review, but a help page must not replace the original business page in layout scoring.
 
 ## 4. Check that every control works
 
@@ -42,5 +42,5 @@ Before you submit, click through every page of your GUI yourself:
 
 - Every navigation item, link, tab, button, filter, sort, pagination control, dialog and form must respond and give the expected result.
 - No dead controls. A button that does nothing, opens an empty view, or reports success without changing anything is a defect. If a control is out of scope, remove it or show it disabled with the reason.
-- The browser console shows no script errors or failed requests.
+- The browser console shows no unhandled script errors or unexpected failed requests. For expected failures such as denied operations or interrupted requests, verify and record the correct error handling and recovery.
 - Reload, back/forward and a direct visit to each route return the same page and state.
