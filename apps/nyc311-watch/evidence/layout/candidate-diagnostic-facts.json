@@ -1,0 +1,167 @@
+{
+  "lookup": {
+    "facts_version": 9,
+    "url": "Local Web Host #/lookup",
+    "viewport": 1280,
+    "scroll_h": 1294,
+    "top": {
+      "h": 257,
+      "bg": "rgb(248, 248, 248)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 2,
+      "w": 674
+    },
+    "content": {
+      "x": 190,
+      "w": 874
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 21
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(34, 34, 34)"
+    },
+    "title": "NYC 311 Watch Sandbox",
+    "shot": "../implementation/01-lookup.png"
+  },
+  "not-found": {
+    "facts_version": 9,
+    "url": "Local Web Host #/not-found?case_id=absent",
+    "viewport": 1280,
+    "scroll_h": 850,
+    "top": {
+      "h": 235,
+      "bg": "rgb(248, 248, 248)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 0
+    },
+    "content": null,
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 21
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(34, 34, 34)"
+    },
+    "title": "NYC 311 Watch Sandbox",
+    "shot": "../implementation/02-not-found.png"
+  },
+  "watch-preview": {
+    "facts_version": 9,
+    "url": "Local Web Host #/preview?request=C17&borough=QUEENS&status=unknown&changes=resolved",
+    "viewport": 1280,
+    "scroll_h": 961,
+    "top": {
+      "h": 257,
+      "bg": "rgb(248, 248, 248)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 0
+    },
+    "content": null,
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 21
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(34, 34, 34)"
+    },
+    "title": "NYC 311 Watch Sandbox",
+    "shot": "../implementation/04-watch-preview.png"
+  },
+  "local-activity": {
+    "facts_version": 9,
+    "url": "Local Web Host #/activity?request=C17&borough=QUEENS&status=unknown",
+    "viewport": 1280,
+    "scroll_h": 961,
+    "top": {
+      "h": 257,
+      "bg": "rgb(248, 248, 248)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 0
+    },
+    "content": null,
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 21
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(34, 34, 34)"
+    },
+    "title": "NYC 311 Watch Sandbox",
+    "shot": "../implementation/09-single-closure.png"
+  },
+  "case-detail": {
+    "facts_version": 9,
+    "url": "Local Web Host #/request?request=R202608-06&case_id=R202608-06",
+    "viewport": 1280,
+    "scroll_h": 1138,
+    "top": {
+      "h": 257,
+      "bg": "rgb(248, 248, 248)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 747
+    },
+    "content": {
+      "x": 190,
+      "w": 747
+    },
+    "cards": null,
+    "rows": {
+      "w": 898,
+      "h": 63,
+      "cells": 2
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 21
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(34, 34, 34)"
+    },
+    "title": "NYC 311 Watch Sandbox",
+    "shot": "../implementation/18-matched-closed-cave-in-detail.png"
+  }
+}
