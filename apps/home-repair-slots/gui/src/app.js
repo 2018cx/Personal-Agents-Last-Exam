@@ -52,6 +52,12 @@ button:focus-visible{outline:3px solid #276b99;outline-offset:2px}
 .confirm-box .actions{margin-bottom:0}
 .review-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
 .review-grid section{margin:0!important}
+.review-appointment .section-title{font-size:21px}
+.review-appointment .appointment-meta{margin:0;color:#36574a;font-size:14px}
+.review-appointment .appointment-window{font-size:16px;margin:12px 0 0;font-weight:600}
+.review-appointment .appointment-state{margin:12px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.review-price-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid #e1e9e3}
+.review-price-line .total-amount{margin:0;text-align:end}
 .review-actions{margin-top:16px}
 .review-actions .primary{min-width:190px}
 .total-amount{font-size:clamp(23px,4vw,33px);font-weight:750;margin:.25rem 0 .5rem;color:#195646}
@@ -60,7 +66,12 @@ button:focus-visible{outline:3px solid #276b99;outline-offset:2px}
 .booking-result{background:#e9f5ed!important;border-color:#bbd7c7!important}
 .booking-result p{margin:0;font-size:14px;color:#36574a}
 @media(max-width:640px){
- .review-grid{grid-template-columns:minmax(0,1fr)}
+ .review-grid{grid-template-columns:minmax(0,1fr);gap:0;background:#fff;border:1px solid #d7e1da;border-radius:14px;overflow:hidden}
+ .review-grid section[aria-label]{border:0;border-radius:0;padding:16px}
+ .review-grid section[aria-label]+section[aria-label]{border-top:1px solid #d7e1da}
+ .review-price-line{font-size:14px}
+ .review-price-line .total-amount{font-size:21px}
+ .review-actions .primary{min-height:44px}
  .review-actions .primary{min-width:0;width:100%;order:-1}
  .sidebar{padding:12px 14px}
  .app-main{padding:17px 12px 44px}
@@ -171,9 +182,13 @@ async function show(next=screen,outcome){
    });
    bar.append(button('Back to available slots',()=>show('Slots'),token));
    const review=el('div',{class:'review-grid'},
-    record('Reservation '+r.reservation.id,[field('Status',badge(status)),field('Provider',provider(r.slot,state)),field('Appointment window',windowText(r.slot,state))]),
+    el('section',{class:'review-appointment','aria-label':'Appointment details'},
+     el('h3',{class:'section-title'},provider(r.slot,state)),
+     el('p',{class:'appointment-window'},windowText(r.slot,state)),
+     el('p',{class:'appointment-state'},el('span',{class:'appointment-meta'},'Reservation '+r.reservation.id),badge(status))),
     el('section',{'aria-label':'Price details'},el('h3',{class:'section-title'},'Price details'),
-     el('p',{class:'total-amount'},amount(r.slot.estimate_minor,state.constraints)),
+     el('div',{class:'review-price-line'},el('strong',{},'Total estimate'),
+      el('p',{class:'total-amount'},amount(r.slot.estimate_minor,state.constraints))),
      el('p',{class:'total-note'},'All-inclusive estimate. No payment is collected in this workspace.')));
    end(token,title,notice,review,
     status==='invalidated'?el('p',{class:'alert'},'This slot was taken before confirmation. Check alternatives or discard the reservation.'):null,bar);
