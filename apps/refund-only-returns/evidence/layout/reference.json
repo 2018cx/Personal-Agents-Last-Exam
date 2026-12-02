@@ -1,0 +1,35 @@
+{
+  "lookup": {
+    "facts_version": 9,
+    "url": "https://fynch-hatton.loopreturns.com/lookup",
+    "viewport": 1280,
+    "scroll_h": 1334,
+    "top": {
+      "h": 188,
+      "bg": null
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 345
+    },
+    "content": {
+      "x": 465,
+      "w": 345
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 24
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(0, 0, 0)"
+    },
+    "shot": "source-shots/loop-lookup.jpg"
+  }
+}

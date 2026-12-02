@@ -1,0 +1,35 @@
+{
+  "lookup": {
+    "facts_version": 9,
+    "viewport": 1280,
+    "scroll_h": 945,
+    "top": {
+      "h": 80,
+      "bg": null
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 404
+    },
+    "content": {
+      "x": 382,
+      "w": 404
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 14,
+      "heading_px": 22
+    },
+    "palette": {
+      "page_bg": "rgb(246, 247, 250)",
+      "text": "rgb(37, 49, 68)"
+    },
+    "url": "#page=lookup",
+    "shot": "navigated-states/lookup.jpg"
+  }
+}
