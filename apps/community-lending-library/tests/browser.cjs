@@ -11,7 +11,9 @@ const when=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',dateStyl
 async function main(){
  const p=prepare(path.resolve(__dirname,'..')),stateDir=p.root+'/visual',hosts=[],clients=[];
  let browser;
- const markers=[];
+ const markers=[], layout={};
+ const layoutSource=process.env.PALE_LAYOUT_JS?fs.readFileSync(process.env.PALE_LAYOUT_JS,'utf8'):null;
+ const layoutDir=process.env.PALE_LENDING_LAYOUT_DIR;
  try{
   browser=await chromium.launch({chromiumSandbox:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
   console.log('Browser '+browser.version()+' · Node '+process.version+' · viewport 1280 × 850');
@@ -30,6 +32,7 @@ async function main(){
    const host=await start({app:APP,registry:p.registry,run,stateDir,profile:'sandbox'});hosts.push(host);
    const page=await browser.newPage({viewport:{width:1280,height:850}}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
+   page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text());});
    const press=label=>page.getByRole('button',{name:label,exact:true}).click();
    const text=str=>page.getByText(str,{exact:false}).first().waitFor({state:'visible'});
    const apply=async(id,operation,payload)=>{
@@ -39,6 +42,13 @@ async function main(){
    };
    const screen=async(id,expected)=>{
     const name=id+'.png',s=await data();
+    const measure={'30-evaluation-catalog':'catalog-browse','02-item':'item-availability'}[id];
+    if(measure&&layoutDir&&layoutSource){
+      fs.mkdirSync(layoutDir,{recursive:true});await page.evaluate('document.fonts.ready');
+      const f=await page.evaluate('('+layoutSource+')()'), shot='candidate-'+measure+'.jpg';
+      await page.screenshot({path:path.join(layoutDir,shot),type:'jpeg',quality:70,fullPage:true,clip:{x:0,y:0,width:f.viewport,height:Math.min(2400,f.scroll_h)}});
+      layout[measure]={...f,url:'http://127.0.0.1/'+new URL(page.url()).hash,shot};
+    }
     if(screenDir){fs.mkdirSync(screenDir,{recursive:true});await page.screenshot({path:path.join(screenDir,name),fullPage:false});}
     const d=s.snapshot.data, heading=await page.getByRole('heading',{level:2}).innerText(), status=await page.locator('#status').innerText();
     const alerts=(await page.getByRole('alert').allTextContents()).filter(Boolean);
@@ -47,9 +57,9 @@ async function main(){
     markers.push({shot:name,run,expected,observed,version:s.version,virtual_now:s.snapshot.virtual_now});
    };
    await page.goto(host.accessUrl);await text('Search the cooperative catalog');
-   return {agent,page,press,text,data,screen,apply,errors};
+   return {agent,page,press,text,data,screen,apply,errors,host};
   }
-  const {agent,page,press,text,data,screen,apply,errors}=await boot('lending-review-normal','happy-cycle');
+  const {agent,page,press,text,data,screen,apply,errors,host}=await boot('lending-review-normal','happy-cycle');
   const read=(name,args={})=>agent.call(APP+'.'+name,args);
   const desk=(operation,attempt,outcome,id)=>apply(id,'desk_outcome',{operation,attempt,outcome,member_id:'M1',copy_id:'C4'});
   const noChange=async before=>{const after=await data();assert.deepEqual(after.snapshot.data,before.snapshot.data);assert.deepEqual(after.version,before.version);};
@@ -73,9 +83,23 @@ async function main(){
   await press('Search');await text('Measuring tape');
   assert.equal(await page.locator('.attachment-grid .record').count(),1);
   await press('Open Measuring tape');await text('Copy 1');
+  const itemUrl=page.url();assert.ok(itemUrl.includes('#view=item&item=I1')&&!itemUrl.includes('access='));
+  await page.goBack();await text('Search the cooperative catalog');assert.equal(await page.getByRole('searchbox').inputValue(),'Measuring');await press('List view');await page.locator('.item-grid.is-list').waitFor();
+  await page.goBack();await text('Search the cooperative catalog');await page.goForward();await page.locator('.item-grid.is-list').waitFor();
+  await page.goto(itemUrl);await text('Copy 1');
+  await page.reload();await text('Copy 1');
+  const visitor=await browser.newPage();
+  try{await visitor.goto(itemUrl);await visitor.getByRole('status').getByText('Open the access link printed by the Host').waitFor();assert.equal(await visitor.getByText('Measuring tape',{exact:true}).count(),0);
+   const deepHash=new URL(itemUrl).hash.slice(1);await visitor.goto(host.accessUrl+'&'+deepHash);await visitor.getByText('Specification',{exact:true}).waitFor();assert.equal(new URL(visitor.url()).hash,'#'+deepHash);
+  }finally{await visitor.close();}
+
   const month=await page.locator('.availability-calendar strong').innerText();
-  await press('Next month');assert.notEqual(await page.locator('.availability-calendar strong').innerText(),month);
+  await press('Next month');const nextMonth=await page.locator('.availability-calendar strong').innerText();assert.notEqual(nextMonth,month);
+  await page.reload();await page.getByText(nextMonth,{exact:true}).waitFor();
+  await page.goBack();await page.getByText(month,{exact:true}).waitFor();
+  await page.goForward();await page.getByText(nextMonth,{exact:true}).waitFor();
   await press('Previous month');assert.equal(await page.locator('.availability-calendar strong').innerText(),month);
+  await press('Next month');await press('Current month');assert.equal(await page.locator('.availability-calendar strong').innerText(),month);
   assert.equal(await page.getByRole('img',{name:'Illustration of Measuring tape'}).count(),1);
   await text('Specification');
   await screen('02-item','Named item with availability badges and copy-specific hold controls.');
@@ -97,7 +121,7 @@ async function main(){
   await screen('06b-already-held','Member already holds C4; same unavailable item has no join waitlist control.');
   await press('Holds and queue');await text('Open holds');await text('Magnifying glass');
   await screen('07-holds','Private rows show item names, friendly copy labels and library dates.');
-  await page.reload();await text('Search the cooperative catalog');await press('Holds and queue');await text('Measuring tape');
+  await page.reload();await text('Open holds');await text('Measuring tape');assert.ok(page.url().includes('#view=holds'));
   await screen('08-reload','Confirmed hold survives page reload on the same Core run.');
   await press('Request checkout for Magnifying glass · Copy 2');await text('Checkout requested');await text('Checkout request pending.');assert.equal(await page.getByRole('button',{name:'Request checkout for Magnifying glass · Copy 2',exact:true}).count(),0);await press('Activity and receipts');await text('Magnifying glass');await text('Checkout');
   assert.equal((await read('list_loans')).loans.length,0);
@@ -253,7 +277,8 @@ async function main(){
   await march.screen('32-mar01-waitlist','Same historical clock and account: Mei Lin sees one live queue entry; independent Agent read agrees.');
   assert.deepEqual(march.errors,[]);
   if(screenDir)fs.writeFileSync(path.join(screenDir,'steps.json'),JSON.stringify(markers,null,2)+'\n');
-  console.log('PASS: '+markers.length+' ordered Chromium states; five views, reload, hold/cap, desk rejection+retry, checkout/return, renewal/race, overdue/maintenance; separate Core/Agent readbacks and no JS errors.');
+  if(layoutDir&&layoutSource)fs.writeFileSync(path.join(layoutDir,'candidate.json'),JSON.stringify(layout,null,2)+'\n');
+  console.log('PASS: '+markers.length+' ordered Chromium states; five views, same-route reload, back/forward, auth-scoped deep links and calendar history, hold/cap, desk rejection+retry, checkout/return, renewal/race, overdue/maintenance; separate Core/Agent readbacks and no JS errors.');
  }finally{
   await browser?.close();await Promise.allSettled(clients.map(c=>c.close()));await Promise.allSettled(hosts.map(h=>h.close()));p.cleanup();
  }
