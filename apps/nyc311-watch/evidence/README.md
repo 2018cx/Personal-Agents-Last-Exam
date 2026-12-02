@@ -1,5 +1,35 @@
 # Page-by-page evidence
 
+## GUI review follow-up (December 2)
+
+- [Matched workflow layouts](layout/pairs.html), [official #319 report](layout/report/index.html)
+  and [raw two-pair result](layout/report.json). Genuine signed-out NYC311 DOM
+  at 1280 × 850: **Lookup 0.6420**, **closed Street Condition/Cave-in detail
+  0.9891**, mean **0.8155**, threshold 0.50. Different real and local records
+  are compared at the same workflow state, not equated by identifier.
+  Reference detail geometry is published without a status URL query, address,
+  map, free text, request identifier, or screenshot. The invalid-number
+  diagnostic is deliberately separate and unscoreable because the real page
+  contains a single warning rather than a content column, card grid or list.
+  City notification setup and PALE private activity don't correspond exactly.
+  See [diagnostic result](layout/diagnostics.json) for the broader inventory.
+- The revised header, request-status hero, lookup and no-result flow, two-column
+  request detail, and watch/activity use the NYC311 references, not the
+  Lyra visual theme. Lyra #328 was run in the same Web Host to review the pattern
+  for distinct business routes backed by Core. The released App includes its CSS
+  and has no remote GUI dependency. The reference map is not reproduced: the
+  approved data deliberately excludes address and coordinates. Borough is
+  shown without deriving or implying a point location. No external
+  subscription, reporting, contact, account change, or delivery takes place.
+- Confirmed in Chromium 156 at 1280 × 850 and 390 × 840: lookup filters and
+  empty retry; detail, watch settings, preview and stale refusal, remove
+  confirmation and Keep; activity acknowledgement and reload; paging; browser
+  history and direct links (including clean context first access). No
+  console errors, failed HTTP responses or failed network requests. Checks
+  include fresh independent Agent MCP reads of the exact state and a
+  separate Infra clock/reset session. No raw reference site payload is shipped.
+
+
 NYC311 Watch is a separate sandbox. Source captures illustrate information
 placement only; they are not GUI/runtime assets. Do not publish unmasked
 names, contact details, addresses, real case IDs, or personalized screens.
@@ -7,7 +37,7 @@ names, contact details, addresses, real case IDs, or personalized screens.
 | Surface | Original official reference | Implementation |
 | --- | --- | --- |
 | Lookup | [NYC311 lookup](https://portal.311.nyc.gov/check-status/) · [capture](original/nyc-lookup.png) | [Lookup](implementation/01-lookup.png) and [history lookup](implementation/14-evaluation-lookup.png); local number input above results, with borough/status filters |
-| No result | [NYC311 no-result](https://portal.311.nyc.gov/sr-details/?srnum=311-00000000) · [capture](original/nyc-no-result.png) | [No match](implementation/02-not-found.png) |
+| No result | [NYC311 no-result](https://portal.311.nyc.gov/sr-details/?srnum=311-00000000) · [same-state 2026-12-02 capture](layout/nyc311-synthetic-no-result.png) | [No match](implementation/02-not-found.png) |
 | Result | [NYC311 service request status](https://portal.311.nyc.gov/check-status/) · [masked result capture](original/nyc-result-masked.png) | [Derived open and problem descriptor](implementation/16-evaluation-derived-open.png) → [recorded closure](implementation/17-evaluation-recorded-close.png) |
 | Watch and notifications | [Official following options (KA-03116)](https://portal.311.nyc.gov/article/?kanumber=KA-03116), [public Subscribe setup capture](original/nyc-subscribe-preview.png), [follow help capture](original/nyc-follow-help.png), [status help capture](original/nyc-help.png) | See watch/reminder sequences below. This is a proposed substitute reference for review, not parity with NYC311's delivery or a private account. |
 
@@ -29,9 +59,9 @@ unverified SLA in the sandbox.
 
 ## Implementation capture order
 
-Actual Chromium, viewport 1100×860, shared PALE Web Host runtime 1.6.0 /
+Actual Chromium, viewport 1280×850 (separate mobile run at 390×840), shared PALE Web Host runtime 1.6.0 /
 Core API 1.2.0; run `browser`, local account `resident-demo`.
-Repository baseline includes main `b4c340d`; screenshot filenames and
+Test runtime is current main `a53babc328865678d04ca6d971ae7e4e0a3273ca` (the App branch head itself is older); screenshot filenames and
 browser build are in [browser.json](implementation/browser.json).
 The latest checked-out implementation is recorded by the enclosing commit
 rather than self-embedding its eventual hash. Independent Core Agent/Infra
