@@ -138,9 +138,10 @@ async function showDecks(token,title){
     const rows=el('ul',{},cards.map(c=>el('li',{},c.prompt+(c.suspended?' · Suspended':''),
       ...(ready('get_card')?[' ',button('Open '+c.prompt,()=>open(c.id,deck.id),token)]:[]))));
     const actions=controls();gated(actions,'save_card','Add card to '+deck.name,()=>open(null,deck.id),token);
-    return el('section',{},el('h3',{},deck.name),cards.length?rows:paragraph('No cards.'),actions);
+    if(actions.firstElementChild)actions.firstElementChild.className='primary add-card';
+    return el('section',{class:'study-deck'},el('header',{class:'deck-heading'},el('h3',{},deck.name),actions),cards.length?rows:paragraph('No cards.'));
   });
-  mount(token,title,...decks,pane);
+  mount(token,title,pane,...decks);
 }
 const describePlan=plan=>list(['Target: '+displayDate(plan.target_day),'Daily review limit: '+plan.daily_limit,'New-card limit: '+plan.new_limit]);
 function capacityView(capacity){
@@ -210,22 +211,29 @@ async function showQueue(token,title){
     pane.replaceChildren();
     const r=await call('reveal',{card_id:c.id});
     if(token!==generation||seq!==local)return;
-    const actions=controls();const review=writeArea(el('h3',{},c.prompt),paragraph(r.answer),actions);
+    const ratings=el('div',{role:'group','aria-label':'Rate this card',class:'rating-buttons'});
+    const actions=controls();const review=writeArea(el('small',{},'Prompt'),el('h3',{},c.prompt),
+      el('div',{class:'answer-block'},el('small',{},'Answer'),paragraph(r.answer)),ratings,actions);
     if(ready('record_review')&&!q.session?.paused){
       for(const rating of ['Again','Good']){
-        const rate=trackedWrite(token,actions,'record_review',rating,()=>({card_id:r.card_id,card_version:r.card_version,review_day:r.review_day,rating}),r.version,
+        const rate=trackedWrite(token,ratings,'record_review',rating,()=>({card_id:r.card_id,card_version:r.card_version,review_day:r.review_day,rating}),r.version,
           ()=>updated(token,'Queue','Recorded: '+rating));
-        if(rating==='Good')rate.className='primary';
+        rate.className=rating==='Good'?'primary rating-good':'rating-again';
       }
-    }else actions.append(paragraph(q.session?.paused?'Resume before recording a review.':'Rating is disabled by the current study policy.'));
+    }else {ratings.remove();actions.append(paragraph(q.session?.paused?'Resume before recording a review.':'Rating is disabled by the current study policy.'));}
     if(ready('set_session')&&!q.session?.paused&&q.session?.card_id!==r.card_id)
       trackedWrite(token,actions,'set_session','Pause at this card',()=>({card_id:r.card_id,paused:true}),r.version,
         ()=>updated(token,'Queue','Session paused.'));
     actions.append(button('Close revealed card',()=>{++local;pane.replaceChildren();status('Review form closed; no rating recorded.');},token));
     review.className='query-result';pane.replaceChildren(review);
   };
-  const rows=el('ul',{},q.cards.map(c=>el('li',{},c.prompt,' ',button('Reveal '+c.prompt,()=>open(c),token))));
-  rendered.append(q.cards.length?rows:paragraph('No eligible cards.'),pane);
+  const next=activeCard||q.cards[0];
+  if(next&&!q.session?.paused){
+    const review=button('Review next card',()=>open(next),token);review.className='primary';
+    rendered.prepend(el('div',{class:'review-entry'},el('div',{},el('small',{},'Up next'),el('strong',{},next.prompt)),review));
+  }
+  const rows=el('ul',{class:'queue-list'},q.cards.map(c=>el('li',{},c.prompt,' ',button('Reveal '+c.prompt,()=>open(c),token))));
+  rendered.append(pane,q.cards.length?el('section',{class:'queue-items'},el('h3',{},'Due cards'),rows):paragraph('No eligible cards.'));
   mount(token,title,paragraph(displayDate(q.day)+' · '+q.remaining+' review slots and '+q.new_remaining+' new-card slots left'),rendered);
 }
 async function showHistory(token,title){
