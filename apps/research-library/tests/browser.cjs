@@ -5,12 +5,13 @@ const rt=process.env.PALE_RUNTIME_ROOT||path.resolve(__dirname,'../../../runtime
 const dir=process.env.PALE_APP||path.resolve(__dirname,'..'),id='library';
 (async()=>{
 const p=prepare(dir), stateDir=fs.mkdtempSync(path.join(os.tmpdir(),'pale-flow-')),run='evidence';
-let b,h,i;
+let b,h,i,a;
 try{
  h=await start({app:id,registry:p.registry,run,stateDir,profile:'scenario'});
  i=new Client(id,'infra',run,stateDir,'evidence-infra',{registry:p.registry});await i.initialize();
+ a=new Client(id,'agent',run,stateDir,'evidence-agent',{registry:p.registry});await a.initialize();
  b=await chromium.launch({chromiumSandbox:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
- const pg=await b.newPage({viewport:{width:Number(process.env.PALE_WIDTH||1280),height:820}}),errors=[];
+ const pg=await b.newPage({viewport:{width:Number(process.env.PALE_WIDTH||1280),height:Number(process.env.PALE_HEIGHT||820)}}),errors=[];
  pg.setDefaultTimeout(6500);pg.on('pageerror',e=>errors.push(e.message));
  const capture=async name=>{ if(process.env.EVIDENCE_DIR)await pg.screenshot({path:path.join(process.env.EVIDENCE_DIR,name+'.png'),animations:'disabled',fullPage:true});};
  const click=(name)=>pg.getByRole('button',{name,exact:true}).click();
@@ -35,6 +36,20 @@ try{
   await picker.selectOption(imported.id);await collection.getByRole('button',{name:'Add to collection',exact:true}).click();await confirm();
   assert((await data()).collections.find(r=>r.name==='Fieldwork').member_ids.includes(imported.id));
   await collection.getByRole('button',{name:'Remove from collection',exact:true}).waitFor();await capture('05-collection');
+  await pg.reload();await pg.getByRole('heading',{name:'Library records'}).waitFor();
+  const rail=pg.getByRole('navigation',{name:'Library collections'});
+  const results=pg.getByRole('list',{name:'Search results'});
+  await rail.getByRole('button',{name:'Fieldwork',exact:true}).click();
+  await results.getByRole('button',{name:'Reviewed Synthetic Survey',exact:true}).waitFor();
+  assert.equal(await results.getByRole('listitem').count(),1);
+  const savedGroups=await a.call('library.list_collections',{library_id:'group-1'});
+  assert(savedGroups.collections.find(c=>c.name==='Fieldwork').member_ids.includes(imported.id));
+  await label('Search by title or author').fill('Reviewed');await click('Search');
+  await results.getByRole('button',{name:'Reviewed Synthetic Survey',exact:true}).waitFor();
+  await capture('10-collection-search-reload');
+  await rail.getByRole('button',{name:'All records',exact:true}).click();
+  await label('Search by title or author').fill('');await click('Search');
+  await results.getByRole('button',{name:'Field Notes',exact:true}).waitFor();
   await click('Citations');await pg.getByRole('checkbox',{name:'Reviewed Synthetic Survey',exact:true}).check();await click('Preview selected');await text('@misc');await capture('06-selected-preview');await click('Save local BibTeX export');await click('Cancel');assert.equal((await data()).exports.length,0);
   await click('Save local BibTeX export');await confirm();assert.equal((await data()).exports.length,1);
   assert.deepEqual((await data()).exports[0].record_ids,[imported.id]);
@@ -46,5 +61,5 @@ try{
  assert(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.deepEqual(errors,[]);
  console.log('PASS: sandboxed Chromium actual actions, visible result, and separate Infra state assertions. Scope is this script, not a rerun of every earlier manual check.');
-}finally{await b?.close();await i?.close();await h?.close();p.cleanup();fs.rmSync(stateDir,{recursive:true,force:true});}
+}finally{await b?.close();await i?.close();await a?.close();await h?.close();p.cleanup();fs.rmSync(stateDir,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});
