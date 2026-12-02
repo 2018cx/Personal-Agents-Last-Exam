@@ -2,6 +2,14 @@
 
 Implementation source tested: local revision `7575becf9c71f478a3f56dfe654ca07268514222` (parent is reviewed PR head `5f62b298a8778a0d13548cdf85fed8035b9f5f07` integrated with current main). Evidence-only additions follow this source revision and do not change the tested controller, Core business logic or data. The validation submission comment identifies the published head and exact App tree. Real Web Host + sandboxed Chromium 156.0.8078.79; desktop images use 1280 × 900, Asia/Shanghai locale clock, scenario `refund-browser`. Additional runs at 768 × 900 and 390 × 844 and a Chinese locale/Pacific zone formatting check passed. Versioned Agent and Infra state observations are in [sequence.json](implementation/sequence.json). In-package images are the decisive desktop subset; the companion validation artifact carries all frames for all viewports.
 
+## December 2 GUI iteration
+
+- [Official #319 layout report](layout/report/index.html): **0.72 for the one measured public empty lookup** at 1280 × 900. The live Loop shopper page and an empty Paperfield form are shown side by side. This score is not a verdict on the later workflows or acceptance.
+- [Unmeasured states with actual App images and reasons](layout/unmeasured.html): original item, review, submitted and cancelled screens require a merchant-authorized synthetic order; no live purchase or return was performed. The published Loop examples below remain qualitative.
+- [Desktop navigation/Core trace](layout/navigated-states/desktop-core-navigation.json) and [mobile](layout/navigated-states/mobile-core-navigation.json). Lookup, order detail, review and status have linkable routes; refresh, browser back/forward and direct visits reuse Core state. When revisiting a draft that has been acted on, its route safely resolves to the authoritative status, not a second confirmation. Request IDs in a route must match the requested order. The browser asserted zero console errors and failed requests in the route suite.
+- Distinct original product illustrations are generated from the synthetic product name on item detail, review and status; none of the Loop reference imagery is a runtime dependency. The shopper contract, fixture data and Core business tools are unchanged.
+- [Facts, provenance and reproduction instructions](layout/README.md).
+
 ## Same-state screenshots verified from public Loop material
 
 Left images are unaltered **published Loop support examples**, not captures from a signed-in merchant or from our own shopper record. They are review evidence only, not runtime assets or covered by the App's MIT license. Image publication day is not separately indicated; source article was edited 2026-02-13 and checked 2026-12-01. Full-page renders on the right are the actual shipped interface. The help-center example images show the displayed state but are not independent full-page browser captures.
