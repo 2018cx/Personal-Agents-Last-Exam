@@ -1,0 +1,157 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "console_errors": [],
+  "cases": [
+    {
+      "key": "lookup",
+      "action": "Open an empty order lookup using host access URL",
+      "view": "#page=lookup",
+      "version": {
+        "epoch": 1,
+        "revision": 0
+      },
+      "business": [
+        [
+          "request-1",
+          "draft"
+        ],
+        [
+          "request-2",
+          "confirmed"
+        ],
+        [
+          "request-3",
+          "cancelled"
+        ],
+        [
+          "request-4",
+          "dispatched"
+        ]
+      ]
+    },
+    {
+      "key": "order",
+      "action": "Lookup eligible order",
+      "view": "#page=order&order=order-1",
+      "version": {
+        "epoch": 1,
+        "revision": 0
+      },
+      "business": [
+        [
+          "request-1",
+          "draft"
+        ],
+        [
+          "request-2",
+          "confirmed"
+        ],
+        [
+          "request-3",
+          "cancelled"
+        ],
+        [
+          "request-4",
+          "dispatched"
+        ]
+      ]
+    },
+    {
+      "key": "review",
+      "action": "Prepare draft; inspect it without submitting",
+      "view": "#page=review&order=order-1&request=RR-1",
+      "version": {
+        "epoch": 1,
+        "revision": 1
+      },
+      "business": [
+        [
+          "request-1",
+          "draft"
+        ],
+        [
+          "request-2",
+          "confirmed"
+        ],
+        [
+          "request-3",
+          "cancelled"
+        ],
+        [
+          "request-4",
+          "dispatched"
+        ],
+        [
+          "RR-1",
+          "draft"
+        ]
+      ]
+    },
+    {
+      "key": "status",
+      "action": "Confirm draft; inspect submitted state",
+      "view": "#page=status&order=order-1&request=RR-1",
+      "version": {
+        "epoch": 1,
+        "revision": 2
+      },
+      "business": [
+        [
+          "request-1",
+          "draft"
+        ],
+        [
+          "request-2",
+          "confirmed"
+        ],
+        [
+          "request-3",
+          "cancelled"
+        ],
+        [
+          "request-4",
+          "dispatched"
+        ],
+        [
+          "RR-1",
+          "confirmed"
+        ]
+      ]
+    },
+    {
+      "key": "cancelled",
+      "action": "Confirm cancellation",
+      "view": "#page=status&order=order-1&request=RR-1",
+      "version": {
+        "epoch": 1,
+        "revision": 3
+      },
+      "business": [
+        [
+          "request-1",
+          "draft"
+        ],
+        [
+          "request-2",
+          "confirmed"
+        ],
+        [
+          "request-3",
+          "cancelled"
+        ],
+        [
+          "request-4",
+          "dispatched"
+        ],
+        [
+          "RR-1",
+          "cancelled"
+        ]
+      ]
+    }
+  ]
+}
