@@ -7,6 +7,7 @@ const {at,withBundle}=require('../evaluation/build.cjs');
 const end='2026-02-01T00:00:00Z',end2='2026-03-01T00:00:00Z';
 const viewport={width:1280,height:900},mobileViewport={width:390,height:844};
 const out=process.env.PALE_SCREENSHOTS;
+const factsJS=process.env.PALE_LAYOUT_JS?fs.readFileSync(process.env.PALE_LAYOUT_JS,'utf8'):null;
 const expect=(r,s='ok')=>{a.equal(r.status,s,JSON.stringify(r));return r;};
 let p,h,i,agent,b;
 async function main(){
@@ -16,11 +17,16 @@ async function main(){
  agent=new Client(p.app,'agent',h.run,h.stateDir,'independent-agent',{registry:p.registry});
  await Promise.all([i.initialize(),agent.initialize()]);
  b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,chromiumSandbox:true});
- const ctx=await b.newContext({viewport,timezoneId:'America/Los_Angeles'}),page=await ctx.newPage(),errors=[],trace=[];
- const observe=p=>{p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.message));};
+ const ctx=await b.newContext({viewport,timezoneId:'America/Los_Angeles'}),page=await ctx.newPage(),errors=[],trace=[],facts={};
+ const observe=p=>{p.setDefaultTimeout(9000);
+  p.on('pageerror',e=>errors.push(e.message));
+  p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  p.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')errors.push(r.method()+' '+new URL(r.url()).pathname+' '+r.failure()?.errorText);});
+  p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+new URL(r.url()).pathname);});
+ };
  observe(page);
  const button=(label,p=page)=>p.getByRole('button',{name:label,exact:true});
- const nav=(label,p=page)=>p.getByRole('navigation',{name:'Account sections'}).getByRole('button',{name:label,exact:true});
+ const nav=(label,p=page)=>p.getByRole('navigation',{name:'Account sections'}).getByRole('link',{name:label,exact:true});
  const heading=(label,p=page)=>p.getByRole('heading',{name:label,exact:true}).waitFor();
  const text=(label,p=page)=>p.getByText(label,{exact:true}).waitFor();
  const snap=async()=>expect(await i.call('env.snapshot'));
@@ -41,28 +47,70 @@ async function main(){
    version:s.version,status:s.snapshot.data.status,phase:s.snapshot.data.phase,
    drafts:s.snapshot.data.previews.map(r=>[r.id,r.status]),receipts:s.snapshot.data.action_receipts.map(r=>[r.id,r.action,r.effective_at]),
    saved:s.snapshot.data.saved.map(r=>r.id)});
-  if(out){fs.mkdirSync(out,{recursive:true});await p.screenshot({path:path.join(out,id+'.png'),fullPage:true});}
+  if(out){
+   fs.mkdirSync(out,{recursive:true});await p.screenshot({path:path.join(out,id+'.png'),fullPage:true});
+   if(factsJS&&p.viewportSize().width===viewport.width){
+    await p.evaluate('document.fonts.ready');
+    facts[id]=await p.evaluate('('+factsJS+')()');
+    facts[id].url='/'+new URL(p.url()).hash.replace(/&(?:ref|epoch)=[^&]+/g,'');
+    facts[id].shot='implementation/'+id+'.png';
+    facts[id].expected_state=expected;
+   }
+  }
  };
  await page.goto(h.accessUrl);await heading('Your plan');
  a.equal(await page.getByLabel('Account ID').count(),0);
  a.equal(await page.locator('.se-primary-card').evaluate(el=>getComputedStyle(el).borderTopWidth),'6px');
  await text('CNY 29.00 on 1 February 2026');
  await cap('01-account-overview','Trusted account name; real CSS layout; plan tier, amount and date, payment-method status, navigation and distinct management entry.');
+ for(const [label,marker] of [['View order history','Order history'],['View subscription activity','Subscription history'],['View saved favourites','Your favourites']]){
+  await button(label).click();await heading(marker);await account();
+ }
+ await page.getByRole('button',{name:'Manage subscription',exact:true}).click();await heading('Subscription options');await account();
+ await nav('Account security').click();await heading('Sign-in and security');
+ await page.reload();await heading('Sign-in and security');
+ await page.goBack();await heading('Your plan');
+ await page.goForward();await heading('Sign-in and security');
+ const detached=await ctx.newPage();observe(detached);
+ await detached.goto(page.url());await heading('Sign-in and security',detached);await detached.close();
  await manage();await cap('02-manage-paid','Paid management shows a cancellation action, next bill and current plan.');
  await button('Cancel subscription').click();await heading('Compare your benefits');
  a.equal((await snap()).snapshot.data.action_receipts.length,0);
  await cap('03-cancel-benefits','First step compares paid and Free; drafting does not confirm any change.');
  await button('Continue').click();await heading('Help us improve');
- await page.getByLabel('The price',{exact:true}).check();
+ for(const reason of ['I do not listen often','I use another service','Another reason','The price']){
+  await page.getByLabel(reason,{exact:true}).check();
+  a.equal(await page.getByLabel(reason,{exact:true}).isChecked(),true);
+ }
  await cap('04-cancel-reason','Optional reason is UI-only; no subscription decision is committed.');
+ await page.reload();await heading('Help us improve');
+ a.equal(await page.getByLabel('The price',{exact:true}).isChecked(),true);
+ const reasonUrl=page.url();
+ await button('Back').click();await heading('Compare your benefits');
+ await page.goBack();await heading('Help us improve');a.equal(page.url(),reasonUrl);
+ await page.goForward();await heading('Compare your benefits');
+ await button('Continue').click();await heading('Help us improve');
  await button('Continue').click();await heading('What happens next');
+ const confirmUrl=page.url();
+ const reviewTab=await ctx.newPage();observe(reviewTab);
+ await reviewTab.goto(confirmUrl);await heading('What happens next',reviewTab);await reviewTab.close();
+ a.equal((await snap()).snapshot.data.action_receipts.length,0);
  await cap('05-cancel-confirm','Final confirmation describes the effective date before a write.');
  await abandon();await buy();await abandon();
  let s=await snap();a.deepEqual(s.snapshot.data.previews.map(r=>r.status),['abandoned','abandoned']);a.equal(s.snapshot.data.action_receipts.length,0);a.equal(s.snapshot.data.status,'paid_active');
  await cap('06-kept-plan','Two same-time abandoned changes restore Manage with no new receipt and unchanged plan.');
  await cancel();s=await snap();a.equal(s.snapshot.data.status,'cancellation_scheduled');a.equal(s.snapshot.data.action_receipts[0].action,'cancel');
  await cap('07-cancel-result','Dedicated result says plan changes to Free on the effective UTC date; Core persisted one receipt.');
- await page.reload();await heading('Your plan');await text('Ending at the next billing date');
+ const receipt=expect(await agent.call('subscription-exit.read_receipt',{receipt_id:s.snapshot.data.action_receipts[0].id})).receipt;
+ a.equal(receipt.action,'cancel');a.equal(receipt.effective_at,end);
+ const receiptUrl=page.url();await page.reload();await heading('Your plan will change to Free');a.equal(page.url(),receiptUrl);
+ const receiptTab=await ctx.newPage();observe(receiptTab);await receiptTab.goto(receiptUrl);await heading('Your plan will change to Free',receiptTab);await receiptTab.close();
+ await page.goBack();await heading('This change cannot continue');
+ await page.goForward();await heading('Your plan will change to Free');
+ a.equal((await snap()).snapshot.data.action_receipts.length,1);
+ await button('View subscription activity').click();await heading('Confirmed changes');
+ await page.goBack();await heading('Your plan will change to Free');
+ await button('Back to account').click();await heading('Your plan');await text('Ending at the next billing date');
  await nav('Subscription activity').click();await heading('Confirmed changes');
  const activity=page.getByRole('region',{name:'Account details'});
  a.equal(await activity.getByText('Cancellation scheduled',{exact:true}).count(),2);
@@ -107,9 +155,11 @@ async function main(){
  expect(await i.call('env.load_seed',withBundle(row,await snap(),'student-history')),'ready');
  await nav('Payment and order history').click();await heading('Order history');a.ok(await page.getByText('CNY 17.00',{exact:true}).count()>1);
  await cap('16-student-billing','Student account shows different plan price and its prior dated billing amounts in order history.');
- await nav('Saved favourites').click();await heading('Your favourites');const rows=await page.locator('tbody tr').allInnerTexts();
+ await nav('Saved favourites').click();await heading('Your favourites');const rows=await page.locator('tbody tr td:first-child').allTextContents();
  const sorted=[...row.seed.saved].sort((a,b)=>Date.parse(b.saved_at)-Date.parse(a.saved_at));
- a.deepEqual(rows.map((r,i)=>r.split('\t')[0]),sorted.map(r=>r.title));
+ a.deepEqual(rows.map(r=>r.trim()),sorted.map(r=>r.title));
+ a.equal(await page.locator('.se-cover').count(),sorted.length);
+ a.equal(await page.locator('.se-cover').evaluateAll(c=>new Set(c.map(x=>x.toDataURL())).size),sorted.length);
  await cap('17-sorted-favourites','Favourites are sorted newest first and show their UTC date in a table.');
  const mc=await b.newContext({viewport:mobileViewport,isMobile:true,hasTouch:true,deviceScaleFactor:1,timezoneId:'Asia/Shanghai'}),mp=await mc.newPage();observe(mp);
  // A fresh access link provisions the Web Host cookie for the separate mobile context.
@@ -119,9 +169,26 @@ async function main(){
  await manage(mp);await buy(mp);a.ok(await mp.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
  await cap('19-mobile-cancel-confirm','Mobile cancellation has readable dates, fitted confirmation controls and no horizontal overflow.',mp);
  await abandon(mp);
+ await reset();const restored=await snap();await page.goto(receiptUrl);await heading('This confirmation is unavailable');
+ a.deepEqual(business(await snap()),business(restored));
+ await page.goto(confirmUrl);await heading('This change cannot continue');
+ a.equal(await button('Confirm cancellation').count(),0);
+ a.equal(await button('Keep current plan').count(),0);
+ await button('Reload plan').click();await heading('Subscription options');
+ a.deepEqual(business(await snap()),business(restored));
+ // Independently exercise direct access and reload for every account navigation target.
+ for(const [label,marker] of [['Account overview','Your plan'],['Manage subscription','Subscription options'],
+  ['Payment and order history','Order history'],['Account security','Sign-in and security'],['Subscription activity','Subscription history'],['Saved favourites','Your favourites']]){
+  await nav(label).click();await heading(marker);
+  const deep=page.url();await page.reload();await heading(marker);
+  const fresh=await ctx.newPage();observe(fresh);await fresh.goto(deep);await heading(marker,fresh);await fresh.close();
+  if(label==='Account security')await cap('20-security','Direct, reload and navigation retain the read-only account security view with an explicit scope boundary.');
+ }
+ a.deepEqual(business(await snap()),business(restored));
  a.deepEqual(errors,[]);
  if(out)fs.writeFileSync(path.join(out,'browser-trace.json'),JSON.stringify({runtime:rt.split('/').slice(-1)[0],
    browser:b.version(),desktop:viewport,mobile:mobileViewport,browserZones:['America/Los_Angeles','Asia/Shanghai'],displayZone:'UTC',run:h.run,trace},null,2)+'\n');
- console.log('PASS: '+b.version()+' desktop and mobile, 20 full-page frames; all ordered workflow checks with independent MCP reads, denied stale mutation and two resets.');
+ if(out&&factsJS)fs.writeFileSync(path.join(out,'layout-facts.json'),JSON.stringify(facts,null,2)+'\n');
+ console.log('PASS: '+b.version()+' desktop and mobile, '+trace.length+' full-page frames; ordered workflows, route reload/back/forward/direct links, no duplicate commits, stale-link denial across Core epochs, and independent MCP reads.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.allSettled([b?.close(),i?.close(),agent?.close()]);await h?.close();p?.cleanup();});
