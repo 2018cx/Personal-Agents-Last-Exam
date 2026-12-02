@@ -32,3 +32,25 @@ Images are full-page actual Chromium Headless Shell 156.0.8078.79 screenshots fr
 | 18–19 | Mobile plan and final confirmation fit; Keep plan abandons without changing access. |
 
 The [previous Qwen3-4B-Instruct-2507 model smoke tests](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/20#issuecomment-7235504194) ran against 6b1c138; no new model run is claimed. See [evaluation coverage](../evaluation/COVERAGE.md) and [reproduction commands](../VALIDATION.md). No external app, payment integration or real account is involved in these validation runs.
+
+## December 2 review: routes, artwork and layout report
+
+Addressed locally against [Chenngzz's GUI follow-up](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/20#issuecomment-7337782607), starting at the published head `41cc7042dfd6a68dcc39625ed599b79642b614f7`.
+
+1. Account, Manage, Billing, Security, Activity and Favourites are distinct linkable pages. Benefits, optional feedback, confirmation and receipt have separate routed states. Refresh and browser navigation recover the exact open preview or persisted receipt through the existing Core read; a stale receipt/preview link after reset cannot bind to another Core epoch. Reopening a route cannot commit a decision. The plan card uses clearer title and billing hierarchy; Favourites uses deterministic per-track illustrations tied to the actual fictional records.
+2. The finished interactive surface uses the existing 24-month sandbox dataset, plain HTML/JS and local artwork; no collected raw page or new third-party image was added. The optional reason is local to the current browser tab, scoped to the open preview, not submitted to Core. No payment/credential control is offered outside the approved subscription-exit scope.
+3. [Visual workflow index](layout/comparison.html) pairs each eligible qualitative source with its matching stage and names the reason for missing originals. [Official #319 output](layout/report/index.html) records the browser measurement inputs and reference availability. [Layout reproduction and scope](layout/README.md) and raw candidate-browser facts are included.
+4. [Ordered Chromium/Core record](interaction-trace.json) covers the complete link and click sequence, including direct links and reload for all six account pages, browser back/forward in the cancellation path, no duplicate decision on receipt reopen, and stale link rejection after a Core epoch change. The test also covers canceled drafts, renewed-period cancellation, withdrawal, independent Core updates, exact billing boundary, dataset loading, and mobile layout. Chrome also monitored console errors and failed HTTP responses; expected aborted requests during navigation are excluded. The App verifier and business/Core test details are in the accompanying validation output.
+
+### Subscription state checks
+
+The [interaction trace](interaction-trace.json) pairs browser actions with independent Core snapshots:
+
+| Check | Observed evidence |
+| --- | --- |
+| Preview and optional reason (02–05) | One open draft; advancing through benefits, reason, and confirmation preserves its version and receipt count. |
+| Keep plan (06) | Both drafts are recorded as abandoned. Paid access remains active and the receipt count stays at zero. |
+| Schedule cancellation and reload (07–08) | One cancellation receipt; a reload preserves its version and contents. An independent Agent read returns the same receipt. |
+| Withdraw the scheduled change (09–10) | Reviewing withdrawal leaves the schedule in place. Confirming withdrawal restores active paid status and adds exactly one withdrawal receipt. |
+| Renewed-period boundary (12–13b) | The cancellation receipt points to March 1 at 00:00 UTC. At that instant, the account reads Free with no upcoming bill or paid cancellation action. The historical cancellation record is retained. |
+| Stale confirmation and reset (14, 20) | The stale attempt leaves business state and revision identical. Reset starts a new Core epoch, and earlier links cannot act in that epoch. |
