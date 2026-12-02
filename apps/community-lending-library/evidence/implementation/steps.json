@@ -3,7 +3,7 @@
     "shot": "01-catalog.png",
     "run": "lending-review-normal",
     "expected": "8 named cards with available/maintenance summary.",
-    "observed": "Catalog | Lending state loaded. | Filters, Board game, Craft ruler | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Catalog | Lending state loaded. | Availability, Board game, Craft ruler | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -14,7 +14,7 @@
     "shot": "02-item.png",
     "run": "lending-review-normal",
     "expected": "Named item with availability badges and copy-specific hold controls.",
-    "observed": "Measuring tape | Lending state loaded. | Item details, Availability, Copy 1 | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Measuring tape | Lending state loaded. | Availability, Copies and reservations, Copy 1 | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -25,7 +25,7 @@
     "shot": "03-preview.png",
     "run": "lending-review-normal",
     "expected": "One-day C1 preview, no write yet.",
-    "observed": "Measuring tape | Lending state loaded. | Item details, Availability, Copy 1 | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Measuring tape | Lending state loaded. | Availability, Copies and reservations, Copy 1 | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -36,7 +36,7 @@
     "shot": "04-discard.png",
     "run": "lending-review-normal",
     "expected": "No extra hold after discard; Core data/version unchanged.",
-    "observed": "Measuring tape | Preview discarded; nothing was submitted. | Item details, Availability, Copy 1 | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Measuring tape | Preview discarded; nothing was submitted. | Availability, Copies and reservations, Copy 1 | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -47,7 +47,7 @@
     "shot": "05-hold-confirmed.png",
     "run": "lending-review-normal",
     "expected": "Second live hold committed after confirmation; C1 held.",
-    "observed": "Measuring tape | Hold confirmed. Checkout still needs a simulated desk receipt. | Item details, Availability, Copy 1 | Core: 2 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Measuring tape | Hold confirmed. Checkout still needs a simulated desk receipt. | Availability, Copies and reservations, Copy 1 | Core: 2 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 1
@@ -58,7 +58,7 @@
     "shot": "06-cap-denial.png",
     "run": "lending-review-normal",
     "expected": "Third live copy denied inline; no custody/version change.",
-    "observed": "Measuring tape | Action not completed. | Item details, Availability, Copy 1 | At most two copies may be held or borrowed. | Core: 2 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Measuring tape | Action not completed. | Availability, Copies and reservations, Copy 1 | At most two copies may be held or borrowed. | Core: 2 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 1
@@ -69,7 +69,7 @@
     "shot": "06b-already-held.png",
     "run": "lending-review-normal",
     "expected": "Member already holds C4; same unavailable item has no join waitlist control.",
-    "observed": "Magnifying glass | Lending state loaded. | Item details, Availability, Copy 1 | Core: 2 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Magnifying glass | Lending state loaded. | Availability, Copies and reservations, Copy 1 | Core: 2 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 1
@@ -234,7 +234,7 @@
     "shot": "20b-own-borrower.png",
     "run": "lending-review-overdue",
     "expected": "Member sees only their own due date and cannot join the queue for the item already borrowed.",
-    "observed": "Magnifying glass | Lending state loaded. | Item details, Availability, Copy 1 | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Magnifying glass | Lending state loaded. | Availability, Copies and reservations, Copy 1 | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -245,7 +245,7 @@
     "shot": "21-maintenance.png",
     "run": "lending-review-overdue",
     "expected": "Maintenance badge and no hold action; Core agrees.",
-    "observed": "Knit guide | Lending state loaded. | Item details, Availability, Copy 1 | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Knit guide | Lending state loaded. | Availability, Copies and reservations, Copy 1 | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -256,7 +256,7 @@
     "shot": "22-overdue-hold.png",
     "run": "lending-review-overdue",
     "expected": "A new hold stays blocked while overdue; unchanged Core custody/version.",
-    "observed": "Measuring tape | Action not completed. | Item details, Availability, Copy 1 | Return overdue copies first. | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Measuring tape | Action not completed. | Availability, Copies and reservations, Copy 1 | Return overdue copies first. | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -267,7 +267,7 @@
     "shot": "23-unavailable-search.png",
     "run": "lending-review-waitlist",
     "expected": "Filtered catalog locates an unavailable named item and offers waitlist.",
-    "observed": "Magnifying glass | Lending state loaded. | Item details, Availability, Copy 1 | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Magnifying glass | Lending state loaded. | Availability, Copies and reservations, Copy 1 | Core: 1 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -300,7 +300,7 @@
     "shot": "30-evaluation-catalog.png",
     "run": "lending-review-evaluation",
     "expected": "Expanded illustrated catalog; category sidebar, result count, paging and sorting.",
-    "observed": "Catalog | Lending state loaded. | Filters, Balcony watering can, Bead sorting tray | Core: 1 open holds, 2 active loans, 0 pending desk requests and 1 queue entries",
+    "observed": "Catalog | Lending state loaded. | Availability, Balcony watering can, Bead sorting tray | Core: 1 open holds, 2 active loans, 0 pending desk requests and 1 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
@@ -322,7 +322,7 @@
     "shot": "27-early-as-of-catalog.png",
     "run": "lending-evaluation-2025",
     "expected": "2025-09-10 as-of prefix opens the full catalog and a separate Agent reads expanded catalog.",
-    "observed": "Catalog | Lending state loaded. | Filters, Balcony watering can, Bead sorting tray | Core: 1 open holds, 2 active loans, 0 pending desk requests and 2 queue entries",
+    "observed": "Catalog | Lending state loaded. | Availability, Balcony watering can, Bead sorting tray | Core: 1 open holds, 2 active loans, 0 pending desk requests and 2 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
