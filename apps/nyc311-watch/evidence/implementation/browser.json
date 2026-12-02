@@ -1,6 +1,10 @@
 {
   "status": "passed",
   "chromium": "156.0.8078.79",
+  "viewport": {
+    "width": 1280,
+    "height": 850
+  },
   "captures": [
     "01-lookup.png",
     "02-not-found.png",
@@ -18,7 +22,8 @@
     "14-evaluation-lookup.png",
     "15-evaluation-page-two.png",
     "16-evaluation-derived-open.png",
-    "17-evaluation-recorded-close.png"
+    "17-evaluation-recorded-close.png",
+    "18-matched-closed-cave-in-detail.png"
   ],
   "supplemental": [
     "supplement-watch-settings.png",
@@ -36,6 +41,8 @@
     "edit and removal",
     "reset",
     "evaluation pagination and derived/recorded status",
-    "no JS errors"
+    "read-only matched closed Cave-in detail and reload, independent Core category/detail/state and zero changes to watch/activity",
+    "no JS errors, console errors or failed requests",
+    "lookup filter, pagination, request, watch, preview, removal and activity links survive reload; browser back/forward restores filters and read-only preview"
   ]
 }
