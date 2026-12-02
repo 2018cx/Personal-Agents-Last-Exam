@@ -52,3 +52,7 @@ An Infra versioned correction changes the C1 answer while its older browser form
 The fixed UTC+08 calendar starts 2027-01-08. Eligible due cards precede eligible new cards. Again resets to stage 0; Good advances up to stage 3, and delays are 1/3/7 study days. One effective review per card and day, subject to daily and new-card limits. Undo reverses only the current day's latest effective review and retains its audit record. Capacity estimates one next needed review per relevant card by the inclusive target, not proficiency. The App does not infer a rating or authenticate human origin; a user or task must supply it explicitly.
 
 No real accounts, live notification, media, external runtime service, or third-party deck content is included. Original source and synthetic fixtures are released under [MIT](LICENSE); reuse notices are in [UPSTREAM-NOTICE](UPSTREAM-NOTICE). Anki is a public interaction reference only. No production deployment or final maintainer acceptance claimed.
+
+### December 2 GUI iteration
+
+[Verified live comparison and #319 status](evidence/gui-dec2/README.md).
