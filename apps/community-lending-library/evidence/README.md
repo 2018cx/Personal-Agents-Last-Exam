@@ -1,6 +1,10 @@
 # Community Lending Library: reference and Chromium evidence
 
-Scope: [approved plan at 8dc6998b](https://github.com/2018cx/Personal-Agents-Last-Exam/blob/8dc6998b3520e093e17f73aa4263dedd36be8b98/proposals/environment/community-lending-library.md), [re-review of c5b9551](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50#pullrequestreview-6122131375). Screenshots are files in this package, not evidence that relies on a comment attachment. The final evidence is linked from the exact head in the PR; [revision manifest](revision.json) identifies captured functional inputs, verifier source and browser. This avoids a self-referential commit hash in a file of that same commit. Both reference and implementation use a 1280 × 850 viewport. The reference and the implementation are different products and environments.
+[Approved plan](https://github.com/2018cx/Personal-Agents-Last-Exam/blob/8dc6998b3520e093e17f73aa4263dedd36be8b98/proposals/environment/community-lending-library.md) · [GUI review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50#issuecomment-7337795794) · [Revision manifest](revision.json). Public reference and desktop implementation captures use a 1280 × 850 viewport.
+
+## Same-state desktop layout comparison
+
+The Dec 2 candidate was compared with two freshly captured public myTurn workflow states using the proposed official layout tool. [Report, raw metrics, capture scripts, and limits](layout/README.md).
 
 ## Side-by-side comparisons
 
@@ -11,7 +15,7 @@ Scope: [approved plan at 8dc6998b](https://github.com/2018cx/Personal-Agents-Las
 | Managing holds and loans | [Publisher reservation documentation](https://support.myturn.com/hc/en-us/articles/212531058-Reserving-items) and [publisher self-renewal documentation](https://support.myturn.com/hc/en-us/articles/229562248-Self-Renewal-of-Loans) | [Open/past holds](implementation/28-evaluation-holds.png) · [Loan table](implementation/26-evaluation-loans.png) · [Renewal preview](implementation/12-renew-preview.png). Fixed three-day extension, no real booking or payment. |
 | Desk request and receipt activity | [Publisher reference](https://support.myturn.com/hc/en-us/articles/206389387-Item-Check-In-Check-Out-and-Renewal), not access to a private desk view | [Pending and past requests](implementation/29-evaluation-activity.png), separate tables with visible business status, no internal IDs. Only the separately bound Infra runner simulates desk decisions. |
 
-Public catalog and item captures: dot, 2026-12-01 01:01:25 UTC, Chromium Headless Shell 156.0.8078.79 (1280 × 850). For the signed-in comparison, a demo sign-up was reached but myTurn stopped at the borrowing agreement. We did not accept it, reserve or borrow anything; no fresh private Loans or Reservations view was photographed. The public links show publisher materials, not a signed-in capture by us. Third-party rights are noted in [NOTICE.md](reference/NOTICE.md).
+Public catalog and item captures: dot, 2026-12-01 01:01:25 UTC, Chromium Headless Shell 156.0.8078.79 (1280 × 850). The borrower and staff workflow references link directly to myTurn’s documentation. The [layout report](layout/README.md) measures the two public views. Third-party rights are noted in [NOTICE.md](reference/NOTICE.md).
 
 ## Ordered implementation captures
 
