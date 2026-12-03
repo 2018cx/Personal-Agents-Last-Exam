@@ -1,5 +1,5 @@
-# Home Repair Slots Web Host
+# Shopper interface
 
-A local adopted stylesheet adds responsive appointment and booking layouts without the default app-shell stylesheet. It uses no extra routes and keeps Content Security Policy unchanged. The labelled navigation shows the current screen and count of readable bookings. The slot table compares provider, local appointment window and all-inclusive price. Review and booking pages expose structured records; the booking page shows only recorded dated actions for that booking. The register shows provider, appointment time and status. The Core-derived manageable flag gates actions on both the details and management views.
+The service banner uses [Socket wrench set.jpg](https://commons.wikimedia.org/wiki/File:Socket_wrench_set.jpg) by Blaine Maber at English Wikipedia, released into the public domain. The packaged copy was resized and JPEG-encoded; SHA-256 `ba69c69e0acba340007c9c9bc185893e489083adcc883aaab4d182cb11ac0ac3`. Provider badges use initials, not photos of people associated with the fictional providers.
 
-See the [App README](../README.md) for setup and the [evidence index](../evidence/README.md) for the real Chromium run. The Web Host uses a bound Agent MCP connection over the same Core data. Scenario events, seed import and reset stay on the separate Infra interface. Nothing is sent to a provider; this UI has no real booking, payment or chat.
+Navigation uses a URL fragment and the authenticated Web Host session. Direct booking links are checked against the current run's booking list and Core on every load. Opening a screen does not write booking state.
