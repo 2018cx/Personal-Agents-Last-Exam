@@ -36,8 +36,9 @@ layout.replaceSync(`
 #app .portal-card { background:white; min-width:0; border:1px solid #dfdbea; border-radius:12px; padding:clamp(14px,2vw,24px); }
 #app .portal-summary { background:#f7f4ff; }
 #app .brand-mark { display:grid; place-items:center; width:40px; height:40px; border-radius:11px; background:#37247c; color:#fff; font-size:23px; }
-#app .merchandise { align-items:center; display:grid; grid-template-columns:68px minmax(0,1fr); gap:14px; }
-#app .item-art { width:68px; height:68px; border:1px solid #dfdbea; border-radius:9px; }
+#app .merchandise.with-photo { align-items:center; display:grid; grid-template-columns:68px minmax(0,1fr); gap:14px; }
+#app .item-photo { display:block; }
+#app .item-art { display:block; object-fit:contain; background:white; width:68px; height:68px; border:1px solid #dfdbea; border-radius:9px; }
 #app .lookup-panel .lead { color:#514c66; text-align:center; max-width:36ch; margin:0 auto 15px; }
 #app .lookup-policy { border-top:1px solid #e3dfec; padding-top:13px; margin:0 auto 17px; color:#514c66; text-align:center; }
 #app .lookup-policy p+p { margin-top:9px; }
@@ -66,7 +67,7 @@ document.adoptedStyleSheets=[...document.adoptedStyleSheets,layout];
 const root=document.querySelector('#app'),stage=el('section',{'aria-label':'Refund request workspace'}),status=el('p',{role:'status','aria-live':'polite',class:'result'}),nav=el('nav',{class:'actions','aria-label':'Navigation'});
 status.hidden=true;
 root.replaceChildren(
- el('header',{class:'toolbar'},el('div',{class:'brand'},el('span',{class:'brand-mark','aria-hidden':'true'},'↶'),el('div',{},el('h1',{},'Paperfield Goods'),el('small',{},'Returns portal · demonstration')))),
+ el('header',{class:'toolbar'},el('div',{class:'brand'},el('span',{class:'brand-mark','aria-hidden':'true'},'↶'),el('div',{},el('h1',{},'Paperfield Goods'),el('small',{},'Returns portal')))),
  el('section',{class:'detail'},el('article',{},nav,status,stage)));
 let csrf,tools=new Set(),orderId=null,orderNumberValue='',requestId=null,view='Order lookup',generation=0;
 const app='refund-only-returns.';
@@ -94,31 +95,16 @@ const requestName=q=>q.attempt?'Request '+q.attempt:'Refund request';
 const statusName=s=>({draft:'Preview',confirmed:'Confirmed',cancelled:'Cancelled',discarded:'Discarded preview',dispatched:'Dispatched',rejected:'Rejected'})[s];
 const field=(k,v)=>el('div',{class:'metadata-line'},el('span',{},k),el('strong',{},v));
 const guidance=o=>!o.refundable?'This item is excluded by the store’s return policy. Check your order confirmation or look up a different order.':o.deadline_passed?'The refund request window for this item has closed. Check your order confirmation or look up another order.':'';
-// Original authored illustrations, keyed to the product, not a shared stock image.
+// Photos match explicit item names; legacy records without a verified source stay text-only.
+const productPhotos=new Map([["Adjustable desktop easel","adjustable-desktop-easel.jpg"],["Book stand","book-stand.jpg"],["Canvas art portfolio","canvas-art-portfolio.jpg"],["Collapsible water bottle","collapsible-water-bottle.jpg"],["Cotton tote","cotton-tote.jpg"],["Desk organizer","desk-organizer.jpg"],["Drawing compass","drawing-compass.jpg"],["Geometry stencil set","geometry-stencil-set.jpg"],["Ink cartridge bundle","ink-cartridge-bundle.jpg"],["Lamp shade","lamp-shade.jpg"],["Paper lantern shade","paper-lantern-shade.jpg"],["Pocket sewing kit","pocket-sewing-kit.jpg"],["Sketchbook","sketchbook.jpg"],["Water bottle","water-bottle.jpg"],["Watercolor palette","watercolor-palette.jpg"]]);
 function productArt(name){
- const ns='http://www.w3.org/2000/svg',image=document.createElementNS(ns,'svg');
- for(const [k,v] of Object.entries({viewBox:'0 0 72 72',class:'item-art','aria-hidden':'true'}))image.setAttribute(k,v);
- const make=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);image.append(n);return n;};
- const n=Array.from(name).reduce((h,c)=>(31*h+c.codePointAt(0))>>>0,0), hue=n%360, t=name.toLowerCase();
- const ink='hsl('+hue+' 35% 38%)',fill='hsl('+hue+' 46% 67%)';
- make('rect',{width:72,height:72,rx:9,fill:'hsl('+hue+' 43% 94%)'});
- make('ellipse',{cx:36,cy:57,rx:24,ry:4,fill:ink,opacity:.15});
- const rect=(x,y,w,h,f=fill,r=3)=>make('rect',{x,y,width:w,height:h,rx:r,fill:f});
- const path=(d,f=fill)=>make('path',{d,fill:f});
- const line=(d)=>make('path',{d,fill:'none',stroke:ink,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'});
- if(/mug|cup|bottle|tumbler|jug/.test(t)){rect(22,25,29,28);line('M51 29 Q66 28 58 41 Q56 43 51 43');rect(24,21,25,5,ink);}
- else if(/bag|tote|pouch|sleeve|case|wallet/.test(t)){path('M21 29 L51 29 L56 53 L16 53Z');line('M27 29 Q28 14 36 14 Q44 14 45 29');rect(22,43,24,3,ink);}
- else if(/light|lamp|shade/.test(t)){path('M27 20 H45 L56 39 H16Z');line('M36 39 V54 M26 54 H46');}
- else if(/pen|pencil|marker|brush/.test(t)){path('M18 49 L45 22 L51 28 L25 55 L17 56Z');line('M43 23 L49 29');rect(40,47,14,6,ink);}
- else if(/organizer|tray|box|rack|basket/.test(t)){path('M15 27 H57 L51 54 H21Z');line('M18 33 H54 M36 28 V52');}
- else if(/cloth|towel|scarf|mat|napkin|blanket/.test(t)){path('M17 29 L48 20 L56 44 L25 53Z');line('M23 33 L49 26 M27 44 L53 37');}
- else if(/book|pad|paper|note|journal|card|calendar/.test(t)){rect(20,16,33,41);rect(20,16,7,41,ink);line('M32 31 H46 M32 37 H46 M32 43 H42');}
- else if(/clock|watch/.test(t)){make('circle',{cx:36,cy:35,r:20,fill});line('M36 22 V35 L44 41');}
- else if(/pot|planter|vase|flower/.test(t)){path('M22 34 H50 L44 55 H28Z');line('M36 34 Q31 20 45 18 M36 28 Q34 20 25 18');}
- else {rect(17,23,38,30);rect(23,29,26,5,ink);line('M24 42 H48 M24 47 H42');}
- return image;
+ const filename=productPhotos.get(name);
+ if(!filename)return null;
+ return el('a',{href:'/photos/credits.html#'+encodeURIComponent(filename),class:'item-photo','aria-label':'Photo credit: '+name},
+  el('img',{src:'/photos/'+filename,alt:name,class:'item-art',width:'68',height:'68',decoding:'async'}));
 }
-const item=(o)=>el('div',{class:'line-item'},el('div',{class:'merchandise'},productArt(o.item_name),el('div',{},el('strong',{},o.item_name),el('small',{},'Quantity '+(o.quantity??1)+' · '+money(o,o.unit_minor??o.refund_minor)+' each'))),el('strong',{},money(o)));
+const productClass=name=>'merchandise'+(productPhotos.has(name)?' with-photo':'');
+const item=(o)=>el('div',{class:'line-item'},el('div',{class:productClass(o.item_name)},productArt(o.item_name),el('div',{},el('strong',{},o.item_name),el('small',{},'Quantity '+(o.quantity??1)+' · '+money(o,o.unit_minor??o.refund_minor)+' each'))),el('strong',{},money(o)));
 const payment=o=>({original_card:'Original card',digital_wallet:'Original digital wallet',store_credit:'Original store credit'})[o.payment_method]??'Original payment method';
 const details=(o,requests=[])=>el('section',{class:'portal-card','aria-label':'Order summary'},
  el('h3',{},'Items in your order'),
@@ -130,7 +116,7 @@ const details=(o,requests=[])=>el('section',{class:'portal-card','aria-label':'O
 const amount=o=>[field('Item subtotal',money(o)),field('Shipping in order',money(o,o.shipping_minor??0)),
  field('Refund fees',money(o,0)),
  el('div',{class:'quiet'},'Refund total'),el('div',{class:'amount'},money(o)),
- field('Refund goes to',payment(o)),el('p',{class:'quiet'},'Simulated only. No payment is issued.')];
+ field('Refund goes to',payment(o))];
 const nextBlock=message=>el('div',{class:'next'},el('h3',{},'What happens next'),el('p',{},message));
 const steps=['Order lookup','Order detail','Request review','Request status'];
 const slugByView={'Order lookup':'lookup','Order detail':'order','Request review':'review','Request status':'status'};
@@ -160,7 +146,7 @@ function enterView(target){
  view=target;root.dataset.view=slugByView[target];document.title=target+' · Paperfield Goods';
  const previous=target==='Order detail'?'Order lookup':target==='Request review'||target==='Request status'?'Order detail':null;
  nav.replaceChildren(...(previous?[btn('Back',()=>render(previous))]:[]),
-  el('ol',{class:'steps','aria-label':'Return steps'},steps.map((n,i)=>el('li',{'aria-current':n===target?'step':null},(i+1)+'. '+n))));
+  ...(target==='Request review'?[]:[el('ol',{class:'steps','aria-label':'Return steps'},steps.map((n,i)=>el('li',{'aria-current':n===target?'step':null},(i+1)+'. '+n)))]));
  const h=el('h2',{tabindex:'-1'},target);stage.replaceChildren(h);return h;
 }
 function progress(q){
@@ -223,7 +209,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
    catch(e){if(op===generation)invalid(e.code==='not_found'?'No order matched that number in this account. Check it and try again.':explain(e));}
    finally{button.disabled=false;}
   });
-  stage.replaceChildren(el('div',{class:'portal-card lookup-panel'},h,el('p',{class:'lead'},'Begin with the order number from your confirmation. We’ll show the refundable item and any requests already on file.'),el('div',{class:'lookup-policy'},el('p',{},el('strong',{},'Refund requests only.'),' This portal does not offer exchanges or print shipping labels.'),el('p',{},'Your test shopper account is already verified for this session. No real payment is issued.')),form,el('p',{class:'lookup-footnote'},el('strong',{},'Can’t find the number? '),'Check the order confirmation, including any leading #. See My returns after opening an order.')));if(notice)say(notice);if(moveFocus)h.focus();return;
+  stage.replaceChildren(el('div',{class:'portal-card lookup-panel'},h,el('p',{class:'lead'},'Begin with the order number from your confirmation. We’ll show the refundable item and any requests already on file.'),el('div',{class:'lookup-policy'},el('p',{},el('strong',{},'Refund requests only.'),' This portal does not offer exchanges or print shipping labels.')),form,el('p',{class:'lookup-footnote'},el('strong',{},'Can’t find the number? '),'Check the order confirmation, including any leading #. See My returns after opening an order.')));if(notice)say(notice);if(moveFocus)h.focus();return;
  }
  if(!orderId)return render('Order lookup','Find an order first.');
  try{
@@ -232,7 +218,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
    const r=await call('read_order',{order_id:orderId});if(token!==generation)return;orderNumberValue=orderNumber(r.order);
    const draft=r.requests.find(x=>x.status==='draft');
    if(draft)bar.append(btn('Review preview',()=>{requestId=draft.id;return render('Request review');}));
-   else if(r.order.eligibility==='eligible')write(bar,'Prepare refund preview','prepare_preview',{order_id:orderId},r.version,token,async x=>{requestId=x.request.id;await render('Request review','Preview prepared. Nothing has been submitted.');});
+   else if(r.order.eligibility==='eligible')write(bar,'Prepare refund preview','prepare_preview',{order_id:orderId},r.version,token,async x=>{requestId=x.request.id;await render('Request review');});
    stage.append(el('div',{class:'portal-grid'},details(r.order,r.requests),el('section',{class:'portal-card portal-summary','aria-label':'Refund summary'},el('h3',{},'Refund summary'),amount(r.order),el('p',{class:'quiet'},r.policy.summary),bar)),returnsHistory(r.requests));
   }else{
    if(!requestId)return render('Order detail','Open a preview or request first.');
@@ -243,7 +229,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
    const requestView=q.status==='draft'?'Request review':'Request status';
    if(target!==requestView){target=requestView;changeRoute(target,'replace');h=enterView(target);}
    if(q.status==='draft'&&target==='Request review'){
-    if(r.order.eligibility==='eligible')write(bar,'Confirm refund request','confirm_request',args,r.version,token,()=>render('Request status','Refund request recorded. No payment was issued.'));
+    if(r.order.eligibility==='eligible')write(bar,'Confirm refund request','confirm_request',args,r.version,token,()=>render('Request status','Refund request submitted.'));
     write(bar,'Discard preview','discard_preview',args,r.version,token,()=>render('Order detail','Preview discarded. No refund request was submitted.'));
    }
    if(q.status==='confirmed'&&target==='Request status'&&can('cancel_request'))bar.append(btn('Cancel request…',()=>{
@@ -252,7 +238,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
     bar.replaceChildren(confirm);prompt.focus();write(confirm,'Confirm cancellation','cancel_request',args,r.version,token,()=>render('Request status','Refund request cancelled.'));
    }));
    const next={
-    confirmed:'You can cancel this request before dispatch. No payment was issued.',
+    confirmed:'You can cancel this request before dispatch.',
     cancelled:'No action is needed. If this order is still eligible, you can start a new request.',
     discarded:'This preview was never submitted. Go back to the order to start again.',
     rejected:'This historical request was not approved. Review the store policy before attempting a new request.',
@@ -262,10 +248,10 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
    const stepCard=(title,body)=>el('div',{class:'status-card'},el('h3',{},title),el('p',{},body));
    const submittedSteps=q.status==='confirmed'&&!review?el('div',{class:'status-cards','aria-label':'What happens after submission'},
     stepCard('Request submitted',q.submitted_at?'Recorded '+date(q.submitted_at)+'.':'This request is on file.'),
-    stepCard('Awaiting dispatch','Dispatch has not been recorded. No payment has been issued.'),
+    stepCard('Awaiting dispatch','Your return is awaiting dispatch.'),
     stepCard('Refund destination',payment(r.order))):null;
    const left=review?details(r.order):el('section',{class:'portal-card','aria-label':'Request progress'},
-    el('div',{class:'merchandise'},productArt(r.order.item_name),el('h3',{},r.order.item_name)),
+    el('div',{class:productClass(r.order.item_name)},productArt(r.order.item_name),el('h3',{},r.order.item_name)),
     el('div',{class:'tags'},el('span',{class:'tag'},statusName(q.status))),
     field('Order number',orderNumber(r.order)),field('Return deadline',date(r.order.return_deadline)),
     progress(q),
@@ -273,7 +259,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
     nextBlock(next[q.status]??'Open the preview to continue.'));
    const right=el('section',{class:'portal-card portal-summary','aria-label':'Refund summary'},
     el('h3',{},review?'Return summary':'Refund summary'),amount(r.order),
-    review?el('p',{class:'quiet'},r.order.eligibility==='eligible'?'Confirming records this refund request. It does not issue a payment.':'This preview can be discarded, but it cannot be submitted.'):null,
+    review&&r.order.eligibility!=='eligible'?el('p',{class:'quiet'},'This order is no longer eligible for a refund.'):null,
     bar);
    stage.append(el('div',{class:'portal-grid'},left,right));
   }
