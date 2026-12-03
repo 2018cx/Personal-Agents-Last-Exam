@@ -36,7 +36,7 @@ The copies in upstream main and PR #319
 
 ```sh
 python3 "$LAYOUT_TOOL" reference-facts.json candidate-facts.json \
-  --title "NYC311 Watch: public workflow layout comparison" > layout-compare.txt
+  --title "NYC311 Watch: public workflow layout comparison" | sed "s/[[:blank:]]*$//" > layout-compare.txt
 python3 "$LAYOUT_TOOL" reference-facts.json candidate-facts.json \
   --no-report --json > report.json
 ```
