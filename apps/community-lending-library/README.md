@@ -102,3 +102,5 @@ member IDs and renewal event timestamps remain available only through Infra.
 [GUI evidence and myTurn reference mapping](evidence/README.md) identify
 the scoped differences: no login, fixed one-day holds and simulated desk
 outcomes rather than live reservations or handovers.
+
+Catalog records use [44 individually credited real photographs](gui/photos/credits.html), served as local GUI assets by the current Web Host. All library stock, member and circulation state remains synthetic and Core-backed. The images retain their source-specific licenses.
