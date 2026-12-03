@@ -987,6 +987,44 @@
         "media-8",
         "media-9"
       ]
+    },
+    {
+      "id": "21-free-overview-no-billing",
+      "expected": "Current signed-in Free tier before ever subscribing: no paid plan, no upcoming bill, no past receipts.",
+      "observed": "Echo Arbor\nAccount\nAccount overview\nYour plan\nEcho Arbor Free\n\nFree\n\nThere is no paid subscription on this account.\n\nNext bill\n\nNo upcoming bill\n\nPayment method\n\nNo payment method needed\nAccount\nManage subscription\n›\nView subscription activity\n›\nView saved favourites\n›\nPayment\nView order history\n›\nSecurity\nAccount security\n›",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "clock": "2025-08-20T12:00:00.000Z",
+      "version": {
+        "epoch": 7,
+        "revision": 0
+      },
+      "status": "free",
+      "phase": 0,
+      "drafts": [],
+      "receipts": [],
+      "saved": []
+    },
+    {
+      "id": "22-free-empty-payment-history",
+      "expected": "Signed-in Free account, no payments; read-only direct/reload/back/forward retain the empty history.",
+      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nPayment and order history\n\nYour plan\nEcho Arbor Free\n\nFree\n\nThere is no paid subscription on this account.\n\nNext bill\n\nNo upcoming bill\n\nPayment method\n\nNo payment method needed\nOrder history\n\nNo billing records to show.",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "clock": "2025-08-20T12:00:00.000Z",
+      "version": {
+        "epoch": 7,
+        "revision": 0
+      },
+      "status": "free",
+      "phase": 0,
+      "drafts": [],
+      "receipts": [],
+      "saved": []
     }
   ]
 }

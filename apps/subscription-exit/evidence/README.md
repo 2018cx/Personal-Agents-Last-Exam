@@ -4,7 +4,7 @@ Scope: [approved plan](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/b
 
 ## December 3 review update
 
-[Open the integrated layout report](layout/report/index.html) for every ordered screenshot, the four qualitative reference images, and a page-specific N/A reason wherever Spotify's equivalent live account state is not available. The report separates those visual materials from [the official #319 measurement output](layout/layout-compare.txt). A fresh account-overview access check redirected to sign-in. The real Chromium test now explicitly asserts the plan badge shows Free at the exact renewed boundary even though Core preserves the historical cancellation record.
+The [integrated layout report](layout/report/index.html) includes two newly captured, authentic signed-in Spotify Free comparisons. On the never-subscribed account overview, the official result improved **0.44 → 0.70** after replacing the sidebar with the original's centered plan and grouped action structure. The genuine empty payment history is paired in the same report but has no original list/grid/text structure eligible for scoring. The clean synthetic Free account uses no actual billing or saved records. The real Chromium test separately asserts the exact post-expiry Free badge and the newly matched clean-Free screens. See [raw #319 result](layout/layout-compare.txt) and [workflow trace](interaction-trace.json).
 
 ## Matched views and provenance
 
@@ -16,11 +16,11 @@ Scope: [approved plan](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/b
 | Final confirmation and result | [Official Spotify public Help screenshot](reference/spotify-official-help-2026-12-01.png) · [source URL](https://support.spotify.com/us/article/cancel-premium/), captured 2026-12-01 UTC, full public article, no personal fields. This documents the next-billing-date switch to Free; it is not authenticated product confirmation. | [Final confirmation](implementation/05-cancel-confirm.png) → [distinct result](implementation/07-cancel-result.png) → [persisted after reload](implementation/08-activity-after-reload.png). |
 | Rejected and empty states | Public help describes the Free account state; no authenticated Premium rejection or empty-state source was captured. | [Free account](implementation/13b-free-account-overview.png), [stale denial](implementation/14-stale-denied.png), [empty favourites](implementation/15-empty-favourites.png). |
 
-**Reference limit.** The earlier signed-in Free capture is a crop. The authentic Premium product references above are historical source excerpts, not current full pages. Free cannot open the current authenticated Premium management, reason, final confirmation or post-cancellation views. No real purchase, cancellation, withdrawal or account change was performed. A current full-page Premium reference still requires authorized access or a reviewer-approved alternative; it is not claimed here.
+**Reference limit.** The earlier signed-in Free capture is a crop. The authentic Premium product references above are historical source excerpts, not current full pages. Free cannot open the current authenticated Premium management, reason, final confirmation or post-cancellation views. No real purchase, cancellation, withdrawal or account change was performed. Full-page original Free captures are now above. The corresponding Premium pages require a separately authorized paid-state account.
 
 ## Reproduce current implementation
 
-Images are full-page actual Chromium Headless Shell 158.0.8127.0 screenshots from the shared Web Host on main b4c340d3981a0d0cf21ed8fef99ab320f659c07c. Desktop: 1280×900, browser zone America/Los_Angeles. Mobile: 390×844, Asia/Shanghai. Both render account dates in UTC. Bound synthetic run subscription-browser uses named fictional holders and independent Agent/Infra clients. Set PALE_SCREENSHOTS=/tmp/subscription-proof and run node tests/browser.cjs. The validation archive carries exact candidate metadata and all 20 ordered PNGs plus browser-trace.json. All 21 PNGs are in this directory for immediate inspection.
+Images are full-page actual Chromium Headless Shell 158.0.8127.0 screenshots from the shared Web Host on main b4c340d3981a0d0cf21ed8fef99ab320f659c07c. Desktop: 1280×900, browser zone America/Los_Angeles. Mobile: 390×844, Asia/Shanghai. Both render account dates in UTC. Bound synthetic run subscription-browser uses named fictional holders and independent Agent/Infra clients. Set PALE_SCREENSHOTS=/tmp/subscription-proof and run node tests/browser.cjs. The validation archive carries exact candidate metadata and all 20 ordered PNGs plus browser-trace.json. All 23 PNGs are in this directory for immediate inspection.
 
 | Order | Actual action and checked outcome |
 | --- | --- |
@@ -34,6 +34,7 @@ Images are full-page actual Chromium Headless Shell 158.0.8127.0 screenshots fro
 | 14 | Stale click is rejected with friendly guidance; Infra verifies no mutation; reset and replay. |
 | 15–17 | Arbitrary-cutoff empty favourites, Student pricing and historical dated bills, newest-first saved dates. |
 | 18–19 | Mobile plan and final confirmation fit; Keep plan abandons without changing access. |
+| 20–22 | Read-only security route; clean Free overview and five member routes; empty payment history across navigation and reload. |
 
 The [previous Qwen3-4B-Instruct-2507 model smoke tests](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/20#issuecomment-7235504194) ran against 6b1c138; no new model run is claimed. See [evaluation coverage](../evaluation/COVERAGE.md) and [reproduction commands](../VALIDATION.md). No external app, payment integration or real account is involved in these validation runs.
 
