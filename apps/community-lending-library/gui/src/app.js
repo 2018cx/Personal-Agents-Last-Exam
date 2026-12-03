@@ -83,31 +83,12 @@ const field=(name,value)=>el('tr',{},el('th',{scope:'row'},name),el('td',{},Arra
 const table=(headers,lines,empty)=>lines.length?el('div',{class:'scroll-table'},el('table',{},el('thead',{},el('tr',{},...headers.map(h=>el('th',{scope:'col'},h)))),el('tbody',{},...lines))):p(empty);
 const cell=(...x)=>el('td',{},...x);
 const short=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',day:'numeric',month:'short',year:'numeric'}).format(new Date(t));
-// Locally drawn vector-style catalog art, with no reused imagery or network accesses.
+// Exactly one local, source-attributed photograph per known catalog record.
+const photoNames = ["Measuring tape", "Magnifying glass", "Jigsaw puzzle", "Board game", "Reading stand", "Knit guide", "Plant pot", "Craft ruler", "Socket set", "Stud finder", "Hex key roll", "Soft-jaw clamp pair", "Furniture dolly", "Picture level", "Bike pump", "Birding binoculars", "Balcony watering can", "Soil sieve", "Tent mallet", "Mummy sleeping bag", "Sewing scissors", "Embroidery hoop set", "Rotary mat", "Bone folder", "Bead sorting tray", "Hand loom", "Cuisenaire rods", "Pocket microscope", "Tactile globe", "Counting frame", "Weather station console", "Tangram kit", "Travel chess", "Domino set", "Story dice", "Watercolor field kit", "Serving turntable", "Citrus press", "Pasta roller", "Rolling pin", "Fruit corer", "Muffin tray", "Seedling propagation tray", "Bean-bag toss kit"];
 function cover(item){
- const canvas=el('canvas',{width:258,height:156,role:'img','aria-label':'Illustration of '+item.name,class:'cover'});
- const c=canvas.getContext('2d');const h=[...item.name].reduce((a,x)=>(a*17+x.charCodeAt(0))%360,37);
- c.fillStyle='hsl('+h+' 50% 94%)';c.fillRect(0,0,258,156);
- c.fillStyle='hsl('+h+' 35% 86%)';c.beginPath();c.ellipse(129,123,70,12,0,0,Math.PI*2);c.fill();
- c.strokeStyle='hsl('+h+' 53% 29%)';c.fillStyle='hsl('+h+' 52% 65%)';c.lineWidth=6;c.lineJoin='round';c.lineCap='round';
- const line=(...xy)=>{c.beginPath();c.moveTo(xy[0],xy[1]);for(let k=2;k<xy.length;k+=2)c.lineTo(xy[k],xy[k+1]);c.stroke();};
- const rect=(x,y,w,z)=>{c.beginPath();c.roundRect(x,y,w,z,8);c.fill();c.stroke();};
- const circle=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill();c.stroke();};
- const name=item.name.toLowerCase(), cat=category(item).toLowerCase();
- if(/binocular/.test(name)){rect(72,54,47,62);rect(140,54,47,62);line(118,73,143,73);circle(95,92,13);circle(163,92,13);}
- else if(/watering can/.test(name)){rect(92,55,85,62);line(92,72,62,45,52,45);line(174,74,195,57,209,68,201,99,177,103);}
- else if(/bike pump/.test(name)){rect(118,59,26,58);line(131,59,131,32);line(106,32,155,32);line(106,118,156,118);line(144,106,173,108,188,92);}
- else if(/magnif|scope|lens/.test(name)){circle(112,67,36);line(140,94,169,118);c.fillStyle='white';circle(112,67,25);line(100,62,106,56);}
- else if(/puzzle|tangram/.test(name)){rect(76,43,106,73);line(76,84,100,84,100,68,121,68,121,84,148,84,148,101,182,101);line(130,43,130,60,145,60,145,78,182,78);}
- else if(/ruler|quilting square|rotary mat/.test(name)){rect(55,64,148,38);for(let i=68;i<196;i+=12)line(i,65,i,i%24===20?86:78);}
- else if(/knit|book|guide|reading/.test(name)){rect(79,44,98,79);line(92,45,92,122);line(105,64,164,64);line(105,82,155,82);line(105,101,148,101);}
- else if(/board game|chess|domino/.test(name)){rect(83,35,92,89);for(let i=104;i<170;i+=21){line(i,38,i,120);line(86,i-48,171,i-48);}circle(116,67,9);circle(158,103,9);}
- else if(/tape|measure/.test(name)){rect(78,49,77,61);circle(113,77,17);line(154,94,188,94);line(174,92,174,103);}
- else if(/pot|garden|seed/.test(name+' '+cat)){line(82,68,175,68,159,117,98,117,82,68);line(128,66,128,39,160,33);line(129,62,104,46);}
- else if(/puzzle|game|craft|art/.test(name+' '+cat)){rect(66,48,126,63);circle(101,76,8);circle(156,76,8);line(119,93,142,93);}
- else if(/tripod|stand|camp|outdoor/.test(name+' '+cat)){line(130,48,70,116);line(130,48,188,116);line(130,48,130,121);rect(103,36,50,17);}
- else{rect(69,51,120,64);rect(109,36,40,18);line(70,76,189,76);line(115,77,115,89,143,89,143,77);}
- return canvas;
+ const n=/^I([1-9][0-9]?)$/.exec(item.id);
+ if(!n||photoNames[Number(n[1])-1]!==item.name)return el('div',{class:'no-photo'},'No photo available');
+ return el('img',{src:'/photos/'+item.id.toLowerCase()+'.jpg',alt:item.name,class:'cover',decoding:'async'});
 }
 function calendar(item,copies,clock){
  const base=new Date(clock), cal=el('section',{class:'availability-calendar'},el('h3',{},'Availability'),p('Due dates are expected, not guaranteed. Reservable copies are verified on confirmation.'));
@@ -203,7 +184,7 @@ async function show(next=page,message){
     return view;
    });
    const locationCard=el('aside',{class:'pickup-panel'},el('h3',{},'Pickup location'),p(i.storage_location||'Not listed'),p('Checkout and return are confirmed by the simulated lending desk.'));
-   const details=el('div',{class:'item-intro'},el('div',{class:'item-media'},cover(i),el('table',{class:'attribute-table'},el('tbody',{},field('Brand',i.brand),field('Specification',i.specification),field('Accessories',i.accessories)))),
+   const details=el('div',{class:'item-intro'},el('div',{class:'item-media'},cover(i),el('a',{class:'photo-credit',href:'/photos/credits.html#'+encodeURIComponent(i.id)},'Catalog photo source'),el('table',{class:'attribute-table'},el('tbody',{},field('Brand',i.brand),field('Specification',i.specification),field('Accessories',i.accessories)))),
     el('div',{class:'item-information'},p(itemLine(i)),p(i.description),el('div',{class:'catalog-tags'},...(i.tags||[]).map(tag=>el('span',{},tag))),calendar(i,d.copies,d.now||member.now||'2026-01-01T00:00:00+08:00')));
    mount(el('div',{class:'breadcrumbs'},button('Back to catalog',()=>navigate('Catalog'),t),el('span',{},category(i)+(i.subcategory?' / '+i.subcategory:''))),
     el('div',{class:'item-layout'},el('section',{class:'item-body'},details,el('h3',{},'Copies and reservations'),p('At most two copies; one-day holds; seven-day loans; one three-day renewal if eligible and nobody else is waiting.'),rows(copies,'There are no copies of this item.'),operations),locationCard));
@@ -313,7 +294,9 @@ async function init(){
   '#app .item-grid.attachment-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;}',
   '#app .item-grid.is-list {grid-template-columns:1fr;}',
   '#app .item-grid .row-top {display:block;}',
-  '#app .cover {width:100%;height:auto;max-width:320px;border-radius:.36rem;display:block;}',
+  '#app .cover {width:100%;aspect-ratio:258/156;object-fit:contain;background:#f6f7f8;max-width:320px;border-radius:.36rem;display:block;}',
+  '#app .photo-credit {display:block;font-size:.78rem;margin:.35rem 0;color:#526373;}',
+  '#app .no-photo {min-height:3rem;font-size:.85rem;background:#f6f7f8;padding:.6rem;}',
   '#app .item-intro {display:grid;grid-template-columns:minmax(160px,1fr) minmax(230px,2fr);gap:1.1rem;align-items:start;}',
   '#app .scroll-table {overflow-x:auto;}',
   '#app table {border-collapse:collapse;width:100%;} ',
