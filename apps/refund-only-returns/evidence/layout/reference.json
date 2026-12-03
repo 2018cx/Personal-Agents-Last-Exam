@@ -1,35 +1,31 @@
 {
-  "lookup": {
+  "01-empty-public-lookup": {
     "facts_version": 9,
     "url": "https://fynch-hatton.loopreturns.com/lookup",
-    "viewport": 1280,
-    "scroll_h": 1334,
-    "top": {
-      "h": 188,
-      "bg": null
-    },
-    "side": {
-      "w": 0
-    },
-    "columns": {
-      "n": 1,
-      "w": 345
-    },
-    "content": {
-      "x": 465,
-      "w": 345
-    },
-    "cards": null,
-    "rows": null,
-    "pictures": 0,
-    "type": {
-      "body_px": 16,
-      "heading_px": 24
-    },
-    "palette": {
-      "page_bg": "rgb(255, 255, 255)",
-      "text": "rgb(0, 0, 0)"
-    },
-    "shot": "source-shots/loop-lookup.jpg"
+    "measurement_error": "N/A (fresh screenshot pair): live FYNCH-HATTON page captured 2026-12-03 after the merchant logo loaded and the empty form settled. The capture browser did not expose the DOM primitives required by the standard collector; the independently launched measurement browser timed out. Earlier numeric run is linked separately.",
+    "shot": "source-shots/lookup-loaded.jpg"
+  },
+  "02-order-selection": {
+    "facts_version": 9,
+    "url": "https://changelog.loopreturns.com/#november-04-2026",
+    "measurement_error": "N/A (official visual example): Loop November 4 release note, first frame of the shopper demonstration, before item selection; a live order requires matched merchant-order details. The published frame does not provide a live DOM.",
+    "shot": "../reference/loop-order-selection.png"
+  },
+  "03-refund-review": {
+    "facts_version": 9,
+    "url": "https://help.loopreturns.com/en/articles/1910977#review-page",
+    "measurement_error": "N/A (official visual example): Loop Portal Customizations shows review just before submission; the published frame does not provide a live DOM.",
+    "shot": "../reference/loop-review.png"
+  },
+  "04-request-submitted": {
+    "facts_version": 9,
+    "url": "https://help.loopreturns.com/en/articles/1910977#return-status-page",
+    "measurement_error": "N/A (official visual example): Loop Portal Customizations shows the submitted confirmation, not a completed refund; the published frame does not provide a live DOM.",
+    "shot": "../reference/loop-submitted.png"
+  },
+  "05-request-cancelled": {
+    "facts_version": 9,
+    "url": "https://help.loopreturns.com/en/articles/2391041",
+    "measurement_error": "N/A: no published matching cancelled shopper screenshot was established. A live counterpart requires a merchant-authorized test order with an already-cancelled return. The submitted example is not used as a cancellation reference."
   }
 }

@@ -1,10 +1,12 @@
 
-lookup   0.72  (similarity 0.700, ceiling 0.97)
-   fact                 candidate  reference  agree
-   top bar height              80        188    43%  #########
-   content starts at          382        465    82%  ################
-   content width              404        345    85%  #################
-   on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height, list row width, list row height, cells per row, picture share
-   style, not scored: top bar colour - / -; page colour #f6f7fa / #ffffff; text colour #253144 / #000000; body text size 14 / 16; heading size 22 / 24
+01-empty-public-lookup   unscored: reference measurement failed: N/A (fresh screenshot pair): live FYNCH-HATTON page captured 2026-12-03 after the merchant logo loaded and the empty form settled. The capture browser did not expose the DOM primitives required by the standard collector; the independently launched measurement browser timed out. Earlier numeric run is linked separately.
 
-average 0.72 over 1 page(s), pass mark 0.50  ->  pass
+02-order-selection   unscored: reference measurement failed: N/A (official visual example): Loop November 4 release note, first frame of the shopper demonstration, before item selection; a live order requires matched merchant-order details. The published frame does not provide a live DOM.
+
+03-refund-review   unscored: reference measurement failed: N/A (official visual example): Loop Portal Customizations shows review just before submission; the published frame does not provide a live DOM.
+
+04-request-submitted   unscored: reference measurement failed: N/A (official visual example): Loop Portal Customizations shows the submitted confirmation, not a completed refund; the published frame does not provide a live DOM.
+
+05-request-cancelled   unscored: reference measurement failed: N/A: no published matching cancelled shopper screenshot was established. A live counterpart requires a merchant-authorized test order with an already-cancelled return. The submitted example is not used as a cancellation reference.
+
+average - over 0 page(s), pass mark 0.50  ->  incomplete
