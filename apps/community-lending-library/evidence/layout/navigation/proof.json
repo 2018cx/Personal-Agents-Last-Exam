@@ -1,5 +1,5 @@
 {
-  "browser": "156.0.8078.79",
+  "browser": "158.0.8127.0",
   "node": "v24.22.3",
   "total": 44,
   "virtual_now": "2026-12-31T07:51:00.000Z",
@@ -10,15 +10,15 @@
         "height": 850
       },
       "displayed_page_2": [
-        "Picnic blanket",
         "Picture level",
         "Plant pot",
         "Pocket microscope",
-        "Quilting square",
         "Reading stand",
         "Rolling pin",
         "Rotary mat",
-        "Silicone mold pair",
+        "Seedling propagation tray",
+        "Serving turntable",
+        "Sewing scissors",
         "Socket set",
         "Soft-jaw clamp pair",
         "Soil sieve",
@@ -29,10 +29,10 @@
         "Tent mallet",
         "Travel chess",
         "Watercolor field kit",
-        "Weather cards"
+        "Weather station console"
       ],
       "item": {
-        "name": "Weather cards",
+        "name": "Weather station console",
         "id": "I31",
         "copies": 1
       },
@@ -53,15 +53,15 @@
         "height": 820
       },
       "displayed_page_2": [
-        "Picnic blanket",
         "Picture level",
         "Plant pot",
         "Pocket microscope",
-        "Quilting square",
         "Reading stand",
         "Rolling pin",
         "Rotary mat",
-        "Silicone mold pair",
+        "Seedling propagation tray",
+        "Serving turntable",
+        "Sewing scissors",
         "Socket set",
         "Soft-jaw clamp pair",
         "Soil sieve",
@@ -72,10 +72,10 @@
         "Tent mallet",
         "Travel chess",
         "Watercolor field kit",
-        "Weather cards"
+        "Weather station console"
       ],
       "item": {
-        "name": "Weather cards",
+        "name": "Weather station console",
         "id": "I31",
         "copies": 1
       },
