@@ -299,7 +299,7 @@
   {
     "shot": "30-evaluation-catalog.png",
     "run": "lending-review-evaluation",
-    "expected": "Expanded illustrated catalog; category sidebar, result count, paging and sorting.",
+    "expected": "44 distinct real photographs decoded offline; category sidebar, result count, paging and sorting.",
     "observed": "Catalog | Lending state loaded. | Availability, Balcony watering can, Bead sorting tray | Core: 1 open holds, 2 active loans, 0 pending desk requests and 1 queue entries",
     "version": {
       "epoch": 2,
@@ -366,7 +366,7 @@
     "shot": "32-mar01-waitlist.png",
     "run": "lending-march-review",
     "expected": "Same historical clock and account: Mei Lin sees one live queue entry; independent Agent read agrees.",
-    "observed": "Holds and queue | Lending state loaded. | Open holds, Your queue positions, Cake turntable | Core: 0 open holds, 2 active loans, 0 pending desk requests and 1 queue entries",
+    "observed": "Holds and queue | Lending state loaded. | Open holds, Your queue positions, Serving turntable | Core: 0 open holds, 2 active loans, 0 pending desk requests and 1 queue entries",
     "version": {
       "epoch": 2,
       "revision": 0
