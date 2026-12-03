@@ -1,14 +1,16 @@
-# Dec 2 public myTurn vs. PALE desktop layout
+# Public myTurn vs. PALE layout: photo-loaded revision
 
-The public KDLA myTurn [catalog](https://kdla.myturn.com/library/inventory/browse) and [item/availability](https://kdla.myturn.com/library/inventory/show/1284319) both returned HTTP 200 and were captured with headless Chromium 156.0.8078.79 at 1280 × 850, device scale 1, on 2026-12-02 at about 07:25–07:26 UTC. The synthetic implementation was captured in the shared Web Host at 07:28 UTC. Base: `6db7ea337bdbc35c2d788e4744053bfbb1b31551`. Runtime from main `a53babc328865678d04ca6d971ae7e4e0a3273ca` (runtime 1.6.0 / Core API 1.2.0).
+[Open the #319 comparison report](report/index.html) · [Raw comparator output](layout-compare.txt)
 
-| Same workflow state | Real reference | Implementation | Official desktop layout score |
+| Workflow state | Original | Implementation | Layout score |
 | --- | --- | --- | ---: |
-| Public catalog browse; results in grid mode | [myTurn](reference-catalog-browse.jpg) | [PALE](candidate-catalog-browse.jpg) | 0.53 |
-| Item detail; availability calendar visible | [myTurn](reference-item-availability.jpg) | [PALE](candidate-item-availability.jpg) | 0.50 |
-| Bound member's Holds, Loans, and Activity; staff desk tasks | [myTurn help: reservations](https://support.myturn.com/hc/en-us/articles/212531058-Reserving-items) and [loan renewal](https://support.myturn.com/hc/en-us/articles/229562248-Self-Renewal-of-Loans) | [Holds](../implementation/28-evaluation-holds.png), [loans](../implementation/26-evaluation-loans.png), [activity](../implementation/29-evaluation-activity.png) | N/A (account/staff views) |
+| Catalog browse: grid and category/filter controls | [myTurn, 16/16 image elements decoded](reference-catalog-browse.jpg) | [PALE](candidate-catalog-browse.jpg) | 0.59 |
+| Item detail: metadata, photo, and availability calendar | [myTurn, 2/2 image elements decoded](reference-item-availability.jpg) | [PALE](candidate-item-availability.jpg) | 0.83 |
+| Holds and queue, current and returned loans, and account activity | N/A; private membership views are outside the public catalog. The demo reached its borrowing agreement before those views. No agreement or loan was created. | [Holds](../implementation/28-evaluation-holds.png) · [Loans](../implementation/26-evaluation-loans.png) · [Activity](../implementation/29-evaluation-activity.png) | N/A |
 
-[Official comparison output](layout-compare.txt): **0.52 average, pass threshold 0.50** across the two public workflow pairs. [Reference measurements](reference.json) · [implementation measurements](candidate.json). Both detail captures show item information and availability. The reference item is a discussion kit; the PALE item is a measuring tape. The comparator incorporates the difference in image coverage.
+**Mean 0.71 over both comparable pages; threshold 0.50.** The originals were captured at 2026-12-03 00:16:13 UTC, Chromium 156.0.8078.79, 1280 × 850, device scale 1. [Image response and decode audit](original-image-audit.json) records the exact original public image URLs, response hashes, and decoded dimensions. The app captures used Chromium 158.0.8127.0 at the same viewport and scale, with local asset decoding awaited before capture. Sources: [myTurn catalog](https://kdla.myturn.com/library/inventory/browse), [item and availability](https://kdla.myturn.com/library/inventory/show/1284319). The latter is a book discussion kit, compared to the corresponding catalog-detail state for a measuring tape in PALE. No real borrowing records were used.
+
+Public myTurn routes serve the website and image host separately. The reproduction capture waits for real images, using the unmodified HTTP 200 bytes at the original image URLs if the browser image connection is slow. It does not replace original content with local visual stand-ins. [Original measurements](reference.json) · [App measurements](candidate.json).
 
 ## Desktop and mobile navigation
 
@@ -23,6 +25,7 @@ Use the proposed official [layout tool from #319](https://github.com/MatrAIx-ai/
 ```bash
 e="$PWD/apps/community-lending-library/evidence/layout"
 export PALE_LENDING_LAYOUT_DIR=/tmp/pale-lending-layout
+export PALE_LENDING_REFERENCE_CACHE=/tmp/pale-lending-reference-cache
 mkdir -p "$PALE_LENDING_LAYOUT_DIR"
 python3 "$e/reproduce/capture-reference.py"
 node "$e/reproduce/capture-candidate.cjs"
