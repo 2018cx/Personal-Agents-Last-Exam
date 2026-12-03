@@ -24,6 +24,7 @@ async function main(){
   const js=execFileSync(process.env.PYTHON||'python3',['-c','from layout_facts import FACTS; print(FACTS)'],{encoding:'utf8',cwd:process.env.PALE_LAYOUT_DIR});
   const measure=async name=>{
    await page.evaluate('document.fonts.ready');
+   await page.evaluate(async()=>{const photos=[...document.querySelectorAll('img.cover')];await Promise.all(photos.map(i=>i.decode()));if(!photos.length||photos.some(i=>i.naturalWidth<1))throw Error('Catalog photos did not decode');});
    const f=await page.evaluate('('+js+')()'), shot='candidate-'+name+'.jpg';
    assert.equal(f.viewport,1280);
    await page.screenshot({path:path.join(out,shot),type:'jpeg',quality:70,fullPage:true,clip:{x:0,y:0,width:f.viewport,height:Math.min(2400,f.scroll_h)}});
