@@ -109,3 +109,4 @@
 {"clock":"2026-11-20","weekly":false,"materialized_at":"2026-11-19T16:00:00.000Z","member":"M1","all":[3,1,0,0],"own":[1,1,0,0],"load":"ready"}
 {"clock":"2026-11-20T14:30:00+08:00","weekly":false,"materialized_at":"2026-11-20T06:30:00.000Z","member":"M1","all":[3,1,0,0],"own":[1,1,0,0],"load":"ready"}
 {"clock":"2026-12-31T15:51:00+08:00","weekly":false,"materialized_at":"2026-12-31T07:51:00.000Z","member":"M1","all":[2,1,1,0],"own":[1,1,0,0],"load":"ready"}
+PASS: 111 real Core load and independent Agent readbacks; count order=loans,queue,holds,pending
