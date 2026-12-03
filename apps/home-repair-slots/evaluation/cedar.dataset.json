@@ -24,7 +24,7 @@
         "tool_version": "2.0.0",
         "seed": "cedar",
         "parameters": {
-          "sha256": "15d61826d9a960c8e4193a0745e6d4f8efdaf98ef049afe40907861294c62b47",
+          "sha256": "eb2fb86a7f4d0da260e327672085fc76165d695a9207a7a805c66446d13553fd",
           "authoritative_date_field": "history[].at",
           "counting_zone": "Asia/Shanghai"
         }
