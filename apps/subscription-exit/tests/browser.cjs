@@ -136,6 +136,7 @@ async function main(){
  await forward('renewed-end',end2);await manage();await text('There is no paid plan to cancel.');
  await cap('13-free-at-boundary','At exact renewed boundary Free has no paid action or next bill.');
  await account();await heading('Echo Arbor Free');
+ a.equal(await page.locator('.se-pill').textContent(),'Free');
  await cap('13b-free-account-overview','The authenticated fixture shows the Free plan card, no upcoming bill and the management entry.');
  for(let trial=0;trial<2;trial++){
   await reset();await manage();await cancel();
