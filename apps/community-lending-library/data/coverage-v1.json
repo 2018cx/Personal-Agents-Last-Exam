@@ -2,7 +2,7 @@
   "source": "synthetic-lending-v1",
   "real_records": 0,
   "timezone": "Asia/Shanghai",
-  "sha256": "f383d7e697b46f93040aa191d66de1e63fa3da7758fbf8ce84c8a8de18478706",
+  "sha256": "251c288263e72f974993ee88f7f61e737a7f3d0cef2af58447c4bb5bc0a20801",
   "first_date": "2025-01-01",
   "last_date": "2026-12-31",
   "distinct_dates": 258,

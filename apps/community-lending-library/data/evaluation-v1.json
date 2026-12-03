@@ -164,11 +164,11 @@
       "name": "Knit guide",
       "category": "Crafts",
       "subcategory": "Textiles",
-      "brand": "Archive example",
-      "specification": "Printed pattern booklet",
+      "brand": "Éléonore Riego de la Branchardière",
+      "specification": "Printed knitting guide · third edition, 1848",
       "accessories": "Protective sleeve",
       "storage_location": "Craft shelf D1",
-      "description": "A printed booklet of knitting patterns to browse at the learning table.",
+      "description": "The Knitting Book, an illustrated guide with step-by-step needlework instructions.",
       "tags": [
         "Textiles",
         "Crafts"
@@ -464,11 +464,11 @@
       "name": "Hand loom",
       "category": "Crafts",
       "subcategory": "Textiles",
-      "brand": "Thread House",
-      "specification": "20 cm frame",
-      "accessories": "Shuttle and comb",
+      "brand": "Unbranded",
+      "specification": "Wooden lap loom",
+      "accessories": "Not listed",
       "storage_location": "Craft shelf D2",
-      "description": "A small standing loom for weaving bookmarks or a textured sample from spare yarn.",
+      "description": "A portable hand loom with a wooden frame, shown threaded for sprang.",
       "tags": [
         "Textiles",
         "Crafts"
@@ -509,11 +509,11 @@
       "name": "Tactile globe",
       "category": "Learning",
       "subcategory": "Geography",
-      "brand": "Unbranded",
-      "specification": "Relief globe",
-      "accessories": "Desk stand",
+      "brand": "L. Hachette",
+      "specification": "Terrestrial relief globe",
+      "accessories": "Pedestal stand",
       "storage_location": "Learning shelf B3",
-      "description": "A globe showing topographic relief and the shapes of the ocean basins.",
+      "description": "A terrestrial globe with raised landforms you can feel, mounted in a meridian ring on a pedestal stand.",
       "tags": [
         "Geography",
         "Learning"
@@ -630,10 +630,10 @@
       "category": "Kitchen",
       "subcategory": "Baking",
       "brand": "Unbranded",
-      "specification": "Rotating serving platform",
+      "specification": "Black wooden rotating platform",
       "accessories": "Not listed",
       "storage_location": "Kitchen shelf E1",
-      "description": "A round rotating platform makes objects easier to reach from different sides of the table.",
+      "description": "A freestanding round wooden turntable for serving shared dishes at the table.",
       "tags": [
         "Baking",
         "Kitchen"
