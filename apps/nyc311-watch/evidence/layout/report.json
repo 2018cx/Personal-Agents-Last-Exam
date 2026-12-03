@@ -282,7 +282,7 @@
     }
    ],
    "shots": {
-    "reference": null,
+    "reference": "../original/nyc-lookup.png",
     "candidate": "../implementation/01-lookup.png"
    },
    "urls": {
