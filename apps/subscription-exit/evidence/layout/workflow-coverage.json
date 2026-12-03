@@ -110,13 +110,17 @@
   },
   {
     "id": "21-free-overview-no-billing",
-    "title": "Free account overview \u00b7 never subscribed"
+    "title": "Free account overview · never subscribed"
   },
   {
     "id": "22-free-empty-payment-history",
-    "title": "Empty payment history \u00b7 never subscribed",
+    "title": "Empty payment history · never subscribed",
     "reason": "Genuine signed-in same-state comparison. Spotify displays No payments found. The original empty page has no content column, card grid, or list detectable by #319, so it is not eligible for a numeric score. Both full captures are below.",
     "reference": "reference/spotify-free-empty-payment-2026-12-03.png",
-    "reference_label": "Original live Spotify \u00b7 1363\u00d7936 CSS viewport"
+    "reference_label": "Original live Spotify · 1363×936 CSS viewport"
+  },
+  {
+    "id": "23-free-manage-no-billing",
+    "title": "Free subscription management · never subscribed"
   }
 ]
