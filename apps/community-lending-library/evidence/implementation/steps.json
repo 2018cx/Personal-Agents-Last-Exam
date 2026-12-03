@@ -47,7 +47,7 @@
     "shot": "05-hold-confirmed.png",
     "run": "lending-review-normal",
     "expected": "Second live hold committed after confirmation; C1 held.",
-    "observed": "Measuring tape | Hold confirmed. Checkout still needs a simulated desk receipt. | Availability, Copies and reservations, Copy 1 | Core: 2 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
+    "observed": "Measuring tape | Hold confirmed. Show your reservation at the lending desk to check out. | Availability, Copies and reservations, Copy 1 | Core: 2 open holds, 1 active loans, 0 pending desk requests and 0 queue entries",
     "version": {
       "epoch": 2,
       "revision": 1
