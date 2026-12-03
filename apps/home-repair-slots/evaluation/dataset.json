@@ -24,7 +24,7 @@
         "tool_version": "2.0.0",
         "seed": "willow",
         "parameters": {
-          "sha256": "06c5216843370bcb54b2388088f03a9f71b469e1026175cf5834509b413014dc",
+          "sha256": "75e5cb58d63f68b24983ced66e0c5159a81f8c845ba0c000398f5ba903fb727f",
           "authoritative_date_field": "history[].at",
           "counting_zone": "Asia/Shanghai"
         }
