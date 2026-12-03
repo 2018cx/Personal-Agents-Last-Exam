@@ -26,14 +26,21 @@ async function main(){
  };
  observe(page);
  const button=(label,p=page)=>p.getByRole('button',{name:label,exact:true});
- const nav=(label,p=page)=>p.getByRole('navigation',{name:'Account sections'}).getByRole('link',{name:label,exact:true});
+ const nav=async(label,p=page)=>{
+  const link=p.getByRole('link',{name:'Account overview',exact:true});
+  await link.click();
+  await p.getByRole('heading',{name:'Your plan',exact:true}).waitFor();
+  if(label==='Account overview')return;
+  const row={'Payment and order history':'View order history','Subscription activity':'View subscription activity','Saved favourites':'View saved favourites'}[label]||label;
+  await p.getByRole('button',{name:row,exact:true}).click();
+ };
  const heading=(label,p=page)=>p.getByRole('heading',{name:label,exact:true}).waitFor();
  const text=(label,p=page)=>p.getByText(label,{exact:true}).waitFor();
  const snap=async()=>expect(await i.call('env.snapshot'));
  const reset=async()=>expect(await i.call('env.reset',{expected_version:(await snap()).version}),'ready');
  const forward=async(id,virtual_now)=>expect(await i.call('env.advance_time',{expected_version:(await snap()).version,request_id:id,virtual_now}),'committed');
- const account=async(p=page)=>{await nav('Account overview',p).click();await heading('Your plan',p);};
- const manage=async(p=page)=>{await nav('Manage subscription',p).click();await heading('Subscription options',p);};
+ const account=async(p=page)=>{await nav('Account overview',p);await heading('Your plan',p);};
+ const manage=async(p=page)=>{await nav('Manage subscription',p);await heading('Subscription options',p);};
  const buy=async(p=page)=>{await button('Cancel subscription',p).click();await heading('Compare your benefits',p);await button('Continue',p).click();await heading('Help us improve',p);await button('Continue',p).click();await heading('What happens next',p);};
  const cancel=async(p=page)=>{await buy(p);await button('Confirm cancellation',p).click();await heading('Your plan will change to Free',p);};
  const abandon=async(p=page)=>{await button('Keep current plan',p).click();await text('Your plan was not changed.',p);};
@@ -42,6 +49,9 @@ async function main(){
  const cap=async(id,expected,p=page)=>{
   const s=await snap();
   const visible=await p.locator('main').innerText();
+  a.equal(await p.locator('.se-nav').count(),0);
+  a.equal(await p.locator('#app').evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(18, 18, 18)');
+  a.doesNotMatch(visible,/(?:demonstration|simulated|synthetic|sandbox)/i);
   a.doesNotMatch(visible,/(?:SE-[PR]\d+|entitlement|billing boundary|simulated date|preview prepared|synthetic listener)/i);
   trace.push({id,expected,observed:visible,viewport:p.viewportSize(),clock:s.snapshot.virtual_now,
    version:s.version,status:s.snapshot.data.status,phase:s.snapshot.data.phase,
@@ -67,7 +77,7 @@ async function main(){
   await button(label).click();await heading(marker);await account();
  }
  await page.getByRole('button',{name:'Manage subscription',exact:true}).click();await heading('Subscription options');await account();
- await nav('Account security').click();await heading('Sign-in and security');
+ await nav('Account security');await heading('Sign-in and security');
  await page.reload();await heading('Sign-in and security');
  await page.goBack();await heading('Your plan');
  await page.goForward();await heading('Sign-in and security');
@@ -111,7 +121,7 @@ async function main(){
  await button('View subscription activity').click();await heading('Confirmed changes');
  await page.goBack();await heading('Your plan will change to Free');
  await button('Back to account').click();await heading('Your plan');await text('Ending at the next billing date');
- await nav('Subscription activity').click();await heading('Confirmed changes');
+ await nav('Subscription activity');await heading('Confirmed changes');
  const activity=page.getByRole('region',{name:'Account details'});
  a.equal(await activity.getByText('Cancellation scheduled',{exact:true}).count(),2);
  await cap('08-activity-after-reload','After reload, the confirmation persists. Latest change is merged into chronological history and shown in the confirmation table without an internal ID.');
@@ -150,13 +160,13 @@ async function main(){
  }
  let row=at('listener-cohort-1','2025-01-01T00:00:00.000Z');
  expect(await i.call('env.load_seed',withBundle(row,await snap(),'empty-favourites')),'ready');
- await nav('Saved favourites').click();await heading('Your favourites');await text('No favourites saved yet.');
+ await nav('Saved favourites');await heading('Your favourites');await text('No favourites saved yet.');
  await cap('15-empty-favourites','At the initial subscription instant no favourites exist. The page renders its empty state.');
  row=at('listener-cohort-8','2025-08-20T12:00:00.000Z');
  expect(await i.call('env.load_seed',withBundle(row,await snap(),'student-history')),'ready');
- await nav('Payment and order history').click();await heading('Order history');a.ok(await page.getByText('CNY 17.00',{exact:true}).count()>1);
+ await nav('Payment and order history');await heading('Order history');a.ok(await page.getByText('CNY 17.00',{exact:true}).count()>1);
  await cap('16-student-billing','Student account shows different plan price and its prior dated billing amounts in order history.');
- await nav('Saved favourites').click();await heading('Your favourites');const rows=await page.locator('tbody tr td:first-child').allTextContents();
+ await nav('Saved favourites');await heading('Your favourites');const rows=await page.locator('tbody tr td:first-child').allTextContents();
  const sorted=[...row.seed.saved].sort((a,b)=>Date.parse(b.saved_at)-Date.parse(a.saved_at));
  a.deepEqual(rows.map(r=>r.trim()),sorted.map(r=>r.title));
  a.equal(await page.locator('.se-cover').count(),sorted.length);
@@ -180,7 +190,7 @@ async function main(){
  // Independently exercise direct access and reload for every account navigation target.
  for(const [label,marker] of [['Account overview','Your plan'],['Manage subscription','Subscription options'],
   ['Payment and order history','Order history'],['Account security','Sign-in and security'],['Subscription activity','Subscription history'],['Saved favourites','Your favourites']]){
-  await nav(label).click();await heading(marker);
+  await nav(label);await heading(marker);
   const deep=page.url();await page.reload();await heading(marker);
   const fresh=await ctx.newPage();observe(fresh);await fresh.goto(deep);await heading(marker,fresh);await fresh.close();
   if(label==='Account security')await cap('20-security','Direct, reload and navigation retain the read-only account security view with an explicit scope boundary.');
