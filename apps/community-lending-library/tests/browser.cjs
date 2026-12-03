@@ -56,7 +56,7 @@ async function main(){
     const observed=[heading,status,visible,alerts.join('; '), 'Core: '+d.holds.filter(h=>h.status==='open').length+' open holds, '+d.loans.filter(l=>!l.returned_at).length+' active loans, '+d.attempts.filter(r=>r.status==='pending').length+' pending desk requests and '+d.queue.length+' queue entries'].filter(Boolean).join(' | ');
     markers.push({shot:name,run,expected,observed,version:s.version,virtual_now:s.snapshot.virtual_now});
    };
-   await page.goto(host.accessUrl);await text('Search the cooperative catalog');
+   await page.goto(host.accessUrl);try {await text('Search the cooperative catalog');} catch (error) {console.error(JSON.stringify({status:await page.locator('body').innerText(),errors}));throw error;}
    return {agent,page,press,text,data,screen,apply,errors,host};
   }
   const {agent,page,press,text,data,screen,apply,errors,host}=await boot('lending-review-normal','happy-cycle');
@@ -66,7 +66,8 @@ async function main(){
   assert.equal(await page.locator('.attachment-grid .record').count(),8);
   await text('Signed in as Mei Lin');
   assert.equal(await page.getByRole('button',{name:'Item',exact:true}).count(),0);
-  assert.equal(await page.locator('canvas.cover').count(),8);
+  assert.equal(await page.locator('img.cover').count(),8);
+  await page.evaluate(async()=>{const covers=[...document.querySelectorAll('img.cover')];await Promise.all(covers.map(i=>i.decode()));if(covers.some(i=>i.naturalWidth===0)||new Set(covers.map(i=>i.src)).size!==covers.length)throw Error('Missing or reused catalog photos');});
   await press('List view');await page.locator('.item-grid.is-list').waitFor();
   await press('Grid view'); await page.locator('.item-grid:not(.is-list)').waitFor();
   const opening=()=>page.locator('.item-grid button').allTextContents();
@@ -100,7 +101,7 @@ async function main(){
   await page.goForward();await page.getByText(nextMonth,{exact:true}).waitFor();
   await press('Previous month');assert.equal(await page.locator('.availability-calendar strong').innerText(),month);
   await press('Next month');await press('Current month');assert.equal(await page.locator('.availability-calendar strong').innerText(),month);
-  assert.equal(await page.getByRole('img',{name:'Illustration of Measuring tape'}).count(),1);
+  assert.equal(await page.getByRole('img',{name:'Measuring tape',exact:true}).count(),1);
   await text('Specification');
   await screen('02-item','Named item with availability badges and copy-specific hold controls.');
   await press('Preview hold for Copy 1');await text('Hold only Measuring tape');
@@ -213,7 +214,18 @@ async function main(){
   assert.deepEqual(queue.errors,[]);
   const evaluation=await boot('lending-review-evaluation','evaluation');
   assert.ok((await evaluation.agent.call(APP+'.search_items')).items.length>=30);
-  await evaluation.screen('30-evaluation-catalog','Expanded illustrated catalog; category sidebar, result count, paging and sorting.');
+  await evaluation.page.getByLabel('Results per page').selectOption('48');
+  await evaluation.page.getByText('1–44 of 44 results',{exact:true}).waitFor();
+  const renderedPhotos=await evaluation.page.locator('img.cover').evaluateAll(async covers=>{
+    await Promise.all(covers.map(i=>i.decode()));
+    return covers.map(i=>({name:i.alt,src:new URL(i.src).pathname,width:i.naturalWidth,height:i.naturalHeight}));
+  });
+  assert.equal(renderedPhotos.length,44);
+  assert.equal(new Set(renderedPhotos.map(i=>i.src)).size,44);
+  assert.ok(renderedPhotos.every(i=>i.width>0&&i.height>0&&/^\/photos\/i[0-9]+\.jpg$/.test(i.src)));
+  await evaluation.page.getByLabel('Results per page').selectOption('12');
+  await evaluation.page.getByText('1–12 of 44 results',{exact:true}).waitFor();
+  await evaluation.screen('30-evaluation-catalog','44 distinct real photographs decoded offline; category sidebar, result count, paging and sorting.');
   const firstCategory=evaluation.page.locator('.filter-panel > div button').first();
   if(await firstCategory.count()){const name=(await firstCategory.innerText()).split(' · ')[0];await firstCategory.click();await evaluation.page.locator('.filter-panel button[aria-pressed="true"]').filter({hasText:name}).waitFor();assert.ok(await evaluation.page.locator('.item-grid .record').count()>0);}
   await evaluation.press('Current loans');await evaluation.text('On loan now');await evaluation.text('Returned loans');await evaluation.text('Loan date');
