@@ -2,56 +2,28 @@ import {el} from '/shared/client.js';
 const root=document.querySelector('#app');
 const css=new CSSStyleSheet();
 css.replaceSync(`
-#app{--ink:#172724;--accent:#065f46;--line:#dce7e2;--soft:#eff7f2;--muted:#4c615a;background:#f3f7f5;color:var(--ink);min-height:100vh}
-.se-header{color:#fff;background:#14342e;min-height:74px;padding:12px clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;gap:18px}
-.se-wordmark{font-size:21px;font-weight:760;letter-spacing:.03em;display:flex;gap:10px;align-items:center}.se-mark{width:26px;height:26px;border-radius:50%;background:repeating-radial-gradient(ellipse at 46% 72%,#c7f9d3 0 1px,#14342e 2px 5px);border:2px solid #c7f9d3}.se-head-note{font-size:14px;color:#cde2d8}
-.se-frame{max-width:1190px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;padding:34px 34px 56px}
-.se-nav{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 12px;align-self:start}
-.se-nav p{font-size:13px;font-weight:740;margin:8px 11px;color:var(--muted)}.se-nav a{display:block;text-decoration:none;padding:9px 12px;display:block;width:100%;text-align:left;background:transparent;border:0;margin:3px 0;color:var(--ink);border-radius:9px;font-weight:630}
-.se-nav a[aria-current]{background:#dceedf;color:#164d3b}.se-nav a:hover{background:#e9f4eb}
-.se-main{min-width:0;display:flex;flex-direction:column;gap:16px}.se-main h1{font-size:clamp(28px,4.6vw,39px);letter-spacing:-.045em;line-height:1.12}.se-main h2{font-size:21px;line-height:1.22;letter-spacing:-.025em}.se-main h3{font-size:15px;font-weight:690}
-.se-intro{display:grid;gap:6px}.se-muted{color:var(--muted);font-size:14px}.se-card{padding:23px 26px;border:1px solid var(--line);border-radius:16px;background:#fff;display:grid;gap:12px;min-width:0}.se-primary-card{border-top:6px solid #3c8872}.se-primary-card h3{font-size:clamp(27px,5vw,41px);letter-spacing:-.045em;line-height:1.08}.se-primary-card .se-data{background:#e8f3ec}
-.se-pill{background:#e4f4e9;color:#17543f;width:max-content;max-width:100%;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}
-.se-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.se-data{display:grid;gap:4px;background:var(--soft);padding:13px;border-radius:10px}.se-data strong{font-size:15px}
-.se-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.se-link{color:#14533f;text-decoration:underline;font-weight:650;background:transparent;border:0;padding-left:0}.se-primary{background:#175c46;color:#fff;border-color:#175c46;font-weight:740}.se-primary:hover{background:#0b4b38;color:#fff}
-.se-danger{background:#a31938;color:#fff;border-color:#a31938}.se-danger:hover{background:#85152c;color:#fff}
-.se-track{display:flex;gap:11px;align-items:center}.se-cover{flex:none;width:36px;height:36px;border-radius:7px;display:block}.se-step{font-weight:740;color:#17674f;letter-spacing:.02em}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
-.se-choice{display:flex;align-items:center;gap:9px;padding:10px 0}.se-choice input{width:auto;min-width:0}.se-notice:not(:empty){background:#edf5f0;border-left:4px solid #448572;border-radius:6px;padding:11px 13px;font-weight:620}.se-error:not(:empty){background:#fff0ef;border-color:#a31938}
-
-.se-free-overview{display:block;width:min(100%,852px);padding-top:34px}
-.se-free-overview .se-nav{display:none}
-.se-header:has(+.se-free-overview){min-height:106px}
-.se-free-overview .se-main h1{font-size:26px}
-.se-free-overview .se-card{padding:19px 24px;gap:7px}
-.se-free-overview .se-primary-card h3{font-size:33px}.se-free-overview .se-primary-card .se-data{padding:9px 12px}
-.se-free-overview .se-group-actions{display:grid;gap:0}
-.se-free-overview .se-overview-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 4px;min-height:54px;font-size:15px;font-weight:650;text-align:left;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
-.se-free-overview .se-overview-row:last-child{border-bottom:0}.se-free-overview .se-overview-row:hover{background:var(--soft)}
-.se-free-overview .se-overview-row span{color:var(--muted);font-size:21px;margin-left:12px}
-@media(max-width:730px){.se-header:has(+.se-free-overview){min-height:61px}.se-free-overview .se-nav{display:none}.se-free-overview .se-card{padding:17px}}
-
-#app:has(.se-free-manage){background:#171b1a;color:#f4f9f7;--muted:#ced9d4}
-.se-free-manage{display:block;max-width:852px;padding-top:55px;padding-bottom:78px}
-.se-free-manage .se-nav{display:none}
-.se-header:has(+.se-free-manage){min-height:104px;background:#122622}
-.se-free-manage h1{font-size:clamp(28px,4.6vw,48px)}
-.se-free-manage .se-card{display:block;padding:0;border-color:#343d39;background:#222b27;overflow:hidden}
-.se-free-manage .se-plan-banner{background:#cad8d1;color:#10241b;padding:36px 25px;min-height:115px}
-.se-free-manage .se-plan-banner h2{font-size:32px}
-.se-free-manage .se-plan-details{padding:20px 24px 25px}
-.se-free-manage .se-plan-details h3{margin:0 0 8px}
-.se-free-manage ul{display:grid;gap:3px;list-style:none;padding:0;margin:12px 0 18px}
-.se-free-manage li{font-size:16px;min-height:25px;display:flex;align-items:center;gap:8px}
-.se-free-manage li span{color:#78d5a5}
-.se-free-manage .se-return-account{width:100%;border-color:#71867b;color:#f4f9f7;background:transparent;border-radius:30px}
-.se-free-manage .se-return-account:hover{background:#385148}
-@media(max-width:730px){.se-free-manage{padding:25px 13px 38px}.se-header:has(+.se-free-manage){min-height:61px}.se-free-manage .se-plan-banner{padding:24px 17px;min-height:82px}}
-@media(max-width:730px){.se-frame{display:block;padding:14px 13px 28px}.se-nav{margin-bottom:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}.se-nav p{grid-column:span 2}.se-nav a{display:block;text-decoration:none;padding:9px 12px;min-height:42px;white-space:normal}.se-card{padding:17px}.se-header{min-height:61px}.se-main{gap:13px}.se-grid{grid-template-columns:1fr}.se-table td,.se-table th{padding:9px 4px;font-size:13px}}
+#app{--ink:#f7f7f7;--line:#424242;--soft:#303030;--muted:#b9b9b9;background:#121212;color:var(--ink);min-height:100vh}
+.se-header{box-sizing:border-box;color:white;background:#000;min-height:120px;padding:12px max(24px,calc((100vw - 1140px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
+.se-wordmark{font-size:21px;font-weight:760;white-space:nowrap;display:flex;gap:10px;align-items:center}.se-mark{width:24px;height:24px;border-radius:50%;background:repeating-radial-gradient(ellipse at 46% 72%,#b7fac9 0 1px,#000 2px 4px);border:2px solid #b7fac9}
+.se-head-note{display:grid;place-items:center;min-width:44px;height:42px;padding:0 14px;color:white;background:#242424;border:0;border-radius:999px}
+.se-frame{box-sizing:border-box;width:min(100%,852px);margin:auto;padding:23px 34px 70px}
+.se-main{min-width:0;display:grid;gap:16px;color:var(--ink)}.se-main h1{font-size:clamp(26px,5vw,43px);letter-spacing:-.045em;line-height:1.12}.se-main h2{font-size:21px;line-height:1.22;letter-spacing:-.025em}.se-main h3{font-size:16px;font-weight:710}
+.se-intro{display:grid;gap:6px}.se-muted{color:var(--muted);font-size:14px}.se-card{padding:21px 24px;border:1px solid var(--line);border-radius:14px;background:#242424;display:grid;gap:12px;min-width:0}.se-primary-card{border-top:6px solid #a9c9b5}.se-primary-card h3{font-size:clamp(27px,5vw,39px);letter-spacing:-.045em;line-height:1.08}
+.se-pill{background:#385147;color:#d4ffdf;width:max-content;max-width:100%;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}.se-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.se-data{display:grid;gap:4px;background:var(--soft);padding:11px 13px;border-radius:9px}.se-data strong{font-size:15px;overflow-wrap:anywhere}
+.se-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.se-main button{border-radius:999px;padding:9px 17px;background:#242424;color:white;border:1px solid #858585;font-weight:700;min-height:44px}.se-main button:hover,.se-head-note:hover{background:#3b3b3b}.se-main button:focus-visible,.se-head-note:focus-visible{outline:2px solid #77f1a2;outline-offset:3px}
+.se-main .se-primary{background:#1ed760;color:#000;border-color:transparent}.se-main .se-primary:hover{background:#5bef8d}.se-main .se-danger{background:#f7f7f7;color:#111;border-color:transparent}.se-main .se-danger:hover{background:white}
+.se-track{display:flex;gap:11px;align-items:center}.se-cover{flex:none;width:36px;height:36px;border-radius:7px;display:block}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
+.se-choice{display:flex;align-items:center;gap:9px;padding:8px 0}.se-choice input{width:auto;min-width:0;accent-color:#1ed760}.se-notice:not(:empty){background:#233d31;border-left:4px solid #70e6a0;border-radius:6px;padding:11px 13px;font-weight:620}.se-error:not(:empty){background:#492e35;border-color:#fa91a7}
+.se-free-overview .se-main h1{font-size:26px}.se-free-overview .se-card{padding:17px 24px;gap:5px}.se-group-actions{display:grid;gap:0}
+.se-main .se-overview-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 4px;min-height:48px;font-size:15px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}.se-main .se-overview-row:last-child{border-bottom:0}.se-main .se-overview-row:hover{background:var(--soft)}
+.se-overview-row span{color:var(--muted);font-size:21px;margin-left:12px}
+.se-free-manage,.se-manage{padding-top:30px}.se-plan-shell{padding:0;overflow:hidden;gap:0}.se-plan-banner{background:#cad8d1;color:#10241b;padding:36px 25px;min-height:115px}.se-plan-banner h2{font-size:32px}.se-plan-details{padding:20px 24px 25px;display:grid;gap:9px}.se-plan-details ul{display:grid;gap:3px;list-style:none;padding:0;margin:5px 0 9px}.se-plan-details li{font-size:16px;min-height:25px;display:flex;align-items:center;gap:8px}.se-plan-details li span{color:#78d5a5}.se-return-account{width:100%}
+@media(max-width:730px){.se-header{min-height:61px}.se-frame{padding:23px 13px 38px}.se-card,.se-free-overview .se-card{padding:16px}.se-plan-shell{padding:0}.se-plan-banner{padding:24px 17px;min-height:82px}.se-plan-details{padding:16px}.se-main{gap:13px}.se-grid{grid-template-columns:1fr}.se-table td,.se-table th{padding:9px 4px;font-size:13px}}
 `);
 document.adoptedStyleSheets=[...document.adoptedStyleSheets,css];
-const area=el('section',{class:'se-main','aria-label':'Account details'}),nav=el('nav',{class:'se-nav','aria-label':'Account sections'});
+const area=el('section',{class:'se-main','aria-label':'Account details'});
 const message=el('p',{class:'se-notice',role:'status','aria-live':'polite'});
-root.replaceChildren(el('header',{class:'se-header'},el('strong',{class:'se-wordmark'},el('span',{class:'se-mark','aria-hidden':'true'}),'Echo Arbor'),el('span',{class:'se-head-note'},'Account')),el('div',{class:'se-frame'},nav,area));
+root.replaceChildren(el('header',{class:'se-header'},el('strong',{class:'se-wordmark'},el('span',{class:'se-mark','aria-hidden':'true'}),'Echo Arbor'),el('a',{class:'se-head-note',href:'#page=account','aria-label':'Account overview'},'Account')),el('div',{class:'se-frame'},area));
 const prefix='subscription-exit.';
 const dateFmt=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'});
 const date=t=>dateFmt.format(new Date(t));
@@ -98,11 +70,11 @@ function table(cols,rows){
 function planCard(x){
  const e=x.entitlement, active=e.entitlement==='paid_active', paid=e.access==='paid', can=available(x), amount=price(x.plan);
  const dateNote=e.effective_end?'Your access will change to Free on '+date(e.effective_end)+'.':'';
- const detail=paid?(e.entitlement==='cancellation_scheduled'?dateNote:can?'Your current billing period ends '+date(e.period_end)+'.':'The last billing period shown has ended.'):(e.effective_end?'Paid access ended on '+date(e.effective_end)+'.':'There is no paid subscription on this account.');
+ const detail=paid?(e.entitlement==='cancellation_scheduled'?dateNote:can?'Your current billing period ends '+date(e.period_end)+'.':'The last billing period shown has ended.'):(e.effective_end?'Paid access ended on '+date(e.effective_end)+'.':'Listen with ads on Echo Arbor Free.');
  const n=card('Your plan',el('h3',{},paid?x.plan.name:'Echo Arbor Free'),el('p',{class:'se-pill'},activeStatus[e.entitlement]),
    el('p',{},detail),el('div',{class:'se-grid'},
     data('Next bill',active&&can&&e.renewal==='scheduled'?amount+' on '+date(e.period_end):'No upcoming bill'),
-    data('Payment method',paid?'Not stored in this account view':'No payment method needed')));
+    data('Payment method',paid?'See order history':'No payment method needed')));
  n.classList.add('se-primary-card');
  return n;
 }
@@ -193,9 +165,6 @@ let renderedHash;
 async function display(target=view,notice='',mode='push',route=null){
  syncRoute(target,mode);renderedHash=location.hash;
  view=target;const token=++generation;
- for(const b of nav.querySelectorAll('[data-view]')){
-  if(b.dataset.view===(flow.has(target)?'manage':target))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
- }
  area.replaceChildren(heading(titles[target]||'Manage subscription'),message);say('');
  try{
   const x=await call('read_status');if(token!==generation)return;
@@ -203,6 +172,7 @@ async function display(target=view,notice='',mode='push',route=null){
   const freshFree=e.access==='free'&&e.effective_end===null;
   root.querySelector('.se-frame').classList.toggle('se-free-overview',freshFree&&target==='account');
  root.querySelector('.se-frame').classList.toggle('se-free-manage',freshFree&&target==='manage');
+  root.querySelector('.se-frame').classList.toggle('se-manage',!freshFree&&target==='manage');
   const matchingEpoch=route?route.epoch===x.version.epoch:routeEpoch===x.version.epoch;
   const ref=route?.ref||(route?null:target==='result'?result?.id:draft);
   const currentDraft=matchingEpoch?x.open_previews.find(p=>p.id===ref):undefined;
@@ -213,21 +183,19 @@ async function display(target=view,notice='',mode='push',route=null){
    if(target==='result')result=matchingEpoch?x.receipts.find(r=>r.id===ref):null;
   }
   const readOnly=!possible('confirm');
-  if(target==='account'&&freshFree){
+  if(target==='account'){
    const row=(label,page)=>{const b=button(label,()=>display(page),'se-overview-row');b.append(el('span',{'aria-hidden':'true'},'›'));return b;};
    const group=(title,...controls)=>card(title,el('div',{class:'se-group-actions'},...controls));
-   area.replaceChildren(heading('Account overview'),planCard(x),
-    group('Account',row('Manage subscription','manage'),row('View subscription activity','activity'),row('View saved favourites','library')),
+   area.replaceChildren(heading('Account overview',freshFree?'':x.account_name),planCard(x),
+    group('Subscription',row('Manage subscription','manage')),
     group('Payment',row('View order history','billing')),
-    group('Security',row('Account security','security')),message);
-  }else if(target==='account'){
-   area.replaceChildren(heading('Account overview',x.account_name+' · Account on '+date(x.virtual_now)+' (UTC)'),planCard(x),
-    card('Subscription',el('p',{},'Review your current plan, next bill and subscription changes.'),actions(button('Manage subscription',()=>display('manage'),'se-primary'))),
-    card('Quick links',actions(button('View order history',()=>display('billing')),button('View subscription activity',()=>display('activity')),button('View saved favourites',()=>display('library')))),message);
+    group('Security',row('Account security','security')),
+    group('Activity',row('View subscription activity','activity')),
+    group('Library',row('View saved favourites','library')),message);
   }else if(target==='manage'&&freshFree){
    const rows=['One Free account','Ad-supported listening','Streaming only','Limited playback choices','No upcoming bill','No payment method needed'];
    area.replaceChildren(heading('Manage subscription'),
-    el('section',{class:'se-card','aria-label':'Current Free plan'},
+    el('section',{class:'se-card se-plan-shell','aria-label':'Current Free plan'},
      el('div',{class:'se-plan-banner'},el('h2',{},'Echo Arbor Free')),
      el('div',{class:'se-plan-details'},el('h3',{},'Subscription options'),
       muted('There is no paid plan to cancel.'),
@@ -241,14 +209,16 @@ async function display(target=view,notice='',mode='push',route=null){
    }else bar.append(muted(e.access==='free'?'There is no paid plan to cancel.':'No subscription change is available.'));
    const ongoing=x.open_previews.filter(p=>p.status==='open');
    if(ongoing.length)bar.append(button('Resume last unfinished change',()=>{const p=ongoing.at(-1);draft=p.id;routeEpoch=x.version.epoch;return display(p.action==='cancel'?'benefits':'confirm');}));
-   area.append(card('Subscription options',bar));
+   area.append(card('Subscription options',
+      muted(e.entitlement==='cancellation_scheduled'?'Keep your plan if you have changed your mind.':e.access==='paid'?'Review or change your subscription.':''),
+      bar,actions(button('Back to account',()=>display('account')))));
   }else if(target==='billing'){
    const billing=stateHistory(x).filter(r=>r.amount_minor!==undefined);
    area.append(planCard(x),card('Order history',billing.length?
     table(['Date (UTC)','Description','Amount'],billing.map(r=>[date(r.at),historyLabel[r.kind],price(x.plan,r.amount_minor)])):
     el('p',{},'No billing records to show.')));
   }else if(target==='security'){
-   area.append(card('Sign-in and security',el('p',{},'This view does not store passwords, payment credentials or sign-in methods.'),muted('No security changes are available here.')));
+   area.append(card('Sign-in and security',data('Account name',x.account_name)));
   }else if(target==='library'){
    const saved=[...e.saved].sort((a,b)=>Date.parse(b.saved_at)-Date.parse(a.saved_at));
    area.append(card('Your favourites',saved.length?table(['Title','Date saved (UTC)'],saved.map(s=>[readableTrack(s),date(s.saved_at)])):el('p',{},'No favourites saved yet.')));
@@ -264,6 +234,7 @@ async function display(target=view,notice='',mode='push',route=null){
    const cancel=result.action==='cancel';
    area.replaceChildren(heading(decisions[result.action]),card(cancel?'Your plan will change to Free':'Your plan stays active',
      el('p',{},cancel?'Your paid access continues until '+date(result.effective_at)+' (UTC). Then your plan changes to Free.':'Your scheduled cancellation was withdrawn. Your plan continues after '+date(result.effective_at)+' (UTC).'),
+     el('div',{class:'se-grid'},data('Confirmed',date(result.confirmed_at)),data(cancel?'Plan changes on':'Plan continues from',date(result.effective_at))),
      muted('Your favourites remain in your library.'),actions(button('Back to account',()=>display('account'),'se-primary'),button('View subscription activity',()=>display('activity')))),message);
   }else if(!draftNow){
    area.append(card('This change cannot continue',el('p',{},'Your plan changed while you were reviewing. Check your current plan before trying again.'),actions(button('Reload plan',()=>display('manage'),'se-primary'))));
@@ -283,7 +254,7 @@ async function display(target=view,notice='',mode='push',route=null){
      return el('label',{class:'se-choice'},radio,label);
     };
     area.replaceChildren(heading('What made you decide to leave?','Step 2 of 3 · Optional feedback'),
-      card('Help us improve',muted('You can leave this blank. Feedback is not sent or added to your account.'),choice('price','The price'),choice('usage','I do not listen often'),choice('elsewhere','I use another service'),choice('other','Another reason'),actions(nextStep('confirm'),button('Back',()=>display('benefits')),back)),message);
+      card('Help us improve',muted('Choose one reason or continue without answering.'),choice('price','The price'),choice('usage','I do not listen often'),choice('elsewhere','I use another service'),choice('other','Another reason'),actions(nextStep('confirm'),button('Back',()=>display('benefits')),back)),message);
    }else{
     const yes=actions();
     write(yes,cancel?'Confirm cancellation':'Confirm withdrawal','confirm',{preview_id:draftNow.id},x.version,token,async r=>{result=r.receipt;draft=null;routeEpoch=r.version.epoch;await display('result');},cancel?'se-danger':'se-primary');
@@ -299,10 +270,6 @@ async function init(){
  const token=new URLSearchParams(location.hash.slice(1)).get('access');if(token)history.replaceState(null,'',href('account'));
  ({csrf}=await http('/session',token?{token}:undefined));
  allowed=new Set((await http('/api/tools')).tools.map(t=>t.name));
- nav.append(el('p',{},'ACCOUNT'));
- for(const page of Object.keys(titles)){
-  const b=el('a',{href:href(page),onclick:e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();void display(page);}}},titles[page]);b.dataset.view=page;nav.append(b);
- }
  const restore=()=>{if(renderedHash===location.hash)return;const route=parseRoute();void display(route.page,'','read',route);};
  window.addEventListener('popstate',restore);window.addEventListener('hashchange',restore);
  const route=parseRoute();await display(route.page,'','read',route);
