@@ -4,8 +4,8 @@ Implementation source tested: local revision `7575becf9c71f478a3f56dfe654ca07268
 
 ## December 3 layout evidence update
 
-- [Official #319 visual report](layout/report/index.html): four original-vs-App visual pairs and a separate, reasoned cancellation N/A.
-- [Evidence source and dimensions](layout/README.md), [unmodified #319 output](layout/layout-compare.txt), and [prior 0.72 numerical run](layout/report/dec2-numeric.html). The new lookup screenshot is from the fully loaded page, not the prior measurement.
+- [Official #319 visual report](layout/report/index.html): four original-vs-App visual pairs and a separate, reasoned cancellation N/A. The refreshed public lookup was measured again and scores **0.72** against the 0.50 pass mark.
+- [Evidence source and dimensions](layout/README.md), [unmodified #319 output](layout/layout-compare.txt), and [prior 0.72 numerical run](layout/report/dec2-numeric.html). The refreshed live lookup and App screenshots were measured at the same 1363 × 936 viewport; see the [isolated lookup score](layout/lookup-layout-compare.txt).
 - [Desktop navigation/Core trace](layout/navigated-states/desktop-core-navigation.json) and [mobile trace](layout/navigated-states/mobile-core-navigation.json): lookup, order detail, review and status reload and take direct links; back/forward preserves authorized state. Revisiting an already acted-on draft resolves to the authoritative status, not a second confirmation. Request IDs must belong to the selected order.
 
 ## Same-state screenshots verified from public Loop material
@@ -14,7 +14,7 @@ The lookup is a read-only live capture. The order-selection, review and submitte
 
 | Page and compared state | Loop Returns reference | Paperfield Goods implementation |
 | --- | --- | --- |
-| Lookup, no order entered | ![Live Loop empty lookup](layout/source-shots/lookup-loaded.jpg): centered brand and order lookup, separate identity field. | ![Paperfield empty lookup](implementation/01-lookup.png): centered merchant card, bound synthetic account without identity check, sequential step indicator. |
+| Lookup, no order entered | ![Live Loop empty lookup](layout/source-shots/loop-lookup-live-dec3.jpg): centered brand and order lookup, separate identity field. | ![Paperfield empty lookup](layout/navigated-states/lookup-live-dec3.jpg): centered merchant card, bound synthetic account without identity check, sequential step indicator. |
 | Order selection before preview | ![Loop shopper item selection](reference/loop-order-selection.png): first frame from the official product demonstration. | ![Paperfield shopper item selection](layout/navigated-states/order-selection.jpg): eligible order and item before preview. |
 | Refund review, ready to confirm | ![Loop review](reference/loop-review.png): item row, refund summary, shipping and payment options. | ![Paperfield refund review](implementation/07-discard-0-preview.png): item row, quantity and price, right-side refund breakdown and original tender. Scope excludes shipping labels, real funds, exchanges and merchant fees. |
 | Submitted, no completion claimed | ![Loop submitted status](reference/loop-submitted.png): submitted headline, summary and next steps (label and delivery instructions). | ![Paperfield submitted status](implementation/14-cancel-0-confirmed.png): submitted time, waiting for dispatch, what happens next, amount and allowed cancellation. No carrier or real payment. |
