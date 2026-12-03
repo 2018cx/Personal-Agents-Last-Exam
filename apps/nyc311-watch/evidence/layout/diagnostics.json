@@ -1,8 +1,8 @@
 {
  "pages": {
   "case-detail": {
-   "score": 0.9891,
-   "similarity": 0.9594,
+   "score": 0.9871,
+   "similarity": 0.9575,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -46,8 +46,8 @@
      "key": "content_w",
      "label": "content width",
      "candidate": 747,
-     "reference": 868,
-     "agree": 0.8606
+     "reference": 880,
+     "agree": 0.8489
     },
     {
      "key": "cards",
@@ -104,8 +104,8 @@
      "key": "top_bg",
      "label": "top bar colour",
      "candidate": "rgb(248, 248, 248)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 0.9725
+     "reference": "rgb(255, 242, 0)",
+     "agree": 0.4381
     },
     {
      "key": "page_bg",
@@ -137,11 +137,11 @@
     }
    ],
    "shots": {
-    "reference": null,
+    "reference": "../original/nyc-closed-cave-in-masked.png",
     "candidate": "../implementation/18-matched-closed-cave-in-detail.png"
    },
    "urls": {
-    "reference": "https://portal.311.nyc.gov/check-status/",
+    "reference": "https://portal.311.nyc.gov/sr-details/",
     "candidate": "Local Web Host #/request?request=R202608-06&case_id=R202608-06"
    }
   },
@@ -473,7 +473,7 @@
  "pass_mark": 0.5,
  "ceiling": 0.97,
  "scored_pages": 2,
- "average": 0.8155,
+ "average": 0.8145,
  "expected_pairs": 5,
  "unscored_pages": [
   "local-activity",

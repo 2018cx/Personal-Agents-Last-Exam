@@ -6,7 +6,7 @@ dependencies. [Text comparator output](layout-compare.txt) and
 [per-feature JSON](report.json) are included.
 
 The tested App source is PR #268 commit
-`055c80f0855c22cad7821477f94513a93bcf2eae`. This follow-up changes the
+`b4e24bb586079317bb3424e9ea2b559d632d23e2`. This follow-up changes the
 evidence only. The candidate was replayed in the shared PALE Web Host
 (runtime 1.6.0 / Core API 1.2.0), using upstream main
 `4d815e7c733d100a6783b1d59048c7eb0e450af6`, Chromium 156.0.8078.79,
@@ -20,7 +20,7 @@ visible heading and Search button, then 900 ms.
 | Workflow | NYC311 reference | Candidate state | Score |
 | --- | --- | --- | ---: |
 | Lookup | [Public lookup](https://portal.311.nyc.gov/check-status/), [signed-out capture, Dec 1 UTC](../original/nyc-lookup.png) with no map pins; live layout measured again Dec 3 UTC | [Initial lookup](../implementation/01-lookup.png) | 0.6420 |
-| Closed Street Condition / Cave-in | [Public status detail route](https://portal.311.nyc.gov/sr-details/), measured from a matching closed case Dec 2 UTC; private reference fields and direct case query omitted. **Reference pixels: N/A**; no safe matching image was retained and retakes did not expose the matching state. The Damaged Tree capture is not substituted. | [Closed Street Condition / Cave-in](../implementation/18-matched-closed-cave-in-detail.png) | 0.9891, DOM only |
+| Closed Street Condition / Cave-in | [Public status detail route](https://portal.311.nyc.gov/sr-details/), [signed-out capture Dec 3 UTC](../original/nyc-closed-cave-in-masked.png) of a matching closed Street Condition / Cave-in case, measured before masking map and case-specific values. The direct case query is omitted. | [Closed Street Condition / Cave-in](../implementation/18-matched-closed-cave-in-detail.png) | 0.9871 |
 
 Other workflow views (including the deliberately invalid lookup, local watch
 configuration, and private activity) have [separate coverage notes and
@@ -42,5 +42,6 @@ python3 "$LAYOUT_TOOL" reference-facts.json candidate-facts.json \
 ```
 
 The comparator writes `report/index.html` and its local `shots/`. Its
-numeric verdict covers the **two DOM comparisons**. It does not certify that
-all screenshots are available, that controls work, or that the PR is accepted.
+numeric verdict covers the **two DOM comparisons**. Each comparison card
+shows both screenshots; it does not certify that controls work or the PR is
+accepted.

@@ -39,23 +39,23 @@
   },
   "case-detail": {
     "facts_version": 9,
-    "url": "https://portal.311.nyc.gov/check-status/",
+    "url": "https://portal.311.nyc.gov/sr-details/",
     "viewport": 1280,
-    "scroll_h": 2308,
+    "scroll_h": 2279,
     "top": {
       "h": 257,
-      "bg": "rgb(255, 255, 255)"
+      "bg": "rgb(255, 242, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 868
+      "w": 880
     },
     "content": {
       "x": 190,
-      "w": 868
+      "w": 880
     },
     "cards": null,
     "rows": {
@@ -74,7 +74,7 @@
     },
     "title": "Service Request Details \u00a0\u00b7 NYC311",
     "verified_case_type": "Street Condition / Cave-in",
-    "verified_case_state": "agency closed, August 2026",
+    "verified_case_state": "closed, confirmed live; case-specific values redacted in screenshot",
     "verified_semantic_positions": {
       "Service Request Status": {
         "x": 192.5,
@@ -138,12 +138,12 @@
       },
       "Agency Feedback": {
         "x": 190,
-        "y": 1540.28125,
+        "y": 1520.28125,
         "width": 900,
         "height": 39.59375
       },
       "Notes to Customer": null
     },
-    "source_navigation": "Signed out; direct city status-detail URL for a public roadway intersection request. The specific reference query and all exact location and case identifiers are withheld."
+    "shot": "../original/nyc-closed-cave-in-masked.png"
   }
 }
