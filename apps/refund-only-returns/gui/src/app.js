@@ -54,6 +54,12 @@ layout.replaceSync(`
 #app .next { background:#f6f3fe; border-radius:8px; padding:14px; margin-top:18px; }
 #app .next h3 { margin:0 0 6px; }
 #app .next p { margin:0; }
+
+#app[data-view=status] .portal-grid { align-items:stretch; }
+#app[data-view=status] .status-cards { display:grid; gap:8px; margin:12px 0; }
+#app[data-view=status] .status-card { display:block; min-height:84px; border:1px solid #e0dcec; border-radius:8px; padding:10px 12px; background:#fff; }
+#app[data-view=status] .status-card h3 { margin:0 0 4px; font-size:15px; }
+#app[data-view=status] .status-card p { margin:0; color:#514c66; font-size:14px; }
 @media (max-width:620px) { #app .portal-grid { grid-template-columns:minmax(0,1fr); } #app .toolbar { padding:16px 0; } }
 `);
 document.adoptedStyleSheets=[...document.adoptedStyleSheets,layout];
@@ -253,11 +259,17 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
     dispatched:'Dispatched requests cannot be cancelled.'
    };
    const review=target==='Request review';
+   const stepCard=(title,body)=>el('div',{class:'status-card'},el('h3',{},title),el('p',{},body));
+   const submittedSteps=q.status==='confirmed'&&!review?el('div',{class:'status-cards','aria-label':'What happens after submission'},
+    stepCard('Request submitted',q.submitted_at?'Recorded '+date(q.submitted_at)+'.':'This request is on file.'),
+    stepCard('Awaiting dispatch','Dispatch has not been recorded. No payment has been issued.'),
+    stepCard('Refund destination',payment(r.order))):null;
    const left=review?details(r.order):el('section',{class:'portal-card','aria-label':'Request progress'},
     el('div',{class:'merchandise'},productArt(r.order.item_name),el('h3',{},r.order.item_name)),
     el('div',{class:'tags'},el('span',{class:'tag'},statusName(q.status))),
     field('Order number',orderNumber(r.order)),field('Return deadline',date(r.order.return_deadline)),
     progress(q),
+    submittedSteps,
     nextBlock(next[q.status]??'Open the preview to continue.'));
    const right=el('section',{class:'portal-card portal-summary','aria-label':'Refund summary'},
     el('h3',{},review?'Return summary':'Refund summary'),amount(r.order),
