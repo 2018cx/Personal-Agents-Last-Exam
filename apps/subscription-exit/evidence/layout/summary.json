@@ -1,14 +1,160 @@
 {
- "pages": {},
+ "pages": {
+  "21-free-overview-no-billing": {
+   "score": 0.6975,
+   "similarity": 0.6766,
+   "ceiling": 0.97,
+   "more_alike": null,
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 106,
+     "reference": 127,
+     "agree": 0.8346
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": 290,
+     "reference": 302,
+     "agree": 0.9603
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": 517,
+     "reference": 729,
+     "agree": 0.7092
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": 784,
+     "reference": 784,
+     "agree": 1.0
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": 241,
+     "reference": 56,
+     "agree": 0.2324
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": 1,
+     "reference": 1,
+     "agree": 1.0
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": 0.086,
+     "agree": 0.0
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(20, 52, 46)",
+     "reference": "rgb(29, 117, 222)",
+     "agree": 0.5747
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(243, 247, 245)",
+     "reference": "rgb(18, 18, 18)",
+     "agree": 0.1098
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(37, 49, 68)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 0.1997
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 14,
+     "reference": 16,
+     "agree": 0.875
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 26,
+     "reference": 24,
+     "agree": 0.9231
+    }
+   ],
+   "shots": {
+    "reference": "../reference/spotify-free-overview-2026-12-03.png",
+    "candidate": "../implementation/21-free-overview-no-billing.png"
+   },
+   "urls": {
+    "reference": "https://www.spotify.com/us/account/overview/",
+    "candidate": "/#page=account"
+   }
+  }
+ },
  "pass_mark": 0.5,
  "ceiling": 0.97,
- "scored_pages": 0,
- "average": null,
- "expected_pairs": 0,
+ "scored_pages": 1,
+ "average": 0.6975,
+ "expected_pairs": 1,
  "unscored_pages": [],
- "complete": false,
- "pass": false,
- "status": "incomplete",
+ "complete": true,
+ "pass": true,
+ "status": "pass",
  "reference_only": [],
  "candidate_only": []
 }

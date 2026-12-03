@@ -11,8 +11,8 @@ report = base / 'report' / 'index.html'
 compare = Path(sys.argv[1]).resolve()
 args = [sys.executable, str(compare), str(base/'reference.json'),
         str(base/'candidate.json'), '--title', 'Echo Arbor / Spotify: review evidence']
-with (base/'layout-compare.txt').open('w') as output:
-    subprocess.run(args, stdout=output, check=True)
+raw_output = subprocess.check_output(args, text=True)
+(base/'layout-compare.txt').write_text('\n'.join(line.rstrip() for line in raw_output.splitlines())+'\n')
 metrics = subprocess.check_output(args + ['--json'], text=True)
 (base/'summary.json').write_text(metrics)
 html = report.read_text()
@@ -36,7 +36,8 @@ for row in book:
         im = row['reference']
         assert (evidence/im).is_file(), im
         href = escape('../../'+im, quote=True)
-        extra = f'<div class="scroll"><a href="{href}"><img loading="lazy" src="{href}" alt="Qualitative reference, not a full scored pair"></a></div>'
+        label = escape(row.get('reference_label', 'Qualitative reference only'), quote=True)
+        extra = f'<div class="cap"><b>{label}</b></div><div class="scroll"><a href="{href}"><img loading="lazy" src="{href}" alt="{label}"></a></div>'
     w, h = (trace[key]['viewport'][k] for k in ('width','height'))
     state = escape(trace[key]['expected'])
     cards.append(f'''
@@ -45,7 +46,7 @@ for row in book:
 <div class="pane"><div class="cap"><b>Echo Arbor · actual Chromium {w}×{h}</b></div><div class="scroll"><a href="../../{img}"><img loading="lazy" src="../../{img}" alt="{escape(row['title'],quote=True)}"></a></div></div></div>
 <p class="note">{state}</p></section>''')
 heading = f'''<section class="card"><h2>Ordered workflow coverage</h2>
-<p>{len(trace)} measured App captures; {len(ref)} same-state reference DOM pair(s). The scored report above and the qualitative evidence below are separate. Authenticated product states require a signed-in account with the applicable tier and history. Existing crops, historical exhibits and a Help article are shown only for context; these are not #319 DOM inputs.</p>
+<p>{len(trace)} measured App captures; {len(ref)} same-state reference DOM pair(s). The scored report above is separate from the unscored captures and visual references below. The signed-in empty payment history is a real matching pair but the original has no measurable structure under #319. Historical exhibits and Help are contextual only. Paid states require the applicable account tier and subscription history.</p>
 <p><a href="../layout-compare.txt">Raw #319 output</a> · <a href="../../README.md">Workflow index and source provenance</a> · <a href="../../interaction-trace.json">Independent Core trace</a></p></section>'''
 marker = '<section class="card"><details><summary>How the score works'
 assert html.count(marker)==1, 'Unexpected upstream report template'

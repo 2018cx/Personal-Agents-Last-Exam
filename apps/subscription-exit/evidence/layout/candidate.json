@@ -1,1 +1,41 @@
-{}
+{
+  "21-free-overview-no-billing": {
+    "facts_version": 9,
+    "url": "/#page=account",
+    "viewport": 1363,
+    "scroll_h": 1049,
+    "top": {
+      "h": 106,
+      "bg": "rgb(20, 52, 46)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 517
+    },
+    "content": {
+      "x": 290,
+      "w": 517
+    },
+    "cards": null,
+    "rows": {
+      "w": 784,
+      "h": 241,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 14,
+      "heading_px": 26
+    },
+    "palette": {
+      "page_bg": "rgb(243, 247, 245)",
+      "text": "rgb(37, 49, 68)"
+    },
+    "shot": "../implementation/21-free-overview-no-billing.png",
+    "expected_state": "Current signed-in Free tier before ever subscribing: no paid plan, no upcoming bill, no past receipts.",
+    "viewport_height": 936
+  }
+}

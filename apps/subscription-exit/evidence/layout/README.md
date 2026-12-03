@@ -1,43 +1,41 @@
 # Subscription Exit: layout evidence
 
-[Integrated review report](report/index.html) · [Raw #319 output](layout-compare.txt) · [Workflow coverage manifest](workflow-coverage.json) · [Independent Chromium/Core trace](../interaction-trace.json)
+[Integrated review report](report/index.html) · [Raw #319 output](layout-compare.txt) · [Coverage by workflow](workflow-coverage.json) · [Independent Chromium/Core trace](../interaction-trace.json)
 
-The report includes a direct screenshot and reference-availability reason for each of the 21 ordered App captures. The four authentic candidate references are labelled qualitative: one signed-in Free plan crop, two historical product exhibits, and one workflow documentation capture. Official #319 results are displayed separately above them. The Spotify account check on December 3, 2026 redirected to sign-in; no existing account selection was offered. A Free account also does not have the relevant Premium, scheduled-cancellation or historical billing states. No live subscription, cancellation, withdrawal or payment was made.
+| Matching state | Spotify reference | Echo Arbor | Official #319 |
+| --- | --- | --- | --- |
+| Signed-in Free account overview, never subscribed | [Live overview](https://www.spotify.com/us/account/overview/) · [December 3 capture](../reference/spotify-free-overview-2026-12-03.png) | [Frame 21](../implementation/21-free-overview-no-billing.png) | **0.70**, 0.50 pass mark; previous GUI at the same Free state measured 0.44 |
+| Signed-in Free payment history, no payments | [Live payment history](https://www.spotify.com/us/account/payment-history/) · [December 3 capture](../reference/spotify-free-empty-payment-2026-12-03.png) | [Frame 22](../implementation/22-free-empty-payment-history.png) | Side by side; N/A numerically. The original empty page has no measurable content column, card grid or list. [Measured DOM facts](empty-payment-facts.json). |
 
-| Spotify reference | Workflow and capture scope |
-| --- | --- |
-| [Free account overview](https://www.spotify.com/us/account/overview/) | November 28 signed-in crop, used as visual reference for the Free plan state. |
-| [Premium exhibits C and D](https://www.musicbusinessworldwide.com/files/2024/06/2024.06.12-NMPA-Letter-to-FTC-re-Spotify-FINAL.pdf#page=5) | Historical June 12, 2024 captures of cancellation benefits and transition to Free. |
-| [Spotify Help: cancellation](https://support.spotify.com/us/article/cancel-premium/) | Official process description, captured December 1. |
-| Current account, confirmation and receipt routes | Signed-in account views. Premium actions and receipt history depend on the account's plan and billing activity. |
+The two original images are fresh Chrome screenshots from the authorized Free session, with the top-right account control masked after capture. No change to page layout or measured data and no credential, account detail or live payment record was exported. Both matched pages were measured at 1363×936 CSS pixels; the Spotify full-page image excludes its 15 px scrollbar. Only the overview is included in the scoring set. The captured Free account was never subscribed; it is compared to a matching clean Free binding, not the separate sandbox post-expiry state.
 
-These sources are indexed by workflow stage. The original-product measurements in #319 use matched live browser DOM or browser-exported MHTML; the references above provide visual and workflow context.
+The Free account overview now uses the reference's centered single column, prominent plan card and grouped full-width member actions. Echo Arbor branding, workflow scope, and independent sandbox state are unchanged. No purchase links or unsupported Account actions were copied. The App verifies all five navigation controls, revisions after reload/back/forward and an unchanged Core snapshot for read-only actions.
 
-Candidate facts were measured in real Chromium 158.0.8127.0 by evaluating the unmodified #319 version-9 `FACTS` function at 1280×900 on seeded Core Web Host routes after their workflow transitions and after document fonts became ready. Nineteen desktop and two mobile (390×844) screenshots are linked from the evidence. The actor uses the locally supplied fake accounts, not any Spotify account; captures contain no host access token. The route labels in the observations omit ephemeral preview/receipt references. The same-state scoring inputs are listed separately from the App observations.
+The archived November 28 Free crop, 2024 public exhibits C/D and December 1 Help capture remain contextual, not #319 inputs. Premium cancellation/withdrawal and real receipts still require an authorized account with the corresponding paid subscription lifecycle; no subscription or payment was changed to collect evidence.
 
-## Reproduce the candidate observations
+## Reproduce
 
-Use [PALE runtime](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam) at `4d815e7c733d100a6783b1d59048c7eb0e450af6` (identical runtime and #319 skill trees to the capture baseline `a53babc328865678d04ca6d971ae7e4e0a3273ca`), runtime 1.6.0 / Core API 1.2.0. The revision builds on PR head `7f95f6af4bc06eebdf9340991cb227fb0152b337`. The same JavaScript is extracted from upstream without modifying its contents.
+- Tested base: PR head `73b612ddb44e8dd98a16246510eeb57cf58a6aa6` plus this revision. December 3 upstream `4d815e7c733d100a6783b1d59048c7eb0e450af6` supplies runtime 1.6.0 / Core API 1.2.0 and official #319 v9 (identical runtime and skill trees to the previously pinned `a53babc328865678d04ca6d971ae7e4e0a3273ca`).
+- Capture: cloud Chrome with settled live Spotify document; App Chromium 158.0.8127.0 via the shared Web Host. App uses a state-driven Free seed bound through Core Infra; desktop walk-through is 1280×900, mobile 390×844, and matched Free passes use 1363×936. No live Spotify data enters the application.
+- Originals: the [compatibility adapter](cua-facts-compat.py) emits v9 geometry metric logic for the cloud browser's read-only DOM bridge. It substitutes equivalent JS/DOM primitives (map cache, DFS text walker, number parsing, 0/1 array and SVG element check), not layout calculations or scoring. It excludes the session URL query parameters from the published facts. Compute candidate facts in local Chromium with unmodified upstream FACTS. Keep raw input captures private and redact before publication.
 
 ```sh
-SKILL=/path/to/upstream/skills/env/skills/gui-layout-compare/scripts
-python3 - "$SKILL/layout_facts.py" > /tmp/subscription-exit-facts.js <<'PY'
+S=/path/to/upstream/skills/env/skills/gui-layout-compare/scripts
+L=apps/subscription-exit/evidence/layout
+python3 "$L/cua-facts-compat.py" "$S/layout_facts.py" > /tmp/spotify-auth-facts.js
+# Evaluate the function printed above in the authorized settled Spotify tab using
+# the read-only browser bridge, recording displayed state and viewport, then capture it.
+python3 - "$S/layout_facts.py" > /tmp/pale-facts.js <<'PY'
 import ast, sys
-src = ast.parse(open(sys.argv[1]).read())
-for stmt in src.body:
-    if isinstance(stmt, ast.Assign) and any(getattr(x, 'id', '') == 'FACTS' for x in stmt.targets):
-        print(ast.literal_eval(stmt.value))
+for node in ast.parse(open(sys.argv[1]).read()).body:
+    if isinstance(node, ast.Assign) and any(getattr(x, 'id', '') == 'FACTS' for x in node.targets):
+        print(ast.literal_eval(node.value))
         break
 PY
-PALE_RUNTIME_ROOT=/path/to/upstream/runtime \
-PLAYWRIGHT_MODULE=/path/to/node_modules/playwright \
-CHROMIUM_PATH=/path/to/chromium-headless-shell \
-PALE_SCREENSHOTS=/tmp/subscription-exit-captures \
-PALE_LAYOUT_JS=/tmp/subscription-exit-facts.js \
-node apps/subscription-exit/tests/browser.cjs
-
-L=apps/subscription-exit/evidence/layout
-python3 "$L/render-review.py" "$SKILL/layout_compare.py"
+PALE_RUNTIME_ROOT=/path/to/upstream/runtime PLAYWRIGHT_MODULE=/path/to/playwright \
+CHROMIUM_PATH=/path/to/chromium PALE_LAYOUT_JS=/tmp/pale-facts.js \
+PALE_SCREENSHOTS=/tmp/subscription-exit-captures node apps/subscription-exit/tests/browser.cjs
+python3 "$L/render-review.py" "$S/layout_compare.py"
 ```
 
-Open the report from a checkout; GitHub normally shows its source. To add new measurements, place matching original and candidate DOM facts under the same frame ID in reference.json and candidate.json, include the unmodified collector screenshots, and regenerate the report. Match viewport, state, and account tier before scoring. Keep raw session HTML private and scrub all images before publication.
+The generated report opens directly from a checkout and contains both measured-pair images. It links the raw score, the App state trace, and the separate unscored capture pairs.

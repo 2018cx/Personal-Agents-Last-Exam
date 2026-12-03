@@ -70,7 +70,7 @@
   {
     "id": "13b-free-account-overview",
     "title": "Free account overview",
-    "reason": "The authentic signed-in Spotify Free card is an 825\u00d7282 crop (November 28). The December 3 live account check redirected to sign-in; no current full-page or DOM capture was available.",
+    "reason": "This is the post-paid-expiry state. The original Free account was never paid; its matching live capture is paired with frame 21 instead of reusing it here.",
     "reference": "reference/spotify-free-2026-11-28.jpg"
   },
   {
@@ -107,5 +107,16 @@
     "id": "20-security",
     "title": "Account security",
     "reason": "The original requires authenticated account access; credential changes are outside the sandbox."
+  },
+  {
+    "id": "21-free-overview-no-billing",
+    "title": "Free account overview \u00b7 never subscribed"
+  },
+  {
+    "id": "22-free-empty-payment-history",
+    "title": "Empty payment history \u00b7 never subscribed",
+    "reason": "Genuine signed-in same-state comparison. Spotify displays No payments found. The original empty page has no content column, card grid, or list detectable by #319, so it is not eligible for a numeric score. Both full captures are below.",
+    "reference": "reference/spotify-free-empty-payment-2026-12-03.png",
+    "reference_label": "Original live Spotify \u00b7 1363\u00d7936 CSS viewport"
   }
 ]
