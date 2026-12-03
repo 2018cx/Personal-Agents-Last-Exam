@@ -203,7 +203,15 @@ async function main(){
  for(const [label,marker] of [['Manage subscription','Subscription options'],['View subscription activity','Subscription history'],
   ['View saved favourites','Your favourites'],['Account security','Sign-in and security']]){
   await button(label,freePage).click();await heading(marker,freePage);
-  if(label==='Manage subscription')await text('There is no paid plan to cancel.',freePage);
+  if(label==='Manage subscription'){
+   await text('There is no paid plan to cancel.',freePage);
+   a.equal(await button('Cancel subscription',freePage).count(),0);
+   const planUrl=freePage.url();
+   await cap('23-free-manage-no-billing','Read-only subscription management in a Free account with no past subscription or upcoming bill.',freePage);
+   await freePage.reload();await text('There is no paid plan to cancel.',freePage);a.equal(freePage.url(),planUrl);
+   await button('Back to account',freePage).click();await heading('Echo Arbor Free',freePage);
+   continue;
+  }
   await freePage.goBack();await heading('Echo Arbor Free',freePage);
  }
 
