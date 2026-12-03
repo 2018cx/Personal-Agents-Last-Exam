@@ -6,12 +6,12 @@
   and [raw two-pair result](layout/report.json), [comparator console output](layout/layout-compare.txt),
   and [capture provenance/reproduction](layout/README.md). Genuine signed-out NYC311 DOM
   at 1280 × 850: **Lookup 0.6420**, **closed Street Condition/Cave-in detail
-  0.9891**, mean **0.8155**, threshold 0.50. Different real and local records
+  0.9871**, mean **0.8145**, threshold 0.50. Different real and local records
   are compared at the same workflow state, not equated by identifier.
-  The official report embeds the public Lookup reference alongside the App.
-  Matching case-detail reference geometry is provided without a status URL
-  query, address, map, free text, or request identifier. The case-detail
-  reference image is N/A; the older Damaged Tree example is not substituted. The invalid-number
+  The official report embeds both public reference screenshots alongside the
+  App. The case-detail screenshot is a live NYC311 capture of a matching closed
+  Cave-in request, with map and case-specific text masked. Geometry is measured
+  before masking; the direct request query is not republished. The invalid-number
   diagnostic is deliberately separate and unscoreable because the real page
   contains a single warning rather than a content column, card grid or list.
   City notification setup and PALE private activity don't correspond exactly.
