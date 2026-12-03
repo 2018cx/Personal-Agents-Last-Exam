@@ -38,6 +38,7 @@ function generate({key,name,visits}){
   if(cancel)data.history.push({operation:'cancel_booking',object_id:b.id,slot_id:slot.id,
    at:when(m,service===31||service-day<=1?service:service-1,7+(k%2),(minute+17)%60)});
  }
+ for(const h of data.history)h.at=new Date(h.at).toISOString();
  data.history.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
  const person='customer-'+key;
  const binding={people:[{person_id:person,name}],accounts:[{app_id:'home-repair-slots',account_id:data.account_id,owner_person_id:person}],
