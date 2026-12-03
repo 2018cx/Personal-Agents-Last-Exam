@@ -8,6 +8,10 @@ Implementation source tested: local revision `7575becf9c71f478a3f56dfe654ca07268
 - [Evidence source and dimensions](layout/README.md), [unmodified #319 output](layout/layout-compare.txt), and [prior 0.72 numerical run](layout/report/dec2-numeric.html). The refreshed live lookup and App screenshots were measured at the same 1363 × 936 viewport; see the [isolated lookup score](layout/lookup-layout-compare.txt).
 - [Desktop navigation/Core trace](layout/navigated-states/desktop-core-navigation.json) and [mobile trace](layout/navigated-states/mobile-core-navigation.json): lookup, order detail, review and status reload and take direct links; back/forward preserves authorized state. Revisiting an already acted-on draft resolves to the authoritative status, not a second confirmation. Request IDs must belong to the selected order.
 
+## Supplemental official Loop demo
+
+The [interactive-demo report](layout/demo/report/index.html) measures the review (0.51) and submitted (0.95) panels from Loop’s public example-order flow separately from the production shopper portal.
+
 ## Same-state screenshots verified from public Loop material
 
 The lookup is a read-only live capture. The order-selection, review and submitted originals are **Loop-published examples**, not captures of a private order. They are review evidence only, not runtime assets or covered by the App's MIT license. Image publication day is not separately indicated; source article was edited 2026-02-13 and checked 2026-12-01. Full-page renders on the right are the actual shipped interface. The help-center example images show the displayed state but are not independent full-page browser captures.
