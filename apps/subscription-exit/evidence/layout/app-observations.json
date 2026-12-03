@@ -3,35 +3,35 @@
     "facts_version": 9,
     "url": "/#page=account",
     "viewport": 1280,
-    "scroll_h": 900,
+    "scroll_h": 1346,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
-      "n": 2,
-      "w": 850
+      "n": 1,
+      "w": 516
     },
     "content": {
-      "x": 104,
-      "w": 758
+      "x": 248,
+      "w": 516
     },
     "cards": null,
     "rows": {
-      "w": 850,
-      "h": 158,
-      "cells": 2
+      "w": 784,
+      "h": 133,
+      "cells": 1
     },
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/01-account-overview.png",
@@ -43,29 +43,29 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 799
+      "w": 516
     },
     "content": {
-      "x": 103,
-      "w": 799
+      "x": 248,
+      "w": 516
     },
     "cards": null,
     "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/02-manage-paid.png",
@@ -77,33 +77,33 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
-      "n": 2,
-      "w": 850
+      "n": 1,
+      "w": 600
     },
     "content": {
-      "x": 104,
-      "w": 890
+      "x": 248,
+      "w": 600
     },
     "cards": null,
     "rows": {
-      "w": 796,
+      "w": 734,
       "h": 42,
       "cells": 3
     },
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/03-cancel-benefits.png",
@@ -115,33 +115,30 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 725
+      "w": 0
     },
-    "content": {
-      "x": 103,
-      "w": 725
-    },
+    "content": null,
     "cards": null,
     "rows": {
-      "w": 796,
-      "h": 41,
+      "w": 734,
+      "h": 37,
       "cells": 1
     },
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/04-cancel-reason.png",
@@ -153,29 +150,26 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 599
+      "w": 0
     },
-    "content": {
-      "x": 103,
-      "w": 599
-    },
+    "content": null,
     "cards": null,
     "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/05-cancel-confirm.png",
@@ -187,29 +181,29 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
-      "n": 2,
-      "w": 850
+      "n": 1,
+      "w": 516
     },
     "content": {
-      "x": 103,
-      "w": 799
+      "x": 248,
+      "w": 516
     },
     "cards": null,
     "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/06-kept-plan.png",
@@ -221,29 +215,26 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 645
+      "w": 0
     },
-    "content": {
-      "x": 103,
-      "w": 645
-    },
+    "content": null,
     "cards": null,
     "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/07-cancel-result.png",
@@ -255,33 +246,33 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 825
+      "w": 625
     },
     "content": {
-      "x": 104,
-      "w": 825
+      "x": 248,
+      "w": 625
     },
     "cards": null,
     "rows": {
-      "w": 796,
+      "w": 734,
       "h": 42,
       "cells": 2
     },
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/08-activity-after-reload.png",
@@ -293,29 +284,26 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 645
+      "w": 0
     },
-    "content": {
-      "x": 103,
-      "w": 645
-    },
+    "content": null,
     "cards": null,
     "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/09-withdraw-review.png",
@@ -327,29 +315,26 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 645
+      "w": 0
     },
-    "content": {
-      "x": 103,
-      "w": 645
-    },
+    "content": null,
     "cards": null,
     "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/10-withdraw-result.png",
@@ -359,35 +344,35 @@
     "facts_version": 9,
     "url": "/#page=account",
     "viewport": 1280,
-    "scroll_h": 900,
+    "scroll_h": 1346,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
-      "n": 2,
-      "w": 850
+      "n": 1,
+      "w": 516
     },
     "content": {
-      "x": 104,
-      "w": 758
+      "x": 248,
+      "w": 516
     },
     "cards": null,
     "rows": {
-      "w": 850,
-      "h": 158,
-      "cells": 2
+      "w": 784,
+      "h": 133,
+      "cells": 1
     },
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/11-independent-update.png",
@@ -399,29 +384,26 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 645
+      "w": 0
     },
-    "content": {
-      "x": 103,
-      "w": 645
-    },
+    "content": null,
     "cards": null,
     "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/12-renewed-period-cancel.png",
@@ -433,29 +415,29 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 799
+      "w": 516
     },
     "content": {
-      "x": 103,
-      "w": 799
+      "x": 248,
+      "w": 516
     },
     "cards": null,
     "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/13-free-at-boundary.png",
@@ -465,35 +447,35 @@
     "facts_version": 9,
     "url": "/#page=account",
     "viewport": 1280,
-    "scroll_h": 900,
+    "scroll_h": 1346,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
-      "n": 2,
-      "w": 850
+      "n": 1,
+      "w": 516
     },
     "content": {
-      "x": 104,
-      "w": 758
+      "x": 248,
+      "w": 516
     },
     "cards": null,
     "rows": {
-      "w": 850,
-      "h": 158,
-      "cells": 2
+      "w": 784,
+      "h": 133,
+      "cells": 1
     },
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/13b-free-account-overview.png",
@@ -505,29 +487,26 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 816
+      "w": 0
     },
-    "content": {
-      "x": 103,
-      "w": 816
-    },
+    "content": null,
     "cards": null,
     "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/14-stale-denied.png",
@@ -539,8 +518,8 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
@@ -555,10 +534,10 @@
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/15-empty-favourites.png",
@@ -568,35 +547,35 @@
     "facts_version": 9,
     "url": "/#page=billing",
     "viewport": 1280,
-    "scroll_h": 967,
+    "scroll_h": 1006,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
-      "n": 2,
-      "w": 850
+      "n": 1,
+      "w": 566
     },
     "content": {
-      "x": 104,
-      "w": 881
+      "x": 273,
+      "w": 566
     },
     "cards": null,
     "rows": {
-      "w": 796,
+      "w": 734,
       "h": 42,
       "cells": 3
     },
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/16-student-billing.png",
@@ -606,35 +585,35 @@
     "facts_version": 9,
     "url": "/#page=library",
     "viewport": 1280,
-    "scroll_h": 900,
+    "scroll_h": 929,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
-      "n": 2,
-      "w": 850
+      "n": 1,
+      "w": 486
     },
     "content": {
-      "x": 104,
-      "w": 791
+      "x": 273,
+      "w": 486
     },
     "cards": null,
     "rows": {
-      "w": 796,
+      "w": 734,
       "h": 57,
       "cells": 2
     },
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/17-sorted-favourites.png",
@@ -646,8 +625,8 @@
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
@@ -662,10 +641,10 @@
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 39
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/20-security.png",
@@ -675,26 +654,26 @@
     "facts_version": 9,
     "url": "/#page=account",
     "viewport": 1363,
-    "scroll_h": 1049,
+    "scroll_h": 1189,
     "top": {
-      "h": 106,
-      "bg": "rgb(20, 52, 46)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 517
+      "w": 516
     },
     "content": {
       "x": 290,
-      "w": 517
+      "w": 516
     },
     "cards": null,
     "rows": {
       "w": 784,
-      "h": 241,
+      "h": 118,
       "cells": 1
     },
     "pictures": 0,
@@ -703,45 +682,11 @@
       "heading_px": 26
     },
     "palette": {
-      "page_bg": "rgb(243, 247, 245)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/21-free-overview-no-billing.png",
     "expected_state": "Current signed-in Free tier before ever subscribing: no paid plan, no upcoming bill, no past receipts."
-  },
-  "22-free-empty-payment-history": {
-    "facts_version": 9,
-    "url": "/#page=billing",
-    "viewport": 1363,
-    "scroll_h": 936,
-    "top": {
-      "h": 74,
-      "bg": "rgb(20, 52, 46)"
-    },
-    "side": {
-      "w": 0
-    },
-    "columns": {
-      "n": 1,
-      "w": 799
-    },
-    "content": {
-      "x": 145,
-      "w": 799
-    },
-    "cards": null,
-    "rows": null,
-    "pictures": 0,
-    "type": {
-      "body_px": 14,
-      "heading_px": 39
-    },
-    "palette": {
-      "page_bg": "rgb(243, 247, 245)",
-      "text": "rgb(37, 49, 68)"
-    },
-    "shot": "implementation/22-free-empty-payment-history.png",
-    "expected_state": "Signed-in Free account, no payments; read-only direct/reload/back/forward retain the empty history."
   },
   "23-free-manage-no-billing": {
     "facts_version": 9,
@@ -749,19 +694,19 @@
     "viewport": 1363,
     "scroll_h": 936,
     "top": {
-      "h": 104,
-      "bg": "rgb(18, 38, 34)"
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
     },
     "side": {
       "w": 0
     },
     "columns": {
       "n": 1,
-      "w": 439
+      "w": 393
     },
     "content": {
       "x": 290,
-      "w": 439
+      "w": 393
     },
     "cards": null,
     "rows": {
@@ -772,13 +717,44 @@
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 48
+      "heading_px": 43
     },
     "palette": {
-      "page_bg": "rgb(23, 27, 26)",
+      "page_bg": "rgb(18, 18, 18)",
       "text": "rgb(37, 49, 68)"
     },
-    "shot": "../implementation/23-free-manage-no-billing.png",
+    "shot": "implementation/23-free-manage-no-billing.png",
     "expected_state": "Read-only subscription management in a Free account with no past subscription or upcoming bill."
+  },
+  "22-free-empty-payment-history": {
+    "facts_version": 9,
+    "url": "/#page=billing",
+    "viewport": 1363,
+    "scroll_h": 936,
+    "top": {
+      "h": 120,
+      "bg": "rgb(0, 0, 0)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 0
+    },
+    "content": null,
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 14,
+      "heading_px": 43
+    },
+    "palette": {
+      "page_bg": "rgb(18, 18, 18)",
+      "text": "rgb(37, 49, 68)"
+    },
+    "shot": "implementation/22-free-empty-payment-history.png",
+    "expected_state": "Signed-in Free account, no payments; read-only direct/reload/back/forward retain the empty history."
   }
 }

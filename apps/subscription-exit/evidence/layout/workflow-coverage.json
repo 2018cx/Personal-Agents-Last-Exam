@@ -2,65 +2,62 @@
   {
     "id": "01-account-overview",
     "title": "Paid account overview",
-    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered."
+    "reason": "Current active Spotify Premium overview on a Spotify-direct billed account. No authorized same-state capture is in this report."
   },
   {
     "id": "02-manage-paid",
     "title": "Manage paid plan",
-    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered. The June 2024 public exhibit C shows the original Cancel Plan card, but lacks source DOM.",
-    "reference": "reference/spotify-exhibit-c-2024.png"
+    "reason": "Manage Plan before cancellation for a current Spotify-direct billed Premium account. No authorized same-state capture is in this report."
   },
   {
     "id": "03-cancel-benefits",
     "title": "Review lost benefits",
-    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered. The June 2024 public exhibit D shows the benefits review without a measurable page.",
-    "reference": "reference/spotify-exhibit-d-2024.png"
+    "reason": "First in-flow loss-of-benefits page on a Spotify-direct billed Premium account. No authorized same-state capture is in this report."
   },
   {
     "id": "04-cancel-reason",
     "title": "Optional feedback",
-    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered."
+    "reason": "In-flow reason selection on a Spotify-direct billed Premium account. No authorized same-state capture is in this report."
   },
   {
     "id": "05-cancel-confirm",
     "title": "Final cancellation review",
-    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered. Official Help documents the date rule, not this product page.",
-    "reference": "reference/spotify-official-help-2026-12-01.png"
+    "reason": "Last pre-commit cancellation page for a Spotify-direct billed Premium account. No authorized same-state capture is in this report."
   },
   {
     "id": "06-kept-plan",
     "title": "Keep the current plan",
-    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered. This is the post-abandon management state."
+    "reason": "Return to subscription management after leaving the cancellation flow; requires active Spotify-direct billed Premium. No authorized same-state capture is in this report."
   },
   {
     "id": "07-cancel-result",
     "title": "Cancellation scheduled",
-    "reason": "Requires a private Premium plan with an existing scheduled cancellation. No live cancellation or withdrawal was performed."
+    "reason": "Post-confirmation account state already scheduled to end on a Spotify-direct billed Premium account. No authorized same-state capture is in this report."
   },
   {
     "id": "08-activity-after-reload",
     "title": "Persisted subscription history and receipt",
-    "reason": "Requires a private Premium plan with an existing scheduled cancellation. No live cancellation or withdrawal was performed. Requires the private cancellation receipt and dated account records."
+    "reason": "Same-state private records after scheduling cancellation; requires applicable paid history. Echo Arbor activity is the receipt readback. No authorized same-state capture is in this report."
   },
   {
     "id": "09-withdraw-review",
     "title": "Review withdrawal",
-    "reason": "Requires a private Premium plan with an existing scheduled cancellation. No live cancellation or withdrawal was performed."
+    "reason": "Review prior to withdrawing an existing cancellation on a Spotify-direct billed Premium account. No authorized same-state capture is in this report."
   },
   {
     "id": "10-withdraw-result",
     "title": "Withdrawal complete",
-    "reason": "Requires a private Premium plan with an existing scheduled cancellation. No live cancellation or withdrawal was performed. Requires a completed withdrawal."
+    "reason": "Result after completed withdrawal on a Spotify-direct billed Premium account. No authorized same-state capture is in this report."
   },
   {
     "id": "11-independent-update",
     "title": "Paid plan after independent update",
-    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered."
+    "reason": "Active paid account after withdrawing an existing cancellation; Echo Arbor shows the independent Core action. No authorized same-state capture is in this report."
   },
   {
     "id": "12-renewed-period-cancel",
     "title": "Cancellation after renewal",
-    "reason": "Requires a private Premium plan with an existing scheduled cancellation. No live cancellation or withdrawal was performed. Requires a real account that renewed and then scheduled cancellation."
+    "reason": "Scheduled end on a later paid term; this requires a matching renewed Spotify-direct billed account. No authorized same-state capture is in this report."
   },
   {
     "id": "13-free-at-boundary",
@@ -70,8 +67,7 @@
   {
     "id": "13b-free-account-overview",
     "title": "Free account overview",
-    "reason": "This is the post-paid-expiry state. The original Free account was never paid; its matching live capture is paired with frame 21 instead of reusing it here.",
-    "reference": "reference/spotify-free-2026-11-28.jpg"
+    "reason": "This is the post-paid-expiry state. The original Free account was never paid; its matching live capture is paired with frame 21 instead of reusing it here."
   },
   {
     "id": "14-stale-denied",
@@ -86,7 +82,7 @@
   {
     "id": "16-student-billing",
     "title": "Student plan and order history",
-    "reason": "Requires a private Student subscription with matching billing history, which the Free test account does not have."
+    "reason": "Requires an authorized Spotify Student account with applicable order history. No authorized same-state capture is in this report."
   },
   {
     "id": "17-sorted-favourites",
@@ -96,31 +92,31 @@
   {
     "id": "18-mobile-account",
     "title": "Mobile paid account overview",
-    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered. A matching mobile viewport would also be required."
+    "reason": "Paid overview requires an active Spotify-direct billed Premium account and matching mobile viewport. No authorized same-state capture is in this report."
   },
   {
     "id": "19-mobile-cancel-confirm",
     "title": "Mobile cancellation confirmation",
-    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered. A matching mobile viewport would also be required."
+    "reason": "Final pre-commit step requires an active Spotify-direct billed Premium account and matching mobile viewport. No authorized same-state capture is in this report."
   },
   {
     "id": "20-security",
     "title": "Account security",
-    "reason": "The original requires authenticated account access; credential changes are outside the sandbox."
+    "reason": "The live account-security counterpart does not match this read-only account identity page. No authorized same-state capture is in this report."
   },
   {
     "id": "21-free-overview-no-billing",
-    "title": "Free account overview · never subscribed"
+    "title": "Free account overview \u00b7 never subscribed"
   },
   {
     "id": "22-free-empty-payment-history",
-    "title": "Empty payment history · never subscribed",
+    "title": "Empty payment history \u00b7 never subscribed",
     "reason": "Genuine signed-in same-state comparison. Spotify displays No payments found. The original empty page has no content column, card grid, or list detectable by #319, so it is not eligible for a numeric score. Both full captures are below.",
     "reference": "reference/spotify-free-empty-payment-2026-12-03.png",
-    "reference_label": "Original live Spotify · 1363×936 CSS viewport"
+    "reference_label": "Original live Spotify \u00b7 1363\u00d7936 CSS viewport"
   },
   {
     "id": "23-free-manage-no-billing",
-    "title": "Free subscription management · never subscribed"
+    "title": "Free subscription management \u00b7 never subscribed"
   }
 ]
