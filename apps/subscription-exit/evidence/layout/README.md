@@ -1,6 +1,8 @@
 # Subscription Exit: layout evidence
 
-[Official #319 comparison report](report/index.html) | [Workflow-by-workflow visual evidence](comparison.html) | [Candidate-browser facts](app-observations.json) | [Ordered Chromium/Core trace](../interaction-trace.json)
+[Integrated review report](report/index.html) · [Raw #319 output](layout-compare.txt) · [Workflow coverage manifest](workflow-coverage.json) · [Independent Chromium/Core trace](../interaction-trace.json)
+
+The report includes a direct screenshot and reference-availability reason for each of the 21 ordered App captures. The four authentic candidate references are labelled qualitative: one signed-in Free plan crop, two historical product exhibits, and one workflow documentation capture. Official #319 results are displayed separately above them. The Spotify account check on December 3, 2026 redirected to sign-in; no existing account selection was offered. A Free account also does not have the relevant Premium, scheduled-cancellation or historical billing states. No live subscription, cancellation, withdrawal or payment was made.
 
 | Spotify reference | Workflow and capture scope |
 | --- | --- |
@@ -11,11 +13,11 @@
 
 These sources are indexed by workflow stage. The original-product measurements in #319 use matched live browser DOM or browser-exported MHTML; the references above provide visual and workflow context.
 
-Candidate facts were measured in real Chromium 156.0.8078.79 by evaluating the unmodified #319 version-9 `FACTS` function at 1280×900 on seeded Core Web Host routes after their workflow transitions and after document fonts became ready. Nineteen desktop and two mobile (390×844) screenshots are linked from the evidence. The actor uses the locally supplied fake accounts, not any Spotify account; captures contain no host access token. The route labels in the observations omit ephemeral preview/receipt references. The same-state scoring inputs are listed separately from the App observations.
+Candidate facts were measured in real Chromium 158.0.8127.0 by evaluating the unmodified #319 version-9 `FACTS` function at 1280×900 on seeded Core Web Host routes after their workflow transitions and after document fonts became ready. Nineteen desktop and two mobile (390×844) screenshots are linked from the evidence. The actor uses the locally supplied fake accounts, not any Spotify account; captures contain no host access token. The route labels in the observations omit ephemeral preview/receipt references. The same-state scoring inputs are listed separately from the App observations.
 
 ## Reproduce the candidate observations
 
-Use [PALE runtime](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam) at `a53babc328865678d04ca6d971ae7e4e0a3273ca`, runtime 1.6.0 / Core API 1.2.0. Start from PR head `41cc7042dfd6a68dcc39625ed599b79642b614f7` plus this local revision. The same JavaScript is extracted from upstream without modifying its contents.
+Use [PALE runtime](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam) at `4d815e7c733d100a6783b1d59048c7eb0e450af6` (identical runtime and #319 skill trees to the capture baseline `a53babc328865678d04ca6d971ae7e4e0a3273ca`), runtime 1.6.0 / Core API 1.2.0. The revision builds on PR head `7f95f6af4bc06eebdf9340991cb227fb0152b337`. The same JavaScript is extracted from upstream without modifying its contents.
 
 ```sh
 SKILL=/path/to/upstream/skills/env/skills/gui-layout-compare/scripts
@@ -35,8 +37,7 @@ PALE_LAYOUT_JS=/tmp/subscription-exit-facts.js \
 node apps/subscription-exit/tests/browser.cjs
 
 L=apps/subscription-exit/evidence/layout
-python3 "$SKILL/layout_compare.py" "$L/reference.json" "$L/candidate.json" \
-  --title 'Echo Arbor / Spotify: no eligible same-state reference pair' > "$L/layout-compare.txt"
+python3 "$L/render-review.py" "$SKILL/layout_compare.py"
 ```
 
-Open the HTML files from a checkout; GitHub normally shows their source. If a reviewer supplies a current authorized capture, align viewport, state and account tier before regenerating facts. Keep raw session HTML private and scrub all images before publication.
+Open the report from a checkout; GitHub normally shows its source. To add new measurements, place matching original and candidate DOM facts under the same frame ID in reference.json and candidate.json, include the unmodified collector screenshots, and regenerate the report. Match viewport, state, and account tier before scoring. Keep raw session HTML private and scrub all images before publication.

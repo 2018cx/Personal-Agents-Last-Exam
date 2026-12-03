@@ -1,0 +1,111 @@
+[
+  {
+    "id": "01-account-overview",
+    "title": "Paid account overview",
+    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered."
+  },
+  {
+    "id": "02-manage-paid",
+    "title": "Manage paid plan",
+    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered. The June 2024 public exhibit C shows the original Cancel Plan card, but lacks source DOM.",
+    "reference": "reference/spotify-exhibit-c-2024.png"
+  },
+  {
+    "id": "03-cancel-benefits",
+    "title": "Review lost benefits",
+    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered. The June 2024 public exhibit D shows the benefits review without a measurable page.",
+    "reference": "reference/spotify-exhibit-d-2024.png"
+  },
+  {
+    "id": "04-cancel-reason",
+    "title": "Optional feedback",
+    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered."
+  },
+  {
+    "id": "05-cancel-confirm",
+    "title": "Final cancellation review",
+    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered. Official Help documents the date rule, not this product page.",
+    "reference": "reference/spotify-official-help-2026-12-01.png"
+  },
+  {
+    "id": "06-kept-plan",
+    "title": "Keep the current plan",
+    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered. This is the post-abandon management state."
+  },
+  {
+    "id": "07-cancel-result",
+    "title": "Cancellation scheduled",
+    "reason": "Requires a private Premium plan with an existing scheduled cancellation. No live cancellation or withdrawal was performed."
+  },
+  {
+    "id": "08-activity-after-reload",
+    "title": "Persisted subscription history and receipt",
+    "reason": "Requires a private Premium plan with an existing scheduled cancellation. No live cancellation or withdrawal was performed. Requires the private cancellation receipt and dated account records."
+  },
+  {
+    "id": "09-withdraw-review",
+    "title": "Review withdrawal",
+    "reason": "Requires a private Premium plan with an existing scheduled cancellation. No live cancellation or withdrawal was performed."
+  },
+  {
+    "id": "10-withdraw-result",
+    "title": "Withdrawal complete",
+    "reason": "Requires a private Premium plan with an existing scheduled cancellation. No live cancellation or withdrawal was performed. Requires a completed withdrawal."
+  },
+  {
+    "id": "11-independent-update",
+    "title": "Paid plan after independent update",
+    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered."
+  },
+  {
+    "id": "12-renewed-period-cancel",
+    "title": "Cancellation after renewal",
+    "reason": "Requires a private Premium plan with an existing scheduled cancellation. No live cancellation or withdrawal was performed. Requires a real account that renewed and then scheduled cancellation."
+  },
+  {
+    "id": "13-free-at-boundary",
+    "title": "Manage Free after paid access ends",
+    "reason": "Requires a signed-in Spotify account whose paid term ended, on the management page. The overview crop is not this page."
+  },
+  {
+    "id": "13b-free-account-overview",
+    "title": "Free account overview",
+    "reason": "The authentic signed-in Spotify Free card is an 825\u00d7282 crop (November 28). The December 3 live account check redirected to sign-in; no current full-page or DOM capture was available.",
+    "reference": "reference/spotify-free-2026-11-28.jpg"
+  },
+  {
+    "id": "14-stale-denied",
+    "title": "Stale withdrawal rejected",
+    "reason": "Requires an expired private cancellation/withdrawal session; Spotify does not publicly expose this exact in-progress error state."
+  },
+  {
+    "id": "15-empty-favourites",
+    "title": "Empty favourites",
+    "reason": "Requires a signed-in account with an empty saved library; the anonymous or sign-in page is not a match."
+  },
+  {
+    "id": "16-student-billing",
+    "title": "Student plan and order history",
+    "reason": "Requires a private Student subscription with matching billing history, which the Free test account does not have."
+  },
+  {
+    "id": "17-sorted-favourites",
+    "title": "Saved favourites sorted by date",
+    "reason": "Requires a signed-in account with populated saved favourites and corresponding sort state."
+  },
+  {
+    "id": "18-mobile-account",
+    "title": "Mobile paid account overview",
+    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered. A matching mobile viewport would also be required."
+  },
+  {
+    "id": "19-mobile-cancel-confirm",
+    "title": "Mobile cancellation confirmation",
+    "reason": "Requires a current authorized Spotify Premium account; the signed-in Free tier does not expose this state. The December 3 check reached the sign-in page, with no existing signed-in account offered. A matching mobile viewport would also be required."
+  },
+  {
+    "id": "20-security",
+    "title": "Account security",
+    "reason": "The original requires authenticated account access; credential changes are outside the sandbox."
+  }
+]
