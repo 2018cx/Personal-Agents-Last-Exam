@@ -44,3 +44,9 @@ PALE_PLAYWRIGHT_MODULE=/path/to/node_modules/playwright CHROMIUM_PATH=/path/to/c
 - **Browser:** Both viewports execute the preview, discard, competing event/stale refusal, alternate confirmation, keep/reschedule, cancel, historical read, reset/reload and past confirmed read-only cases in real Chromium. An independent Agent read and Infra snapshot check the persisted state; external requests and page errors are forbidden by the test.
 - **Business:** Seven cases include the exact appointment-start boundary: one millisecond beforehand is manageable, at start both writes fail atomically.
 - **Core and data:** Separate MCP sessions verify event and write authority, readbacks, replay/reset and clock-scoped evaluation histories. Three independent household imports reproduce the unchanged coverage report byte for byte on Node 18 and 22. No dependencies or external side effects.
+
+## December 3: Taskrabbit layout and current browser regression
+
+The December 3 zip attached to PALE PR #5 has the pairwise report, six GUI/reference screenshots, comparator inputs, and reproducibility notes. The three comparable signed-out states at 1363 × 936 are directory (0.57, 10 structural factors), appointment estimates (0.70, 12), and the scheduling dialog (0.69, 12). Mean 0.65 across all three. Reference state was checked on the original site through the scheduling dialog without submitting a request. The previously reviewed account-only cases are separate.
+
+The quote and availability pages use the same hash navigation and Core state as the booking workflow. Changing filters or viewing and dismissing the availability dialog does not alter Core. The date selection updates the review preview and is not a booking. Browser checks exercise desktop and mobile, including independent readbacks and the existing reservation race and lifecycle checks.
