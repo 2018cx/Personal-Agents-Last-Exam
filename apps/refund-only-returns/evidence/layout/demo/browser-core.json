@@ -5,6 +5,31 @@
     "height": 600
   },
   "console_errors": [],
+  "checkedProductPhotos": [
+    "Desk organizer",
+    "Cotton tote",
+    "Sketchbook",
+    "Water bottle",
+    "Lamp shade",
+    "Book stand"
+  ],
+  "checkedFiles": [
+    "adjustable-desktop-easel.jpg",
+    "book-stand.jpg",
+    "canvas-art-portfolio.jpg",
+    "collapsible-water-bottle.jpg",
+    "cotton-tote.jpg",
+    "desk-organizer.jpg",
+    "drawing-compass.jpg",
+    "geometry-stencil-set.jpg",
+    "ink-cartridge-bundle.jpg",
+    "lamp-shade.jpg",
+    "paper-lantern-shade.jpg",
+    "pocket-sewing-kit.jpg",
+    "sketchbook.jpg",
+    "water-bottle.jpg",
+    "watercolor-palette.jpg"
+  ],
   "cases": [
     {
       "key": "lookup",
@@ -93,7 +118,7 @@
     },
     {
       "key": "status",
-      "action": "Confirm draft; inspect submitted state",
+      "action": "Confirm once; inspect the submitted, dispatch and refund-destination cards",
       "view": "#page=status&order=order-1&request=RR-1",
       "version": {
         "epoch": 1,
