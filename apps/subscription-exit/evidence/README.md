@@ -2,6 +2,10 @@
 
 Scope: [approved plan](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/blob/118a5f0665b5c0c9d542a722b4ed73cf371be147/proposals/environment/subscription-exit.md), [review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/20#pullrequestreview-6122125081), [policy](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/blob/b4c340d3981a0d0cf21ed8fef99ab320f659c07c/docs/submission-evidence.md). Echo Arbor has an independent fictional design. Attributed reference screenshots are review evidence only, not runtime assets or MIT-licensed code/data.
 
+## December 3 review update
+
+[Open the integrated layout report](layout/report/index.html) for every ordered screenshot, the four qualitative reference images, and a page-specific N/A reason wherever Spotify's equivalent live account state is not available. The report separates those visual materials from [the official #319 measurement output](layout/layout-compare.txt). A fresh account-overview access check redirected to sign-in. The real Chromium test now explicitly asserts the plan badge shows Free at the exact renewed boundary even though Core preserves the historical cancellation record.
+
 ## Matched views and provenance
 
 | Workflow | Original product reference | Echo Arbor actual browser |
@@ -16,7 +20,7 @@ Scope: [approved plan](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/b
 
 ## Reproduce current implementation
 
-Images are full-page actual Chromium Headless Shell 156.0.8078.79 screenshots from the shared Web Host on main b4c340d3981a0d0cf21ed8fef99ab320f659c07c. Desktop: 1280×900, browser zone America/Los_Angeles. Mobile: 390×844, Asia/Shanghai. Both render account dates in UTC. Bound synthetic run subscription-browser uses named fictional holders and independent Agent/Infra clients. Set PALE_SCREENSHOTS=/tmp/subscription-proof and run node tests/browser.cjs. The validation archive carries exact candidate metadata and all 20 ordered PNGs plus browser-trace.json. All PNGs are in this directory for immediate inspection.
+Images are full-page actual Chromium Headless Shell 158.0.8127.0 screenshots from the shared Web Host on main b4c340d3981a0d0cf21ed8fef99ab320f659c07c. Desktop: 1280×900, browser zone America/Los_Angeles. Mobile: 390×844, Asia/Shanghai. Both render account dates in UTC. Bound synthetic run subscription-browser uses named fictional holders and independent Agent/Infra clients. Set PALE_SCREENSHOTS=/tmp/subscription-proof and run node tests/browser.cjs. The validation archive carries exact candidate metadata and all 20 ordered PNGs plus browser-trace.json. All 21 PNGs are in this directory for immediate inspection.
 
 | Order | Actual action and checked outcome |
 | --- | --- |
