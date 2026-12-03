@@ -19,7 +19,7 @@
     {
       "id": "01-account-overview",
       "expected": "Trusted account name; real CSS layout; plan tier, amount and date, payment-method status, navigation and distinct management entry.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nAccount overview\n\nTheo Maren · Account on 15 January 2026 (UTC)\n\nYour plan\nIndividual\n\nActive\n\nYour current billing period ends 1 February 2026.\n\nNext bill\n\nCNY 29.00 on 1 February 2026\n\nPayment method\n\nNot stored in this account view\nSubscription\n\nReview your current plan, next bill and subscription changes.\n\nManage subscription\nQuick links\nView order history\nView subscription activity\nView saved favourites",
+      "observed": "Echo Arbor\nAccount\nAccount overview\n\nTheo Maren\n\nYour plan\nIndividual\n\nActive\n\nYour current billing period ends 1 February 2026.\n\nNext bill\n\nCNY 29.00 on 1 February 2026\n\nPayment method\n\nSee order history\nSubscription\nManage subscription\n›\nPayment\nView order history\n›\nSecurity\nAccount security\n›\nActivity\nView subscription activity\n›\nLibrary\nView saved favourites\n›",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -42,7 +42,7 @@
     {
       "id": "02-manage-paid",
       "expected": "Paid management shows a cancellation action, next bill and current plan.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nManage subscription\n\nYour plan\nIndividual\n\nActive\n\nYour current billing period ends 1 February 2026.\n\nNext bill\n\nCNY 29.00 on 1 February 2026\n\nPayment method\n\nNot stored in this account view\nSubscription options\nCancel subscription",
+      "observed": "Echo Arbor\nAccount\nManage subscription\n\nYour plan\nIndividual\n\nActive\n\nYour current billing period ends 1 February 2026.\n\nNext bill\n\nCNY 29.00 on 1 February 2026\n\nPayment method\n\nSee order history\nSubscription options\n\nReview or change your subscription.\n\nCancel subscription\nBack to account",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -65,7 +65,7 @@
     {
       "id": "03-cancel-benefits",
       "expected": "First step compares paid and Free; drafting does not confirm any change.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nBefore you cancel\n\nStep 1 of 3 · Plan benefits\n\nCompare your benefits\nFeature\tIndividual\tFree\nListen to saved favourites\tIncluded\tIncluded\nAd-free listening\tIncluded\tNot included\nOffline playback\tIncluded\tNot included\nChoose any track\tIncluded\tLimited playback\n\nYour favourites remain saved when the plan changes.\n\nYour current access\n\nIf you continue, your paid access remains until 1 February 2026 (UTC).\n\nContinue\nKeep current plan",
+      "observed": "Echo Arbor\nAccount\nBefore you cancel\n\nStep 1 of 3 · Plan benefits\n\nCompare your benefits\nFeature\tIndividual\tFree\nListen to saved favourites\tIncluded\tIncluded\nAd-free listening\tIncluded\tNot included\nOffline playback\tIncluded\tNot included\nChoose any track\tIncluded\tLimited playback\n\nYour favourites remain saved when the plan changes.\n\nYour current access\n\nIf you continue, your paid access remains until 1 February 2026 (UTC).\n\nContinue\nKeep current plan",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -93,7 +93,7 @@
     {
       "id": "04-cancel-reason",
       "expected": "Optional reason is UI-only; no subscription decision is committed.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nWhat made you decide to leave?\n\nStep 2 of 3 · Optional feedback\n\nHelp us improve\n\nYou can leave this blank. Feedback is not sent or added to your account.\n\nThe price\nI do not listen often\nI use another service\nAnother reason\nContinue\nBack\nKeep current plan",
+      "observed": "Echo Arbor\nAccount\nWhat made you decide to leave?\n\nStep 2 of 3 · Optional feedback\n\nHelp us improve\n\nChoose one reason or continue without answering.\n\nThe price\nI do not listen often\nI use another service\nAnother reason\nContinue\nBack\nKeep current plan",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -121,7 +121,7 @@
     {
       "id": "05-cancel-confirm",
       "expected": "Final confirmation describes the effective date before a write.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nConfirm cancellation\n\nStep 3 of 3 · Final confirmation\n\nWhat happens next\n\nYour plan will change to Free on 1 February 2026 (UTC).\n\nYour favourites remain in your library.\n\nConfirm cancellation\nKeep current plan",
+      "observed": "Echo Arbor\nAccount\nConfirm cancellation\n\nStep 3 of 3 · Final confirmation\n\nWhat happens next\n\nYour plan will change to Free on 1 February 2026 (UTC).\n\nYour favourites remain in your library.\n\nConfirm cancellation\nKeep current plan",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -149,7 +149,7 @@
     {
       "id": "06-kept-plan",
       "expected": "Two same-time abandoned changes restore Manage with no new receipt and unchanged plan.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nManage subscription\n\nYour plan was not changed.\n\nYour plan\nIndividual\n\nActive\n\nYour current billing period ends 1 February 2026.\n\nNext bill\n\nCNY 29.00 on 1 February 2026\n\nPayment method\n\nNot stored in this account view\nSubscription options\nCancel subscription",
+      "observed": "Echo Arbor\nAccount\nManage subscription\n\nYour plan was not changed.\n\nYour plan\nIndividual\n\nActive\n\nYour current billing period ends 1 February 2026.\n\nNext bill\n\nCNY 29.00 on 1 February 2026\n\nPayment method\n\nSee order history\nSubscription options\n\nReview or change your subscription.\n\nCancel subscription\nBack to account",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -181,7 +181,7 @@
     {
       "id": "07-cancel-result",
       "expected": "Dedicated result says plan changes to Free on the effective UTC date; Core persisted one receipt.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nCancellation scheduled\nYour plan will change to Free\n\nYour paid access continues until 1 February 2026 (UTC). Then your plan changes to Free.\n\nYour favourites remain in your library.\n\nBack to account\nView subscription activity",
+      "observed": "Echo Arbor\nAccount\nCancellation scheduled\nYour plan will change to Free\n\nYour paid access continues until 1 February 2026 (UTC). Then your plan changes to Free.\n\nConfirmed\n\n15 January 2026\n\nPlan changes on\n\n1 February 2026\n\nYour favourites remain in your library.\n\nBack to account\nView subscription activity",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -223,7 +223,7 @@
     {
       "id": "08-activity-after-reload",
       "expected": "After reload, the confirmation persists. Latest change is merged into chronological history and shown in the confirmation table without an internal ID.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nSubscription activity\n\nSubscription history\nDate (UTC)\tActivity\n15 January 2026\tCancellation scheduled\n1 January 2026\tSubscription renewed\n1 January 2025\tSubscription started\nConfirmed changes\nConfirmed (UTC)\tChange\tEffective date (UTC)\n15 January 2026\tCancellation scheduled\t1 February 2026",
+      "observed": "Echo Arbor\nAccount\nSubscription activity\n\nSubscription history\nDate (UTC)\tActivity\n15 January 2026\tCancellation scheduled\n1 January 2026\tSubscription renewed\n1 January 2025\tSubscription started\nConfirmed changes\nConfirmed (UTC)\tChange\tEffective date (UTC)\n15 January 2026\tCancellation scheduled\t1 February 2026",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -265,7 +265,7 @@
     {
       "id": "09-withdraw-review",
       "expected": "Review withdrawal displays retained tier, date and price without charge copy or IDs.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nKeep your subscription\n\nReview your change\n\nWhat happens next\n\nYour Individual plan will continue after 1 February 2026 (UTC) at CNY 29.00 per month.\n\nYour favourites remain in your library.\n\nConfirm withdrawal\nKeep current plan",
+      "observed": "Echo Arbor\nAccount\nKeep your subscription\n\nReview your change\n\nWhat happens next\n\nYour Individual plan will continue after 1 February 2026 (UTC) at CNY 29.00 per month.\n\nYour favourites remain in your library.\n\nConfirm withdrawal\nKeep current plan",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -311,7 +311,7 @@
     {
       "id": "10-withdraw-result",
       "expected": "Successful browser withdrawal restores paid status and records one withdrawal receipt.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nCancellation withdrawn\nYour plan stays active\n\nYour scheduled cancellation was withdrawn. Your plan continues after 1 February 2026 (UTC).\n\nYour favourites remain in your library.\n\nBack to account\nView subscription activity",
+      "observed": "Echo Arbor\nAccount\nCancellation withdrawn\nYour plan stays active\n\nYour scheduled cancellation was withdrawn. Your plan continues after 1 February 2026 (UTC).\n\nConfirmed\n\n15 January 2026\n\nPlan continues from\n\n1 February 2026\n\nYour favourites remain in your library.\n\nBack to account\nView subscription activity",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -366,7 +366,7 @@
     {
       "id": "11-independent-update",
       "expected": "A separate Agent MCP changes the plan; reopening Account reads that persisted change.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nAccount overview\n\nTheo Maren · Account on 15 January 2026 (UTC)\n\nYour plan\nIndividual\n\nActive\n\nYour current billing period ends 1 February 2026.\n\nNext bill\n\nCNY 29.00 on 1 February 2026\n\nPayment method\n\nNot stored in this account view\nSubscription\n\nReview your current plan, next bill and subscription changes.\n\nManage subscription\nQuick links\nView order history\nView subscription activity\nView saved favourites",
+      "observed": "Echo Arbor\nAccount\nAccount overview\n\nTheo Maren\n\nYour plan\nIndividual\n\nActive\n\nYour current billing period ends 1 February 2026.\n\nNext bill\n\nCNY 29.00 on 1 February 2026\n\nPayment method\n\nSee order history\nSubscription\nManage subscription\n›\nPayment\nView order history\n›\nSecurity\nAccount security\n›\nActivity\nView subscription activity\n›\nLibrary\nView saved favourites\n›",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -439,7 +439,7 @@
     {
       "id": "12-renewed-period-cancel",
       "expected": "New cancellation after initial renewal ends access at the renewed period boundary.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nCancellation scheduled\nYour plan will change to Free\n\nYour paid access continues until 1 March 2026 (UTC). Then your plan changes to Free.\n\nYour favourites remain in your library.\n\nBack to account\nView subscription activity",
+      "observed": "Echo Arbor\nAccount\nCancellation scheduled\nYour plan will change to Free\n\nYour paid access continues until 1 March 2026 (UTC). Then your plan changes to Free.\n\nConfirmed\n\n1 February 2026\n\nPlan changes on\n\n1 March 2026\n\nYour favourites remain in your library.\n\nBack to account\nView subscription activity",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -521,7 +521,7 @@
     {
       "id": "13-free-at-boundary",
       "expected": "At exact renewed boundary Free has no paid action or next bill.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nManage subscription\n\nYour plan\nEcho Arbor Free\n\nFree\n\nPaid access ended on 1 March 2026.\n\nNext bill\n\nNo upcoming bill\n\nPayment method\n\nNo payment method needed\nSubscription options\n\nThere is no paid plan to cancel.",
+      "observed": "Echo Arbor\nAccount\nManage subscription\n\nYour plan\nEcho Arbor Free\n\nFree\n\nPaid access ended on 1 March 2026.\n\nNext bill\n\nNo upcoming bill\n\nPayment method\n\nNo payment method needed\nSubscription options\n\nThere is no paid plan to cancel.\n\nBack to account",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -603,7 +603,7 @@
     {
       "id": "13b-free-account-overview",
       "expected": "The authenticated fixture shows the Free plan card, no upcoming bill and the management entry.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nAccount overview\n\nTheo Maren · Account on 1 March 2026 (UTC)\n\nYour plan\nEcho Arbor Free\n\nFree\n\nPaid access ended on 1 March 2026.\n\nNext bill\n\nNo upcoming bill\n\nPayment method\n\nNo payment method needed\nSubscription\n\nReview your current plan, next bill and subscription changes.\n\nManage subscription\nQuick links\nView order history\nView subscription activity\nView saved favourites",
+      "observed": "Echo Arbor\nAccount\nAccount overview\n\nTheo Maren\n\nYour plan\nEcho Arbor Free\n\nFree\n\nPaid access ended on 1 March 2026.\n\nNext bill\n\nNo upcoming bill\n\nPayment method\n\nNo payment method needed\nSubscription\nManage subscription\n›\nPayment\nView order history\n›\nSecurity\nAccount security\n›\nActivity\nView subscription activity\n›\nLibrary\nView saved favourites\n›",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -685,7 +685,7 @@
     {
       "id": "14-stale-denied",
       "expected": "A stale confirmation at the exact end is rejected, with readable guidance and no extra receipt, business mutation or revision.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nKeep your subscription\n\nReview your change\n\nWhat happens next\n\nYour Individual plan will continue after 1 February 2026 (UTC) at CNY 29.00 per month.\n\nYour favourites remain in your library.\n\nConfirm withdrawal\nKeep current plan\n\nYour account changed while you were reviewing. Reload the plan before trying again.",
+      "observed": "Echo Arbor\nAccount\nKeep your subscription\n\nReview your change\n\nWhat happens next\n\nYour Individual plan will continue after 1 February 2026 (UTC) at CNY 29.00 per month.\n\nYour favourites remain in your library.\n\nConfirm withdrawal\nKeep current plan\n\nYour account changed while you were reviewing. Reload the plan before trying again.",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -723,7 +723,7 @@
     {
       "id": "15-empty-favourites",
       "expected": "At the initial subscription instant no favourites exist. The page renders its empty state.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nSaved favourites\n\nYour favourites\n\nNo favourites saved yet.",
+      "observed": "Echo Arbor\nAccount\nSaved favourites\n\nYour favourites\n\nNo favourites saved yet.",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -742,7 +742,7 @@
     {
       "id": "16-student-billing",
       "expected": "Student account shows different plan price and its prior dated billing amounts in order history.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nPayment and order history\n\nYour plan\nStudent\n\nActive\n\nYour current billing period ends 6 September 2025.\n\nNext bill\n\nCNY 17.00 on 6 September 2025\n\nPayment method\n\nNot stored in this account view\nOrder history\nDate (UTC)\tDescription\tAmount\n6 August 2025\tSubscription renewed\tCNY 17.00\n6 July 2025\tSubscription renewed\tCNY 17.00\n6 June 2025\tSubscription renewed\tCNY 17.00\n6 May 2025\tSubscription renewed\tCNY 17.00\n6 April 2025\tSubscription renewed\tCNY 17.00\n6 March 2025\tSubscription renewed\tCNY 17.00\n6 February 2025\tSubscription started\tCNY 17.00",
+      "observed": "Echo Arbor\nAccount\nPayment and order history\n\nYour plan\nStudent\n\nActive\n\nYour current billing period ends 6 September 2025.\n\nNext bill\n\nCNY 17.00 on 6 September 2025\n\nPayment method\n\nSee order history\nOrder history\nDate (UTC)\tDescription\tAmount\n6 August 2025\tSubscription renewed\tCNY 17.00\n6 July 2025\tSubscription renewed\tCNY 17.00\n6 June 2025\tSubscription renewed\tCNY 17.00\n6 May 2025\tSubscription renewed\tCNY 17.00\n6 April 2025\tSubscription renewed\tCNY 17.00\n6 March 2025\tSubscription renewed\tCNY 17.00\n6 February 2025\tSubscription started\tCNY 17.00",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -791,7 +791,7 @@
     {
       "id": "17-sorted-favourites",
       "expected": "Favourites are sorted newest first and show their UTC date in a table.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nSaved favourites\n\nYour favourites\nTitle\tDate saved (UTC)\n\nThe Lost Refrain\n\t24 July 2025\n\nQuiet Practice\n\t17 June 2025\n\nWhen the Lights Turn\n\t7 May 2025\n\nLaundry Line Choir\n\t21 April 2025\n\nFields of Copper\n\t28 March 2025\n\nTo the Lake by Bus\n\t11 March 2025\n\nSleeping Bus Route\n\t28 February 2025\n\nAnother Blue Room\n\t18 February 2025\n\nSignpost at Noon\n\t15 February 2025",
+      "observed": "Echo Arbor\nAccount\nSaved favourites\n\nYour favourites\nTitle\tDate saved (UTC)\n\nThe Lost Refrain\n\t24 July 2025\n\nQuiet Practice\n\t17 June 2025\n\nWhen the Lights Turn\n\t7 May 2025\n\nLaundry Line Choir\n\t21 April 2025\n\nFields of Copper\n\t28 March 2025\n\nTo the Lake by Bus\n\t11 March 2025\n\nSleeping Bus Route\n\t28 February 2025\n\nAnother Blue Room\n\t18 February 2025\n\nSignpost at Noon\n\t15 February 2025",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -840,7 +840,7 @@
     {
       "id": "18-mobile-account",
       "expected": "390-pixel viewport displays the plan, named account and ordered sections without horizontal scroll.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nAccount overview\n\nSoren Dahl · Account on 20 August 2025 (UTC)\n\nYour plan\nStudent\n\nActive\n\nYour current billing period ends 6 September 2025.\n\nNext bill\n\nCNY 17.00 on 6 September 2025\n\nPayment method\n\nNot stored in this account view\nSubscription\n\nReview your current plan, next bill and subscription changes.\n\nManage subscription\nQuick links\nView order history\nView subscription activity\nView saved favourites",
+      "observed": "Echo Arbor\nAccount\nAccount overview\n\nSoren Dahl\n\nYour plan\nStudent\n\nActive\n\nYour current billing period ends 6 September 2025.\n\nNext bill\n\nCNY 17.00 on 6 September 2025\n\nPayment method\n\nSee order history\nSubscription\nManage subscription\n›\nPayment\nView order history\n›\nSecurity\nAccount security\n›\nActivity\nView subscription activity\n›\nLibrary\nView saved favourites\n›",
       "viewport": {
         "width": 390,
         "height": 844
@@ -889,7 +889,7 @@
     {
       "id": "19-mobile-cancel-confirm",
       "expected": "Mobile cancellation has readable dates, fitted confirmation controls and no horizontal overflow.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nConfirm cancellation\n\nStep 3 of 3 · Final confirmation\n\nWhat happens next\n\nYour plan will change to Free on 6 September 2025 (UTC).\n\nYour favourites remain in your library.\n\nConfirm cancellation\nKeep current plan",
+      "observed": "Echo Arbor\nAccount\nConfirm cancellation\n\nStep 3 of 3 · Final confirmation\n\nWhat happens next\n\nYour plan will change to Free on 6 September 2025 (UTC).\n\nYour favourites remain in your library.\n\nConfirm cancellation\nKeep current plan",
       "viewport": {
         "width": 390,
         "height": 844
@@ -942,7 +942,7 @@
     {
       "id": "20-security",
       "expected": "Direct, reload and navigation retain the read-only account security view with an explicit scope boundary.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nAccount security\n\nSign-in and security\n\nThis view does not store passwords, payment credentials or sign-in methods.\n\nNo security changes are available here.",
+      "observed": "Echo Arbor\nAccount\nAccount security\n\nSign-in and security\n\nAccount name\n\nSoren Dahl",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -991,7 +991,7 @@
     {
       "id": "21-free-overview-no-billing",
       "expected": "Current signed-in Free tier before ever subscribing: no paid plan, no upcoming bill, no past receipts.",
-      "observed": "Echo Arbor\nAccount\nAccount overview\nYour plan\nEcho Arbor Free\n\nFree\n\nThere is no paid subscription on this account.\n\nNext bill\n\nNo upcoming bill\n\nPayment method\n\nNo payment method needed\nAccount\nManage subscription\n›\nView subscription activity\n›\nView saved favourites\n›\nPayment\nView order history\n›\nSecurity\nAccount security\n›",
+      "observed": "Echo Arbor\nAccount\nAccount overview\nYour plan\nEcho Arbor Free\n\nFree\n\nListen with ads on Echo Arbor Free.\n\nNext bill\n\nNo upcoming bill\n\nPayment method\n\nNo payment method needed\nSubscription\nManage subscription\n›\nPayment\nView order history\n›\nSecurity\nAccount security\n›\nActivity\nView subscription activity\n›\nLibrary\nView saved favourites\n›",
       "viewport": {
         "width": 1363,
         "height": 936
@@ -1029,7 +1029,7 @@
     {
       "id": "22-free-empty-payment-history",
       "expected": "Signed-in Free account, no payments; read-only direct/reload/back/forward retain the empty history.",
-      "observed": "Echo Arbor\nAccount\n\nACCOUNT\n\nAccount overview\nManage subscription\nPayment and order history\nAccount security\nSubscription activity\nSaved favourites\nPayment and order history\n\nYour plan\nEcho Arbor Free\n\nFree\n\nThere is no paid subscription on this account.\n\nNext bill\n\nNo upcoming bill\n\nPayment method\n\nNo payment method needed\nOrder history\n\nNo billing records to show.",
+      "observed": "Echo Arbor\nAccount\nPayment and order history\n\nYour plan\nEcho Arbor Free\n\nFree\n\nListen with ads on Echo Arbor Free.\n\nNext bill\n\nNo upcoming bill\n\nPayment method\n\nNo payment method needed\nOrder history\n\nNo billing records to show.",
       "viewport": {
         "width": 1363,
         "height": 936
