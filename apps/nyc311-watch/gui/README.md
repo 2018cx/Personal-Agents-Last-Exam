@@ -4,16 +4,19 @@ Use the loopback PALE Web Host with this App's staged registry, and a separate
 Infra connection to load a seed or inject approved scenario events. The GUI
 does not own the clock, database, authorization or a second session state.
 
-Look up a local ID in the top form. Browse and filter by borough and as-of status below, with filters and matches side-by-side on desktop or stacked on mobile. Open a case and view only fields
-known at the current time. Preview, discard, save, edit and remove a private
-watch. Refresh to see new cases or local reminders after an Infra operation;
-acknowledge a reminder without external delivery. The restricted scenario
-profile hides write operations.
+Use either request-number form to look up a case. The immediately visible
+map groups the current result page by borough and filters on click or
+keyboard. Date and problem narrow the Core-visible dataset before pagination.
+On the detail page, Subscribe opens the Core-backed watch settings. Reporting
+dates, status, problem and agency are readable in two unboxed columns;
+administrative updates are presented in Agency Feedback. Review, discard,
+save, edit and remove watches; refresh and acknowledge activity. Restricted
+profiles hide unavailable write controls.
 
-The reference NYC311 public lookup uses the original 311 confirmation number.
-This sandbox uses deliberately nonfunctional local IDs. Private watch and
-activity controls are sandbox features, not a representation of city account
-access or a reproduction of a private government page.
+The geography is a local borough schematic, not an authority for exact
+addresses or individual points. Request numbers are local aliases; entering
+a real NYC confirmation number does not access city records. Watch and
+activity controls do not connect to a NYC account.
 
 ## Routes and Host
 
