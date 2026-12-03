@@ -37,6 +37,26 @@ async function main(){
   await page.getByRole('button',{name:'Open Measuring tape',exact:true}).click();
   await page.getByRole('table',{name:'Monthly availability'}).waitFor();
   await measure('item-availability');
+  const snapBefore=await infra.call('env.snapshot');
+  const assets=require(path.join(dir,'gui/photos/credits.json'));
+  const search=page.getByRole('searchbox',{name:'Search catalog'});
+  for(const itemID of ['I6','I26','I29','I37']){
+   const rec=assets.find(a=>a.item_id===itemID);
+   const back=page.getByRole('button',{name:'Back to catalog',exact:true});
+   await back.click(); await search.fill(rec.catalog_title);
+   await page.getByRole('button',{name:'Search',exact:true}).click();
+   await page.getByRole('button',{name:'Open '+rec.catalog_title,exact:true}).click();
+   await page.getByRole('heading',{name:rec.catalog_title,level:2}).waitFor();
+   const cover=page.locator('.item-media img.cover');
+   await cover.evaluate(img=>img.decode());
+   assert.equal(new URL(await cover.evaluate(img=>img.src)).pathname,'/'+rec.file);
+   assert.doesNotMatch(await page.locator('body').innerText(), /\b(?:fictional|simulated|demonstration)\b/i);
+   await page.screenshot({path:path.join(out,'photo-detail-'+itemID.toLowerCase()+'.png')});
+   console.log('Open item detail: '+itemID+' '+rec.catalog_title+' '+rec.sha256);
+  }
+  const finish=await infra.call('env.snapshot');
+  assert.deepEqual(finish.version,snapBefore.version);
+  assert.deepEqual(finish.snapshot.data,snapBefore.snapshot.data);
   assert.deepEqual(fail,[]);
   fs.writeFileSync(path.join(out,'candidate.json'),JSON.stringify(facts,null,2)+'\n');
  }finally{await browser?.close();await host?.close();await infra?.close();p.cleanup();}
