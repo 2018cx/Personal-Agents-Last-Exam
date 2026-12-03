@@ -59,3 +59,7 @@ The [interaction trace](interaction-trace.json) pairs browser actions with indep
 | Withdraw the scheduled change (09–10) | Reviewing withdrawal leaves the schedule in place. Confirming withdrawal restores active paid status and adds exactly one withdrawal receipt. |
 | Renewed-period boundary (12–13b) | The cancellation receipt points to March 1 at 00:00 UTC. At that instant, the account reads Free with no upcoming bill or paid cancellation action. The historical cancellation record is retained. |
 | Stale confirmation and reset (14, 20) | The stale attempt leaves business state and revision identical. Reset starts a new Core epoch, and earlier links cannot act in that epoch. |
+
+### Independent Free subscription management comparison
+
+The live account’s distinct [Free manage page](layout/report/index.html) scores **0.82**. It is a never-subscribed Free state, separate from paid access ending and from the Free account overview (0.70). The App shows the matching plan status without initiating an upgrade.
