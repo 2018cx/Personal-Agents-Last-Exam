@@ -32,8 +32,11 @@ let p,h,i,b;
  };
  const facts=process.env.PALE_LAYOUT_JS?fs.readFileSync(process.env.PALE_LAYOUT_JS,'utf8'):null;
  const factsOut={};
+ const verifyProductImage=async(label,p=page)=>{ const img=p.getByRole('img',{name:label,exact:true}); await img.waitFor(); a.ok(await img.evaluate(async el=>{await el.decode(); return el.naturalWidth>80&&el.naturalHeight>80;}),label); };
  const capture=async (key,action)=>{
   const s=await snap();cases.push({key,action,view:route(),version:s.version,business:s.snapshot.data.requests.map(r=>[r.id,r.status])});
+  a.doesNotMatch(await page.locator('#app').innerText(), /demonstration|test shopper|simulated|no (real )?payment|does not issue a payment|nothing has been submitted/i);
+  for(const img of await page.locator('img.item-art').all()) await img.evaluate(el=>el.decode());
   if(!out)return;
   const file=key+'.jpg';await page.screenshot({type:'jpeg',quality:80,fullPage:true,path:path.join(out,file),animations:'disabled'});
   if(facts){
@@ -53,7 +56,8 @@ let p,h,i,b;
  await capture('lookup','Open an empty order lookup using host access URL');
  await page.reload();await verifyRoute('Order lookup',lookup,'Find order');await direct('Order lookup',lookup,'Find order');
  await look('#10421');await verifyRoute('Order detail',order,'Desk organizer');
- a.equal(await page.locator('.item-art').count(),1);
+ await verifyProductImage('Desk organizer');
+ a.equal(await page.locator('svg.item-art').count(),0);
  const initial=await snap();
  await capture('order','Lookup eligible order');
  await page.reload();await verifyRoute('Order detail',order,'Desk organizer');
@@ -62,6 +66,8 @@ let p,h,i,b;
  await page.goForward();await verifyRoute('Order detail',order,'Desk organizer');
  a.deepEqual((await snap()).snapshot.data,initial.snapshot.data);
  await btn('Prepare refund preview').click();await verifyRoute('Request review',review,'Confirm refund request');
+ a.equal(await page.getByRole('list',{name:'Return steps'}).count(),0);
+ a.equal(await status.isVisible(),false);
  await capture('review','Prepare draft; inspect it without submitting');
  const held=(await snap()).snapshot.data;
  a.equal(held.requests.find(r=>r.id==='RR-1').status,'draft');
@@ -127,10 +133,28 @@ let p,h,i,b;
  try{await brandNew.goto(share.href);await verifyRoute('Request status',result,'Cancelled',brandNew);a.ok(!brandNew.url().includes('access='));}
  finally{await brandNew.close();}
  a.deepEqual((await snap()).snapshot.data,cancelled);
+ const checkedProductPhotos=[];
+ const fixture=require('../fixtures/minimal.json');
+ for(const o of fixture.orders){
+  await page.goto(h.url+'/#page=order&order='+o.id);
+  await verifyRoute('Order detail','#page=order&order='+o.id,o.item_name);
+  await verifyProductImage(o.item_name);
+  checkedProductPhotos.push(o.item_name);
+ }
+ const credits=require('../gui/photos/credits.json');
+ const checkedFiles=[];
+ for(const credit of credits){
+  const res=await ctx.request.get(h.url+'/photos/'+credit.file);
+  a.equal(res.status(),200);
+  const digest=require('node:crypto').createHash('sha256').update(await res.body()).digest('hex');
+  a.equal(digest,credit.sha256);
+  checkedFiles.push(credit.file);
+ }
+ a.deepEqual((await snap()).snapshot.data,cancelled);
  a.deepEqual(errors,[]);
  if(out){
   if(facts)fs.writeFileSync(path.join(out,'candidate-facts.json'),JSON.stringify(factsOut,null,2)+'\n');
-  fs.writeFileSync(path.join(out,'navigation-checks.json'),JSON.stringify({browser:b.version(),viewport,console_errors:errors,cases},null,2)+'\n');
+  fs.writeFileSync(path.join(out,'navigation-checks.json'),JSON.stringify({browser:b.version(),viewport,console_errors:errors,checkedProductPhotos,checkedFiles,cases},null,2)+'\n');
  }
- console.log('PASS: all four routes reload and direct-open; actual browser back/forward, stale draft restoration, confirmed/cancelled readback, cancellation dismissal, cross-tab stale cancellation and unchanged Core version, mismatched route refusal, and fresh bound access link are verified through independent Core. Zero browser console errors or failed requests.');
+ console.log('PASS: all four routes reload and direct-open; actual browser back/forward, stale draft restoration, confirmed/cancelled readback, cancellation dismissal, cross-tab stale cancellation and unchanged Core version, mismatched route refusal, and fresh bound access link are verified through independent Core. All six storefront photos decode and all served photo hashes match provenance. Zero browser console errors or failed requests.');
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.allSettled([b?.close(),i?.close()]);await h?.close();p?.cleanup();});
