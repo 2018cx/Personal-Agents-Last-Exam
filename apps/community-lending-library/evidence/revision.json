@@ -1,5 +1,5 @@
 {
-  "reviewed_base_commit": "19b8acbb5915e80bacb2b95d4bbf64a653db8553",
+  "reviewed_base_commit": "4921dca1ae8557807521f3c01f0120f8b7f2e43e",
   "approved_plan_commit": "8dc6998b3520e093e17f73aa4263dedd36be8b98",
   "runtime_commit": "a53babc328865678d04ca6d971ae7e4e0a3273ca",
   "capture": {
@@ -123,5 +123,22 @@
     "31-mar01-current-loan.png": "f495196c6869bf1c14f11cb99f97760a574c58ee04a16748ffa5274681f37cc2",
     "32-mar01-waitlist.png": "df5cb3096867f7cf147b232d2bb8c6f4232d30411e448132f37409ade791482f",
     "steps.json": "005d021ee72050c2161e8cd54ef754723953147b28a343de39209849d1666d79"
+  },
+  "review_followup": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50#issuecomment-7364960515",
+  "photo_followup": {
+    "changed_items": [
+      "I6",
+      "I26",
+      "I29",
+      "I37"
+    ],
+    "detail_shots": 4,
+    "source_record_count": 44,
+    "same_state_layout": {
+      "catalog_browse": 0.58,
+      "item_availability": 0.82,
+      "mean": 0.7
+    },
+    "notes": "App re-captured; same decoded public myTurn reference frames retained. Credit source/metadata and independent served image bytes verified."
   }
 }

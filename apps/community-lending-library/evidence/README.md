@@ -1,6 +1,6 @@
 # Community Lending Library: reference and Chromium evidence
 
-**December 3 photo revision.** See [photo-loaded same-workflow comparison](layout/report/index.html), [official scores](layout/layout-compare.txt), and [44 local photo source records](../gui/photos/credits.html). The earlier rows below are retained for the ordered workflow; the new layout report is the reference for the latest originals.
+**December 3 catalog-photo and workflow-copy follow-up.** See [photo-loaded same-workflow comparison](layout/report/index.html), [official scores](layout/layout-compare.txt), and [44 local photo source records](../gui/photos/credits.html). [Four corrected catalog details and provenance audit](catalog-photo-review.md).
 
 [Approved plan](https://github.com/2018cx/Personal-Agents-Last-Exam/blob/8dc6998b3520e093e17f73aa4263dedd36be8b98/proposals/environment/community-lending-library.md) · [Photo and coverage review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50#issuecomment-7361191255) · [Revision manifest](revision.json). Public reference and desktop implementation captures use a 1280 × 850 viewport.
 
