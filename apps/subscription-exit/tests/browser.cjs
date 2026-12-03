@@ -49,7 +49,7 @@ async function main(){
    saved:s.snapshot.data.saved.map(r=>r.id)});
   if(out){
    fs.mkdirSync(out,{recursive:true});await p.screenshot({path:path.join(out,id+'.png'),fullPage:true});
-   if(factsJS&&p.viewportSize().width===viewport.width){
+   if(factsJS&&[viewport.width,1363].includes(p.viewportSize().width)){
     await p.evaluate('document.fonts.ready');
     facts[id]=await p.evaluate('('+factsJS+')()');
     facts[id].url='/'+new URL(p.url()).hash.replace(/&(?:ref|epoch)=[^&]+/g,'');
@@ -186,6 +186,36 @@ async function main(){
   if(label==='Account security')await cap('20-security','Direct, reload and navigation retain the read-only account security view with an explicit scope boundary.');
  }
  a.deepEqual(business(await snap()),business(restored));
+ const liveCtx=await b.newContext({viewport:{width:1363,height:936},timezoneId:'UTC'});
+ const freePage=await liveCtx.newPage();observe(freePage);
+ const cleanFree={...restored.snapshot.data,status:'free',phase:0,ended_at:null,
+  history:[],saved:[],previews:[],action_receipts:[],decision_revision:0};
+ expect(await i.call('env.load_seed',{expected_version:restored.version,data:cleanFree,
+   bundle:withBundle({seed:cleanFree,binding:restored.snapshot.binding,virtual_now:restored.snapshot.virtual_now},restored,"free-no-billing").bundle,policies:restored.snapshot.policies,request_id:'free-no-billing'}),'ready');
+ await freePage.goto(h.accessUrl);await heading('Echo Arbor Free',freePage);
+ a.equal(await freePage.locator('.se-pill').textContent(),'Free');
+ await text('No upcoming bill',freePage);a.equal(await button('Cancel subscription',freePage).count(),0);
+ const exactFree=expect(await agent.call('subscription-exit.read_status',{}));
+ a.equal(exactFree.entitlement.access,'free');a.equal(exactFree.entitlement.effective_end,null);
+ a.deepEqual(exactFree.history,[]);a.deepEqual(exactFree.receipts,[]);a.deepEqual(exactFree.entitlement.saved,[]);
+ const beforePayment=await snap();
+ await cap('21-free-overview-no-billing','Current signed-in Free tier before ever subscribing: no paid plan, no upcoming bill, no past receipts.',freePage);
+ for(const [label,marker] of [['Manage subscription','Subscription options'],['View subscription activity','Subscription history'],
+  ['View saved favourites','Your favourites'],['Account security','Sign-in and security']]){
+  await button(label,freePage).click();await heading(marker,freePage);
+  if(label==='Manage subscription')await text('There is no paid plan to cancel.',freePage);
+  await freePage.goBack();await heading('Echo Arbor Free',freePage);
+ }
+
+ await button('View order history',freePage).click();await heading('Order history',freePage);await text('No billing records to show.',freePage);
+ a.equal(await freePage.locator('tbody tr').count(),0);
+ const emptyUrl=freePage.url();
+ await freePage.reload();await text('No billing records to show.',freePage);
+ await freePage.goBack();await heading('Echo Arbor Free',freePage);
+ await freePage.goForward();await text('No billing records to show.',freePage);a.equal(freePage.url(),emptyUrl);
+ await cap('22-free-empty-payment-history','Signed-in Free account, no payments; read-only direct/reload/back/forward retain the empty history.',freePage);
+ a.deepEqual(business(await snap()),business(beforePayment));
+ await liveCtx.close();
  a.deepEqual(errors,[]);
  if(out)fs.writeFileSync(path.join(out,'browser-trace.json'),JSON.stringify({runtime:rt.split('/').slice(-1)[0],
    browser:b.version(),desktop:viewport,mobile:mobileViewport,browserZones:['America/Los_Angeles','Asia/Shanghai'],displayZone:'UTC',run:h.run,trace},null,2)+'\n');
