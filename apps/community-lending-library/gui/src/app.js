@@ -1,9 +1,9 @@
 import {el} from '/shared/client.js';
 const app='community-lending-library.', root=document.querySelector('#app');
 const nav=el('nav',{'aria-label':'Lending views'}),status=el('p',{id:'status',role:'status','aria-live':'polite'},'Connecting…'),stage=el('article',{'aria-label':'Lending workspace'});
-const signedIn=el('p',{},'Fictional account');
+const signedIn=el('p',{},'Account');
 const brand=el('div',{class:'masthead'},el('h1',{},'Community Lending Library'),signedIn);
-root.replaceChildren(el('header',{class:'lending-header'},el('p',{class:'notice-strip'},'Local lending workspace · fictional inventory and desk receipts'),brand,el('div',{class:'nav-strip'},nav)),el('main',{class:'app-main'},status,el('div',{class:'detail'},stage)));
+root.replaceChildren(el('header',{class:'lending-header'},brand,el('div',{class:'nav-strip'},nav)),el('main',{class:'app-main'},status,el('div',{class:'detail'},stage)));
 const pages=['Catalog','Holds and queue','Current loans','Activity and receipts'];
 let csrf, tools=new Set(), page='Catalog', selection=null, serial=0;
 const say=text=>{status.textContent=text;};
@@ -180,10 +180,10 @@ async function show(next=page,message){
    const copies=d.copies.map((c,idx)=>{
     const view=card(titleRow('Copy '+(idx+1),nice(c.status)),desc(c.accession||''));
     if(c.your_due_at)view.append(p('You borrowed this copy · due '+when(c.your_due_at)));
-    if(c.status==='available')planned(view,'Preview hold for Copy '+(idx+1),'Confirm hold','Hold only '+i.name+' · Copy '+(idx+1)+' for one simulated day.','confirm_hold',{item_id:i.id,copy_id:c.id},d.version,t,'Hold confirmed. Checkout still needs a simulated desk receipt.');
+    if(c.status==='available')planned(view,'Preview hold for Copy '+(idx+1),'Confirm hold','Hold only '+i.name+' · Copy '+(idx+1)+' for one day.','confirm_hold',{item_id:i.id,copy_id:c.id},d.version,t,'Hold confirmed. Show your reservation at the lending desk to check out.');
     return view;
    });
-   const locationCard=el('aside',{class:'pickup-panel'},el('h3',{},'Pickup location'),p(i.storage_location||'Not listed'),p('Checkout and return are confirmed by the simulated lending desk.'));
+   const locationCard=el('aside',{class:'pickup-panel'},el('h3',{},'Pickup location'),p(i.storage_location||'Not listed'),p('Check out and return items at the lending desk.'));
    const details=el('div',{class:'item-intro'},el('div',{class:'item-media'},cover(i),el('a',{class:'photo-credit',href:'/photos/credits.html#'+encodeURIComponent(i.id)},'Catalog photo source'),el('table',{class:'attribute-table'},el('tbody',{},field('Brand',i.brand),field('Specification',i.specification),field('Accessories',i.accessories)))),
     el('div',{class:'item-information'},p(itemLine(i)),p(i.description),el('div',{class:'catalog-tags'},...(i.tags||[]).map(tag=>el('span',{},tag))),calendar(i,d.copies,d.now||member.now||'2026-01-01T00:00:00+08:00')));
    mount(el('div',{class:'breadcrumbs'},button('Back to catalog',()=>navigate('Catalog'),t),el('span',{},category(i)+(i.subcategory?' / '+i.subcategory:''))),
@@ -247,7 +247,6 @@ async function init(){
  if(sheet)for(const custom of [
   '#app #status {font-size: 12px; color: #445268; height: auto; min-height: 30px;}',
    '#app.app-shell {display:block;background:#f5f6f8;min-height:100vh;}',
-   '#app .notice-strip {background:#eeeff3;padding:4px max(1rem,calc((100vw - 1140px)/2));margin:0;color:#454f60;font-size:12px;}',
    '#app .masthead,#app .nav-strip nav,#app .app-main {max-width:1140px;margin:auto;}',
    '#app .masthead {display:flex;align-items:center;justify-content:space-between;min-height:70px;padding:0 3px;gap:12px;}',
    '#app .masthead h1 {font-size:21px;letter-spacing:0;font-weight:500;margin:0;}',
@@ -316,7 +315,7 @@ async function init(){
  else ({csrf}=await request('/session'));
  tools=new Set((await request('/api/tools')).tools.map(t=>t.name));
  nav.replaceChildren(...pages.map(label=>{const b=button(label,()=>navigate(label));b.dataset.page=label;return b;}),button('Refresh',()=>show()));
- if(supported('list_holds')){const {member_name}=await call('list_holds');signedIn.textContent='Signed in as '+member_name+' · fictional account';}
+ if(supported('list_holds')){const {member_name}=await call('list_holds');signedIn.textContent='Signed in as '+member_name;}
  window.addEventListener('popstate',()=>show(readRoute()));
  const first=readRoute();saveRoute(first,true);await show(first);
 }
