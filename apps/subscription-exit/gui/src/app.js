@@ -29,6 +29,23 @@ css.replaceSync(`
 .se-free-overview .se-overview-row:last-child{border-bottom:0}.se-free-overview .se-overview-row:hover{background:var(--soft)}
 .se-free-overview .se-overview-row span{color:var(--muted);font-size:21px;margin-left:12px}
 @media(max-width:730px){.se-header:has(+.se-free-overview){min-height:61px}.se-free-overview .se-nav{display:none}.se-free-overview .se-card{padding:17px}}
+
+#app:has(.se-free-manage){background:#171b1a;color:#f4f9f7;--muted:#ced9d4}
+.se-free-manage{display:block;max-width:852px;padding-top:55px;padding-bottom:78px}
+.se-free-manage .se-nav{display:none}
+.se-header:has(+.se-free-manage){min-height:104px;background:#122622}
+.se-free-manage h1{font-size:clamp(28px,4.6vw,48px)}
+.se-free-manage .se-card{display:block;padding:0;border-color:#343d39;background:#222b27;overflow:hidden}
+.se-free-manage .se-plan-banner{background:#cad8d1;color:#10241b;padding:36px 25px;min-height:115px}
+.se-free-manage .se-plan-banner h2{font-size:32px}
+.se-free-manage .se-plan-details{padding:20px 24px 25px}
+.se-free-manage .se-plan-details h3{margin:0 0 8px}
+.se-free-manage ul{display:grid;gap:3px;list-style:none;padding:0;margin:12px 0 18px}
+.se-free-manage li{font-size:16px;min-height:25px;display:flex;align-items:center;gap:8px}
+.se-free-manage li span{color:#78d5a5}
+.se-free-manage .se-return-account{width:100%;border-color:#71867b;color:#f4f9f7;background:transparent;border-radius:30px}
+.se-free-manage .se-return-account:hover{background:#385148}
+@media(max-width:730px){.se-free-manage{padding:25px 13px 38px}.se-header:has(+.se-free-manage){min-height:61px}.se-free-manage .se-plan-banner{padding:24px 17px;min-height:82px}}
 @media(max-width:730px){.se-frame{display:block;padding:14px 13px 28px}.se-nav{margin-bottom:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}.se-nav p{grid-column:span 2}.se-nav a{display:block;text-decoration:none;padding:9px 12px;min-height:42px;white-space:normal}.se-card{padding:17px}.se-header{min-height:61px}.se-main{gap:13px}.se-grid{grid-template-columns:1fr}.se-table td,.se-table th{padding:9px 4px;font-size:13px}}
 `);
 document.adoptedStyleSheets=[...document.adoptedStyleSheets,css];
@@ -185,6 +202,7 @@ async function display(target=view,notice='',mode='push',route=null){
   const e=x.entitlement, bar=actions();
   const freshFree=e.access==='free'&&e.effective_end===null;
   root.querySelector('.se-frame').classList.toggle('se-free-overview',freshFree&&target==='account');
+ root.querySelector('.se-frame').classList.toggle('se-free-manage',freshFree&&target==='manage');
   const matchingEpoch=route?route.epoch===x.version.epoch:routeEpoch===x.version.epoch;
   const ref=route?.ref||(route?null:target==='result'?result?.id:draft);
   const currentDraft=matchingEpoch?x.open_previews.find(p=>p.id===ref):undefined;
@@ -206,6 +224,15 @@ async function display(target=view,notice='',mode='push',route=null){
    area.replaceChildren(heading('Account overview',x.account_name+' · Account on '+date(x.virtual_now)+' (UTC)'),planCard(x),
     card('Subscription',el('p',{},'Review your current plan, next bill and subscription changes.'),actions(button('Manage subscription',()=>display('manage'),'se-primary'))),
     card('Quick links',actions(button('View order history',()=>display('billing')),button('View subscription activity',()=>display('activity')),button('View saved favourites',()=>display('library')))),message);
+  }else if(target==='manage'&&freshFree){
+   const rows=['One Free account','Ad-supported listening','Streaming only','Limited playback choices','No upcoming bill','No payment method needed'];
+   area.replaceChildren(heading('Manage subscription'),
+    el('section',{class:'se-card','aria-label':'Current Free plan'},
+     el('div',{class:'se-plan-banner'},el('h2',{},'Echo Arbor Free')),
+     el('div',{class:'se-plan-details'},el('h3',{},'Subscription options'),
+      muted('There is no paid plan to cancel.'),
+      el('ul',{},rows.map(row=>el('li',{},el('span',{'aria-hidden':'true'},'✓'),row))),
+      button('Back to account',()=>display('account'),'se-return-account'))),message);
   }else if(target==='manage'){
    area.append(planCard(x));
    if(available(x)&&!readOnly){
