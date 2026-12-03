@@ -49,6 +49,18 @@ conditions and source/synthetic separation.
 
 See [GUI](gui/README.md) and [validation index](VALIDATION.md).
 
+The map is a schematic showing borough-level counts on the current page,
+not addresses, individual map points, or a live map service. Boroughs can be
+selected by keyboard or mouse. Date (New York reporting month) and problem
+search narrow the Core-visible cases before pagination. Both number modes
+look up App fixture identifiers only: the standard field also accepts a
+`311-` prefix on those identifiers. The Subscribe control creates the
+existing Core-backed watch and displays updates under Watches and activity;
+it does not request NYC subscriptions, collect credentials or send messages.
+The Agency Feedback section does not invent city notes; it shows the visible
+administrative update code when present. Public city correspondence and
+specific request addresses are not part of this package.
+
 ### Current history, authority, and evidence details
 
 For v1.1.1, the evaluation is limited to Street Condition and the initial `open` status is a **derived** creation marker, with a
