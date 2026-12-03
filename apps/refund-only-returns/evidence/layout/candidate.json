@@ -1,10 +1,10 @@
 {
   "01-empty-public-lookup": {
     "facts_version": 9,
-    "viewport": 898,
-    "scroll_h": 936,
+    "viewport": 1363,
+    "scroll_h": 945,
     "top": {
-      "h": 80,
+      "h": 0,
       "bg": null
     },
     "side": {
@@ -12,11 +12,11 @@
     },
     "columns": {
       "n": 1,
-      "w": 413
+      "w": 684
     },
     "content": {
-      "x": 191,
-      "w": 413
+      "x": 144,
+      "w": 684
     },
     "cards": null,
     "rows": null,
@@ -30,7 +30,7 @@
       "text": "rgb(37, 49, 68)"
     },
     "url": "#page=lookup",
-    "shot": "navigated-states/lookup-loaded.jpg"
+    "shot": "navigated-states/lookup-live-dec3.jpg"
   },
   "02-order-selection": {
     "facts_version": 9,

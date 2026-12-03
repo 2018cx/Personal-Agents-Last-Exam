@@ -1,9 +1,36 @@
 {
   "01-empty-public-lookup": {
+    "cards": null,
+    "columns": {
+      "n": 1,
+      "w": 770
+    },
+    "content": {
+      "w": 770,
+      "x": 74
+    },
     "facts_version": 9,
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(0, 0, 0)"
+    },
+    "pictures": 0,
+    "rows": null,
+    "scroll_h": 1405,
+    "side": {
+      "w": 0
+    },
+    "top": {
+      "bg": null,
+      "h": 0
+    },
+    "type": {
+      "body_px": 16,
+      "heading_px": 24
+    },
     "url": "https://fynch-hatton.loopreturns.com/lookup",
-    "measurement_error": "N/A (fresh screenshot pair): live FYNCH-HATTON page captured 2026-12-03 after the merchant logo loaded and the empty form settled. The capture browser did not expose the DOM primitives required by the standard collector; the independently launched measurement browser timed out. Earlier numeric run is linked separately.",
-    "shot": "source-shots/lookup-loaded.jpg"
+    "viewport": 1363,
+    "shot": "source-shots/loop-lookup-live-dec3.jpg"
   },
   "02-order-selection": {
     "facts_version": 9,

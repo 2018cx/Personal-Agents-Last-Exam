@@ -27,6 +27,8 @@ def pane(label, item):
             f'<img loading="lazy" src="../{esc(shot)}" alt="{esc(label)}"></div></div>')
 
 for key, title in roles.items():
+    if not ref[key].get("measurement_error"):
+        continue  # Preserve the official scored card verbatim.
     match = re.compile(r'<section class="card"><div class="page-head"><h3>' + re.escape(key)
                        + r'</h3><span class="chip plain">.*?</span></div></section>', re.S)
     card = (f'<section class="card" id="{key}"><div class="page-head"><h3>{esc(title)}</h3>'
