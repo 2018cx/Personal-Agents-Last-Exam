@@ -17,6 +17,18 @@ css.replaceSync(`
 .se-danger{background:#a31938;color:#fff;border-color:#a31938}.se-danger:hover{background:#85152c;color:#fff}
 .se-track{display:flex;gap:11px;align-items:center}.se-cover{flex:none;width:36px;height:36px;border-radius:7px;display:block}.se-step{font-weight:740;color:#17674f;letter-spacing:.02em}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
 .se-choice{display:flex;align-items:center;gap:9px;padding:10px 0}.se-choice input{width:auto;min-width:0}.se-notice:not(:empty){background:#edf5f0;border-left:4px solid #448572;border-radius:6px;padding:11px 13px;font-weight:620}.se-error:not(:empty){background:#fff0ef;border-color:#a31938}
+
+.se-free-overview{display:block;width:min(100%,852px);padding-top:34px}
+.se-free-overview .se-nav{display:none}
+.se-header:has(+.se-free-overview){min-height:106px}
+.se-free-overview .se-main h1{font-size:26px}
+.se-free-overview .se-card{padding:19px 24px;gap:7px}
+.se-free-overview .se-primary-card h3{font-size:33px}.se-free-overview .se-primary-card .se-data{padding:9px 12px}
+.se-free-overview .se-group-actions{display:grid;gap:0}
+.se-free-overview .se-overview-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 4px;min-height:54px;font-size:15px;font-weight:650;text-align:left;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.se-free-overview .se-overview-row:last-child{border-bottom:0}.se-free-overview .se-overview-row:hover{background:var(--soft)}
+.se-free-overview .se-overview-row span{color:var(--muted);font-size:21px;margin-left:12px}
+@media(max-width:730px){.se-header:has(+.se-free-overview){min-height:61px}.se-free-overview .se-nav{display:none}.se-free-overview .se-card{padding:17px}}
 @media(max-width:730px){.se-frame{display:block;padding:14px 13px 28px}.se-nav{margin-bottom:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}.se-nav p{grid-column:span 2}.se-nav a{display:block;text-decoration:none;padding:9px 12px;min-height:42px;white-space:normal}.se-card{padding:17px}.se-header{min-height:61px}.se-main{gap:13px}.se-grid{grid-template-columns:1fr}.se-table td,.se-table th{padding:9px 4px;font-size:13px}}
 `);
 document.adoptedStyleSheets=[...document.adoptedStyleSheets,css];
@@ -171,6 +183,8 @@ async function display(target=view,notice='',mode='push',route=null){
  try{
   const x=await call('read_status');if(token!==generation)return;
   const e=x.entitlement, bar=actions();
+  const freshFree=e.access==='free'&&e.effective_end===null;
+  root.querySelector('.se-frame').classList.toggle('se-free-overview',freshFree&&target==='account');
   const matchingEpoch=route?route.epoch===x.version.epoch:routeEpoch===x.version.epoch;
   const ref=route?.ref||(route?null:target==='result'?result?.id:draft);
   const currentDraft=matchingEpoch?x.open_previews.find(p=>p.id===ref):undefined;
@@ -181,7 +195,14 @@ async function display(target=view,notice='',mode='push',route=null){
    if(target==='result')result=matchingEpoch?x.receipts.find(r=>r.id===ref):null;
   }
   const readOnly=!possible('confirm');
-  if(target==='account'){
+  if(target==='account'&&freshFree){
+   const row=(label,page)=>{const b=button(label,()=>display(page),'se-overview-row');b.append(el('span',{'aria-hidden':'true'},'›'));return b;};
+   const group=(title,...controls)=>card(title,el('div',{class:'se-group-actions'},...controls));
+   area.replaceChildren(heading('Account overview'),planCard(x),
+    group('Account',row('Manage subscription','manage'),row('View subscription activity','activity'),row('View saved favourites','library')),
+    group('Payment',row('View order history','billing')),
+    group('Security',row('Account security','security')),message);
+  }else if(target==='account'){
    area.replaceChildren(heading('Account overview',x.account_name+' · Account on '+date(x.virtual_now)+' (UTC)'),planCard(x),
     card('Subscription',el('p',{},'Review your current plan, next bill and subscription changes.'),actions(button('Manage subscription',()=>display('manage'),'se-primary'))),
     card('Quick links',actions(button('View order history',()=>display('billing')),button('View subscription activity',()=>display('activity')),button('View saved favourites',()=>display('library')))),message);
