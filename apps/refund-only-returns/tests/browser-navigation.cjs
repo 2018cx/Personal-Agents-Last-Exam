@@ -3,7 +3,7 @@ const a=require('node:assert/strict'),path=require('node:path'),fs=require('node
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const rt=path.resolve(process.env.PALE_RUNTIME_ROOT||path.join(__dirname,'../../../runtime'));
 const {prepare}=require(rt+'/prepare.cjs'),{Client}=require(rt+'/client.cjs'),{start}=require(rt+'/web/server.cjs');
-const width=Number(process.env.PALE_BROWSER_WIDTH||1280),viewport={width,height:width===390?844:900};
+const width=Number(process.env.PALE_BROWSER_WIDTH||1280),viewport={width,height:Number(process.env.PALE_BROWSER_HEIGHT || (width===390?844:900))};
 const out=process.env.PALE_NAV_EVIDENCE_DIR;
 let p,h,i,b;
 (async()=>{
