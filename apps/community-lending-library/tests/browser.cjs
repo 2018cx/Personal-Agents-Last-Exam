@@ -6,6 +6,7 @@ const {prepare}=require(path.join(root,'prepare.cjs')),{start}=require(path.join
 const {build}=require('../fixtures/scenarios.cjs');
 const screenDir=process.env.PALE_LENDING_SCREEN_DIR;
 const {datasetFor}=require('../data/provenance.cjs');
+const photoCredits=require('../gui/photos/credits.json'), {createHash}=require('node:crypto');
 const when=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',dateStyle:'medium',timeStyle:'short'}).format(new Date(t))+' (Shanghai time)';
 
 async function main(){
@@ -50,6 +51,7 @@ async function main(){
       layout[measure]={...f,url:'http://127.0.0.1/'+new URL(page.url()).hash,shot};
     }
     if(screenDir){fs.mkdirSync(screenDir,{recursive:true});await page.screenshot({path:path.join(screenDir,name),fullPage:false});}
+    assert.doesNotMatch(await page.locator('body').innerText(), /\b(?:fictional|simulated|demonstration)\b/i);
     const d=s.snapshot.data, heading=await page.getByRole('heading',{level:2}).innerText(), status=await page.locator('#status').innerText();
     const alerts=(await page.getByRole('alert').allTextContents()).filter(Boolean);
     const visible=(await page.locator('article h3').allTextContents()).slice(0,3).join(', ');
@@ -223,6 +225,16 @@ async function main(){
   assert.equal(renderedPhotos.length,44);
   assert.equal(new Set(renderedPhotos.map(i=>i.src)).size,44);
   assert.ok(renderedPhotos.every(i=>i.width>0&&i.height>0&&/^\/photos\/i[0-9]+\.jpg$/.test(i.src)));
+  for(const id of ['I6','I26','I29','I37']){
+    const credit=photoCredits.find(r=>r.item_id===id), item=(await evaluation.agent.call(APP+'.get_item',{item_id:id})).item;
+    const rendered=renderedPhotos.find(x=>x.src==='/'+credit.file);
+    assert.equal(item.name,credit.catalog_title);
+    assert.equal(rendered.name,item.name);
+    const r=await evaluation.page.request.get(new URL(rendered.src,evaluation.page.url()).href);
+    assert.equal(r.status(),200);
+    assert.equal(createHash('sha256').update(await r.body()).digest('hex'),credit.sha256);
+    console.log('Verified rendered photo bytes and independent Core item: '+id+' '+credit.sha256);
+  }
   await evaluation.page.getByLabel('Results per page').selectOption('12');
   await evaluation.page.getByText('1–12 of 44 results',{exact:true}).waitFor();
   await evaluation.screen('30-evaluation-catalog','44 distinct real photographs decoded offline; category sidebar, result count, paging and sorting.');
