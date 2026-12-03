@@ -24,7 +24,7 @@
         "tool_version": "2.0.0",
         "seed": "fern",
         "parameters": {
-          "sha256": "569ea6a697f711425e25c990cb3bea3b260467bced0eab59a074590a74ff32ef",
+          "sha256": "4201187c5dcfb7ab2d8acf246570b10e5c549f4de4dd534e9c18b4748eed9cbe",
           "authoritative_date_field": "history[].at",
           "counting_zone": "Asia/Shanghai"
         }
