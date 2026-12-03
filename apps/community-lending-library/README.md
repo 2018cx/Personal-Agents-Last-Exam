@@ -104,3 +104,7 @@ the scoped differences: no login, fixed one-day holds and simulated desk
 outcomes rather than live reservations or handovers.
 
 Catalog records use [44 individually credited real photographs](gui/photos/credits.html), served as local GUI assets by the current Web Host. All library stock, member and circulation state remains synthetic and Core-backed. The images retain their source-specific licenses.
+
+## Data and photo credits
+
+Member accounts, inventory and shelf labels, borrowing histories, and lending-desk outcomes are synthetic. The catalog-photo and metadata check runs as part of `npm test`. Catalog photographs carry the photographer or collecting institution’s attribution and their own licenses; see [catalog photo credits](gui/photos/credits.html) and the exact packaged SHA-256 hashes in [credits.json](gui/photos/credits.json).
