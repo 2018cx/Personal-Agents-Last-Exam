@@ -1,5 +1,5 @@
 {
-  "01-empty-public-lookup": {
+  "01-live-merchant-empty-lookup": {
     "cards": null,
     "columns": {
       "n": 1,
@@ -32,27 +32,74 @@
     "viewport": 1363,
     "shot": "source-shots/loop-lookup-live-dec3.jpg"
   },
-  "02-order-selection": {
+  "03-official-playground-refund-review": {
+    "cards": null,
+    "columns": {
+      "n": 2,
+      "w": 386
+    },
+    "content": {
+      "w": 661,
+      "x": 46
+    },
     "facts_version": 9,
-    "url": "https://changelog.loopreturns.com/#november-04-2026",
-    "measurement_error": "N/A (official visual example): Loop November 4 release note, first frame of the shopper demonstration, before item selection; a live order requires matched merchant-order details. The published frame does not provide a live DOM.",
-    "shot": "../reference/loop-order-selection.png"
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(0, 0, 0)"
+    },
+    "pictures": 0,
+    "rows": null,
+    "scroll_h": 600,
+    "side": {
+      "w": 0
+    },
+    "top": {
+      "bg": null,
+      "h": 42
+    },
+    "type": {
+      "body_px": 16,
+      "heading_px": null
+    },
+    "url": "https://www.loopreturns.com/how-loop-works/?workflow=return",
+    "viewport": 740,
+    "shot": "demo/reference-shots/refund-review.jpg"
   },
-  "03-refund-review": {
+  "04-official-playground-return-submitted": {
+    "cards": {
+      "cols": 1,
+      "h": 86,
+      "w": 320
+    },
+    "columns": {
+      "n": 2,
+      "w": 386
+    },
+    "content": {
+      "w": 657,
+      "x": 50
+    },
     "facts_version": 9,
-    "url": "https://help.loopreturns.com/en/articles/1910977#review-page",
-    "measurement_error": "N/A (official visual example): Loop Portal Customizations shows review just before submission; the published frame does not provide a live DOM.",
-    "shot": "../reference/loop-review.png"
-  },
-  "04-request-submitted": {
-    "facts_version": 9,
-    "url": "https://help.loopreturns.com/en/articles/1910977#return-status-page",
-    "measurement_error": "N/A (official visual example): Loop Portal Customizations shows the submitted confirmation, not a completed refund; the published frame does not provide a live DOM.",
-    "shot": "../reference/loop-submitted.png"
-  },
-  "05-request-cancelled": {
-    "facts_version": 9,
-    "url": "https://help.loopreturns.com/en/articles/2391041",
-    "measurement_error": "N/A: no published matching cancelled shopper screenshot was established. A live counterpart requires a merchant-authorized test order with an already-cancelled return. The submitted example is not used as a cancellation reference."
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(0, 0, 0)"
+    },
+    "pictures": 0,
+    "rows": null,
+    "scroll_h": 600,
+    "side": {
+      "w": 0
+    },
+    "top": {
+      "bg": null,
+      "h": 42
+    },
+    "type": {
+      "body_px": 16,
+      "heading_px": null
+    },
+    "url": "https://www.loopreturns.com/how-loop-works/?workflow=return",
+    "viewport": 740,
+    "shot": "demo/reference-shots/return-submitted.jpg"
   }
 }

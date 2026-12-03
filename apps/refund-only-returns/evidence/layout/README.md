@@ -1,28 +1,23 @@
-# Layout evidence: Paperfield Goods vs Loop
+# Layout evidence: Paperfield Goods vs Loop Returns
 
-The [official #319 report](report/index.html) has four same-stage visual pairs, with the fresh public lookup **scored 0.72** (default threshold 0.50). The [official score log](layout-compare.txt) is unmodified. The order, review, and submitted panels complement official unscored rows using published Loop images, and the fifth row explains why there is no matching cancellation image.
+Open the [single official #319 report](report/index.html) or its [unmodified numeric output](layout-compare.txt). The report scores the three independently measurable, same-stage pairs at the default **0.50** threshold. The separate visual-only section documents the selection and cancellation views without counting them as measured rows.
 
-| Workflow state | Original on the left | Paperfield Goods on the right |
+| Workflow state | Provenance | Scope |
 | --- | --- | --- |
-| Empty public lookup | Live [FYNCH-HATTON UK shopper portal](https://fynch-hatton.loopreturns.com/lookup), December 3, 2026 UTC. Logo decoded, both inputs empty, verification cleared. [Capture record](source-shots/loop-lookup-live-dec3.json). | Live Web Host empty lookup; independently checked against Core in Chromium. Same 1363 × 936 CSS viewport as original. |
-| Item selection after order lookup | “Select an item to return” in the first frame of Loop's [November 4 Single Page Returns demonstration](https://changelog.loopreturns.com/assets/after-1-reasons.gif), before selecting anything; 480 × 992. This is the publisher's shopper demonstration, not a live capture of a private order. | Eligible order and item selection before preview; Chromium at 480 × 992. |
-| Review before confirmation | Published Loop Portal Customizations screenshot, shown as published; 1600 × 887. | Preview awaiting confirmation; independent Core reads request state as draft. |
-| Submitted, fulfilment still pending | Published Loop Portal Customizations screenshot; 1600 × 886. It represents a submitted request, not a processed refund. | Submitted status awaiting dispatch; independent Core reads request state as confirmed. |
-| Cancelled | A matching authorized merchant test order and cancelled return were not available. | Cancelled status; independent Core reads a single completed cancellation and no additional write from the stale tab. |
+| Empty public lookup | [Live FYNCH-HATTON UK shopper portal](https://fynch-hatton.loopreturns.com/lookup), [capture record](source-shots/loop-lookup-live-dec3.json) | Production merchant portal, empty fields, decoded merchant logo, verification cleared, no order entered. Both browser viewports are 1363 × 936 CSS px. |
+| Item selection | [Loop's official Returns Playground](https://www.loopreturns.com/how-loop-works/?workflow=return) | Public Urban Standards sample flow after verification and before item selection; visual-only because the reference does not expose a measurable column, grid, or list in the extractor. |
+| Refund review | Same official interactive Playground | Example order, immediately before submission. Both sides use 740 × 600 CSS px: the visible reference shopper panel and the App viewport. |
+| Submitted | Same official interactive Playground | Example order, submitted/awaiting next steps on both sides, not refund completion. Both sides use a 740 × 600 CSS px scoped viewport. |
+| Cancelled | No cancellation stage in the public Playground | App-only click/Core evidence; separate from the numerical comparison. |
 
-The loaded original was captured together with its v9 DOM facts using the PALE extractor with the [read-only browser compatibility adapter](cua-facts-compat.py), which substitutes equivalent DOM primitives without changing feature definitions. The App was measured independently with the native extractor. Both viewports are 1363 × 936 CSS pixels; full-page screenshots have their natural heights, and the original excludes its 15 px scrollbar. The [December 2 historical numeric comparison](report/dec2-numeric.html) is separately preserved. The numeric score for the refreshed lookup is newly measured, not copied from that run. Published example images do not have a live DOM and are therefore visual-only.
+The production screenshot and DOM facts are from the same unsubmitted session; the measured App pairs are fresh Chromium captures from the revised App. The [compatibility adapter](cua-facts-compat.py) and [Playground scope adapter](demo/scope-facts.py) use equivalent DOM primitives and normalize the shopper panel origin; they do not change comparator weights. Sample identity/order data were masked after capture. Other historical images in the package are roots of prior evidence, not current comparison results. Original third-party reference images are review evidence, not MIT-licensed runtime assets.
 
-[Fresh scored viewport Core/browser trace](navigated-states/lookup-live-dec3-browser-core.json), [Desktop Core/browser trace](navigated-states/desktop-core-navigation.json) and [mobile trace](navigated-states/mobile-core-navigation.json) cover direct navigation, reload, back/forward, draft and status reconciliation, and cross-tab stale cancellation. All input, refund, and cancellation operations in those traces were sandboxed against Paperfield Goods; the original portal was only read. Loop documentation and merchant images are evidence only, not runtime assets or MIT claims over third-party media.
+## Reproduce
 
-## Reproduce the report
-
-Run the unmodified #319 scripts on the committed evidence rows. The candidate entries are the actual DOM captures from routed Web Host navigation. The reference entries link the freshly captured DOM and original image, or official published images; N/A rows are explicit so the score tool does not compare an unrelated DOM.
+From this directory, using the official layout comparator:
 
 ```sh
-cd apps/refund-only-returns/evidence/layout
-python /checkout/skills/env/skills/gui-layout-compare/scripts/layout_compare.py \
-  reference.json candidate.json \
-  --title 'Paperfield Goods vs Loop: four authentic visual pairs' \
-  --report report > layout-compare.txt
-python add_visual_evidence.py
+bash run-report.sh /path/to/gui-layout-compare/scripts/layout_compare.py
 ```
+
+The script invokes the comparator unmodified on `reference.json` and `candidate.json`, then appends separate visual-only cards from `visual-reference.json` and `visual-candidate.json`. Original viewport and label metadata are in [the Playground capture record](demo/capture.json). Browser/Core records: [production-sized desktop](navigated-states/lookup-live-dec3-browser-core.json), [Playground-sized viewport](demo/browser-core.json), [mobile](navigated-states/mobile-core-navigation.json).

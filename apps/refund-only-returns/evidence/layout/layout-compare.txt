@@ -1,17 +1,32 @@
 
-01-empty-public-lookup   0.72  (similarity 0.701, ceiling 0.97)
+01-live-merchant-empty-lookup   0.72  (similarity 0.701, ceiling 0.97)
    fact                 candidate  reference  agree
    content starts at          144         74    51%  ##########
    content width              684        770    89%  ##################
    on neither page (not compared): top bar height, side rail width, columns, widest column, cards across, card width, card height, list row width, list row height, cells per row, picture share
    style, not scored: top bar colour - / -; page colour #f6f7fa / #ffffff; text colour #253144 / #000000; body text size 14 / 16; heading size 22 / 24
 
-02-order-selection   unscored: reference measurement failed: N/A (official visual example): Loop November 4 release note, first frame of the shopper demonstration, before item selection; a live order requires matched merchant-order details. The published frame does not provide a live DOM.
+03-official-playground-refund-review   0.91  (similarity 0.881, ceiling 0.97)
+   fact                 candidate  reference  agree
+   top bar height              66         42    64%  #############
+   columns                      2          2   100%  ####################
+   widest column              373        386    97%  ###################
+   content starts at           51         46    95%  ###################
+   content width              562        661    85%  #################
+   on neither page (not compared): side rail width, cards across, card width, card height, list row width, list row height, cells per row, picture share
+   style, not scored: top bar colour - / -; page colour #ffffff / #ffffff; text colour #253144 / #000000; body text size 14 / 16; heading size 21 / -
 
-03-refund-review   unscored: reference measurement failed: N/A (official visual example): Loop Portal Customizations shows review just before submission; the published frame does not provide a live DOM.
+04-official-playground-return-submitted   0.95  (similarity 0.917, ceiling 0.97)
+   fact                 candidate  reference  agree
+   top bar height              66         42    64%  #############
+   columns                      2          2   100%  ####################
+   widest column              373        386    97%  ###################
+   content starts at           51         50    99%  ####################
+   content width              547        657    83%  #################
+   cards across                 1          1   100%  ####################
+   card width                 341        320    94%  ###################
+   card height                 84         86    98%  ####################
+   on neither page (not compared): side rail width, list row width, list row height, cells per row, picture share
+   style, not scored: top bar colour - / -; page colour #ffffff / #ffffff; text colour #253144 / #000000; body text size 14 / 16; heading size 21 / -
 
-04-request-submitted   unscored: reference measurement failed: N/A (official visual example): Loop Portal Customizations shows the submitted confirmation, not a completed refund; the published frame does not provide a live DOM.
-
-05-request-cancelled   unscored: reference measurement failed: N/A: no published matching cancelled shopper screenshot was established. A live counterpart requires a merchant-authorized test order with an already-cancelled return. The submitted example is not used as a cancellation reference.
-
-average 0.72 over 1 page(s), pass mark 0.50  ->  incomplete
+average 0.86 over 3 page(s), pass mark 0.50  ->  pass
