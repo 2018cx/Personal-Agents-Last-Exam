@@ -26,11 +26,14 @@
     "18-matched-closed-cave-in-detail.png"
   ],
   "supplemental": [
+    "supplement-map-borough-filter.png",
+    "supplement-legacy-lookup.png",
     "supplement-watch-settings.png",
-    "supplement-acknowledged-after-reload.png"
+    "supplement-acknowledged-after-reload.png",
+    "supplement-agency-feedback.png"
   ],
   "verified": [
-    "filter and not found",
+    "borough map click and keyboard filter with matching Core results, legacy and 311-prefixed lookup, date and problem filters, and not found",
     "unknown and time rollback",
     "discard no-op",
     "persisted save",
@@ -42,6 +45,7 @@
     "reset",
     "evaluation pagination and derived/recorded status",
     "read-only matched closed Cave-in detail and reload, independent Core category/detail/state and zero changes to watch/activity",
+    "Agency Feedback code confirmed with Admin event via Infra and independent Agent readback",
     "no JS errors, console errors or failed requests",
     "lookup filter, pagination, request, watch, preview, removal and activity links survive reload; browser back/forward restores filters and read-only preview"
   ]
