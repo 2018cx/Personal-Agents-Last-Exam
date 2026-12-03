@@ -31,3 +31,7 @@ npm test
 ## December 2 routed GUI candidate
 
 The [new evidence and limitations](evidence/layout/README.md) separate official lookup-only measurement from unavailable authentically matched states and include direct-link, reload, back/forward, retry/keep, stale and denied-route readbacks. Independent browser navigation checks run without storing any business state in the browser, and report browser console/request errors directly.
+
+## December 3 re-review evidence
+
+The [regenerated #319 report](evidence/layout/report/index.html) includes the fresh loaded public lookup and three matching Loop-published workflow images. Browser navigation and independent Core checks were re-run at 898 × 936, 480 × 992, 1363 × 936, and 390 × 844. Set `PALE_BROWSER_WIDTH` and `PALE_BROWSER_HEIGHT` for the reference frame sizes. The business implementation and fixtures are unchanged.
