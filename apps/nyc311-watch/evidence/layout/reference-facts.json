@@ -1,41 +1,56 @@
 {
   "lookup": {
-    "facts_version": 9,
-    "url": "https://portal.311.nyc.gov/check-status/",
-    "viewport": 1280,
-    "scroll_h": 1896,
-    "top": {
-      "h": 257,
-      "bg": "rgb(255, 255, 255)"
-    },
-    "side": {
-      "w": 0
-    },
+    "cards": null,
     "columns": {
-      "n": 2,
-      "w": 674
-    },
-    "content": {
-      "x": 190,
+      "n": 1,
       "w": 858
     },
-    "cards": null,
-    "rows": {
-      "w": 930,
-      "h": 33,
-      "cells": 1
+    "content": {
+      "w": 858,
+      "x": 224
     },
-    "pictures": 0,
-    "type": {
-      "body_px": 16,
-      "heading_px": 39
-    },
+    "facts_version": 9,
     "palette": {
       "page_bg": "rgb(255, 255, 255)",
       "text": "rgb(51, 51, 51)"
     },
-    "title": "Look Up Service Requests \u00a0\u00b7 NYC311",
-    "shot": "../original/nyc-lookup.png"
+    "pictures": 0.15,
+    "rows": {
+      "cells": 1,
+      "h": 33,
+      "w": 930
+    },
+    "scroll_h": 1897,
+    "side": {
+      "w": 0
+    },
+    "top": {
+      "bg": "rgb(255, 255, 255)",
+      "h": 257
+    },
+    "type": {
+      "body_px": 16,
+      "heading_px": 39
+    },
+    "url": "https://portal.311.nyc.gov/check-status/",
+    "viewport": 1363,
+    "title": "Look Up Service Requests \u00b7 NYC311",
+    "shot": "../original/nyc-lookup-loaded.jpg",
+    "capture": {
+      "capturedAt": "2026-12-03T02:55:18.962Z",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "mapCanvas": [
+        [
+          674,
+          549,
+          ""
+        ]
+      ],
+      "visibleSpinners": 0
+    }
   },
   "case-detail": {
     "facts_version": 9,

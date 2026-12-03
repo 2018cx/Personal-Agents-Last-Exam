@@ -1,8 +1,8 @@
 {
  "pages": {
   "case-detail": {
-   "score": 0.9871,
-   "similarity": 0.9575,
+   "score": 0.9546,
+   "similarity": 0.926,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -10,9 +10,9 @@
     {
      "key": "top_h",
      "label": "top bar height",
-     "candidate": 257,
+     "candidate": 252,
      "reference": 257,
-     "agree": 1.0
+     "agree": 0.9805
     },
     {
      "key": "side_w",
@@ -38,16 +38,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 190,
+     "candidate": 175,
      "reference": 190,
-     "agree": 1.0
+     "agree": 0.9211
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 747,
+     "candidate": 756,
      "reference": 880,
-     "agree": 0.8489
+     "agree": 0.8591
     },
     {
      "key": "cards",
@@ -73,16 +73,16 @@
     {
      "key": "row_w",
      "label": "list row width",
-     "candidate": 898,
+     "candidate": 930,
      "reference": 890,
-     "agree": 0.9911
+     "agree": 0.957
     },
     {
      "key": "row_h",
      "label": "list row height",
-     "candidate": 63,
+     "candidate": 68,
      "reference": 57,
-     "agree": 0.9048
+     "agree": 0.8382
     },
     {
      "key": "row_cells",
@@ -103,9 +103,9 @@
     {
      "key": "top_bg",
      "label": "top bar colour",
-     "candidate": "rgb(248, 248, 248)",
+     "candidate": "rgb(246, 246, 246)",
      "reference": "rgb(255, 242, 0)",
-     "agree": 0.4381
+     "agree": 0.4426
     },
     {
      "key": "page_bg",
@@ -131,9 +131,9 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 21,
+     "candidate": 41,
      "reference": 39,
-     "agree": 0.5385
+     "agree": 0.9512
     }
    ],
    "shots": {
@@ -146,8 +146,8 @@
    }
   },
   "lookup": {
-   "score": 0.642,
-   "similarity": 0.6227,
+   "score": 0.571,
+   "similarity": 0.5539,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -155,9 +155,9 @@
     {
      "key": "top_h",
      "label": "top bar height",
-     "candidate": 257,
+     "candidate": 252,
      "reference": 257,
-     "agree": 1.0
+     "agree": 0.9805
     },
     {
      "key": "side_w",
@@ -169,30 +169,30 @@
     {
      "key": "cols",
      "label": "columns",
-     "candidate": 2,
-     "reference": 2,
-     "agree": 1.0
+     "candidate": null,
+     "reference": null,
+     "agree": null
     },
     {
      "key": "col_w",
      "label": "widest column",
-     "candidate": 674,
-     "reference": 674,
-     "agree": 1.0
+     "candidate": null,
+     "reference": null,
+     "agree": null
     },
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 190,
-     "reference": 190,
-     "agree": 1.0
+     "candidate": 217,
+     "reference": 224,
+     "agree": 0.9688
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 874,
+     "candidate": 905,
      "reference": 858,
-     "agree": 0.9817
+     "agree": 0.9481
     },
     {
      "key": "cards",
@@ -239,18 +239,18 @@
     {
      "key": "pictures",
      "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
+     "candidate": 0.147,
+     "reference": 0.15,
+     "agree": 0.98
     }
    ],
    "style": [
     {
      "key": "top_bg",
      "label": "top bar colour",
-     "candidate": "rgb(248, 248, 248)",
+     "candidate": "rgb(246, 246, 246)",
      "reference": "rgb(255, 255, 255)",
-     "agree": 0.9725
+     "agree": 0.9647
     },
     {
      "key": "page_bg",
@@ -276,14 +276,14 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 21,
+     "candidate": 41,
      "reference": 39,
-     "agree": 0.5385
+     "agree": 0.9512
     }
    ],
    "shots": {
-    "reference": "../original/nyc-lookup.png",
-    "candidate": "../implementation/01-lookup.png"
+    "reference": "../original/nyc-lookup-loaded.jpg",
+    "candidate": "../implementation/lookup-1363x936.png"
    },
    "urls": {
     "reference": "https://portal.311.nyc.gov/check-status/",
@@ -294,7 +294,7 @@
  "pass_mark": 0.5,
  "ceiling": 0.97,
  "scored_pages": 2,
- "average": 0.8145,
+ "average": 0.7628,
  "expected_pairs": 2,
  "unscored_pages": [],
  "complete": true,
