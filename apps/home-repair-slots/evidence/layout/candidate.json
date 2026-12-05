@@ -1,9 +1,9 @@
 {
   "directory": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40447/#view=slots",
+    "url": "http://127.0.0.1:35813/#view=slots",
     "viewport": 1363,
-    "scroll_h": 936,
+    "scroll_h": 1002,
     "top": {
       "h": 68,
       "bg": "rgb(255, 255, 255)"
@@ -13,34 +13,34 @@
     },
     "columns": {
       "n": 1,
-      "w": 924
+      "w": 929
     },
     "content": {
-      "x": 182,
-      "w": 924
+      "x": 112,
+      "w": 929
     },
     "cards": {
       "cols": 3,
-      "w": 324,
+      "w": 371,
       "h": 185
     },
     "rows": null,
-    "pictures": 0.026,
+    "pictures": 0.135,
     "type": {
       "body_px": 16,
       "heading_px": 22
     },
     "palette": {
-      "page_bg": "rgb(246, 248, 246)",
+      "page_bg": "rgb(255, 255, 255)",
       "text": "rgb(24, 41, 36)"
     },
     "shot": "directory-app.jpg"
   },
   "quotes": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40447/#view=offers",
+    "url": "http://127.0.0.1:35813/#view=offers",
     "viewport": 1363,
-    "scroll_h": 1309,
+    "scroll_h": 1289,
     "top": {
       "h": 160,
       "bg": "rgb(255, 255, 255)"
@@ -63,10 +63,10 @@
     },
     "rows": {
       "w": 750,
-      "h": 276,
+      "h": 269,
       "cells": 4
     },
-    "pictures": 0.049,
+    "pictures": 0,
     "type": {
       "body_px": 16,
       "heading_px": 22
@@ -79,9 +79,9 @@
   },
   "schedule": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40447/#view=availability&provider=P1",
+    "url": "http://127.0.0.1:35813/#view=availability&provider=P1",
     "viewport": 1363,
-    "scroll_h": 1309,
+    "scroll_h": 1289,
     "top": {
       "h": 160,
       "bg": "rgb(255, 255, 255)"
@@ -104,10 +104,10 @@
     },
     "rows": {
       "w": 750,
-      "h": 276,
+      "h": 269,
       "cells": 4
     },
-    "pictures": 0.049,
+    "pictures": 0,
     "type": {
       "body_px": 16,
       "heading_px": 22

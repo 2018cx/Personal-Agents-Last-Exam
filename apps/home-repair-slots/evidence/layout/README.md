@@ -1,16 +1,46 @@
-# Taskrabbit browser layout measurements
+# Taskrabbit booking flow: capture and reproduction
 
-Scope: public directory, populated appointment estimates, and the open scheduling dialog. These are three separate workflow states. At 1363 × 936 CSS pixels, they score **0.57**, **0.70**, and **0.69** respectively, with 10, 12, and 12 compared factors and a mean of **0.65** for all three pairs. Open [the self-contained report](report/index.html) from a checkout. The PR's revision-specific evidence ZIP also includes the full-page capture metadata, original captures and exact-head test logs.
+App source revision: `035250bc0eea45a7f1864b4b6db77d5242ff6511`. This tree includes upstream PALE main `4d815e7c733d100a6783b1d59048c7eb0e450af6`, including its Web Host. The App's captures used that checkout's local sandbox Host, Chromium 156.0.8078.79, a 1363 × 936 CSS viewport, a font-ready wait and 1200 ms settling. See [candidate metadata](candidate-capture.json), [reference metadata](capture.json), [score breakdown](layout-compare.txt) and [side-by-side report](report/index.html).
 
-Reference pages were read from a signed-out live Taskrabbit session on December 3, 2026 UTC: [San Francisco repair directory](https://www.taskrabbit.com/locations/san-francisco/home-repairs), [appointment estimates](https://www.taskrabbit.com/book/2042/recommendations), and [schedule](https://www.taskrabbit.com/book/2042/schedule). The latter two use the same public-location browsing flow. The quote list and calendar were fully rendered before native DOM rectangles and text ranges were collected; the scheduling dialog was checked at scroll Y=0. Captures use those same states and viewport. No booking was confirmed. The four authorized-booking states previously marked N/A remain in the workflow evidence index, separate from this run.
+The three reference files are the previously reviewed full-page, signed-out Taskrabbit captures. The directory is the public San Francisco home-repair landing page; quotes and scheduling are two states of a single Taskrabbit provider layout. For quotes and the appointment dialog, the browser stopped before any confirmation, using a public civic location. The dates for the original captures and the subsequent same-state DOM read are recorded separately. The original files include no browser session exports, and the comparator consumes the committed JPEGs. The score measures structure, not final visual or implementation acceptance.
 
-The App uses PALE Runtime 1.6.0 / Core API 1.2.0 and was measured in Chromium 158.0.8127.0. The App facts use unmodified upstream FACTS. The live reference collector used equivalent stock measurement logic with browser-scope compatibility shims for TreeWalker, WeakMap, parseFloat, typed arrays and the SVG tag check. Native Range computed the rendered text bounds. The ZIP includes the shim and exact all-field parity checks on three independently saved Taskrabbit pages; no scores are estimated from pictures. The comparator is unmodified.
+## Regenerate the self-contained report
+
+From the repository root:
 
 ```sh
-python skills/env/skills/gui-layout-compare/scripts/layout_compare.py \
-  apps/home-repair-slots/evidence/layout/reference.json \
-  apps/home-repair-slots/evidence/layout/candidate.json \
-  --report /tmp/home-repair-layout
+layout=apps/home-repair-slots/evidence/layout
+skill=skills/env/skills/gui-layout-compare/scripts
+python "$skill/layout_compare.py" "$layout/reference.json" "$layout/candidate.json" \
+  --pass-mark 0.50 --report /tmp/home-repair-report
 ```
 
-The self-contained report already includes the pictures; put the six named captures from the ZIP beside the facts JSON before rerunning if you want the new report to include the pictures too. The environment and browser regressions are recorded with the full submitted commit SHA in the PR attachment.
+The report copies the six images and will work from the checkout without the PR ZIP. To recapture the App (requires Node, Python Playwright and Chromium):
+
+```sh
+out=$(mktemp -d)
+CHROMIUM_PATH=/path/to/chromium python "$layout/collect-candidate.py" --settle-ms 1200 --out "$out"
+python "$skill/layout_compare.py" "$layout/reference.json" "$out/candidate.json" \
+  --pass-mark 0.50 --report "$out/report"
+```
+
+## Remeasure the public reference
+
+The official collector can measure the stable public landing page independently:
+
+```sh
+python "$skill/layout_facts.py" /tmp/taskrabbit-directory.json \
+  'directory=https://www.taskrabbit.com/locations/san-francisco/home-repairs' \
+  --width 1363 --height 936 --settle-ms 1200 --shots /tmp/taskrabbit-shots
+```
+
+For the stateful pages, open the public Minor Home Repairs flow in Chrome, select a public San Francisco location, continue to provider estimates, then open availability for the first provider. Stop before submitting any booking. In the live browser, wait for fonts and availability, scroll to the document top, and collect each state with [the read-only FACTS compatibility script](facts-live-compatible.js) plus a full-page capture. Direct schedule/recommendations URLs alone do not recreate the state. If you have local snapshots from your own browser run, use the unmodified collector on each prepared same-state snapshot:
+
+```sh
+python "$skill/layout_facts.py" /tmp/taskrabbit-reference.json \
+  directory=file:///path/to/directory.mhtml quotes=file:///path/to/quotes.mhtml \
+  schedule=file:///path/to/schedule.mhtml \
+  --width 1363 --height 936 --settle-ms 1200 --shots /tmp/taskrabbit-shots
+```
+
+The compatibility collector uses equivalent DOM traversal and native Range for text measurement; the [parity record](collector-parity.json) checks all fields against upstream FACTS. It omits request/session query parameters. The historical signed-out session itself is not exported; reference facts may differ if the live website changes. The bundled inputs reproduce the recorded report without a network or account.
