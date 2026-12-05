@@ -71,9 +71,11 @@ const initialFixture=require('../fixtures/minimal.json');
   assert.match(await nav.getByRole('button',{name:/Bookings/}).innerText(),/8/);await mark('offers','Open shared Web Host','Eligible offers S1, S2, S4; no new booking.');
   // Availability and comparison are separate read-only views over the same Core offers.
   const priorFunnel=await snap();
-  await click('Compare providers');await ready('Compare providers');
+  await click('Compare appointment estimates');await ready('Compare providers');
   const cards=page.getByRole('list',{name:'Provider prices'}).getByRole('listitem');
   assert.equal(await cards.count(),3);
+  assert.deepEqual(await cards.locator('.provider-monogram').allTextContents(),['WC','MH','MH']);
+  assert.equal(await cards.locator('img').count(),0);
   await page.getByRole('combobox',{name:'Time of day'}).selectOption('pm');
   assert.equal(await cards.count(),2);
   await page.getByRole('combobox',{name:'Time of day'}).selectOption('');
