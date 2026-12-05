@@ -134,6 +134,25 @@ button:focus-visible{outline:3px solid #276b99;outline-offset:2px}
  article th,article td{font-size:13px;padding:8px 4px}
  article button{padding-inline:10px}
 }
+body[data-directory="true"]{background:white}
+body[data-directory="true"] .app-main{max-width:1180px}
+.directory-crumb{font-size:13px;color:#36574a;margin:0 0 22px}
+.directory-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:46px;margin:0 0 44px;padding:32px;background:#f3f8f5;border-radius:16px}
+.directory-hero h3{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;line-height:1.1;margin:0 0 15px}
+.directory-hero p{max-width:45ch;margin:0 0 13px}
+.directory-hero ul{margin:14px 0;padding-left:22px}
+.directory-hero img{display:block;width:100%;height:320px;object-fit:cover;border-radius:12px}
+.directory-list-title{font-size:25px;margin:0 0 6px}
+.quote-identity .provider-monogram{width:min(124px,100%);height:auto;aspect-ratio:1;font-size:clamp(20px,3.8vw,44px);margin:4px auto;display:grid}
+.quote-identity .provider-monogram[data-tone="teal"]{background:#dcefe9;color:#16493d}
+.quote-identity .provider-monogram[data-tone="blue"]{background:#e3ebf7;color:#253f66}
+.quote-actions-note{font-size:12px;color:#436053;margin:5px 0 0}
+.calendar-month{font-size:15px;margin:14px 0 7px}
+.calendar-time{display:grid;gap:6px;margin:16px 0 8px;font-size:14px}
+.calendar-time select{padding:8px;font:inherit;border:1px solid #86aa99;border-radius:999px;background:white;min-width:0;width:100%}
+.request-summary-label{font-size:14px;color:#436053}
+@media(max-width:700px){.directory-hero{grid-template-columns:1fr;padding:18px;gap:16px;margin-bottom:26px}.directory-hero img{height:190px}.directory-crumb{margin-bottom:12px}}
+
 `);
 document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet];
 root.className='app-shell';
@@ -228,6 +247,7 @@ async function show(next=screen,outcome){
    ['Compare providers','Choose a time','Review reservation'].map((label,i)=>el('li',i===current?{'aria-current':'step'}:{},label))),
    el('p',{class:'flow-hint'},'Compare estimates, then choose an available appointment.')));
  }
+ document.body.dataset.directory=String(next==='Slots');
  stage.replaceChildren();msg('Loading…');
  const title=el('h2',{},next);
  try{
@@ -245,9 +265,15 @@ async function show(next=screen,outcome){
     if(pick){pick.dataset.testid='Select '+s.id;pick.setAttribute('aria-label','Select '+provider(s,state)+', '+windowText(s,state)+', '+amount(s.estimate_minor,state.constraints));}
     return el('li',{class:'offer-card'},el('h3',{class:'section-title'},providerName(s,state)),appointmentTime(s,state),el('p',{class:'offer-amount'},amount(s.estimate_minor,state.constraints)),bar);
    });
-   const service=el('header',{class:'service-banner'},el('img',{src:'/cabinet-tools.jpg',alt:'Socket tools used for household repairs',width:'94',height:'70'}),
-    el('strong',{class:'section-title'},'Cabinet hinge repair'));
-   end(token,title,notice,service,rows.length?el('ul',{class:'offer-grid','aria-label':'Available appointment offers'},rows):el('p',{},'No suitable available slots within the requested dates and budget.'));
+   const compare=button('Compare appointment estimates',()=>navigate('Compare providers'),token);
+   compare.classList.add('primary');
+   const service=el('div',{class:'directory-hero'},
+    el('div',{},el('h3',{},'Cabinet hinge repair'),el('p',{},'Book a local repair provider to adjust a loose hinge or realign a cabinet door.'),
+     el('ul',{},el('li',{},'Compare available providers and total estimates'),el('li',{},'Choose a date and review your appointment before booking')),compare),
+    el('img',{src:'/cabinet-tools.jpg',alt:'Socket tools used for household repairs',width:'427',height:'320'}));
+   end(token,title,el('p',{class:'directory-crumb'},'Home / Services / Home repairs'),service,
+    el('h3',{class:'directory-list-title'},'Available home repair appointments'),notice,
+    rows.length?el('ul',{class:'offer-grid','aria-label':'Available appointment offers'},rows):el('p',{},'No suitable available slots within the requested dates and budget.'));
   }else if(offerFlow){
    const list=el('ul',{class:'quote-list','aria-label':'Provider prices'});
    const options=[...new Set(state.slots.map(s=>localDate(s.start,state)))].sort();
@@ -265,9 +291,10 @@ async function show(next=screen,outcome){
     const quotes=ordered.map(s=>{
      const pick=button('View availability',()=>navigate('Choose date and time',undefined,null,s.provider_id),token);pick.classList.add('primary');
      return el('li',{class:'quote-card'},
-      el('div',{class:'quote-identity'},el('img',{src:'/cabinet-tools.jpg',width:'150',height:'150',alt:'Tools for cabinet repairs'}),el('p',{class:'photosmall'},'Cabinet hinge repair'),pick),
+      el('div',{class:'quote-identity'},el('span',{class:'provider-monogram','data-tone':s.provider_id.charCodeAt(s.provider_id.length-1)%2?'teal':'blue','aria-hidden':'true'},provider(s,state).split(/\s+/).slice(0,2).map(w=>w[0]).join('')),pick,
+       el('p',{class:'quote-actions-note'},'See this provider’s appointment times.')),
       el('div',{class:'quote-information'},
-       el('div',{class:'quote-title'},el('h3',{class:'section-title'},providerName(s,state)),
+       el('div',{class:'quote-title'},el('h3',{class:'section-title'},provider(s,state)),
         el('strong',{class:'quote-price'},amount(s.estimate_minor,state.constraints))),
        el('p',{},appointmentTime(s,state)),el('p',{class:'quote-summary'},'Choose a date and start time to review the full appointment and all-inclusive estimate.')));
     });
@@ -286,7 +313,8 @@ async function show(next=screen,outcome){
    let day=[...days.keys()][0],chosen=slots[0];
    const grid=el('div',{class:'calendar-grid','aria-label':'Appointment dates'}),requestPanel=el('section',{class:'request-panel','aria-label':'Selected time'});
    const start=new Date(day+'T12:00:00Z');start.setUTCDate(start.getUTCDate()-start.getUTCDay());
-   const dayButtons=[];
+   const dayButtons=[], timePicker=el('div',{});
+   const month=el('p',{class:'calendar-month'},new Intl.DateTimeFormat('en',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(day+'T12:00:00Z')));
    const selectDay=d=>{day=d;chosen=days.get(d)[0];renderAvailability();};
    for(const heading of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'])grid.append(el('span',{class:'calendar-heading'},heading));
    const span=Math.max(14,Math.min(35,(Math.ceil((Date.parse([...days.keys()].at(-1)+'T12:00:00Z')-Number(start))/86400000/7)+1)*7));
@@ -303,14 +331,15 @@ async function show(next=screen,outcome){
     write(bar,'Continue to review','select_slot',{slot_id:chosen.id},state.version,token,r=>{
      selectedReservation=r.reservation.id;return saved('Review reservation','Temporary preview saved. This slot is not held.');
     })?.classList.add('primary');
-    requestPanel.replaceChildren(el('label',{},'Start time',times),el('p',{},appointmentTime(chosen,state)),
+    timePicker.replaceChildren(el('label',{class:'calendar-time'},'Start time',times));
+    requestPanel.replaceChildren(el('strong',{class:'request-summary-label'},'Selected appointment'),el('p',{},appointmentTime(chosen,state)),
      el('strong',{},amount(chosen.estimate_minor,state.constraints)),bar);
    };
    renderAvailability();
    const dialog=el('dialog',{class:'schedule-modal','aria-labelledby':'appointment-picker-title'},
     el('div',{class:'schedule-title'},el('h2',{id:'appointment-picker-title'},'Choose date and time'),back),
     el('div',{class:'schedule-layout'},
-     el('section',{class:'calendar-panel','aria-label':'Provider availability'},el('h3',{class:'section-title'},providerName(slots[0],state)),grid),requestPanel));
+     el('section',{class:'calendar-panel','aria-label':'Provider availability'},el('h3',{class:'section-title'},providerName(slots[0],state)),month,grid,timePicker),requestPanel));
    dialog.addEventListener('cancel',event=>{event.preventDefault();navigate('Compare providers');});
    back.classList.add('dismiss');stage.append(dialog);dialog.showModal();
   }else if(next==='Review reservation'){
