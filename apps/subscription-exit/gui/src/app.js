@@ -13,7 +13,9 @@ css.replaceSync(`
 .se-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.se-main button{border-radius:999px;padding:9px 17px;background:#242424;color:white;border:1px solid #858585;font-weight:700;min-height:44px}.se-main button:hover,.se-head-note:hover{background:#3b3b3b}.se-main button:focus-visible,.se-head-note:focus-visible{outline:2px solid #77f1a2;outline-offset:3px}
 .se-main .se-primary{background:#1ed760;color:#000;border-color:transparent}.se-main .se-primary:hover{background:#5bef8d}.se-main .se-danger{background:#f7f7f7;color:#111;border-color:transparent}.se-main .se-danger:hover{background:white}
 .se-track{display:flex;gap:11px;align-items:center}.se-cover{flex:none;width:36px;height:36px;border-radius:7px;display:block}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
-.se-choice{display:flex;align-items:center;gap:9px;padding:8px 0}.se-choice input{width:auto;min-width:0;accent-color:#1ed760}.se-notice:not(:empty){background:#233d31;border-left:4px solid #70e6a0;border-radius:6px;padding:11px 13px;font-weight:620}.se-error:not(:empty){background:#492e35;border-color:#fa91a7}
+.se-steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}.se-steps li{padding:7px 0;border-bottom:2px solid var(--line)}.se-steps [aria-current=step]{font-weight:700;color:var(--ink);border-color:#1ed760}
+.se-options{display:grid;gap:8px}.se-choice{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px}.se-choice:has(input:checked){border-color:#78d5a5;background:#233d31}
+.se-faq{padding:8px 0;border-top:1px solid var(--line)}.se-faq summary{cursor:pointer;font-weight:700}.se-faq p{margin:8px 0 0}.se-choice input{width:auto;min-width:0;accent-color:#1ed760}.se-notice:not(:empty){background:#233d31;border-left:4px solid #70e6a0;border-radius:6px;padding:11px 13px;font-weight:620}.se-error:not(:empty){background:#492e35;border-color:#fa91a7}
 .se-free-overview .se-main h1{font-size:26px}.se-free-overview .se-card{padding:17px 24px;gap:5px}.se-group-actions{display:grid;gap:0}
 .se-main .se-overview-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 4px;min-height:48px;font-size:15px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}.se-main .se-overview-row:last-child{border-bottom:0}.se-main .se-overview-row:hover{background:var(--soft)}
 .se-overview-row span{color:var(--muted);font-size:21px;margin-left:12px}
@@ -160,6 +162,23 @@ function readableTrack(s){
  }
  return el('span',{class:'se-track'},cover,s.title);
 }
+function steps(current){
+ return el('nav',{'aria-label':'Cancellation progress'},el('ol',{class:'se-steps'},
+  ['Plan benefits','Optional feedback','Final review'].map((label,i)=>
+   el('li',i+1===current?{'aria-current':'step'}:{},(i+1)+'. '+label))));
+}
+function changeDetails(x,cancel){
+ const e=x.entitlement;
+ return el('div',{class:'se-grid'},
+  data('Current plan',x.plan.name),
+  data(cancel?'Paid access ends':'Next billing date',date(e.period_end)+' (UTC)'),
+  data(cancel?'Plan after the change':'Plan after withdrawal',cancel?'Echo Arbor Free':x.plan.name),
+  data(cancel?'Next renewal after cancellation':'Renewal amount',cancel?'No further paid renewal':price(x.plan)+' per month'));
+}
+function faq(question,answer){
+ return el('details',{class:'se-faq'},el('summary',{},question),el('p',{},answer));
+}
+const libraryNote='Your favourites remain in your library.';
 function nextStep(page){return button('Continue',()=>display(page),'se-primary');}
 let renderedHash;
 async function display(target=view,notice='',mode='push',route=null){
@@ -243,8 +262,9 @@ async function display(target=view,notice='',mode='push',route=null){
    const back=actions();
    write(back,'Keep current plan','abandon',{preview_id:draftNow.id},x.version,token,async()=>{draft=null;await display('manage','Your plan was not changed.');},'');
    if(target==='benefits'){
-    area.replaceChildren(heading('Before you cancel','Step 1 of 3 · Plan benefits'),benefitCard(x.plan),
-      card('Your current access',el('p',{},'If you continue, your paid access remains until '+date(e.period_end)+' (UTC).'),actions(nextStep('reason'),back)),message);
+    area.replaceChildren(heading('Before you cancel','Compare your plan with Free before making a change.'),steps(1),benefitCard(x.plan),
+      card('Your current access',changeDetails(x,true),faq('Will I lose my saved favourites?',libraryNote),
+       actions(nextStep('reason'),back)),message);
    }else if(target==='reason'){
     const key='se-reason:'+routeEpoch+':'+draftNow.id, previous=sessionStorage.getItem(key);
     const choice=(val,label)=>{
@@ -253,14 +273,20 @@ async function display(target=view,notice='',mode='push',route=null){
      radio.addEventListener('change',()=>{if(radio.checked)sessionStorage.setItem(key,val);});
      return el('label',{class:'se-choice'},radio,label);
     };
-    area.replaceChildren(heading('What made you decide to leave?','Step 2 of 3 · Optional feedback'),
-      card('Help us improve',muted('Choose one reason or continue without answering.'),choice('price','The price'),choice('usage','I do not listen often'),choice('elsewhere','I use another service'),choice('other','Another reason'),actions(nextStep('confirm'),button('Back',()=>display('benefits')),back)),message);
+    area.replaceChildren(heading('What made you decide to leave?','Feedback is optional.'),steps(2),
+      card('Help us improve',muted('Choose one reason or continue without answering.'),
+       el('div',{class:'se-options',role:'group','aria-label':'Reason for leaving'},
+        choice('price','The price'),choice('usage','I do not listen often'),choice('elsewhere','I use another service'),choice('other','Another reason'))),
+      card('Review before making a change',el('p',{},'Your '+x.plan.name+' plan has not changed. You can review the effective date and what happens to your account on the next page.'),actions(nextStep('confirm'),button('Back',()=>display('benefits')),back)),message);
    }else{
     const yes=actions();
     write(yes,cancel?'Confirm cancellation':'Confirm withdrawal','confirm',{preview_id:draftNow.id},x.version,token,async r=>{result=r.receipt;draft=null;routeEpoch=r.version.epoch;await display('result');},cancel?'se-danger':'se-primary');
-    area.replaceChildren(heading(cancel?'Confirm cancellation':'Keep your subscription',cancel?'Step 3 of 3 · Final confirmation':'Review your change'),
-     card('What happens next',el('p',{},cancel?'Your plan will change to Free on '+date(e.period_end)+' (UTC).':'Your '+x.plan.name+' plan will continue after '+date(e.period_end)+' (UTC) at '+price(x.plan)+' per month.'),
-      muted('Your favourites remain in your library.'),actions(yes,back)),message);
+    area.replaceChildren(heading(cancel?'Confirm cancellation':'Keep your subscription','Review your change before confirming.'),
+     ...(cancel?[steps(3)]:[]),
+     card('What happens next',changeDetails(x,cancel),el('p',{},cancel?'Your plan will change to Free on '+date(e.period_end)+' (UTC).':'Your '+x.plan.name+' plan will continue after '+date(e.period_end)+' (UTC) at '+price(x.plan)+' per month.'),
+      faq('What happens to my saved favourites?',libraryNote)),
+     card('Review your decision',el('p',{},cancel?'Nothing changes until you confirm. After scheduling, you can withdraw the cancellation from Manage subscription before paid access ends.':'Confirming removes the scheduled end of your paid access. If you leave this review, the cancellation remains scheduled.'),
+      actions(yes,cancel?button('Back',()=>display('reason')):'',back)),message);
    }
   }
   if(notice)say(notice);
