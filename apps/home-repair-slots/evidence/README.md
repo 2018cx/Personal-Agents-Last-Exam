@@ -6,7 +6,7 @@ PALE [#5](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5), Xiao 
 
 | Workflow | Taskrabbit reference | Corresponding PALE page and outcome |
 | --- | --- | --- |
-| 1. Compare available appointments | [Official hiring procedure](original/original-hire-help.png), a public documentation capture of the provider and appointment-selection procedure, not the live result list. | [Available appointments](web-host/01-offers.png): compare provider, appointment window and all-inclusive estimate; only eligible S1/S2/S4 appear. |
+| 1. Compare available appointments | [Official hiring procedure](original/original-hire-help.png), a public documentation capture of the provider and appointment-selection procedure, not the live result list. | [Available appointments](layout/directory-app.jpg): compare provider, appointment window and all-inclusive estimate; only eligible S1/S2/S4 appear. |
 | 2. Review a selection and confirm or discard | [Review and confirm](original/taskrabbit-review-and-confirm.png), full official iOS listing sample: provider, time, price and primary confirmation. | [Mobile Review reservation](compact/08-alternative-review.png) shows provider and window, the labeled total, and full-width primary action for R3/S2, which becomes B5 in the next row. [Discard](web-host/04-discard.png) leaves no booking. [Taken-slot conflict](web-host/07-invalidated.png) requires selecting an available alternative rather than confirming a stale preview. |
 | 3. See the scheduled appointment | [Appointment scheduled](original/taskrabbit-appointment-scheduled.png), full official iOS listing sample. | [Mobile confirmation](compact/09-confirmed.png) names the booked provider and time. [Booking register](web-host/10-bookings-list.png) then shows rows with provider, local date/time, state and detail action for each appointment. |
 | 4. Read the task and select a new date | [How Do I Reschedule a Task?](original/original-reschedule-help.png), the Help Center's workflow instructions: Tasks → task → Task Info → choose time → confirm. This shows the rule and steps, **not** the signed-in screens. | [New appointment details and confirmation](web-host/11-move-prompt.png) → [new time displayed](web-host/12-move-result.png). Keep leaves the original booking unchanged. Confirm moves B5 from S2 to S4 and independently releases S2. |
@@ -17,7 +17,15 @@ Taskrabbit's payment, promos, cancellation fees, messaging and real bookings do 
 
 ## Browser layout measurement
 
-See the [same-state eligibility and reproduction notes](layout/README.md). No valid reference pair was scored; the paired screenshots above are workflow evidence, not a measured layout pass.
+[Open the three-pair browser layout report](layout/report/index.html) (mean **0.63**, three states, 0.50 threshold). The workflow table above is separate from the three measurements below.
+
+| Measured state | Taskrabbit full-page capture | App full-page capture | Result |
+| --- | --- | --- | --- |
+| Service directory | [Directory](layout/directory-reference.jpg) | [Directory](layout/directory-app.jpg) | **0.61**, 10 factors |
+| Provider estimates | [Quotes](layout/quotes-reference.jpg) | [Quotes](layout/quotes-app.jpg) | **0.63**, 12 factors |
+| Scheduling over provider estimates | [Dialog](layout/schedule-reference.jpg) | [Dialog](layout/schedule-app.jpg) | **0.63**, 12 factors |
+
+The quotes and scheduling dialog are two states of the same underlying layout, not two independent full-page designs. The App uses initials to identify its synthetic providers without inventing or borrowing faces. The licensed tools photograph illustrates the repair service once on the directory, not every quote card. [Capture metadata and reproduction](layout/README.md).
 
 ## Source, date and masking
 
@@ -45,8 +53,6 @@ PALE_PLAYWRIGHT_MODULE=/path/to/node_modules/playwright CHROMIUM_PATH=/path/to/c
 - **Business:** Seven cases include the exact appointment-start boundary: one millisecond beforehand is manageable, at start both writes fail atomically.
 - **Core and data:** Separate MCP sessions verify event and write authority, readbacks, replay/reset and clock-scoped evaluation histories. Three independent household imports reproduce the unchanged coverage report byte for byte on Node 18 and 22. No dependencies or external side effects.
 
-## December 3: Taskrabbit layout and current browser regression
+## Current browser regression
 
-The December 3 zip attached to PALE PR #5 has the pairwise report, six GUI/reference screenshots, comparator inputs, and reproducibility notes. The three comparable signed-out states at 1363 × 936 are directory (0.57, 10 structural factors), appointment estimates (0.70, 12), and the scheduling dialog (0.69, 12). Mean 0.65 across all three. Reference state was checked on the original site through the scheduling dialog without submitting a request. The previously reviewed account-only cases are separate.
-
-The quote and availability pages use the same hash navigation and Core state as the booking workflow. Changing filters or viewing and dismissing the availability dialog does not alter Core. The date selection updates the review preview and is not a booking. Browser checks exercise desktop and mobile, including independent readbacks and the existing reservation race and lifecycle checks.
+The quote and availability pages use the same hash navigation and Core state as the booking workflow. Changing filters or viewing and dismissing the availability dialog does not alter Core. Continuing from the selected date creates a review preview, not a booking. Desktop and mobile Chromium exercise these paths with independent Core readbacks, including the reservation race and lifecycle.
