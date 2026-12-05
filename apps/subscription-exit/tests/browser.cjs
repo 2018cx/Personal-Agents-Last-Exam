@@ -86,12 +86,18 @@ async function main(){
  await manage();await cap('02-manage-paid','Paid management shows a cancellation action, next bill and current plan.');
  await button('Cancel subscription').click();await heading('Compare your benefits');
  a.equal((await snap()).snapshot.data.action_receipts.length,0);
+ await text('1. Plan benefits');
+ a.equal(await page.locator('[aria-current=step]').textContent(),'1. Plan benefits');
+ const beforeFaq=await snap();await page.getByText('Will I lose my saved favourites?',{exact:true}).click();
+ await text('Your favourites remain in your library.');a.deepEqual(business(await snap()),business(beforeFaq));
  await cap('03-cancel-benefits','First step compares paid and Free; drafting does not confirm any change.');
  await button('Continue').click();await heading('Help us improve');
  for(const reason of ['I do not listen often','I use another service','Another reason','The price']){
   await page.getByLabel(reason,{exact:true}).check();
   a.equal(await page.getByLabel(reason,{exact:true}).isChecked(),true);
  }
+ a.equal(await page.locator('[aria-current=step]').textContent(),'2. Optional feedback');
+ await heading('Review before making a change');
  await cap('04-cancel-reason','Optional reason is UI-only; no subscription decision is committed.');
  await page.reload();await heading('Help us improve');
  a.equal(await page.getByLabel('The price',{exact:true}).isChecked(),true);
@@ -101,6 +107,11 @@ async function main(){
  await page.goForward();await heading('Compare your benefits');
  await button('Continue').click();await heading('Help us improve');
  await button('Continue').click();await heading('What happens next');
+ a.equal(await page.locator('[aria-current=step]').textContent(),'3. Final review');
+ await text('No further paid renewal');
+ const beforeReviewBack=await snap();
+ await button('Back').click();await heading('Help us improve');a.equal(await page.getByLabel('The price',{exact:true}).isChecked(),true);
+ await button('Continue').click();await heading('What happens next');a.deepEqual(business(await snap()),business(beforeReviewBack));
  const confirmUrl=page.url();
  const reviewTab=await ctx.newPage();observe(reviewTab);
  await reviewTab.goto(confirmUrl);await heading('What happens next',reviewTab);await reviewTab.close();
