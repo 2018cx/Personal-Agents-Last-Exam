@@ -53,16 +53,16 @@ try:
                 operator='OpenAI Dot for Xiao Cui (@2018cx)', status='captured',
                 masking='None; isolated synthetic dataset. No access URL is recorded.',
                 app_sha=app_sha, browser=browser.version, viewport=[1363, 936],
-                settle_ms=args.settle_ms, captured_at=datetime.now(timezone.utc).isoformat(),
+                settle_ms=args.settle_ms, run='reference-compare', profile='sandbox', seed='fixtures/minimal.json', captured_at=datetime.now(timezone.utc).isoformat(),
             )
 
         page.get_by_role('list', name='Available appointment offers').wait_for()
-        hero = page.get_by_role('img', name='Socket tools used for household repairs')
-        assert hero.evaluate('async img => { await img.decode(); return img.naturalWidth; }') == 427
+        hero = page.get_by_role('img', name='A repair worker adjusting a cabinet hinge')
+        assert hero.evaluate('async img => { await img.decode(); return img.naturalWidth; }') == 960
         snap('directory')
-        page.get_by_role('button', name='Compare appointment estimates', exact=True).click()
+        page.get_by_role('button', name='Book now', exact=True).click()
         page.get_by_role('list', name='Provider prices').wait_for()
-        assert page.get_by_role('button', name='View availability').count() == 3
+        assert page.get_by_role('button', name='View availability').count() == 2
         snap('quotes')
         page.get_by_role('button', name='View availability').first.click()
         page.get_by_role('combobox', name='Appointment start time').wait_for()

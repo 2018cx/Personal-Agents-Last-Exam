@@ -1,9 +1,9 @@
 {
   "directory": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:35813/#view=slots",
+    "url": "http://127.0.0.1:42027/#view=slots",
     "viewport": 1363,
-    "scroll_h": 1002,
+    "scroll_h": 3155,
     "top": {
       "h": 68,
       "bg": "rgb(255, 255, 255)"
@@ -13,19 +13,23 @@
     },
     "columns": {
       "n": 1,
-      "w": 929
+      "w": 1020
     },
     "content": {
       "x": 112,
-      "w": 929
+      "w": 1020
     },
     "cards": {
       "cols": 3,
-      "w": 371,
-      "h": 185
+      "w": 369,
+      "h": 162
     },
-    "rows": null,
-    "pictures": 0.135,
+    "rows": {
+      "w": 1140,
+      "h": 375,
+      "cells": 3
+    },
+    "pictures": 0.09,
     "type": {
       "body_px": 16,
       "heading_px": 22
@@ -38,11 +42,11 @@
   },
   "quotes": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:35813/#view=offers",
+    "url": "http://127.0.0.1:42027/#view=offers",
     "viewport": 1363,
-    "scroll_h": 1289,
+    "scroll_h": 1099,
     "top": {
-      "h": 160,
+      "h": 144,
       "bg": "rgb(255, 255, 255)"
     },
     "side": {
@@ -53,19 +57,11 @@
       "w": 750
     },
     "content": {
-      "x": 114,
-      "w": 1113
+      "x": 137,
+      "w": 1062
     },
-    "cards": {
-      "cols": 1,
-      "w": 318,
-      "h": 87
-    },
-    "rows": {
-      "w": 750,
-      "h": 269,
-      "cells": 4
-    },
+    "cards": null,
+    "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 16,
@@ -79,11 +75,11 @@
   },
   "schedule": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:35813/#view=availability&provider=P1",
+    "url": "http://127.0.0.1:42027/#view=availability&provider=P1",
     "viewport": 1363,
-    "scroll_h": 1289,
+    "scroll_h": 1099,
     "top": {
-      "h": 160,
+      "h": 144,
       "bg": "rgb(255, 255, 255)"
     },
     "side": {
@@ -95,18 +91,10 @@
     },
     "content": {
       "x": 137,
-      "w": 1077
+      "w": 1046
     },
-    "cards": {
-      "cols": 1,
-      "w": 318,
-      "h": 87
-    },
-    "rows": {
-      "w": 750,
-      "h": 269,
-      "cells": 4
-    },
+    "cards": null,
+    "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 16,
