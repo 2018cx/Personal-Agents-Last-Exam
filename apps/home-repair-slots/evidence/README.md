@@ -17,21 +17,21 @@ Taskrabbit's payment, promos, cancellation fees, messaging and real bookings do 
 
 ## Browser layout measurement
 
-[Open the three-pair browser layout report](layout/report/index.html) (mean **0.63**, three states, 0.50 threshold). The workflow table above is separate from the three measurements below.
+[Open the three-pair browser layout report](layout/report/index.html) (mean **0.60**, three states, 0.50 threshold). The workflow table above is separate from the three measurements below.
 
 | Measured state | Taskrabbit full-page capture | App full-page capture | Result |
 | --- | --- | --- | --- |
-| Service directory | [Directory](layout/directory-reference.jpg) | [Directory](layout/directory-app.jpg) | **0.61**, 10 factors |
-| Provider estimates | [Quotes](layout/quotes-reference.jpg) | [Quotes](layout/quotes-app.jpg) | **0.63**, 12 factors |
-| Scheduling over provider estimates | [Dialog](layout/schedule-reference.jpg) | [Dialog](layout/schedule-app.jpg) | **0.63**, 12 factors |
+| Service directory | [Directory](layout/directory-reference.jpg) | [Directory](layout/directory-app.jpg) | **0.74** |
+| Provider estimates | [Quotes](layout/quotes-reference.jpg) | [Quotes](layout/quotes-app.jpg) | **0.53** |
+| Scheduling over provider estimates | [Dialog](layout/schedule-reference.jpg) | [Dialog](layout/schedule-app.jpg) | **0.53** |
 
-The quotes and scheduling dialog are two states of the same underlying layout, not two independent full-page designs. The App uses initials to identify its synthetic providers without inventing or borrowing faces. The licensed tools photograph illustrates the repair service once on the directory, not every quote card. [Capture metadata and reproduction](layout/README.md).
+The quotes and scheduling dialog are two states of one provider layout. Both full-page captures were reviewed side by side at 1363 px CSS viewport width. The directory now follows the original section order with a repair hero, featured providers, an estimate assurance, FAQ, service guidance and footer. The approved cabinet-hinge scenario has two providers, not Taskrabbit's citywide inventory. Customer ratings, review counts, work-photo portfolios, chat, background-check badges and pagination are not modeled, so the App shows the two providers' real-in-scenario availability and estimate totals instead. The original hero illustration is for the service only; provider initials identify the fictional providers. Date pills are relative to the scenario's available dates rather than the real-world calendar. [Capture metadata and reproduction](layout/README.md).
 
 ## Source, date and masking
 
 - Booking samples: [Taskrabbit's App Store listing](https://apps.apple.com/us/app/taskrabbit-handyman-more/id374165361), retrieved November 29, 2026 UTC by dot (OpenAI assistant for Xiao Cui). The publisher's own sample screens are shown in full; their sample date and displayed payment masking are part of the originals, not contributor account data. No additional masking. Exact publication date not stated.
 - Public articles: see [capture metadata](original/capture.json) for the exact Help Center URLs and UTC capture timestamps. Captured by dot (OpenAI assistant for Xiao Cui), signed out from public responses with scripts disabled. No personal data to mask. Originals are reference evidence only and are not part of the App's MIT-licensed implementation or runtime assets.
-- App frames: sandboxed Chromium 158.0.8127.0 / Playwright 1.56.1, Web Host from public PALE main `a53babc328865678d04ca6d971ae7e4e0a3273ca` (runtime 1.6.0 / Core API 1.2.0). Desktop 1280×900 and compact 390×844 (Node 24.22.3), synthetic `review-browser` run with smoke account followed by separately loaded Willow evaluation. All values are synthetic; no masking. Desktop [ordered browser sequence](web-host/sequence.json) links each actual click, its preceding frame, outcome frames, and separate Infra/Agent calls, versions and virtual times. [Compact layout check](compact/11-move-prompt.png) verifies the action buttons sit below the appointment detail without stretching.
+- Earlier App workflow frames above: sandboxed Chromium 158.0.8127.0 / Playwright 1.56.1, Web Host from public PALE main `a53babc328865678d04ca6d971ae7e4e0a3273ca` (runtime 1.6.0 / Core API 1.2.0). Desktop 1280×900 and compact 390×844 (Node 24.22.3), synthetic `review-browser` run with smoke account followed by separately loaded Willow evaluation. All values are synthetic; no masking. Desktop [ordered browser sequence](web-host/sequence.json) links each actual click, its preceding frame, outcome frames, and separate Infra/Agent calls, versions and virtual times. [Compact layout check](compact/11-move-prompt.png) verifies the action buttons sit below the appointment detail without stretching.
 
 ## Reproduce
 
@@ -55,4 +55,4 @@ PALE_PLAYWRIGHT_MODULE=/path/to/node_modules/playwright CHROMIUM_PATH=/path/to/c
 
 ## Current browser regression
 
-The quote and availability pages use the same hash navigation and Core state as the booking workflow. Changing filters or viewing and dismissing the availability dialog does not alter Core. Continuing from the selected date creates a review preview, not a booking. Desktop and mobile Chromium exercise these paths with independent Core readbacks, including the reservation race and lifecycle.
+The current submission ZIP contains new desktop (1363 × 936) and compact (390 × 844) interaction sequences, captured with Chromium 158.0.8127.0 / Playwright 1.57.0 and separate Core sessions. The quote and availability pages use the same hash navigation and Core state as the booking workflow. Changing filters or viewing and dismissing the availability dialog does not alter Core. Continuing from the selected date creates a review preview, not a booking. Desktop and mobile Chromium exercise these paths with independent Core readbacks, including the reservation race and lifecycle.
