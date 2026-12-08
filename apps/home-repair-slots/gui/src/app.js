@@ -153,13 +153,72 @@ body[data-directory="true"] .app-main{max-width:1180px}
 .request-summary-label{font-size:14px;color:#436053}
 @media(max-width:700px){.directory-hero{grid-template-columns:1fr;padding:18px;gap:16px;margin-bottom:26px}.directory-hero img{height:190px}.directory-crumb{margin-bottom:12px}}
 
+
+body[data-funnel="true"] .sidebar nav{display:none}
+body[data-funnel="true"] .sidebar{min-height:68px}
+body[data-funnel="true"] .flow-step .flow-inner{padding-block:20px}
+body[data-funnel="true"] .flow-progress li{padding-top:12px}
+body[data-funnel="true"] .app-main{padding-top:20px}
+.brand a{color:inherit;text-decoration:none}
+.flow-step .flow-inner{padding-block:13px}
+.flow-progress{margin:0}.flow-progress li{font-size:14px}
+.directory-hero{padding:0;gap:0;overflow:hidden}
+.directory-hero>div{padding:clamp(24px,4vw,52px)}
+.directory-hero img{height:clamp(340px,34vw,460px);min-height:0;border-radius:0;object-position:center 44%}
+.directory-crumb{display:flex;gap:8px;flex-wrap:wrap}
+.directory-crumb a,.service-links a,.inline-link{color:#195646;text-decoration:underline;text-underline-offset:3px}
+.directory-section{padding:38px 0;scroll-margin-top:10px}
+.directory-section h3{font-size:clamp(25px,3vw,36px);margin:0 0 14px;letter-spacing:-.03em}
+.directory-section p{max-width:66ch}
+.directory-section .quote-list{grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0}
+.directory-section .quote-card{display:block;min-height:0}
+.directory-section h4{margin:12px 0 6px;font-size:18px}
+.feature-band{border-radius:18px;background:#eef7f1;padding:32px;margin:16px 0}
+.steps-list,.prep-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0;list-style:none}
+.steps-list>li,.prep-list>li{border:1px solid #d7e1da;border-radius:12px;padding:22px;background:#fff}
+.directory-section details{padding:17px 0;border-bottom:1px solid #d7e1da}
+.directory-section summary{cursor:pointer;font-weight:700}
+.service-links{display:flex;gap:18px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.directory-footer{border-top:1px solid #d7e1da;margin-top:20px;padding:36px 0;color:#36574a}
+.offer-filters{min-height:0;gap:20px}
+.offer-filters fieldset{min-width:0;border:0;margin:0;padding:0 0 16px;border-bottom:1px solid #e1e9e3}
+.offer-filters legend{margin-bottom:9px;font-weight:700}
+.offer-filters fieldset label{display:flex;align-items:center;border:0;padding:4px 0;gap:8px}
+.offer-filters fieldset label.range-control{display:grid}
+.offer-filters input[type="range"]{width:100%;padding:0;accent-color:#195646}
+.offer-filters input[type="checkbox"]{accent-color:#195646}
+.filter-pills{display:flex;gap:6px;flex-wrap:wrap}
+.filter-pills button[aria-pressed="true"]{background:#ddf0e6;color:#174f3e;outline:1px solid #196449}
+.quote-card{min-height:0}
+.quote-list>.quote-card{min-height:282px}
+.quote-card .provider-meta{display:block;margin-top:12px}
+.quote-card details{border-top:1px solid #e1e9e3;padding-top:11px;margin-top:12px}
+.quote-card summary{cursor:pointer;color:#195646;font-weight:700;font-size:14px}
+.price-chart{display:flex;align-items:end;gap:4px;height:36px;margin:10px 0 6px}
+.price-chart span{flex:1;background:#25805c;min-height:1px;border-radius:3px 3px 0 0}
+.price-chart span[data-count="0"]{height:2px;background:#d7e1da}
+.price-chart span[data-count="1"]{height:14px}
+.price-chart span[data-count="2"]{height:23px}
+.price-chart span[data-count="3"]{height:30px}
+.price-chart span[data-count="4"]{height:36px}
+.price-caption{display:block;font-size:12px;color:#436053}
+.compare-note{display:grid;gap:5px;font-size:13px;color:#36574a;margin:0}
+.quote-card ul{margin:6px 0 13px;padding-left:20px}
+.quote-card .quote-summary{background:none;padding:0}
+.quote-card .provider-meta{font-size:14px;color:#36574a}
+.quote-card .offer-cta{margin-top:10px}
+.schedule-title .dismiss{border:0;font-size:25px;line-height:1}
+article .calendar-grid button:disabled{border-color:transparent;background:none;color:#6d7a75;opacity:1}
+@media(min-width:641px){.booking-row{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,10ch) minmax(0,11ch) auto}}
+@media(max-width:700px){.directory-hero img{height:225px;min-height:0}.directory-section{padding:28px 0}.directory-section .quote-list,.steps-list,.prep-list{grid-template-columns:1fr}.feature-band{padding:20px}.quote-card ul{padding-left:15px}.quote-list>.quote-card{min-height:0}}
+
 `);
 document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet];
 root.className='app-shell';
 const stepBar=el('div',{class:'flow-step',hidden:true});
 stepBar.style.display='none';
 root.replaceChildren(
- el('aside',{class:'sidebar'},el('div',{class:'brand'},el('h1',{},'Home Repair Slots')),nav),stepBar,
+ el('aside',{class:'sidebar'},el('div',{class:'brand'},el('h1',{},el('a',{href:'#view=slots'},'Home Repair Slots'))),nav),stepBar,
  el('section',{class:'app-main','aria-label':'Booking workspace'},live,el('div',{class:'detail'},stage)));
 let csrf,tools=new Set(),screen='Slots',selectedReservation=null,selectedBooking=null,selectedProvider=null,turn=0;
 const msg=t=>{live.textContent=t;};
@@ -221,6 +280,10 @@ const appointmentTime=(s,state)=>el('time',{datetime:s.start},dateIcon(),windowT
 const windowText=(s,state)=>time(s.start,state)+' to '+time(s.end,state,{timeStyle:'short'});
 const slotFields=(s,state)=>[field('Provider',provider(s,state)),field('Appointment window',appointmentTime(s,state)),field('All-inclusive estimate',amount(s.estimate_minor,state.constraints))];
 const historyLabels={confirm_reservation:'Confirmed',reschedule_booking:'Rescheduled',cancel_booking:'Cancelled'};
+const providerDescriptions={P1:'Focuses on cabinet alignment and loose hinges. A visit starts with checking how the door sits against the frame.',P2:'Handles everyday cabinet adjustments. Useful when a door rubs, sags or no longer closes flush.'};
+const visitDetails={P1:'The provider checks hinge tension, screw seating and alignment, then tests how the door opens and closes.',P2:'The provider checks for rubbing at the cabinet frame and adjusts the hinge or mounting plate as needed.'};
+const providerDescription=(id)=>providerDescriptions[id]??'Cabinet hinge inspection and adjustment by appointment.';
+const providerGroups=(slots)=>{const groups=new Map();for(const s of slots){if(!groups.has(s.provider_id))groups.set(s.provider_id,[]);groups.get(s.provider_id).push(s);}return [...groups.values()];};
 const routes={Slots:'slots','Compare providers':'offers','Choose date and time':'availability','Review reservation':'review',Bookings:'bookings','Change or cancel':'manage'};
 const currentRoute=()=>{const p=new URLSearchParams(location.hash.slice(1));
  return {view:Object.keys(routes).find(k=>routes[k]===p.get('view'))||'Slots',booking:p.get('booking'),provider:p.get('provider')};};
@@ -242,10 +305,8 @@ async function show(next=screen,outcome){
  document.body.dataset.funnel=String(offerFlow);
  stepBar.hidden=!offerFlow;stepBar.style.display=offerFlow?'block':'none';
  if(offerFlow){
-  const current=next==='Compare providers'?0:1;
   stepBar.replaceChildren(el('div',{class:'flow-inner'},el('ol',{class:'flow-progress','aria-label':'Appointment progress'},
-   ['Compare providers','Choose a time','Review reservation'].map((label,i)=>el('li',i===current?{'aria-current':'step'}:{},label))),
-   el('p',{class:'flow-hint'},'Compare estimates, then choose an available appointment.')));
+   ['1. Repair details','2. Browse providers & prices','3. Review appointment'].map((label,i)=>el('li',i===1?{'aria-current':'step'}:{},label)))));
  }
  document.body.dataset.directory=String(next==='Slots');
  stage.replaceChildren();msg('Loading…');
@@ -265,48 +326,119 @@ async function show(next=screen,outcome){
     if(pick){pick.dataset.testid='Select '+s.id;pick.setAttribute('aria-label','Select '+provider(s,state)+', '+windowText(s,state)+', '+amount(s.estimate_minor,state.constraints));}
     return el('li',{class:'offer-card'},el('h3',{class:'section-title'},providerName(s,state)),appointmentTime(s,state),el('p',{class:'offer-amount'},amount(s.estimate_minor,state.constraints)),bar);
    });
-   const compare=button('Compare appointment estimates',()=>navigate('Compare providers'),token);
-   compare.classList.add('primary');
+   const openQuotes=()=>navigate('Compare providers');
+   const compare=button('Book now',openQuotes,token);compare.classList.add('primary');
+   const fullList=button('See all available providers',openQuotes,token);
+   const jump=(label,id)=>el('a',{href:'#view=slots&section='+id,onclick:event=>{
+    event.preventDefault();const href='#view=slots&section='+id;
+    if(location.hash!==href)history.pushState(null,'',href);
+    document.getElementById(id)?.scrollIntoView();
+   }},label);
+   const titleService=el('h2',{id:'home-repairs'},'Home repairs');
+   const crumbs=el('nav',{class:'directory-crumb','aria-label':'Breadcrumb'},
+    jump('Home','home-repairs'),el('span',{'aria-hidden':'true'},'/'),
+    jump('Services','booking-guide'),el('span',{'aria-hidden':'true'},'/'),
+    el('span',{'aria-current':'page'},'Home repairs'));
    const service=el('div',{class:'directory-hero'},
-    el('div',{},el('h3',{},'Cabinet hinge repair'),el('p',{},'Book a local repair provider to adjust a loose hinge or realign a cabinet door.'),
-     el('ul',{},el('li',{},'Compare available providers and total estimates'),el('li',{},'Choose a date and review your appointment before booking')),compare),
-    el('img',{src:'/cabinet-tools.jpg',alt:'Socket tools used for household repairs',width:'427',height:'320'}));
-   end(token,title,el('p',{class:'directory-crumb'},'Home / Services / Home repairs'),service,
-    el('h3',{class:'directory-list-title'},'Available home repair appointments'),notice,
-    rows.length?el('ul',{class:'offer-grid','aria-label':'Available appointment offers'},rows):el('p',{},'No suitable available slots within the requested dates and budget.'));
+    el('div',{},el('p',{class:'request-summary-label'},'Cabinets & fittings'),
+     el('h3',{},'Book a home repair'),el('p',{},'Get a cabinet door closing properly again. Compare nearby repair appointments and see the full estimate before you choose.'),
+     el('p',{},'Upfront estimates · Choose a time that works for you'),compare),
+    el('img',{src:'/cabinet-repair-hero.jpg',alt:'A repair worker adjusting a cabinet hinge',width:'960',height:'720'}));
+   const feature=providerGroups(state.slots).map(g=>{
+    const id=g[0].provider_id;
+    return el('li',{class:'quote-card'},providerName(g[0],state),el('h4',{},g.length===1?'1 appointment available':g.length+' appointments available'),
+     el('p',{},providerDescription(id)),el('strong',{},'From '+amount(Math.min(...g.map(s=>s.estimate_minor)),state.constraints)),
+     actions(button('View availability',()=>navigate('Choose date and time',undefined,null,id),token)));
+   });
+   const block=(id,heading,...children)=>el('section',{id,class:'directory-section'},el('h3',{},heading),...children);
+   const tiles=(cls,items)=>el('ul',{class:cls},items.map(([h,t])=>el('li',{},el('h4',{},h),el('p',{},t))));
+   const featured=block('featured-providers','Featured repair providers',el('p',{},'Compare specialties and appointment windows for your request.'),
+    ...(feature.length?[el('ul',{class:'quote-list','aria-label':'Featured providers'},feature),fullList]:[el('p',{},'No providers have a matching appointment right now.')]));
+   const assurance=el('div',{class:'feature-band'},el('h3',{},'Know what you’re booking'),el('p',{},'See the provider, time window and total before you commit. Your appointment details stay in Bookings.'));
+   const faq=block('repair-questions','Frequently asked questions',...[
+    ['What repairs can I book here?','Cabinet door alignment and hinge adjustment are available through this booking flow.'],
+    ['What does the estimate include?','The displayed estimate covers the appointment shown. Review the total before confirming.'],
+    ['Does previewing an appointment hold it?','No. An appointment is secured only when you confirm it and see it in Bookings.'],
+    ['Can I move or cancel an appointment?','Yes, open the booking before its start time, then choose Change or cancel.']
+   ].map(([q,a])=>el('details',{},el('summary',{},q),el('p',{},a))));
+   const how=block('booking-guide','How it works',tiles('steps-list',[
+    ['1. Compare providers','Browse current providers and total estimates for your repair.'],
+    ['2. Pick an appointment','Choose a date and start time, then review the details.'],
+    ['3. Confirm your booking','Once confirmed, view or manage your appointment from Bookings.']
+   ]));
+   const prep=block('prepare-repair','Before your appointment',tiles('prep-list',[
+    ['Clear the work area','Move items out of the cabinet and leave room for the door to swing.'],
+    ['Check which door needs help','Note where it rubs or where a hinge is loose.'],
+    ['Plan for the time window','Check the appointment in Bookings if your availability changes.']
+   ]));
+   const footer=el('footer',{class:'directory-footer'},el('strong',{},'Home Repair Slots'),
+    el('ul',{class:'service-links'},[['Providers','featured-providers'],['Booking guide','booking-guide'],['Repair questions','repair-questions'],['Prepare for the visit','prepare-repair']].map(([l,id])=>el('li',{},jump(l,id)))));
+   end(token,titleService,crumbs,service,featured,assurance,how,faq,prep,
+    block('available-appointments','Available home repair appointments',notice,
+     rows.length?el('ul',{class:'offer-grid','aria-label':'Available appointment offers'},rows):el('p',{},'No suitable available slots within the requested dates and budget.')),footer);
+   const section=new URLSearchParams(location.hash.slice(1)).get('section');
+   if(section)document.getElementById(section)?.scrollIntoView();
   }else if(offerFlow){
    const list=el('ul',{class:'quote-list','aria-label':'Provider prices'});
    const options=[...new Set(state.slots.map(s=>localDate(s.start,state)))].sort();
-   const dayFilter=el('select',{'aria-label':'Filter by date'},el('option',{value:''},'Any date'),options.map(d=>el('option',{value:d},readDate(d))));
-   const shift=el('select',{'aria-label':'Time of day'},el('option',{value:''},'Any time'),el('option',{value:'am'},'Morning'),el('option',{value:'pm'},'Afternoon'));
-   const budget=el('input',{type:'number',min:'0',max:state.constraints.budget_minor/100,value:state.constraints.budget_minor/100,'aria-label':'Maximum price'});
+   const dayFilter=el('select',{'aria-label':'Appointment date'},el('option',{value:''},'Any date'),options.map(d=>el('option',{value:d},readDate(d))));
+   let dateMode='any';const pills=el('div',{class:'filter-pills'}),dateButtons=[];
+   const firstDay=state.constraints.from_date;
+   const changes=[['any','Any date'],['first','First day'],['three','First 3 days'],['custom','Choose date']];
+   const shifts=[['am','Morning'],['pm','Afternoon']].map(([value,label])=>{
+    const control=el('input',{type:'checkbox',value});return [control,label];
+   });
+   const maxPrice=state.constraints.budget_minor/100;
+   const counts=Array(12).fill(0);for(const slot of state.slots)counts[Math.min(11,Math.floor(slot.estimate_minor*12/Math.max(1,state.constraints.budget_minor)))]++;
+   const chart=el('div',{class:'price-chart','aria-hidden':'true'},counts.map(count=>el('span',{'data-count':Math.min(4,count)})));
+   const offered=state.slots.map(x=>x.estimate_minor);
+   const minBudget=el('input',{type:'range',min:'0',max:maxPrice,step:'0.01',value:'0','aria-label':'Minimum price'});
+   const budget=el('input',{type:'range',min:'0',max:maxPrice,step:'0.01',value:maxPrice,'aria-label':'Maximum price'});
+   const priceReadout=el('output',{'aria-label':'Selected price range'});
    const sort=el('select',{'aria-label':'Sort quotes'},el('option',{value:'provider'},'By provider'),el('option',{value:'price'},'Lowest price'),el('option',{value:'time'},'Earliest time'));
    const render=()=>{
-    const limit=budget.value===''?state.constraints.budget_minor:Math.round(Number(budget.value)*100);
-    const matches=state.slots.filter(s=>(!dayFilter.value||localDate(s.start,state)===dayFilter.value)&&s.estimate_minor<=limit&&
-      (!shift.value||(Number(time(s.start,state,{hour:'numeric',hourCycle:'h23'}))<12)===(shift.value==='am')));
-    const ordered=sort.value==='price'?matches.sort((a,b)=>a.estimate_minor-b.estimate_minor):
-      sort.value==='time'?matches.sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)):
-      matches.sort((a,b)=>a.provider_id.localeCompare(b.provider_id)||Date.parse(a.start)-Date.parse(b.start));
-    const quotes=ordered.map(s=>{
-     const pick=button('View availability',()=>navigate('Choose date and time',undefined,null,s.provider_id),token);pick.classList.add('primary');
+    const low=Math.round(Number(minBudget.value)*100),limit=Math.round(Number(budget.value)*100);
+    priceReadout.textContent=amount(low,state.constraints)+' – '+amount(limit,state.constraints);
+    for(const [id,b] of dateButtons)b.setAttribute('aria-pressed',String(dateMode===id));
+    dayFilter.hidden=dateMode!=='custom';
+    const active=new Set(shifts.map(([box])=>box).filter(x=>x.checked).map(x=>x.value));
+    const matches=state.slots.filter(s=>{
+     const date=localDate(s.start,state),offset=(Date.parse(date)-Date.parse(firstDay))/86400000;
+     const dateMatches=dateMode==='first'?date===firstDay:dateMode==='three'?offset>=0&&offset<3:dateMode==='custom'&&dayFilter.value?date===dayFilter.value:true;
+     return dateMatches&&s.estimate_minor>=low&&s.estimate_minor<=limit&&(!active.size||active.has(Number(time(s.start,state,{hour:'numeric',hourCycle:'h23'}))<12?'am':'pm'));
+    }).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+    const best=g=>Math.min(...g.map(s=>s.estimate_minor));
+    const groups=providerGroups(matches).sort((a,b)=>sort.value==='price'?best(a)-best(b):sort.value==='time'?Date.parse(a[0].start)-Date.parse(b[0].start):a[0].provider_id.localeCompare(b[0].provider_id));
+    const quotes=groups.map(g=>{
+     const s=g[0],pick=button('View availability',()=>navigate('Choose date and time',undefined,null,s.provider_id),token);pick.classList.add('primary','offer-cta');
      return el('li',{class:'quote-card'},
-      el('div',{class:'quote-identity'},el('span',{class:'provider-monogram','data-tone':s.provider_id.charCodeAt(s.provider_id.length-1)%2?'teal':'blue','aria-hidden':'true'},provider(s,state).split(/\s+/).slice(0,2).map(w=>w[0]).join('')),pick,
-       el('p',{class:'quote-actions-note'},'See this provider’s appointment times.')),
+      el('div',{class:'quote-identity'},el('span',{class:'provider-monogram','data-tone':s.provider_id.charCodeAt(s.provider_id.length-1)%2?'teal':'blue','aria-hidden':'true'},provider(s,state).split(/\s+/).slice(0,2).map(w=>w[0]).join(''))),
       el('div',{class:'quote-information'},
        el('div',{class:'quote-title'},el('h3',{class:'section-title'},provider(s,state)),
-        el('strong',{class:'quote-price'},amount(s.estimate_minor,state.constraints))),
-       el('p',{},appointmentTime(s,state)),el('p',{class:'quote-summary'},'Choose a date and start time to review the full appointment and all-inclusive estimate.')));
+        el('strong',{class:'quote-price'},(g.length>1?'From ':'')+amount(best(g),state.constraints))),
+       el('p',{class:'quote-summary'},providerDescription(s.provider_id)),el('strong',{class:'provider-meta'},'Available appointment windows'),
+       el('ul',{},g.map(x=>el('li',{},appointmentTime(x,state),' · ',amount(x.estimate_minor,state.constraints)))),
+       el('details',{},el('summary',{},'What’s included'),el('p',{},visitDetails[s.provider_id]??'The provider inspects the hinge and reviews adjustment options.')),pick));
     });
     list.replaceChildren(...(quotes.length?quotes:[el('li',{},'No appointments match these filters.')]));
    };
-   for(const control of [dayFilter,shift,budget,sort])control.addEventListener('change',render);
+   for(const [mode,label] of changes){const b=button(label,()=>{dateMode=mode;render();},token);dateButtons.push([mode,b]);pills.append(b);}
+   for(const [control] of shifts)control.addEventListener('change',render);
+   for(const control of [dayFilter,sort])control.addEventListener('change',render);
+   minBudget.addEventListener('input',()=>{if(+minBudget.value>+budget.value)budget.value=minBudget.value;render();});
+   budget.addEventListener('input',()=>{if(+budget.value<+minBudget.value)minBudget.value=budget.value;render();});
    render();
    end(token,el('h2',{},'Compare providers'),notice,el('div',{class:'offer-sort'},el('label',{},'Sort by ',sort)),el('div',{class:'offer-browser'},
-    el('aside',{class:'offer-filters','aria-label':'Filter offers'},el('label',{},'Date',dayFilter),el('label',{},'Time of day',shift),el('label',{},'Maximum price',budget)),list));
+    el('aside',{class:'offer-filters','aria-label':'Filter offers'},
+     el('fieldset',{class:'date-facet'},el('legend',{},'Appointment date'),pills,dayFilter),
+     el('fieldset',{class:'time-facet'},el('legend',{},'Time of day'),shifts.map(([control,label])=>el('label',{},control,label))),
+     el('fieldset',{class:'price-facet'},el('legend',{},'Appointment price'),
+      ...(offered.length?[chart,el('small',{class:'price-caption'},'Available estimates: '+amount(Math.min(...offered),state.constraints)+' to '+amount(Math.max(...offered),state.constraints))]:[]),priceReadout,
+      el('label',{class:'range-control'},'Minimum',minBudget),el('label',{class:'range-control'},'Maximum',budget)),
+     el('p',{class:'compare-note'},el('strong',{},'Flexible about time?'),'Leave both time boxes unselected to see every available window.')),list));
    if(next==='Compare providers')return;
    const slots=state.slots.filter(s=>s.provider_id===selectedProvider).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
-   const back=button('Back to providers',()=>navigate('Compare providers'),token);
+   const back=button('×',()=>navigate('Compare providers'),token);back.setAttribute('aria-label','Close availability');
    if(!slots.length){stage.prepend(el('p',{role:'status'},'No available appointments for this provider.'));return;}
    const days=new Map();
    for(const slot of slots){const d=localDate(slot.start,state);if(!days.has(d))days.set(d,[]);days.get(d).push(slot);}
@@ -333,7 +465,7 @@ async function show(next=screen,outcome){
     })?.classList.add('primary');
     timePicker.replaceChildren(el('label',{class:'calendar-time'},'Start time',times));
     requestPanel.replaceChildren(el('strong',{class:'request-summary-label'},'Selected appointment'),el('p',{},appointmentTime(chosen,state)),
-     el('strong',{},amount(chosen.estimate_minor,state.constraints)),bar);
+     el('strong',{},amount(chosen.estimate_minor,state.constraints)),el('p',{class:'provider-meta'},'The estimate is for this appointment window.'),bar);
    };
    renderAvailability();
    const dialog=el('dialog',{class:'schedule-modal','aria-labelledby':'appointment-picker-title'},
