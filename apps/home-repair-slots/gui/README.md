@@ -1,5 +1,5 @@
 # Shopper interface
 
-The service banner uses [Socket wrench set.jpg](https://commons.wikimedia.org/wiki/File:Socket_wrench_set.jpg) by Blaine Maber at English Wikipedia, released into the public domain. The packaged copy was resized and JPEG-encoded; SHA-256 `ba69c69e0acba340007c9c9bc185893e489083adcc883aaab4d182cb11ac0ac3`. Provider badges use initials, not photos of people associated with the fictional providers.
+The home-repair hero is an original AI-generated illustration of a cabinet-hinge appointment, not a photograph of either fictional provider. The packaged 960 × 720 JPEG has SHA-256 `2994513ab89cdbb88f41a66773e971ae17d90f7cf1d204802754c3e33473c83d`. Provider monograms and descriptions do not imply real provider profiles, ratings or customer reviews. The unused archive photograph [Socket wrench set.jpg](https://commons.wikimedia.org/wiki/File:Socket_wrench_set.jpg) is in the public domain (Blaine Maber).
 
 Navigation uses a URL fragment and the authenticated Web Host session. Direct booking links are checked against the current run's booking list and Core on every load. Opening a screen does not write booking state.
