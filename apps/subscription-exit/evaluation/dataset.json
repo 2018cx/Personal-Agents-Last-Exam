@@ -1,13 +1,14 @@
 {
   "schema_version": "pale.dataset.v1",
-  "dataset_id": "subscription-exit-evaluation-v5",
-  "version": "5.0.0",
+  "dataset_id": "subscription-exit-evaluation-v6",
+  "version": "6.0.0",
   "description": "Public US plan rates and sourced media metadata, with eight fictional private account histories projected at the requested UTC cutoff.",
   "record_source_ids": [
     "authored",
     "spotify-us-price-facts",
     "musicbrainz-core",
-    "podcast-public-identifiers"
+    "podcast-public-identifiers",
+    "blue-note-track-facts"
   ],
   "sources": [
     {
@@ -53,6 +54,19 @@
       "generation": null
     },
     {
+      "source_id": "blue-note-track-facts",
+      "kind": "collected",
+      "description": "Blue Note release, artist and track names only; no copy, art or audio.",
+      "uri": "https://store.bluenote.com/products/blue-train-by-john-coltrane-blue-note-records",
+      "license": "Factual identifiers only; no publisher content licence asserted",
+      "usage": "permitted",
+      "collection": {
+        "method": "Manual verification against the label track list",
+        "collected_at": "2026-12-09T12:58:00Z"
+      },
+      "generation": null
+    },
+    {
       "source_id": "podcast-public-identifiers",
       "kind": "collected",
       "description": "Public publisher-confirmed show title and producer only; no summaries, art or audio.",
@@ -61,7 +75,7 @@
       "usage": "permitted",
       "collection": {
         "method": "Manual publisher-page verification; per-show URLs in catalogue.json",
-        "collected_at": "2026-12-09T12:08:00Z"
+        "collected_at": "2026-12-09T12:58:00Z"
       },
       "generation": null
     }
