@@ -12,7 +12,7 @@ css.replaceSync(`
 .se-pill{background:#385147;color:#d4ffdf;width:max-content;max-width:100%;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}.se-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.se-data{display:grid;gap:4px;background:var(--soft);padding:11px 13px;border-radius:9px}.se-data strong{font-size:15px;overflow-wrap:anywhere}
 .se-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.se-main button{border-radius:999px;padding:9px 17px;background:#242424;color:white;border:1px solid #858585;font-weight:700;min-height:44px}.se-main button:hover,.se-head-note:hover{background:#3b3b3b}.se-main button:focus-visible,.se-head-note:focus-visible{outline:2px solid #77f1a2;outline-offset:3px}
 .se-main .se-primary{background:#1ed760;color:#000;border-color:transparent}.se-main .se-primary:hover{background:#5bef8d}.se-main .se-danger{background:#f7f7f7;color:#111;border-color:transparent}.se-main .se-danger:hover{background:white}
-.se-track{display:flex;gap:11px;align-items:center}.se-cover{flex:none;width:36px;height:36px;border-radius:7px;display:block}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
+.se-empty{padding:42px 12px;text-align:center;color:var(--muted)}.se-group-actions button span:first-child{margin-left:0}.se-back-row{justify-self:start}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
 .se-steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}.se-steps li{padding:7px 0;border-bottom:2px solid var(--line)}.se-steps [aria-current=step]{font-weight:700;color:var(--ink);border-color:#1ed760}
 .se-options{display:grid;gap:8px}.se-choice{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px}.se-choice:has(input:checked){border-color:#78d5a5;background:#233d31}
 .se-faq{padding:8px 0;border-top:1px solid var(--line)}.se-faq summary{cursor:pointer;font-weight:700}.se-faq p{margin:8px 0 0}.se-choice input{width:auto;min-width:0;accent-color:#1ed760}.se-notice:not(:empty){background:#233d31;border-left:4px solid #70e6a0;border-radius:6px;padding:11px 13px;font-weight:620}.se-error:not(:empty){background:#492e35;border-color:#fa91a7}
@@ -29,7 +29,7 @@ root.replaceChildren(el('header',{class:'se-header'},el('strong',{class:'se-word
 const prefix='subscription-exit.';
 const dateFmt=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'});
 const date=t=>dateFmt.format(new Date(t));
-const price=(plan,minor=plan.renewal_minor)=>new Intl.NumberFormat('en-CN',{style:'currency',currency:plan.currency,currencyDisplay:'code'}).format(minor/100);
+const price=(plan,minor=plan.renewal_minor)=>new Intl.NumberFormat('en-US',{style:'currency',currency:plan.currency,currencyDisplay:'code'}).format(minor/100);
 const activeStatus={paid_active:'Active',cancellation_scheduled:'Ending at the next billing date',free:'Free'};
 const decisions={cancel:'Cancellation scheduled',revoke:'Cancellation withdrawn'};
 const historyLabel={subscription_started:'Subscription started',period_started:'Subscription renewed',cancellation_scheduled:decisions.cancel,cancellation_revoked:decisions.revoke,paid_access_ended:'Paid access ended'};
@@ -76,7 +76,7 @@ function planCard(x){
  const n=card('Your plan',el('h3',{},paid?x.plan.name:'Echo Arbor Free'),el('p',{class:'se-pill'},activeStatus[e.entitlement]),
    el('p',{},detail),el('div',{class:'se-grid'},
     data('Next bill',active&&can&&e.renewal==='scheduled'?amount+' on '+date(e.period_end):'No upcoming bill'),
-    data('Payment method',paid?'See order history':'No payment method needed')));
+    data('Payment method',paid?'Managed by Echo Arbor':'No payment method needed')));
  n.classList.add('se-primary-card');
  return n;
 }
@@ -131,47 +131,42 @@ const titles={account:'Account overview',manage:'Manage subscription',billing:'P
 const flow=new Set(['benefits','reason','confirm','result']);
 const basePages=new Set(Object.keys(titles));
 const pages=new Set([...basePages,...flow]);
+const routePrefix='se-route:'+location.pathname+':';
+const routeTokenByTarget=new Map();
 function parseRoute(){
- const p=new URLSearchParams(location.hash.slice(1)), name=p.get('page'), ref=p.get('ref'), raw=p.get('epoch');
- const epoch=raw&&/^\d+$/.test(raw)?Number(raw):null;
- return {page:pages.has(name)?name:'account',ref:/^SE-[PR]\d{1,6}$/.test(ref||'')?ref:null,epoch:Number.isSafeInteger(epoch)?epoch:null};
+ const p=new URLSearchParams(location.hash.slice(1)), name=p.get('page'), key=p.get('view');
+ let saved=null;
+ if(flow.has(name)&&/^[a-f0-9-]{36}$/.test(key||'')){
+  try{saved=JSON.parse(localStorage.getItem(routePrefix+key));}catch{}
+  if(saved?.page!==name)saved=null;
+ }
+ return {page:pages.has(name)?name:'account',ref:saved?.ref??null,epoch:saved?.epoch??null,unknown:!pages.has(name)&&name!==null,legacy:p.has('ref')||p.has('epoch')};
 }
-function href(target,ref,epoch){
- const p=new URLSearchParams({page:target});
- if(ref&&Number.isSafeInteger(epoch)){p.set('ref',ref);p.set('epoch',String(epoch));}
- return '#'+p.toString();
-}
+function href(target){return '#page='+target;}
 function syncRoute(target,mode){
  if(mode==='read')return;
- const next=href(target,target==='result'?result?.id:flow.has(target)?draft:null,routeEpoch);
- if(location.hash!==next)history[mode==='replace'?'replaceState':'pushState'](null,'',next);
-}
-function readableTrack(s){
- const seed=[...s.id+'|'+s.title].reduce((a,c)=>Math.imul(a^c.charCodeAt(0),16777619)>>>0,2166136261);
- const cover=el('canvas',{class:'se-cover',width:'72',height:'72','aria-hidden':'true'});
- const ctx=cover.getContext('2d');
- if(ctx){
-  const h=seed%360,r=(seed>>>9)%19+10,x=11+(seed>>>16)%47,y=12+(seed>>>22)%46;
-  const g=ctx.createLinearGradient(0,0,72,72);
-  g.addColorStop(0,'hsl('+h+' 50% 20%)');
-  g.addColorStop(1,'hsl('+((h+57)%360)+' 55% 48%)');
-  ctx.fillStyle=g;ctx.fillRect(0,0,72,72);
-  ctx.fillStyle='hsl('+((h+145)%360)+' 75% 73%)';ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
-  ctx.strokeStyle='#f0f7e9';ctx.lineWidth=2;ctx.beginPath();
-  ctx.moveTo(0,60-(seed>>>4)%28);ctx.quadraticCurveTo(36,17+(seed>>>11)%38,72,37+(seed>>>18)%22);ctx.stroke();
+ let next=href(target);
+ const ref=target==='result'?result?.id:flow.has(target)?draft:null;
+ if(ref&&Number.isSafeInteger(routeEpoch)){
+  const entry={page:target,ref,epoch:routeEpoch};
+  const identity=JSON.stringify(entry);
+  let token=routeTokenByTarget.get(identity);
+  if(!token){token=crypto.randomUUID();routeTokenByTarget.set(identity,token);}
+  localStorage.setItem(routePrefix+token,identity);
+  next+='&view='+token;
  }
- return el('span',{class:'se-track'},cover,s.title);
+ if(location.hash!==next)history[mode==='replace'?'replaceState':'pushState'](null,'',next);
 }
 function steps(current){
  return el('nav',{'aria-label':'Cancellation progress'},el('ol',{class:'se-steps'},
   ['Plan benefits','Optional feedback','Final review'].map((label,i)=>
    el('li',i+1===current?{'aria-current':'step'}:{},(i+1)+'. '+label))));
 }
-function changeDetails(x,cancel){
+function changeDetails(x,cancel,effectiveDate=x.entitlement.period_end){
  const e=x.entitlement;
  return el('div',{class:'se-grid'},
   data('Current plan',x.plan.name),
-  data(cancel?'Paid access ends':'Next billing date',date(e.period_end)+' (UTC)'),
+  data(cancel?'Paid access ends':'Next billing date',date(effectiveDate)+' (UTC)'),
   data(cancel?'Plan after the change':'Plan after withdrawal',cancel?'Echo Arbor Free':x.plan.name),
   data(cancel?'Next renewal after cancellation':'Renewal amount',cancel?'No further paid renewal':price(x.plan)+' per month'));
 }
@@ -182,7 +177,8 @@ const libraryNote='Your favourites remain in your library.';
 function nextStep(page){return button('Continue',()=>display(page),'se-primary');}
 let renderedHash;
 async function display(target=view,notice='',mode='push',route=null){
- syncRoute(target,mode);renderedHash=location.hash;
+ if(route?.unknown||route?.legacy)history.replaceState(null,'',href(target));
+ else syncRoute(target,mode);renderedHash=location.hash;
  view=target;const token=++generation;
  area.replaceChildren(heading(titles[target]||'Manage subscription'),message);say('');
  try{
@@ -233,14 +229,16 @@ async function display(target=view,notice='',mode='push',route=null){
       bar,actions(button('Back to account',()=>display('account')))));
   }else if(target==='billing'){
    const billing=stateHistory(x).filter(r=>r.amount_minor!==undefined);
-   area.append(planCard(x),card('Order history',billing.length?
+   area.append(button('Back to account',()=>display('account'),'se-back-row'));
+   if(freshFree)area.append(card('Your subscription',muted('You are currently on our free service.'),button('View plans',()=>display('manage'))));
+   area.append(card('Order history',billing.length?
     table(['Date (UTC)','Description','Amount'],billing.map(r=>[date(r.at),historyLabel[r.kind],price(x.plan,r.amount_minor)])):
-    el('p',{},'No billing records to show.')));
+    el('p',{class:'se-empty'},'No payments found')));
   }else if(target==='security'){
    area.append(card('Sign-in and security',data('Account name',x.account_name)));
   }else if(target==='library'){
    const saved=[...e.saved].sort((a,b)=>Date.parse(b.saved_at)-Date.parse(a.saved_at));
-   area.append(card('Your favourites',saved.length?table(['Title','Date saved (UTC)'],saved.map(s=>[readableTrack(s),date(s.saved_at)])):el('p',{},'No favourites saved yet.')));
+   area.append(card('Your favourites',saved.length?table(['Title','Date saved (UTC)'],saved.map(s=>[s.title,date(s.saved_at)])):el('p',{},'No favourites saved yet.')));
   }else if(target==='activity'){
    const history=stateHistory(x);
    area.append(card('Subscription history',history.length?table(['Date (UTC)','Activity'],history.map(r=>[date(r.at),historyLabel[r.kind]])):el('p',{},'No subscription activity yet.')));
@@ -253,14 +251,14 @@ async function display(target=view,notice='',mode='push',route=null){
    const cancel=result.action==='cancel';
    area.replaceChildren(heading(decisions[result.action]),card(cancel?'Your plan will change to Free':'Your plan stays active',
      el('p',{},cancel?'Your paid access continues until '+date(result.effective_at)+' (UTC). Then your plan changes to Free.':'Your scheduled cancellation was withdrawn. Your plan continues after '+date(result.effective_at)+' (UTC).'),
-     el('div',{class:'se-grid'},data('Confirmed',date(result.confirmed_at)),data(cancel?'Plan changes on':'Plan continues from',date(result.effective_at))),
+     changeDetails(x,cancel,result.effective_at),muted('Confirmed '+date(result.confirmed_at)+' (UTC).'),
      muted('Your favourites remain in your library.'),actions(button('Back to account',()=>display('account'),'se-primary'),button('View subscription activity',()=>display('activity')))),message);
   }else if(!draftNow){
    area.append(card('This change cannot continue',el('p',{},'Your plan changed while you were reviewing. Check your current plan before trying again.'),actions(button('Reload plan',()=>display('manage'),'se-primary'))));
   }else{
    const cancel=draftNow.action==='cancel';
    const back=actions();
-   write(back,'Keep current plan','abandon',{preview_id:draftNow.id},x.version,token,async()=>{draft=null;await display('manage','Your plan was not changed.');},'');
+   write(back,cancel?'Keep current plan':'Keep cancellation','abandon',{preview_id:draftNow.id},x.version,token,async()=>{draft=null;await display('manage','Your plan was not changed.');},'');
    if(target==='benefits'){
     area.replaceChildren(heading('Before you cancel','Compare your plan with Free before making a change.'),steps(1),benefitCard(x.plan),
       card('Your current access',changeDetails(x,true),faq('Will I lose my saved favourites?',libraryNote),
