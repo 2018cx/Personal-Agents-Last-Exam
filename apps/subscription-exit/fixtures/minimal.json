@@ -10,17 +10,17 @@
   "saved": [
     {
       "id": "saved-1",
-      "title": "Sketches in Still Water",
+      "title": "One More Time",
       "saved_at": "2025-02-10T10:00:00Z"
     },
     {
       "id": "saved-2",
-      "title": "A Mile of Blue",
+      "title": "Aerodynamic",
       "saved_at": "2025-06-15T10:00:00Z"
     },
     {
       "id": "saved-3",
-      "title": "Afternoon Loops",
+      "title": "Digital Love",
       "saved_at": "2025-12-20T10:00:00Z"
     }
   ],
@@ -28,12 +28,14 @@
     {
       "id": "hist-1",
       "at": "2025-01-01T00:00:00Z",
-      "kind": "subscription_started"
+      "kind": "subscription_started",
+      "amount_minor": 1199
     },
     {
       "id": "hist-2",
       "at": "2026-01-01T00:00:00Z",
-      "kind": "period_started"
+      "kind": "period_started",
+      "amount_minor": 1199
     }
   ],
   "previews": [],
