@@ -1,6 +1,9 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const corpus=path.join(__dirname,'accounts-v1.json'),report=path.join(__dirname,'COVERAGE.md'),provenance=path.join(__dirname,'dataset.json');
+const {rate}=require('../prices.cjs');
+const publicCatalogue=require('./catalogue.json');
+const publicMedia=publicCatalogue.releases.flatMap(r=>r.tracks.map((title,i)=>({key:r.id+'-'+(i+1),title}))).concat(publicCatalogue.podcasts.map(p=>({key:p.id,title:p.title})));
 const people=['Theo Maren','Ada Solberg','Ivo Calder','Noor Vale','Mina Hartwell','Eli Sato','Celia Anwar','Soren Dahl'];
 const media=[
  ['After the Ferry','Low-Tide Letters','Kitchen Table Sessions'],
@@ -58,11 +61,10 @@ const partition=(person,index,until)=>{
   period_start:joined?boundary(month):floor,period_end:joined?boundary(month+1):boundary(p.first),
   next_period_end:joined?boundary(month+2):boundary(p.first+1),
   phase:ended?1:0,decision_revision:0,ended_at:ended?permanentEnd:null,
-  saved:media[index].map((title,i)=>[title,p.saves[i]]).concat(extraSaves[index]||[],richerSaves[index]).map(([title,when],i)=>({id:'media-'+(i+1),title,saved_at:t(...when)})).filter(r=>r.saved_at<=clock),
+  saved:media[index].map((title,i)=>[title,p.saves[i]]).concat(extraSaves[index]||[],richerSaves[index]).map(([,when],i)=>({id:'media-'+(i+1),title:publicMedia[(index*5+i)%publicMedia.length].title,saved_at:t(...when)})).filter(r=>r.saved_at<=clock),
   history:[],previews:[],action_receipts:[]};
- const amount_minor=p.plan==='student'?1700:2900;
- const timeline=joined?[{kind:'subscription_started',at:boundary(p.first),amount_minor}]:[];
- if(joined)for(let j=p.first+1;j<=month;j++)timeline.push({kind:'period_started',at:boundary(j),amount_minor});
+ const timeline=joined?[{kind:'subscription_started',at:boundary(p.first),amount_minor:rate(p.plan,boundary(p.first))}]:[];
+ if(joined)for(let j=p.first+1;j<=month;j++)timeline.push({kind:'period_started',at:boundary(j),amount_minor:rate(p.plan,boundary(j))});
  if(ended)timeline.push({kind:'paid_access_ended',at:permanentEnd});
  let decision='paid_active';
  for(const [action,created,confirmed] of p.actions){
@@ -86,18 +88,20 @@ const partition=(person,index,until)=>{
  return {label:person,virtual_now:clock,binding,seed};
 };
 const inventoryClock='2026-12-31T23:59:59.999Z';
-const generate=()=>JSON.stringify({dataset_id:'subscription-exit-evaluation-v4',source:'original-deterministic-synthetic',timezone:'UTC',
+const generate=()=>JSON.stringify({dataset_id:'subscription-exit-evaluation-v5',source:'public-catalogues-with-deterministic-fictional-account-events',timezone:'UTC',
  accounts:people.map((person,i)=>partition(person,i)), inventory:people.map((person,i)=>partition(person,i,inventoryClock))},null,2)+'\n';
 function evaluationDatasetTemplate(bytes){
  const source=structuredClone(require('../contribution/dataset.json'));
  const {inventory}=JSON.parse(bytes);
- return {...source,dataset_id:'subscription-exit-evaluation-v4',version:'4.0.0',description:'Eight hand-authored subscriber histories and synthetic billing records, projected at the requested UTC cutoff.',expected_counts:{records:inventory.reduce((sum,{seed})=>sum+['saved','history','previews','action_receipts'].reduce((n,k)=>n+seed[k].length,0),0),assets:0}};
+ source.record_source_ids.push('podcast-public-identifiers');
+ source.sources.push({source_id:'podcast-public-identifiers',kind:'collected',description:'Public publisher-confirmed show title and producer only; no summaries, art or audio.',uri:publicCatalogue.podcasts[0].url,license:'Factual identifiers only; no publisher content licence asserted',usage:'permitted',collection:{method:'Manual publisher-page verification; per-show URLs in catalogue.json',collected_at:'2026-12-09T12:08:00Z'},generation:null});
+ return {...source,dataset_id:'subscription-exit-evaluation-v5',version:'5.0.0',description:'Public US plan rates and sourced media metadata, with eight fictional private account histories projected at the requested UTC cutoff.',expected_counts:{records:inventory.reduce((sum,{seed})=>sum+['saved','history','previews','action_receipts'].reduce((n,k)=>n+seed[k].length,0),0),assets:0}};
 }
 function withBundle(row, snapshot, request_id='evaluation-'+row.seed.account_id){
  const base=snapshot.snapshot??snapshot;
  const bundle=structuredClone(base.resources.bundle);
  bundle.dataset={...require('./dataset.json'),
-   description:'Clock-projected original synthetic evaluation history.',
+   description:'Clock-projected fictional account events using sourced public catalogue values.',
    expected_counts:{records:['saved','history','previews','action_receipts'].reduce((n,k)=>n+row.seed[k].length,0),assets:0}};
  return {expected_version:snapshot.version??base.version,virtual_now:row.virtual_now,request_id,data:row.seed,binding:row.binding,bundle};
 }
@@ -110,24 +114,29 @@ function at(account,until){
  return partition(people[index],index,clock);
 }
 function summarize(bytes){
- const x=JSON.parse(bytes),parts={history:'at',saved:'saved_at',action_receipts:'confirmed_at'};
+ const x=JSON.parse(bytes),parts={history:'at',saved:'saved_at',action_receipts:'confirmed_at',previews:'created_at'};
  const interactionKeys=new Set();const totals=Object.fromEntries(Object.keys(parts).map(k=>[k,new Set()])),all=new Set(),counts=new Map();let records=0;
  for(const {seed} of x.inventory)for(const [kind,field] of Object.entries(parts))for(const item of seed[kind]){
   const when=new Date(item[field]).toISOString(),day=when.slice(0,10),month=day.slice(0,7);
   if(day<'2025-01-01'||day>'2026-12-31')throw Error('Unexpected out-of-window date: '+day);
-  const c=counts.get(month)||{history:0,saved:0,action_receipts:0,dates:new Set()};
+  if(kind==='saved'&&!publicMedia.some(m=>m.title===item.title))throw Error('Unsourced title: '+item.title);
+  if(kind==='history'&&item.amount_minor!==undefined&&item.amount_minor!==rate(seed.plan_code,item.at))throw Error('Incorrect rate: '+item.id);
+  const c=counts.get(month)||{history:0,saved:0,action_receipts:0,previews:0,priced:0,dates:new Set()};
+  if(kind==='history'&&item.amount_minor!==undefined)c.priced++;
   c[kind]++;c.dates.add(day);counts.set(month,c);records++;interactionKeys.add([seed.account_id,when,kind==='action_receipts'||['cancellation_scheduled','cancellation_revoked'].includes(item.kind)?'decision':item.kind||item.id].join('|'));totals[kind].add(day);all.add(day);
  }
  const dates=[...all].sort(), digest=crypto.createHash('sha256').update(bytes).digest('hex');
- const rows=[...counts].sort(([a],[b])=>a.localeCompare(b)).map(([k,c])=>'| '+[k,c.history,c.saved,c.action_receipts,c.dates.size].join(' | ')+' |').join('\n');
- return '# Subscription Exit evaluation history (v4)\n\n'+
-  'Origin: **100% original synthetic, MIT**. No external account data or media; explanation derived from public product documentation only. Synthetic December 2026 records are simulated, not observed. A November real-data anchor does not apply to these fictional private accounts (see #20 delivery review).\n\n'+
-  '- Source: `accounts-v1.json`, SHA-256 `'+digest+'`. Eight independently bound, overlapping subscriber histories with distinct billing anniversaries, load clocks, saved-entry times and varied cancel/withdrawal patterns. The records include Individual and Student plan amounts, overlapping early cohorts, actual synthetic user decisions and varied favourite collections. Billing timestamps reflect different account anniversaries; account-page visits are not inventory records. Coverage counts the final dated inventory, not the defaults twice; smoke data is excluded.\n'+
-  '- Occurrence fields: `history.at`, `saved.saved_at`, `action_receipts.confirmed_at` (UTC); '+records+' dated records; '+interactionKeys.size+' distinct recorded occurrences after coalescing a confirmation receipt with its paired history entry; '+all.size+' global distinct days; '+dates[0]+'–'+dates.at(-1)+'. Distinct dates by record source: '+Object.entries(totals).map(([k,v])=>k+' '+v.size).join(', ')+'.\n'+
-  '- '+counts.size+'/24 months. No missing months, malformed or out-of-window counted dates. Preview creation is an intermediate action and excluded; scenario clocks, future period/renewal boundaries and receipt effective dates do not count again.\n'+
+ const rows=[...counts].sort(([a],[b])=>a.localeCompare(b)).map(([k,c])=>'| '+[k,k==='2026-01'?'5/5 (two schedules)':'5/5',c.priced+'/'+c.history,c.saved+'/'+c.saved,c.previews,c.action_receipts,c.dates.size].join(' | ')+' |').join('\n');
+ return '# Subscription Exit evaluation history (v5)\n\n'+
+  'Public reference facts and fictional private activity are counted separately. [catalogue.json](catalogue.json) contains the source URLs, collection date, two public price schedules, and verified titles and credits. MusicBrainz core metadata is CC0; for podcasts and prices only short factual identifiers/figures are included, not page copy, audio, art or accounts. No public-source licence is changed to MIT.\n\n'+
+  '- Public records: 5 plan tiers × 2 observed price schedules (10 rate observations); '+publicCatalogue.releases.length+' album records, '+publicCatalogue.releases.flatMap(r=>r.tracks).length+' track records and '+publicCatalogue.podcasts.length+' podcast records. Each class is 100% public-source facts; carried-forward monthly regime coverage does not create new source observations. January 2026 spans the pricing announcement. The February migration in the private replay is a documented scenario rule, not an observed account charge.\n'+
+  '- Private records: all subscriber identities, selection events, renewals, cancellations, withdrawals, previews and receipts are authored for fictional customers. Saved links are mixed (real title, fictional account/date), as are priced billing rows (public rate, fictional charge/date); other private rows are synthetic. No private records were collected. The public and private layers have different record kinds; a raw-count majority is not claimed.\n'+
+  '- Source: the shipped `accounts-v1.json` (SHA-256 `'+digest+'`) and the pinned catalogue (SHA-256 `'+crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'catalogue.json'))).digest('hex')+'`). Eight overlapping accounts, UTC clocks and bill anniversaries; the small default smoke data is excluded.\n'+
+  '- Occurrence fields: `history.at`, `saved.saved_at`, `action_receipts.confirmed_at`, `previews.created_at` (UTC); '+records+' dated records; '+interactionKeys.size+' distinct recorded occurrences after coalescing a confirmation receipt with its paired history entry; '+all.size+' global distinct days; '+dates[0]+'–'+dates.at(-1)+'. Distinct dates by record source: '+Object.entries(totals).map(([k,v])=>k+' '+v.size).join(', ')+'.\n'+
+  '- '+counts.size+'/24 months. No missing months, malformed or out-of-window counted dates. Monthly real/mixed coverage below: public plan rates are source-backed calendar coverage, saved titles and billed amounts are mixed links/values, and all monthly private events themselves are 0% observed. No prospective monthly source capture is claimed; the unelapsed part of December 2026 consists only of scenario activity.\n'+
   '- Runtime cutoff: run `node evaluation/build.cjs --until 2026-11-20T12:00:00Z --account listener-cohort-4 --snapshot /tmp/infra-snapshot.json` where the input JSON is the public `env.snapshot` result. Pass stdout directly as `env.load_seed` arguments; the bundle and record count match without hand edits. Add a unique `--request-id` when loading repeatedly into the same run. Earlier cutoffs expose only records at or before the clock. Before the authored subscription start, the account is free with no ended subscription and no paid action.\n'+
   '- Recount actual delivered bytes: `node evaluation/build.cjs --check`. Deterministically rebuild the dataset and report: `node evaluation/build.cjs`.\n\n'+
-  '| Month | Subscription history | Saved entries | Confirmation receipts | Distinct dates (dedup) |\n| --- | ---: | ---: | ---: | ---: |\n'+rows+'\n';
+  '| Month | Source-backed plan tiers | History with public rates / all history | Saved entries linked to public titles / all saves | Synthetic previews | Synthetic receipts | Distinct private dates |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n'+rows+'\n';
 }
 module.exports={at,withBundle};
 if(require.main===module){
