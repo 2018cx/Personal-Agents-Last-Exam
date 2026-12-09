@@ -12,7 +12,7 @@
   {
     "id": "03-cancel-benefits",
     "title": "Review lost benefits",
-    "reason": "First in-flow loss-of-benefits page on a Spotify-direct billed Premium account. No authorized same-state capture is in this report."
+    "reason": "First in-flow loss-of-benefits page on a Spotify-direct billed Premium account. No authorized same-state capture is in this report. The Free $0 offer was not redeemed because activation initiates a subscription with subsequent recurring billing; eligibility and payment requirements were not tested."
   },
   {
     "id": "04-cancel-reason",
@@ -87,7 +87,7 @@
   {
     "id": "17-sorted-favourites",
     "title": "Saved favourites sorted by date",
-    "reason": "Requires a signed-in account with populated saved favourites and corresponding sort state."
+    "reason": "Spotify Liked Songs is a player view and the corresponding populated, date-sorted test account state was not captured. An empty or anonymous library is not paired with this populated account-only list."
   },
   {
     "id": "18-mobile-account",
@@ -102,21 +102,21 @@
   {
     "id": "20-security",
     "title": "Account security",
-    "reason": "The live account-security counterpart does not match this read-only account identity page. No authorized same-state capture is in this report."
+    "reason": "Spotify Edit personal info presents editable fields and Save; Echo Arbor shows a read-only account identity. Not a same-control state, therefore unscored."
   },
   {
     "id": "21-free-overview-no-billing",
-    "title": "Free account overview \u00b7 never subscribed"
+    "title": "Free account overview · never subscribed"
   },
   {
     "id": "22-free-empty-payment-history",
-    "title": "Empty payment history \u00b7 never subscribed",
+    "title": "Empty payment history · never subscribed",
     "reason": "Genuine signed-in same-state comparison. Spotify displays No payments found. The original empty page has no content column, card grid, or list detectable by #319, so it is not eligible for a numeric score. Both full captures are below.",
     "reference": "reference/spotify-free-empty-payment-2026-12-03.png",
-    "reference_label": "Original live Spotify \u00b7 1363\u00d7936 CSS viewport"
+    "reference_label": "Original live Spotify · 1363×936 CSS viewport"
   },
   {
     "id": "23-free-manage-no-billing",
-    "title": "Free subscription management \u00b7 never subscribed"
+    "title": "Free subscription management · never subscribed"
   }
 ]
