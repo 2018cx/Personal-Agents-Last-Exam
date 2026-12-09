@@ -1,6 +1,6 @@
 {
   "runtime": "runtime",
-  "browser": "156.0.8078.79",
+  "browser": "158.0.8127.0",
   "desktop": {
     "width": 1280,
     "height": 900
@@ -791,7 +791,7 @@
     {
       "id": "17-sorted-favourites",
       "expected": "Favourites are sorted newest first and show their UTC date in a table.",
-      "observed": "Echo Arbor\nAccount\nSaved favourites\n\nYour favourites\nTitle\tDate saved (UTC)\n99% Invisible\t24 July 2025\nNightvision\t17 June 2025\nCrescendolls\t7 May 2025\nHarder, Better, Faster, Stronger\t21 April 2025\nDigital Love\t28 March 2025\nRadiolab\t11 March 2025\nAerodynamic\t28 February 2025\nOver There, It’s Raining\t18 February 2025\nOne More Time\t15 February 2025",
+      "observed": "Echo Arbor\nAccount\nSaved favourites\n\nYour favourites\nTitle\tDate saved (UTC)\nThe Allusionist\t24 July 2025\nMoment’s Notice\t17 June 2025\nRadiolab\t7 May 2025\nJohn My Beloved\t21 April 2025\nDeath With Dignity\t28 March 2025\nLazy Bird\t11 March 2025\nNo Shade in the Shadow of the Cross\t28 February 2025\nLe Voyage de Pénélope\t18 February 2025\nBlue Train\t15 February 2025",
       "viewport": {
         "width": 1280,
         "height": 900
