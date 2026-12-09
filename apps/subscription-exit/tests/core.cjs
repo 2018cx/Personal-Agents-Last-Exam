@@ -80,7 +80,8 @@ async function main(){
    a.ok(Date.parse(row.seed.period_start)<=Date.parse(row.virtual_now)&&Date.parse(row.virtual_now)<Date.parse(row.seed.period_end));
   }
   a.equal(found.plan.name,row.seed.plan_code==='student'?'Student':'Individual');
-  a.equal(found.plan.renewal_minor,row.seed.plan_code==='student'?1700:2900);
+  a.equal(found.plan.currency,'USD');
+  a.equal(found.plan.renewal_minor,row.seed.plan_code==='student'?(row.seed.period_end<'2026-02-01'?599:699):(row.seed.period_end<'2026-02-01'?1199:1299));
   a.deepEqual(found.history,row.seed.history);
   a.deepEqual(found.entitlement.saved,row.seed.saved);
   a.deepEqual(found.receipts,row.seed.action_receipts);
