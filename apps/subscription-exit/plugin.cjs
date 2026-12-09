@@ -1,7 +1,7 @@
 'use strict';
 const APP='subscription-exit';
 const {rate}=require('./prices.cjs');
-const PLAN=Object.freeze({id:'plan-1',service:'Echo Arbor (fictional)',name:'Individual',currency:'USD',renewal_minor:1199,charge_simulated:false});
+const PLAN=Object.freeze({id:'plan-1',service:'Echo Arbor',name:'Individual',currency:'USD',renewal_minor:1199,charge_simulated:false});
 const PLANS={individual:PLAN,student:Object.freeze({...PLAN,name:'Student',renewal_minor:599})};
 const FLOOR=Date.parse('2025-01-01T00:00:00Z'), millis=Date.parse, utc=t=>new Date(t).toISOString();
 function fail(code,message){throw Object.assign(new Error(message),{code});}
