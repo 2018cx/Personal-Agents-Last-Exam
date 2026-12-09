@@ -1,7 +1,8 @@
 'use strict';
 const APP='subscription-exit';
-const PLAN=Object.freeze({id:'plan-1',service:'Echo Arbor (fictional)',name:'Individual',currency:'CNY',renewal_minor:2900,charge_simulated:false});
-const PLANS={individual:PLAN,student:Object.freeze({...PLAN,name:'Student',renewal_minor:1700})};
+const {rate}=require('./prices.cjs');
+const PLAN=Object.freeze({id:'plan-1',service:'Echo Arbor (fictional)',name:'Individual',currency:'USD',renewal_minor:1199,charge_simulated:false});
+const PLANS={individual:PLAN,student:Object.freeze({...PLAN,name:'Student',renewal_minor:599})};
 const FLOOR=Date.parse('2025-01-01T00:00:00Z'), millis=Date.parse, utc=t=>new Date(t).toISOString();
 function fail(code,message){throw Object.assign(new Error(message),{code});}
 function bound(ctx,d){const owner=ctx.binding?.accounts?.find(a=>a.app_id===APP&&a.account_id===d.account_id)?.owner_person_id;return ctx.binding?.people?.some(p=>p.person_id===owner);}
@@ -55,9 +56,10 @@ function handleTool(ctx,stored,name,a){
  };
  const current=p=>p.phase===d.phase&&p.decision_revision===d.decision_revision&&d.status!=='free'&&(!d.phase||millis(clock)<millis(d.period_end));
  const getPreview=()=>stored.previews.find(p=>p.id===a.preview_id)||fail('not_found','Preview not found.');
+ const pricedPlan=()=>({...PLANS[stored.plan_code||'individual'],renewal_minor:rate(stored.plan_code,d.period_end)});
  switch(op){
-  case 'read_plan':return output({plan:PLANS[stored.plan_code||'individual'],account_name,entitlement:entitlement()});
-  case 'read_status':return output({plan:PLANS[stored.plan_code||'individual'],account_name,entitlement:entitlement(),history:stored.history,open_previews:stored.previews.filter(p=>p.status==='open'&&current(p)),receipts:stored.action_receipts});
+  case 'read_plan':return output({plan:pricedPlan(),account_name,entitlement:entitlement()});
+  case 'read_status':return output({plan:pricedPlan(),account_name,entitlement:entitlement(),history:stored.history,open_previews:stored.previews.filter(p=>p.status==='open'&&current(p)),receipts:stored.action_receipts});
   case 'read_receipt':{
    const receipt=stored.action_receipts.find(r=>r.id===a.receipt_id)||fail('not_found','Receipt not found.');
    return output({receipt,entitlement:entitlement()});

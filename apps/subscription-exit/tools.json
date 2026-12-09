@@ -72,7 +72,7 @@
             "currency": {
               "type": "string",
               "enum": [
-                "CNY"
+                "USD"
               ]
             },
             "renewal_minor": {
@@ -550,7 +550,7 @@
             "currency": {
               "type": "string",
               "enum": [
-                "CNY"
+                "USD"
               ]
             },
             "renewal_minor": {
