@@ -1,9 +1,9 @@
 {
   "directory": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:42027/#view=slots",
+    "url": "http://127.0.0.1:37543/#view=slots",
     "viewport": 1363,
-    "scroll_h": 3155,
+    "scroll_h": 4136,
     "top": {
       "h": 68,
       "bg": "rgb(255, 255, 255)"
@@ -13,21 +13,21 @@
     },
     "columns": {
       "n": 1,
-      "w": 1020
+      "w": 974
     },
     "content": {
       "x": 112,
-      "w": 1020
+      "w": 974
     },
     "cards": {
       "cols": 3,
-      "w": 369,
-      "h": 162
+      "w": 348,
+      "h": 82
     },
     "rows": {
       "w": 1140,
-      "h": 375,
-      "cells": 3
+      "h": 58,
+      "cells": 1
     },
     "pictures": 0.09,
     "type": {
@@ -42,9 +42,9 @@
   },
   "quotes": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:42027/#view=offers",
+    "url": "http://127.0.0.1:37543/#view=offers",
     "viewport": 1363,
-    "scroll_h": 1099,
+    "scroll_h": 2232,
     "top": {
       "h": 144,
       "bg": "rgb(255, 255, 255)"
@@ -58,10 +58,14 @@
     },
     "content": {
       "x": 137,
-      "w": 1062
+      "w": 1090
     },
     "cards": null,
-    "rows": null,
+    "rows": {
+      "w": 750,
+      "h": 287,
+      "cells": 5
+    },
     "pictures": 0,
     "type": {
       "body_px": 16,
@@ -75,9 +79,9 @@
   },
   "schedule": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:42027/#view=availability&provider=P1",
+    "url": "http://127.0.0.1:37543/#view=availability&provider=P1",
     "viewport": 1363,
-    "scroll_h": 1099,
+    "scroll_h": 2232,
     "top": {
       "h": 144,
       "bg": "rgb(255, 255, 255)"
@@ -91,10 +95,14 @@
     },
     "content": {
       "x": 137,
-      "w": 1046
+      "w": 1087
     },
     "cards": null,
-    "rows": null,
+    "rows": {
+      "w": 750,
+      "h": 287,
+      "cells": 5
+    },
     "pictures": 0,
     "type": {
       "body_px": 16,

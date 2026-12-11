@@ -1,8 +1,14 @@
 # Taskrabbit booking flow: capture and reproduction
 
-App source snapshot: `55a1bcd5494d2637c699524efdaea61d23a9a58e` (local evidence commit; the submitted App files are cross-checked by checksum). The checkout includes the Web Host from PALE main `4d815e7c733d100a6783b1d59048c7eb0e450af6`. Run `reference-compare`, profile `sandbox`, smoke seed `fixtures/minimal.json`; Chromium 158.0.8127.0, 1363 × 936 CSS viewport, font-ready wait and 1200 ms settling. See [candidate metadata](candidate-capture.json), [reference metadata](capture.json), [score breakdown](layout-compare.txt) and [side-by-side report](report/index.html).
+Published App source: [`8afb5e262b85`](https://github.com/2018cx/Personal-Agents-Last-Exam/commit/8afb5e262b85c1148c82ddcb34946fa7243483c8). Captures were taken in a clean local checkout at `2e6f2d8e6c2e56d7103f88329ba9bfe08753ee42`, whose complete Git tree matches the published source exactly (`2dec60045526674152c8a36ed877916eb6b8f792`); the capture metadata preserves that original commit ID. Run `reference-compare`, profile `sandbox`, independently loaded Willow evaluation seed `evaluation/seed.json` (six fictional providers and six current quotes); Chromium 151.0.7922.34, 1363 × 936 CSS viewport, font-ready wait and 1200 ms settling. See [candidate metadata](candidate-capture.json), [reference metadata](capture.json), [score breakdown](layout-compare.txt) and [side-by-side report](report/index.html).
 
 The three reference files are the previously reviewed full-page, signed-out Taskrabbit captures. The directory is the public San Francisco home-repair landing page; quotes and scheduling are two states of a single Taskrabbit provider layout. For quotes and the appointment dialog, the browser stopped before any confirmation, using a public civic location. The dates for the original captures and the subsequent same-state DOM read are recorded separately. The original files include no browser session exports, and the comparator consumes the committed JPEGs. The score measures structure, not final visual or implementation acceptance.
+
+## Layout choices and interaction changes
+
+- Directory: three booking-assurance columns, FAQ before the booking guide, a Services breadcrumb that leads to available appointments, and a local preparation section. Keep the branded environment navigation and compact in-page footer because the approved single-service App has no account signup, recruitment or cross-category marketplace; the controls link only to destinations this App implements.
+- Quotes: time bands are shown with cutoff times, including a real filter for evening appointments; individual price sliders share the same histogram and clamp against each other. The evaluation profile has six independently authored offers with different providers, windows and totals. The separate smoke fixture remains minimal.
+- Schedule: the active progress label changes to Choose date & time. The Close button and Escape restore the originating directory or quotes view. Direct availability URLs fall back to quotes. Chat and minimum-hour billing are not part of the fixed-total service.
 
 ## Regenerate the self-contained report
 
