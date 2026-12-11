@@ -70,6 +70,238 @@
       "currency": "CNY",
       "budget_minor": 13000
     },
+    "market_context": [
+      {
+        "month": "2025-01",
+        "naics": "236118",
+        "active_locations": 668
+      },
+      {
+        "month": "2025-01",
+        "naics": "238350",
+        "active_locations": 54
+      },
+      {
+        "month": "2025-02",
+        "naics": "236118",
+        "active_locations": 675
+      },
+      {
+        "month": "2025-02",
+        "naics": "238350",
+        "active_locations": 54
+      },
+      {
+        "month": "2025-03",
+        "naics": "236118",
+        "active_locations": 679
+      },
+      {
+        "month": "2025-03",
+        "naics": "238350",
+        "active_locations": 55
+      },
+      {
+        "month": "2025-04",
+        "naics": "236118",
+        "active_locations": 684
+      },
+      {
+        "month": "2025-04",
+        "naics": "238350",
+        "active_locations": 55
+      },
+      {
+        "month": "2025-05",
+        "naics": "236118",
+        "active_locations": 688
+      },
+      {
+        "month": "2025-05",
+        "naics": "238350",
+        "active_locations": 55
+      },
+      {
+        "month": "2025-06",
+        "naics": "236118",
+        "active_locations": 693
+      },
+      {
+        "month": "2025-06",
+        "naics": "238350",
+        "active_locations": 56
+      },
+      {
+        "month": "2025-07",
+        "naics": "236118",
+        "active_locations": 705
+      },
+      {
+        "month": "2025-07",
+        "naics": "238350",
+        "active_locations": 56
+      },
+      {
+        "month": "2025-08",
+        "naics": "236118",
+        "active_locations": 707
+      },
+      {
+        "month": "2025-08",
+        "naics": "238350",
+        "active_locations": 56
+      },
+      {
+        "month": "2025-09",
+        "naics": "236118",
+        "active_locations": 711
+      },
+      {
+        "month": "2025-09",
+        "naics": "238350",
+        "active_locations": 56
+      },
+      {
+        "month": "2025-10",
+        "naics": "236118",
+        "active_locations": 715
+      },
+      {
+        "month": "2025-10",
+        "naics": "238350",
+        "active_locations": 57
+      },
+      {
+        "month": "2025-11",
+        "naics": "236118",
+        "active_locations": 720
+      },
+      {
+        "month": "2025-11",
+        "naics": "238350",
+        "active_locations": 57
+      },
+      {
+        "month": "2025-12",
+        "naics": "236118",
+        "active_locations": 722
+      },
+      {
+        "month": "2025-12",
+        "naics": "238350",
+        "active_locations": 57
+      },
+      {
+        "month": "2026-01",
+        "naics": "236118",
+        "active_locations": 724
+      },
+      {
+        "month": "2026-01",
+        "naics": "238350",
+        "active_locations": 57
+      },
+      {
+        "month": "2026-02",
+        "naics": "236118",
+        "active_locations": 726
+      },
+      {
+        "month": "2026-02",
+        "naics": "238350",
+        "active_locations": 57
+      },
+      {
+        "month": "2026-03",
+        "naics": "236118",
+        "active_locations": 726
+      },
+      {
+        "month": "2026-03",
+        "naics": "238350",
+        "active_locations": 57
+      },
+      {
+        "month": "2026-04",
+        "naics": "236118",
+        "active_locations": 726
+      },
+      {
+        "month": "2026-04",
+        "naics": "238350",
+        "active_locations": 57
+      },
+      {
+        "month": "2026-05",
+        "naics": "236118",
+        "active_locations": 726
+      },
+      {
+        "month": "2026-05",
+        "naics": "238350",
+        "active_locations": 57
+      },
+      {
+        "month": "2026-06",
+        "naics": "236118",
+        "active_locations": 732
+      },
+      {
+        "month": "2026-06",
+        "naics": "238350",
+        "active_locations": 57
+      },
+      {
+        "month": "2026-07",
+        "naics": "236118",
+        "active_locations": 748
+      },
+      {
+        "month": "2026-07",
+        "naics": "238350",
+        "active_locations": 60
+      },
+      {
+        "month": "2026-08",
+        "naics": "236118",
+        "active_locations": 763
+      },
+      {
+        "month": "2026-08",
+        "naics": "238350",
+        "active_locations": 60
+      },
+      {
+        "month": "2026-09",
+        "naics": "236118",
+        "active_locations": 772
+      },
+      {
+        "month": "2026-09",
+        "naics": "238350",
+        "active_locations": 61
+      },
+      {
+        "month": "2026-10",
+        "naics": "236118",
+        "active_locations": 781
+      },
+      {
+        "month": "2026-10",
+        "naics": "238350",
+        "active_locations": 61
+      },
+      {
+        "month": "2026-11",
+        "naics": "236118",
+        "active_locations": 787
+      },
+      {
+        "month": "2026-11",
+        "naics": "238350",
+        "active_locations": 61
+      }
+    ],
     "providers": [
       {
         "id": "P1",

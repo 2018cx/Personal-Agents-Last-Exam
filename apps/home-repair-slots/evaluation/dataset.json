@@ -1,10 +1,11 @@
 {
   "schema_version": "pale.dataset.v1",
   "dataset_id": "home-repair-slots-eval-willow",
-  "version": "2.1.0",
-  "description": "Original synthetic cabinet-hinge service activity; one binding and household per seed.",
+  "version": "2.2.0",
+  "description": "One fictional household and a shared real San Francisco business-registry time series.",
   "record_source_ids": [
-    "synthetic-repair-willow"
+    "synthetic-repair-willow",
+    "datasf-registered-business-locations"
   ],
   "sources": [
     {
@@ -21,21 +22,34 @@
       "generation": {
         "method": "deterministic_rule_based",
         "tool": "evaluation/recount.cjs",
-        "tool_version": "2.1.0",
+        "tool_version": "2.2.0",
         "seed": "willow",
         "parameters": {
-          "sha256": "94d7af50abdf5b9ff8b0717c78422093449a74672ae4f6ab738f5b51073db85a",
+          "sha256": "4bfc8d6759a00f4a9790aa3cf96993f7efd635dd1dec5fac8c77573088089b96",
           "authoritative_date_field": "history[].at",
           "counting_zone": "Asia/Shanghai"
         }
       }
+    },
+    {
+      "source_id": "datasf-registered-business-locations",
+      "kind": "collected",
+      "description": "DataSF aggregate active registered locations at month end by self-reported NAICS; not marketplace providers.",
+      "uri": "https://data.sf.gov/Economy-and-Community/Registered-Business-Locations-San-Francisco/g8m3-pdis",
+      "license": "PDDL-1.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Public Socrata API; grouped date and category counts only",
+        "collected_at": "2026-12-11T14:29:00Z"
+      },
+      "generation": null
     }
   ],
   "transformations": [
-    "Canonical JSON and stable linked object IDs; count observed booking activity only, not scheduled service dates."
+    "Canonical JSON and stable linked object IDs; count observed booking activity only, not scheduled service dates. Aggregate dated registry rows by month-end and category; discard all source date groups from the published dataset."
   ],
   "expected_counts": {
-    "records": 26,
+    "records": 72,
     "assets": 0
   },
   "quality_policy": {
@@ -46,6 +60,6 @@
   "review": {
     "status": "pending",
     "reviewer": null,
-    "notes": "Xiao Cui (@2018cx) is responsible for provenance. All data is independently authored and synthetic; no independent acceptance is asserted."
+    "notes": "Xiao Cui (@2018cx) is responsible for provenance. Synthetic bookings and aggregate DataSF data have separate sources."
   }
 }

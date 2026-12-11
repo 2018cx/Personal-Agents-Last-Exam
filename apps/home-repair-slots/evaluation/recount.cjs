@@ -1,6 +1,7 @@
 'use strict';
 const a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const smoke=require('../fixtures/minimal.json'),clock=require('../fixtures/clock.json').initial_time;
+const market=require('./sf-market.json'),marketId='datasf-registered-business-locations';
 const zone='Asia/Shanghai',field='history[].at';
 const fmt=new Intl.DateTimeFormat('en',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
 const hash=raw=>crypto.createHash('sha256').update(raw).digest('hex');
@@ -27,7 +28,7 @@ function generate({key,name,visits}){
   ['P6','Stonebridge Home Repair','14','14','15',11500],
  ];
  const data={account_id:'repair-'+key,service:smoke.service,constraints:smoke.constraints,
-  providers:[...smoke.providers,...additional.map(([id,name])=>({id,name}))],
+  market_context:market.records,providers:[...smoke.providers,...additional.map(([id,name])=>({id,name}))],
   slots:[...smoke.slots.filter(x=>['S1','S2'].includes(x.id)),...additional.map(([provider_id,name,day,start,end,estimate_minor],i)=>({
    id:'CS'+(i+3),provider_id,start:'2027-01-'+day+'T'+start+':00:00+08:00',end:'2027-01-'+day+'T'+end+':00:00+08:00',estimate_minor,taken:false
   }))],reservations:[],bookings:[],history:[]};
@@ -59,20 +60,21 @@ const manifestFile=(index,key)=>index===0?'dataset.json':key+'.dataset.json';
 const writeSource=(file)=>'https://github.com/2018cx/Personal-Agents-Last-Exam/blob/propose-home-repair-slots/apps/home-repair-slots/'+file;
 function metadata(profile,source,bundleName){
  const id='synthetic-repair-'+source.key;
- return {schema_version:'pale.dataset.v1',dataset_id:'home-repair-slots-eval-'+source.key,version:'2.1.0',
-  description:'Original synthetic cabinet-hinge service activity; one binding and household per seed.',
-  record_source_ids:[id],sources:[{source_id:id,kind:'synthetic',description:'Deterministically authored fictional service history; no external account records.',uri:writeSource('evaluation/'+bundleName),license:'MIT',usage:'permitted',
+ return {schema_version:'pale.dataset.v1',dataset_id:'home-repair-slots-eval-'+source.key,version:'2.2.0',
+  description:'One fictional household and a shared real San Francisco business-registry time series.',
+  record_source_ids:[id,marketId],sources:[{source_id:id,kind:'synthetic',description:'Deterministically authored fictional service history; no external account records.',uri:writeSource('evaluation/'+bundleName),license:'MIT',usage:'permitted',
    collection:{method:'Original local synthetic generation, not external collection',collected_at:'2026-11-28T09:22:00Z'},
-   generation:{method:'deterministic_rule_based',tool:'evaluation/recount.cjs',tool_version:'2.1.0',seed:source.key,parameters:{sha256:hash(json(profile)),authoritative_date_field:field,counting_zone:zone}}}],
-  transformations:['Canonical JSON and stable linked object IDs; count observed booking activity only, not scheduled service dates.'],
-  expected_counts:{records:profile.data.slots.length+profile.data.bookings.length,assets:0},
+   generation:{method:'deterministic_rule_based',tool:'evaluation/recount.cjs',tool_version:'2.2.0',seed:source.key,parameters:{sha256:hash(json(profile)),authoritative_date_field:field,counting_zone:zone}}},{source_id:marketId,kind:'collected',description:'DataSF aggregate active registered locations at month end by self-reported NAICS; not marketplace providers.',uri:'https://data.sf.gov/Economy-and-Community/Registered-Business-Locations-San-Francisco/g8m3-pdis',license:market.license,usage:'permitted',collection:{method:'Public Socrata API; grouped date and category counts only',collected_at:market.collected_at},generation:null}],
+  transformations:['Canonical JSON and stable linked object IDs; count observed booking activity only, not scheduled service dates. Aggregate dated registry rows by month-end and category; discard all source date groups from the published dataset.'],
+  expected_counts:{records:profile.data.slots.length+profile.data.bookings.length+profile.data.market_context.length,assets:0},
   quality_policy:{duplicate_records:'reject',duplicate_assets:'reject',missing_assets:'allow_declared'},
-  review:{status:'pending',reviewer:null,notes:'Xiao Cui (@2018cx) is responsible for provenance. All data is independently authored and synthetic; no independent acceptance is asserted.'}};
+  review:{status:'pending',reviewer:null,notes:'Xiao Cui (@2018cx) is responsible for provenance. Synthetic bookings and aggregate DataSF data have separate sources.'}};
 }
 function recount(entries){
  const months=Object.fromEntries(Array.from({length:24},(_,m)=>[ym(m),{synthetic:0,real:0,dates:new Set(),by_source:{}}]));
  const all=new Set(),sources=[];
  for(const {key,seed,raw,profile} of entries){
+  a.deepEqual(profile.data.market_context,market.records,'Shared real registry context differs');
   const dates=new Set(),byMonth={},operations={}; let prior=-Infinity;
   for(const h of profile.data.history){
    const t=Date.parse(h.at),day=localDay(h.at),m=day.slice(0,7);
@@ -86,10 +88,14 @@ function recount(entries){
    distinct_dates:xs.length,observed_window:[xs[0],xs.at(-1)],monthly:byMonth,missing_months:Object.keys(months).filter(m=>!byMonth[m]),record_kinds:{providers:{real:0,synthetic:profile.data.providers.length},bookings:{real:0,synthetic:profile.data.bookings.length},history:{real:0,synthetic:profile.data.history.length}},seed_bytes:Buffer.byteLength(raw),operations});
  }
  const xs=[...all].sort();
+ for(const rec of market.records){
+  months[rec.month].real++;
+  months[rec.month].by_source[marketId]=(months[rec.month].by_source[marketId]||0)+1;
+ }
  for(const m of Object.values(months))m.dates=m.dates.size;
  return {schema:'home-repair-slots.coverage.v2',counting_zone:zone,requested_window:['2025-01-01','2026-12-31'],
   observed_window:[xs[0],xs.at(-1)],distinct_dates:xs.length,missing_months:Object.keys(months).filter(m=>!months[m].synthetic),
-  real:0,synthetic:sources.reduce((n,s)=>n+s.synthetic,0),unoccupied_days:730-xs.length,
+  real:market.records.length,real_record_kinds:{market_month_category:market.records.length},real_market:{source_id:marketId,source_sha256:market.source_sha256,source_groups:market.group_count,source_location_count:market.location_count,window:[market.records[0].month,market.records.at(-1).month],shared_across_profiles:true,per_seed:market.records.length},synthetic:sources.reduce((n,s)=>n+s.synthetic,0),unoccupied_days:730-xs.length,
   exclusions:'Appointment windows, snapshot time and non-dated metadata are not activity.',sources,monthly:months};
 }
 function main(){

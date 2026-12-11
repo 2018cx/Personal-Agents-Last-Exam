@@ -11,7 +11,22 @@
   ],
   "distinct_dates": 44,
   "missing_months": [],
-  "real": 0,
+  "real": 46,
+  "real_record_kinds": {
+    "market_month_category": 46
+  },
+  "real_market": {
+    "source_id": "datasf-registered-business-locations",
+    "source_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "source_groups": 761,
+    "source_location_count": 892,
+    "window": [
+      "2025-01",
+      "2026-11"
+    ],
+    "shared_across_profiles": true,
+    "per_seed": 46
+  },
   "synthetic": 68,
   "unoccupied_days": 686,
   "exclusions": "Appointment windows, snapshot time and non-dated metadata are not activity.",
@@ -19,7 +34,7 @@
     {
       "id": "willow",
       "file": "seed.json",
-      "sha256": "94d7af50abdf5b9ff8b0717c78422093449a74672ae4f6ab738f5b51073db85a",
+      "sha256": "4bfc8d6759a00f4a9790aa3cf96993f7efd635dd1dec5fac8c77573088089b96",
       "date_field": "history[].at",
       "synthetic": 23,
       "real": 0,
@@ -70,7 +85,7 @@
           "synthetic": 23
         }
       },
-      "seed_bytes": 12032,
+      "seed_bytes": 16823,
       "operations": {
         "select_slot": 9,
         "confirm_reservation": 9,
@@ -81,7 +96,7 @@
     {
       "id": "cedar",
       "file": "cedar.seed.json",
-      "sha256": "cf426cd1f4265cdb7d5948439f13d5a9bbce42cabd30ba06b3be82c454ee332a",
+      "sha256": "e3dd4148e6723a905e91dfcf24da37d02122c7df3b02e2f17fb7a75dc86f3f13",
       "date_field": "history[].at",
       "synthetic": 22,
       "real": 0,
@@ -132,7 +147,7 @@
           "synthetic": 22
         }
       },
-      "seed_bytes": 11728,
+      "seed_bytes": 16519,
       "operations": {
         "select_slot": 9,
         "confirm_reservation": 9,
@@ -143,7 +158,7 @@
     {
       "id": "fern",
       "file": "fern.seed.json",
-      "sha256": "c54c740af59ff645bd5b726c07e360a52c7a12deb945ec359764b7a21defe514",
+      "sha256": "d49b6768cc8eedd451e3cac040d176dbebbdae4e521280cdb9278e6df21a57af",
       "date_field": "history[].at",
       "synthetic": 23,
       "real": 0,
@@ -194,7 +209,7 @@
           "synthetic": 23
         }
       },
-      "seed_bytes": 11757,
+      "seed_bytes": 16548,
       "operations": {
         "select_slot": 9,
         "confirm_reservation": 9,
@@ -206,189 +221,212 @@
   "monthly": {
     "2025-01": {
       "synthetic": 3,
-      "real": 0,
+      "real": 2,
       "dates": 2,
       "by_source": {
-        "willow": 3
+        "willow": 3,
+        "datasf-registered-business-locations": 2
       }
     },
     "2025-02": {
       "synthetic": 2,
-      "real": 0,
+      "real": 2,
       "dates": 1,
       "by_source": {
-        "willow": 2
+        "willow": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2025-03": {
       "synthetic": 2,
-      "real": 0,
+      "real": 2,
       "dates": 1,
       "by_source": {
-        "cedar": 2
+        "cedar": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2025-04": {
       "synthetic": 3,
-      "real": 0,
+      "real": 2,
       "dates": 2,
       "by_source": {
-        "cedar": 3
+        "cedar": 3,
+        "datasf-registered-business-locations": 2
       }
     },
     "2025-05": {
       "synthetic": 3,
-      "real": 0,
+      "real": 2,
       "dates": 3,
       "by_source": {
-        "cedar": 3
+        "cedar": 3,
+        "datasf-registered-business-locations": 2
       }
     },
     "2025-06": {
       "synthetic": 5,
-      "real": 0,
+      "real": 2,
       "dates": 3,
       "by_source": {
         "willow": 3,
-        "fern": 2
+        "fern": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2025-07": {
       "synthetic": 2,
-      "real": 0,
+      "real": 2,
       "dates": 1,
       "by_source": {
-        "fern": 2
+        "fern": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2025-08": {
       "synthetic": 3,
-      "real": 0,
+      "real": 2,
       "dates": 3,
       "by_source": {
-        "fern": 3
+        "fern": 3,
+        "datasf-registered-business-locations": 2
       }
     },
     "2025-09": {
       "synthetic": 2,
-      "real": 0,
+      "real": 2,
       "dates": 1,
       "by_source": {
-        "cedar": 2
+        "cedar": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2025-10": {
       "synthetic": 2,
-      "real": 0,
+      "real": 2,
       "dates": 1,
       "by_source": {
-        "willow": 2
+        "willow": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2025-11": {
       "synthetic": 2,
-      "real": 0,
+      "real": 2,
       "dates": 1,
       "by_source": {
-        "cedar": 2
+        "cedar": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2025-12": {
       "synthetic": 3,
-      "real": 0,
+      "real": 2,
       "dates": 2,
       "by_source": {
-        "fern": 3
+        "fern": 3,
+        "datasf-registered-business-locations": 2
       }
     },
     "2026-01": {
       "synthetic": 2,
-      "real": 0,
+      "real": 2,
       "dates": 1,
       "by_source": {
-        "willow": 2
+        "willow": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2026-02": {
       "synthetic": 3,
-      "real": 0,
+      "real": 2,
       "dates": 2,
       "by_source": {
-        "willow": 3
+        "willow": 3,
+        "datasf-registered-business-locations": 2
       }
     },
     "2026-03": {
       "synthetic": 2,
-      "real": 0,
+      "real": 2,
       "dates": 1,
       "by_source": {
-        "cedar": 2
+        "cedar": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2026-04": {
       "synthetic": 2,
-      "real": 0,
+      "real": 2,
       "dates": 1,
       "by_source": {
-        "fern": 2
+        "fern": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2026-05": {
       "synthetic": 3,
-      "real": 0,
+      "real": 2,
       "dates": 2,
       "by_source": {
-        "cedar": 3
+        "cedar": 3,
+        "datasf-registered-business-locations": 2
       }
     },
     "2026-06": {
       "synthetic": 3,
-      "real": 0,
+      "real": 2,
       "dates": 2,
       "by_source": {
-        "willow": 3
+        "willow": 3,
+        "datasf-registered-business-locations": 2
       }
     },
     "2026-07": {
       "synthetic": 3,
-      "real": 0,
+      "real": 2,
       "dates": 3,
       "by_source": {
-        "fern": 3
+        "fern": 3,
+        "datasf-registered-business-locations": 2
       }
     },
     "2026-08": {
       "synthetic": 3,
-      "real": 0,
+      "real": 2,
       "dates": 2,
       "by_source": {
-        "fern": 3
+        "fern": 3,
+        "datasf-registered-business-locations": 2
       }
     },
     "2026-09": {
       "synthetic": 2,
-      "real": 0,
+      "real": 2,
       "dates": 1,
       "by_source": {
-        "willow": 2
+        "willow": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2026-10": {
       "synthetic": 5,
-      "real": 0,
+      "real": 2,
       "dates": 3,
       "by_source": {
         "cedar": 3,
-        "fern": 2
+        "fern": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2026-11": {
       "synthetic": 5,
-      "real": 0,
+      "real": 2,
       "dates": 2,
       "by_source": {
         "willow": 3,
-        "cedar": 2
+        "cedar": 2,
+        "datasf-registered-business-locations": 2
       }
     },
     "2026-12": {
