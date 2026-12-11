@@ -23,6 +23,7 @@ function unique(xs,label){
 function validateSeed(ctx,d){
  if(!ctx.binding?.people?.some(x=>x.person_id===owner(ctx,d)))fail('invalid_seed','The synthetic booking account is not bound.');
  if(!isDate(d.constraints.from_date)||!isDate(d.constraints.through_date)||d.constraints.from_date>d.constraints.through_date)fail('invalid_seed','Invalid scenario date window.');
+ if(d.market_context)unique(d.market_context.map(x=>x.month+'-'+x.naics),'market month/category');
  unique([...d.providers,...d.slots,...d.reservations,...d.bookings].map(x=>x.id),'object ID');
  if(d.reservations.filter(x=>x.status==='open').length>1)fail('invalid_seed','Only one open reservation is allowed.');
  const occupied=d.bookings.filter(x=>x.status==='confirmed').map(x=>x.slot_id);
@@ -74,6 +75,7 @@ function handleTool(ctx,d,name,a){
  switch(tool){
   case 'list_slots':return wrap({
    slots:d.slots.filter(s=>future(s,ctx.virtual_now)&&!s.taken&&!conflict(d,s.id)&&allowed(d,s)).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)||a.id.localeCompare(b.id)).map(publicSlot),
+   ...(d.market_context?{market_context:d.market_context}:{}),
    providers:d.providers,constraints:d.constraints,service:d.service,reservation_id:(current(d)||(d.reservations.at(-1)?.status==='invalidated'?d.reservations.at(-1):null))?.id||null,booking_ids:d.bookings.map(x=>x.id),
    bookings:d.bookings.map(b=>({...details('booking',b),manageable:manageable(b)}))
   });
@@ -134,4 +136,4 @@ function handleTool(ctx,d,name,a){
   default:fail('invalid_arguments','Unknown Home Repair Slots operation.');
  }
 }
-module.exports={validateSeed,applyEvent,handleTool,objects:d=>[...d.providers,...d.slots,...d.reservations,...d.bookings].map(x=>x.id),records:d=>[...d.slots,...d.bookings],references:()=>[]};
+module.exports={validateSeed,applyEvent,handleTool,objects:d=>[...d.providers,...d.slots,...d.reservations,...d.bookings].map(x=>x.id),records:d=>[...d.slots,...d.bookings,...(d.market_context||[])],references:()=>[]};

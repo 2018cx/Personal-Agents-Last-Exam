@@ -1,7 +1,7 @@
 [
   {
     "name": "home-repair-slots.list_slots",
-    "description": "Read eligible future slot estimates and dated booking summaries for the bound synthetic account.",
+    "description": "Read eligible future slot estimates, dated booking summaries and, when seeded, public market aggregates for the bound account.",
     "read_only": true,
     "scope": "home-repair-slots.list_slots",
     "resource_target": "bound synthetic customer account",
@@ -39,6 +39,20 @@
             "revision"
           ],
           "additionalProperties": false
+        },
+        "market_context": {
+          "type": "array",
+          "maxItems": 46,
+          "items": {
+            "type": "object",
+            "properties": {
+              "month": {"type":"string","pattern":"^202[56]-(0[1-9]|1[0-2])$"},
+              "naics": {"enum":["236118","238350"]},
+              "active_locations": {"type":"integer","minimum":0}
+            },
+            "required": ["month","naics","active_locations"],
+            "additionalProperties": false
+          }
         },
         "slots": {
           "type": "array",
