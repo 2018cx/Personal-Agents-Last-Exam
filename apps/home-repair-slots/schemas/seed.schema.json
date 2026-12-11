@@ -176,6 +176,20 @@
       },
       "maxItems": 100
     },
+    "market_context": {
+      "type": "array",
+      "maxItems": 46,
+      "items": {
+        "type": "object",
+        "properties": {
+          "month": {"type":"string","pattern":"^202[56]-(0[1-9]|1[0-2])$"},
+          "naics": {"enum":["236118","238350"]},
+          "active_locations": {"type":"integer","minimum":0}
+        },
+        "required": ["month","naics","active_locations"],
+        "additionalProperties": false
+      }
+    },
     "history": {
       "type": "array",
       "items": {
