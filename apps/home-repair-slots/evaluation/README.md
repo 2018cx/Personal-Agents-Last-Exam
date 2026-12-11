@@ -1,6 +1,6 @@
-# Home Repair Slots evaluation history, v2
+# Home Repair Slots evaluation history, v2.1
 
-Three separately bound fictional households each have nine past service bookings, with uneven activity periods, varied providers, times, prices and lead times, and a mixture of retained, rescheduled and cancelled outcomes. The combined synthetic history is **68 actions on 44 distinct Asia/Shanghai dates across all 24 months**, from 2025-01-01 through 2026-12-31. There are no real records and no external source or real-data anchor: this is fictional private booking activity. No individual household fills every month. The default smoke seed and fixtures are unchanged.
+Three separately bound fictional households each have nine past service bookings, with uneven activity periods, varied providers, times, prices and lead times, and a mixture of retained, rescheduled and cancelled outcomes. The combined synthetic history is **68 actions on 44 distinct Asia/Shanghai dates across all 24 months**, from 2025-01-01 through 2026-12-31. There are no real records and no external source or real-data anchor: this is fictional private booking activity. No individual household fills every month. The default smoke seed and fixtures are unchanged. Each evaluation profile adds four original fictional providers and four future offers to the two smoke providers, for six choices with varied prices and time bands. They are not observed marketplace listings. Their selection is deterministic and uses no external provider pages. Seed byte sizes and counts by record kind are reported in the coverage file.
 
 | Household | Profile: data, binding and virtual clock | Matching dataset metadata |
 | --- | --- | --- |

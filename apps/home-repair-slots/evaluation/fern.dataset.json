@@ -1,7 +1,7 @@
 {
   "schema_version": "pale.dataset.v1",
   "dataset_id": "home-repair-slots-eval-fern",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Original synthetic cabinet-hinge service activity; one binding and household per seed.",
   "record_source_ids": [
     "synthetic-repair-fern"
@@ -21,10 +21,10 @@
       "generation": {
         "method": "deterministic_rule_based",
         "tool": "evaluation/recount.cjs",
-        "tool_version": "2.0.0",
+        "tool_version": "2.1.0",
         "seed": "fern",
         "parameters": {
-          "sha256": "4201187c5dcfb7ab2d8acf246570b10e5c549f4de4dd534e9c18b4748eed9cbe",
+          "sha256": "c54c740af59ff645bd5b726c07e360a52c7a12deb945ec359764b7a21defe514",
           "authoritative_date_field": "history[].at",
           "counting_zone": "Asia/Shanghai"
         }
@@ -35,7 +35,7 @@
     "Canonical JSON and stable linked object IDs; count observed booking activity only, not scheduled service dates."
   ],
   "expected_counts": {
-    "records": 22,
+    "records": 26,
     "assets": 0
   },
   "quality_policy": {

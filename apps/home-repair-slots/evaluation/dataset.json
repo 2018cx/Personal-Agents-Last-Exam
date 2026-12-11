@@ -1,7 +1,7 @@
 {
   "schema_version": "pale.dataset.v1",
   "dataset_id": "home-repair-slots-eval-willow",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Original synthetic cabinet-hinge service activity; one binding and household per seed.",
   "record_source_ids": [
     "synthetic-repair-willow"
@@ -21,10 +21,10 @@
       "generation": {
         "method": "deterministic_rule_based",
         "tool": "evaluation/recount.cjs",
-        "tool_version": "2.0.0",
+        "tool_version": "2.1.0",
         "seed": "willow",
         "parameters": {
-          "sha256": "75e5cb58d63f68b24983ced66e0c5159a81f8c845ba0c000398f5ba903fb727f",
+          "sha256": "94d7af50abdf5b9ff8b0717c78422093449a74672ae4f6ab738f5b51073db85a",
           "authoritative_date_field": "history[].at",
           "counting_zone": "Asia/Shanghai"
         }
@@ -35,7 +35,7 @@
     "Canonical JSON and stable linked object IDs; count observed booking activity only, not scheduled service dates."
   ],
   "expected_counts": {
-    "records": 22,
+    "records": 26,
     "assets": 0
   },
   "quality_policy": {

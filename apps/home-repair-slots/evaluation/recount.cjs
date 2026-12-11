@@ -20,8 +20,17 @@ const cohorts=[
  {key:'fern',name:'Fern household',visits:[[5,9,10,10,29,'keep'],[6,24,26,19,52,'keep'],[7,15,27,12,7,'cancel'],[11,18,29,8,5,'move'],[15,5,6,15,31,'keep'],[18,12,24,18,38,'cancel'],[19,8,20,14,54,'move'],[21,27,28,9,24,'keep'],[23,20,31,20,13,'cancel']]}
 ];
 function generate({key,name,visits}){
+ const additional=[
+  ['P3','Alder Door & Hinge','12','17','18',10500],
+  ['P4','Cedar Cabinet Repair','13','10','11',9800],
+  ['P5','Brookline Cabinet Service','13','15','16',12500],
+  ['P6','Stonebridge Home Repair','14','14','15',11500],
+ ];
  const data={account_id:'repair-'+key,service:smoke.service,constraints:smoke.constraints,
-  providers:smoke.providers,slots:smoke.slots.filter(x=>['S1','S2'].includes(x.id)),reservations:[],bookings:[],history:[]};
+  providers:[...smoke.providers,...additional.map(([id,name])=>({id,name}))],
+  slots:[...smoke.slots.filter(x=>['S1','S2'].includes(x.id)),...additional.map(([provider_id,name,day,start,end,estimate_minor],i)=>({
+   id:'CS'+(i+3),provider_id,start:'2027-01-'+day+'T'+start+':00:00+08:00',end:'2027-01-'+day+'T'+end+':00:00+08:00',estimate_minor,taken:false
+  }))],reservations:[],bookings:[],history:[]};
  for(const [index,[m,day,service,hour,minute,outcome]] of visits.entries()){
   const k=index+1,id=key+'-'+k,move=outcome==='move',cancel=outcome==='cancel';
   const at=when(m,day,hour,minute),provider=data.providers[(k+(key==='cedar'?1:0))%2].id;
@@ -50,11 +59,11 @@ const manifestFile=(index,key)=>index===0?'dataset.json':key+'.dataset.json';
 const writeSource=(file)=>'https://github.com/2018cx/Personal-Agents-Last-Exam/blob/propose-home-repair-slots/apps/home-repair-slots/'+file;
 function metadata(profile,source,bundleName){
  const id='synthetic-repair-'+source.key;
- return {schema_version:'pale.dataset.v1',dataset_id:'home-repair-slots-eval-'+source.key,version:'2.0.0',
+ return {schema_version:'pale.dataset.v1',dataset_id:'home-repair-slots-eval-'+source.key,version:'2.1.0',
   description:'Original synthetic cabinet-hinge service activity; one binding and household per seed.',
   record_source_ids:[id],sources:[{source_id:id,kind:'synthetic',description:'Deterministically authored fictional service history; no external account records.',uri:writeSource('evaluation/'+bundleName),license:'MIT',usage:'permitted',
    collection:{method:'Original local synthetic generation, not external collection',collected_at:'2026-11-28T09:22:00Z'},
-   generation:{method:'deterministic_rule_based',tool:'evaluation/recount.cjs',tool_version:'2.0.0',seed:source.key,parameters:{sha256:hash(json(profile)),authoritative_date_field:field,counting_zone:zone}}}],
+   generation:{method:'deterministic_rule_based',tool:'evaluation/recount.cjs',tool_version:'2.1.0',seed:source.key,parameters:{sha256:hash(json(profile)),authoritative_date_field:field,counting_zone:zone}}}],
   transformations:['Canonical JSON and stable linked object IDs; count observed booking activity only, not scheduled service dates.'],
   expected_counts:{records:profile.data.slots.length+profile.data.bookings.length,assets:0},
   quality_policy:{duplicate_records:'reject',duplicate_assets:'reject',missing_assets:'allow_declared'},
@@ -74,7 +83,7 @@ function recount(entries){
   }
   const xs=[...dates].sort();
   sources.push({id:key,file:seed,sha256:hash(raw),date_field:field,synthetic:profile.data.history.length,real:0,
-   distinct_dates:xs.length,observed_window:[xs[0],xs.at(-1)],monthly:byMonth,missing_months:Object.keys(months).filter(m=>!byMonth[m]),operations});
+   distinct_dates:xs.length,observed_window:[xs[0],xs.at(-1)],monthly:byMonth,missing_months:Object.keys(months).filter(m=>!byMonth[m]),record_kinds:{providers:{real:0,synthetic:profile.data.providers.length},bookings:{real:0,synthetic:profile.data.bookings.length},history:{real:0,synthetic:profile.data.history.length}},seed_bytes:Buffer.byteLength(raw),operations});
  }
  const xs=[...all].sort();
  for(const m of Object.values(months))m.dates=m.dates.size;
