@@ -23,6 +23,11 @@ async function test(){
   a.equal(load.quality.automated_pass,true);
   const loaded=await snap(i);a.deepEqual(loaded.snapshot.data,d);
   const list=expect(await call('list_slots'),'ok');
+  a.deepEqual(list.market_context,require('../evaluation/sf-market.json').records);
+  a.equal(list.market_context.length,46);
+  a.equal(list.market_context.at(-1).month,'2026-11');
+  a.equal(other.snapshot.data.market_context,undefined);
+  a.equal(dataset.expected_counts.records,d.slots.length+d.bookings.length+46);
   a.deepEqual(list.slots.map(x=>x.id),['S1','S2','CS3','CS4','CS5','CS6']);a.equal(new Set(list.slots.map(s=>s.provider_id)).size,6);a.deepEqual(list.booking_ids,d.bookings.map(x=>x.id));
   for(const b of d.bookings){
    const row=expect(await call('get_booking',{booking_id:b.id}),'ok');
