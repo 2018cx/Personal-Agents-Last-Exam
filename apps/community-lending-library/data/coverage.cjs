@@ -78,7 +78,7 @@ for(const key of ['active_loan','waitlist']){
 }
 const collectionReasons={
  members:'Private identities and roles are synthetic.',
- items:'Existing authored catalog definitions; not attributed to a real source in this circulation-only revision.',
+ items:'Original public listing facts are individually linked; descriptions are authored, and no entire source record or live stock was copied.',
  copies:'Local accessions, counts and circulation condition are synthetic so the fixtures do not imply real stock.',
  holds:'Per-member reservations are private.',
  loans:'Per-member checkouts, renewals and returns are private.',
@@ -86,10 +86,16 @@ const collectionReasons={
  queue_history:'Per-member waitlist activity is private.',
  attempts:'Private checkout and return requests and desk outcomes are simulated.'
 };
+const publicFacts=require('./indy-public-facts.json');
+const photoCredits=require('../gui/photos/credits.json');
+const anchors=Object.keys(publicFacts.rows);
+assert.deepEqual(d.items.map(i=>i.id),anchors);
 const dated={holds:'created_at',loans:'checked_out_at',attempts:'requested_at',queue:'joined_at',queue_history:'joined_at'};
 const record_sources={
  by_record_kind:Object.fromEntries(Object.entries(collectionReasons).map(([k,reason])=>[k,{total:d[k].length,wholly_imported_real:0,reason}])),
  monthly_dated_record_sources:Object.fromEntries(Object.keys(months).sort().map(month=>[month,Object.fromEntries(Object.entries(dated).map(([k,field])=>[k,{authored:d[k].filter(row=>date(row[field]).slice(0,7)===month).length,real:0}]))])),
+ public_catalog_snapshot:{observed_on:publicFacts.observed_on,owner:publicFacts.catalogue,items_with_verified_public_facts:anchors.length,items_with_original_photos:photoCredits.length,date_assignment:'undated; never counted as monthly account activity'},
+ public_listing_anchored_item_ids:anchors,
  scope:'Undated catalog definitions are kept distinct from the 24 months of synthetic account activity.'
 };
 const focus=d.loans.filter(l=>l.member_id===d.member_id).sort((a,b)=>Date.parse(a.checked_out_at)-Date.parse(b.checked_out_at));
@@ -101,7 +107,7 @@ assert.ok(new Set(gaps).size>=5,'loan gaps should span multiple intervals');
 assert.ok(assembledReturns.filter(l=>elapsed(l)===6).length*2<assembledReturns.length,'six-day returns must not dominate');
 const report={
  record_sources,
- source:'synthetic-lending-v1',real_records:0,timezone,
+ source:'indypl-public-catalog-facts plus synthetic-lending-v1',real_records:44,real_record_definition:'44 local item definitions contain individually linked public catalog facts. All circulation and membership events are synthetic.',timezone,
  sha256:createHash('sha256').update(bytes).digest('hex'),
  first_date:sorted[0],last_date:sorted.at(-1),distinct_dates:overall.size,
  realism:{

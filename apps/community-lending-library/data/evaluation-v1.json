@@ -86,663 +86,486 @@
   "items": [
     {
       "id": "I1",
-      "name": "Measuring tape",
-      "category": "Home workshop",
-      "subcategory": "Measuring",
-      "brand": "Unbranded",
-      "specification": "Retracting marked tape",
-      "accessories": "Belt clip",
-      "storage_location": "Tools wall A2",
-      "description": "A retracting tape with a readable scale for measuring furniture and doorway clearances.",
+      "name": "2-in-1 Laser Tape Measure",
+      "description": "Measuring distance with a tape or laser in a single handheld unit.",
+      "category": "Household Tools",
       "tags": [
-        "Measuring",
-        "Home workshop"
-      ]
+        "Household Tools"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Prexiso AG"
     },
     {
       "id": "I2",
-      "name": "Magnifying glass",
-      "category": "Learning",
-      "subcategory": "Optics",
-      "brand": "Paper Crane",
-      "specification": "90 mm 3× lens",
-      "accessories": "Padded sleeve",
-      "storage_location": "Learning shelf B1",
-      "description": "The large round glass comfortably covers a map legend or a small block of print without needing batteries.",
+      "name": "Magnifying Glass with Light & Stand",
+      "description": "An illuminated magnifier that can stand over print or a small workpiece.",
+      "category": "Assistive Devices",
       "tags": [
-        "Optics",
-        "Learning"
-      ]
+        "Assistive Devices"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "ArtBin"
     },
     {
       "id": "I3",
-      "name": "Jigsaw puzzle",
-      "category": "Leisure",
-      "subcategory": "Puzzles",
-      "brand": "Unbranded",
-      "specification": "Interlocking picture pieces",
-      "accessories": "Storage box",
-      "storage_location": "Games shelf C3",
-      "description": "A picture puzzle with interlocking pieces. Begin by separating the outer straight edges.",
+      "name": "Large Puzzles Set",
+      "description": "A set of large puzzles to assemble at a table.",
+      "category": "Dementia Friendly",
       "tags": [
-        "Puzzles",
-        "Leisure"
-      ]
+        "Dementia Friendly"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "WSCXSC"
     },
     {
       "id": "I4",
-      "name": "Board game",
-      "category": "Leisure",
-      "subcategory": "Tabletop",
-      "brand": "Unbranded",
-      "specification": "Board and loose game pieces",
-      "accessories": "Token bags",
-      "storage_location": "Games shelf C2",
-      "description": "A tabletop set with a board and movable pieces, packed in labeled bags for checking at the desk.",
+      "name": "Giant Tic Tac Toe Game",
+      "description": "An oversized version of the two-player grid game for a play area.",
+      "category": "Outdoor Recreation",
       "tags": [
-        "Tabletop",
-        "Leisure"
-      ]
+        "Outdoor Recreation"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Swooc Games"
     },
     {
       "id": "I5",
-      "name": "Reading stand",
-      "category": "Learning",
-      "subcategory": "Reading aids",
-      "brand": "Unbranded",
-      "specification": "Folding wooden book support",
-      "accessories": "Not listed",
-      "storage_location": "Learning shelf B2",
-      "description": "A raised support that keeps a book open on a desk or counter.",
+      "name": "9 Inch Wood Easels",
+      "description": "Small wooden supports to hold artwork upright on a table.",
+      "category": "Arts & Crafts",
       "tags": [
-        "Reading aids",
-        "Learning"
-      ]
+        "Arts & Crafts"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "GardEasy"
     },
     {
       "id": "I6",
-      "name": "Knit guide",
-      "category": "Crafts",
-      "subcategory": "Textiles",
-      "brand": "Éléonore Riego de la Branchardière",
-      "specification": "Printed knitting guide · third edition, 1848",
-      "accessories": "Protective sleeve",
-      "storage_location": "Craft shelf D1",
-      "description": "The Knitting Book, an illustrated guide with step-by-step needlework instructions.",
+      "name": "Knitting Needle Set",
+      "description": "A selection of needles to use with different yarn and stitch sizes.",
+      "category": "Arts & Crafts",
       "tags": [
-        "Textiles",
-        "Crafts"
-      ]
+        "Arts & Crafts"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Yarniss"
     },
     {
       "id": "I7",
-      "name": "Plant pot",
-      "category": "Outdoors",
-      "subcategory": "Gardening",
-      "brand": "Willow Yard",
-      "specification": "Glazed ceramic, 24 cm",
-      "accessories": "Drip tray",
-      "storage_location": "Garden rack G1",
-      "description": "A deep planter with a glazed foot and separate saucer for a nursery plant or balcony herbs.",
+      "name": "Newspaper Pot Maker",
+      "description": "Use the form to turn old newspaper into little seed-starting pots.",
+      "category": "Gardening",
       "tags": [
-        "Gardening",
-        "Outdoors"
-      ]
+        "Gardening"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Carrot Design"
     },
     {
       "id": "I8",
-      "name": "Craft ruler",
-      "category": "Crafts",
-      "subcategory": "Measuring",
-      "brand": "Unbranded",
-      "specification": "Sliding sewing gauge",
-      "accessories": "Protective envelope",
-      "storage_location": "Craft shelf D4",
-      "description": "A narrow ruler with a sliding marker for measuring seam and hem allowances.",
+      "name": "4 Pcs Color Wheel",
+      "description": "Reference wheels for comparing color combinations while planning an art project.",
+      "category": "Arts & Crafts",
       "tags": [
-        "Measuring",
-        "Crafts"
-      ]
+        "Arts & Crafts"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Nezyo"
     },
     {
       "id": "I9",
-      "name": "Socket set",
-      "category": "Home workshop",
-      "subcategory": "Hand tools",
-      "brand": "Harbor Workshop",
-      "specification": "1/4-inch drive, 16 pieces",
-      "accessories": "Ratchet, extensions and case",
-      "storage_location": "Tools wall A3",
-      "description": "Compact metric sockets for tightening cabinet hardware and other small household fasteners.",
+      "name": "Socket and Ratchet Set",
+      "description": "A ratchet and its socket assortment for turning fasteners.",
+      "category": "Household Tools",
       "tags": [
-        "Hand tools",
-        "Home workshop"
-      ]
+        "Household Tools"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "EPAuto"
     },
     {
       "id": "I10",
-      "name": "Stud finder",
-      "category": "Home workshop",
-      "subcategory": "Measuring",
-      "brand": "Mitsutomo",
-      "specification": "Handheld multi-detector",
-      "accessories": "Protective pouch",
-      "storage_location": "Tools wall A4",
-      "description": "A handheld multi-detector for checking around wallboard before household work.",
+      "name": "Stud Finder",
+      "description": "A tool for locating framing before attaching something to a wall.",
+      "category": "Household Tools",
       "tags": [
-        "Measuring",
-        "Home workshop"
-      ]
+        "Household Tools"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Franklin Sensors"
     },
     {
       "id": "I11",
-      "name": "Hex key roll",
-      "category": "Home workshop",
-      "subcategory": "Hand tools",
-      "brand": "Unbranded",
-      "specification": "Eight hex keys on a ring",
-      "accessories": "Retaining ring",
-      "storage_location": "Tools wall A3",
-      "description": "A ring of angled hex keys for assembling furniture and reaching recessed fasteners.",
+      "name": "10PC Pliers and Wrench Set",
+      "description": "Hand tools for gripping parts and adjusting nuts or bolts.",
+      "category": "Household Tools",
       "tags": [
-        "Hand tools",
-        "Home workshop"
-      ]
+        "Household Tools"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "HANGZHOU UNIHOSEN ELECTROMECHANICAL TOOLS CO., LTD."
     },
     {
       "id": "I12",
-      "name": "Soft-jaw clamp pair",
-      "category": "Home workshop",
-      "subcategory": "Hand tools",
-      "brand": "Irwin",
-      "specification": "Quick-Grip micro bar clamp",
-      "accessories": "Jaw pads",
-      "storage_location": "Tools wall A1",
-      "description": "A small quick-grip bar clamp for holding craft pieces while assembling them.",
+      "name": "Wood Clamps",
+      "description": "Clamps for keeping wood pieces in position during a project.",
+      "category": "Household Tools",
       "tags": [
-        "Hand tools",
-        "Home workshop"
-      ]
+        "Household Tools"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "HORUSDY"
     },
     {
       "id": "I13",
-      "name": "Furniture dolly",
-      "category": "Home workshop",
-      "subcategory": "Household",
-      "brand": "Unbranded",
-      "specification": "Low wheeled platform",
-      "accessories": "Not listed",
-      "storage_location": "Tools wall A5",
-      "description": "A low platform on casters for moving furniture across an even floor.",
+      "name": "Furniture Dolly",
+      "description": "A wheeled platform for rolling furniture across a floor.",
+      "category": "Household Tools",
       "tags": [
-        "Household",
-        "Home workshop"
-      ]
+        "Household Tools"
+      ],
+      "storage_location": "Lending desk"
     },
     {
       "id": "I14",
-      "name": "Picture level",
-      "category": "Home workshop",
-      "subcategory": "Measuring",
-      "brand": "Bay Workshop",
-      "specification": "400 mm, three vials",
-      "accessories": "Sleeve",
-      "storage_location": "Tools wall A2",
-      "description": "A short spirit level with an easy-grip handle for shelves, frames and the sides of hanging cupboards.",
+      "name": "Multi Surface Laser Level",
+      "description": "Projects a straight reference line for aligning work on a surface.",
+      "category": "Household Tools",
       "tags": [
-        "Measuring",
-        "Home workshop"
-      ]
+        "Household Tools"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Hang Zhou Great Star Industrial Co., LTD"
     },
     {
       "id": "I15",
-      "name": "Bike pump",
-      "category": "Outdoors",
-      "subcategory": "Cycling",
-      "brand": "Unbranded",
-      "specification": "Bicycle floor pump",
-      "accessories": "Hose and valve tip",
-      "storage_location": "Garden rack G6",
-      "description": "An upright hand pump with a foot support and hose for bicycle tire inflation.",
+      "name": "Bicycle Repair Kit",
+      "description": "A set of tools for common adjustments and repairs on a bicycle.",
+      "category": "Outdoor Recreation",
       "tags": [
-        "Cycling",
-        "Outdoors"
-      ]
+        "Outdoor Recreation"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "XCH Robots"
     },
     {
       "id": "I16",
-      "name": "Birding binoculars",
-      "category": "Outdoors",
-      "subcategory": "Observation",
-      "brand": "Baigish",
-      "specification": "8 × 30 binoculars",
-      "accessories": "Carry bag",
-      "storage_location": "Garden desk G7",
-      "description": "A handheld pair for birding or following distant objects outdoors.",
+      "name": "Adult Bird Watching Kit",
+      "description": "Field equipment for identifying birds from a distance.",
+      "category": "Outdoor Recreation",
       "tags": [
-        "Observation",
-        "Outdoors"
-      ]
+        "Outdoor Recreation"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Waterford Press, occer, Callisto"
     },
     {
       "id": "I17",
-      "name": "Balcony watering can",
-      "category": "Outdoors",
-      "subcategory": "Gardening",
-      "brand": "Unbranded",
-      "specification": "Narrow-spout bonsai watering can",
-      "accessories": "Not listed",
-      "storage_location": "Garden rack G2",
-      "description": "A narrow spout reaches through foliage to water the soil at the base of a plant.",
+      "name": "Garden Hose Nozzle",
+      "description": "Attaches to a hose to direct water at plants and garden beds.",
+      "category": "Gardening",
       "tags": [
-        "Gardening",
-        "Outdoors"
-      ]
+        "Gardening"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Automan Pro"
     },
     {
       "id": "I18",
-      "name": "Soil sieve",
-      "category": "Outdoors",
-      "subcategory": "Gardening",
-      "brand": "Unbranded",
-      "specification": "Nested soil sieves",
-      "accessories": "Stacked sieves",
-      "storage_location": "Garden rack G3",
-      "description": "A nest of mesh sieves separates coarse material from smaller soil particles.",
+      "name": "Gardening Tool Set",
+      "description": "A set of tools for routine work in garden beds and containers.",
+      "category": "Gardening",
       "tags": [
-        "Gardening",
-        "Outdoors"
-      ]
+        "Gardening"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "HUSSAR"
     },
     {
       "id": "I19",
-      "name": "Tent mallet",
-      "category": "Outdoors",
-      "subcategory": "Camping",
-      "brand": "Lotus Acre",
-      "specification": "450 g rubber head",
-      "accessories": "Peg puller",
-      "storage_location": "Garden rack G5",
-      "description": "Rubber-headed mallet for tapping tent pegs into firm ground without chewing up the stake tops.",
+      "name": "Compass",
+      "description": "Find a direction when reading a map or exploring a trail.",
+      "category": "Outdoor Recreation",
       "tags": [
-        "Camping",
-        "Outdoors"
-      ]
+        "Outdoor Recreation"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "SUUNTO"
     },
     {
       "id": "I20",
-      "name": "Mummy sleeping bag",
-      "category": "Outdoors",
-      "subcategory": "Camping",
-      "brand": "Unbranded",
-      "specification": "Mummy sleeping bag",
-      "accessories": "Stuff sack",
-      "storage_location": "Garden rack G4",
-      "description": "A tapered sleeping bag with a hood for packing on a camping trip.",
+      "name": "Kneeling Pad",
+      "description": "Cushions the knees while working close to the ground.",
+      "category": "Gardening",
       "tags": [
-        "Camping",
-        "Outdoors"
-      ]
+        "Gardening"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "WORKPRO"
     },
     {
       "id": "I21",
-      "name": "Sewing scissors",
-      "category": "Crafts",
-      "subcategory": "Textiles",
-      "brand": "Unbranded",
-      "specification": "Hand-operated fabric shears",
-      "accessories": "Tip cover",
-      "storage_location": "Craft shelf D3",
-      "description": "A pair of sewing scissors to cut fabric; store them closed with the tip cover.",
+      "name": "Loop Scissors Set",
+      "description": "Scissors with loop handles intended for easier gripping.",
+      "category": "Assistive Devices",
       "tags": [
-        "Textiles",
-        "Crafts"
-      ]
+        "Assistive Devices"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Mudder"
     },
     {
       "id": "I22",
-      "name": "Embroidery hoop set",
-      "category": "Crafts",
-      "subcategory": "Textiles",
-      "brand": "Thread House",
-      "specification": "13, 18 and 23 cm",
-      "accessories": "Three tension screws",
-      "storage_location": "Craft shelf D3",
-      "description": "Smooth bamboo hoops for stretching linen or cotton during embroidery, including a small hoop for cuffs.",
+      "name": "Embroidery Hoop Set",
+      "description": "Hoops that hold fabric taut while it is being stitched.",
+      "category": "Arts & Crafts",
       "tags": [
-        "Textiles",
-        "Crafts"
-      ]
+        "Arts & Crafts"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Caydo"
     },
     {
       "id": "I23",
-      "name": "Rotary mat",
-      "category": "Crafts",
-      "subcategory": "Measuring",
-      "brand": "Thread House",
-      "specification": "A3, self-healing",
-      "accessories": "Flat storage sleeve",
-      "storage_location": "Craft shelf D4",
-      "description": "A flexible gridded mat to protect your worktop while cutting fabric with your own rotary cutter.",
+      "name": "Rotary Cutter & Cutting Mat Set",
+      "description": "A rotary blade and protective mat for laying out and cutting fabric.",
+      "category": "Arts & Crafts",
       "tags": [
-        "Measuring",
-        "Crafts"
-      ]
+        "Arts & Crafts"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Headley Tools"
     },
     {
       "id": "I24",
-      "name": "Bone folder",
-      "category": "Crafts",
-      "subcategory": "Paper",
-      "brand": "Unbranded",
-      "specification": "Flat hand-operated folding tool",
-      "accessories": "Not listed",
-      "storage_location": "Craft shelf D2",
-      "description": "A smooth bone folder for folding and creasing paper in bookbinding.",
+      "name": "Paper Punch and Decorative Edge Scissors Set",
+      "description": "Use the punches and scissors to add shapes and patterned edges to paper.",
+      "category": "Arts & Crafts",
       "tags": [
-        "Paper",
-        "Crafts"
-      ]
+        "Arts & Crafts"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Gueevin"
     },
     {
       "id": "I25",
-      "name": "Bead sorting tray",
-      "category": "Crafts",
-      "subcategory": "Jewelry",
-      "brand": "Thread House",
-      "specification": "Flocked tray with 6 wells",
-      "accessories": "Lid",
-      "storage_location": "Craft shelf D5",
-      "description": "Keeps small beads from rolling while laying out a bracelet; the length markings help size the strand.",
+      "name": "Bead Spinner",
+      "description": "A spinning bowl that helps thread small beads for craft projects.",
+      "category": "Arts & Crafts",
       "tags": [
-        "Jewelry",
-        "Crafts"
-      ]
+        "Arts & Crafts"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Shop LC"
     },
     {
       "id": "I26",
-      "name": "Hand loom",
-      "category": "Crafts",
-      "subcategory": "Textiles",
-      "brand": "Unbranded",
-      "specification": "Wooden lap loom",
-      "accessories": "Not listed",
-      "storage_location": "Craft shelf D2",
-      "description": "A portable hand loom with a wooden frame, shown threaded for sprang.",
+      "name": "Knitting Loom Craft Kit",
+      "description": "Work yarn around pegs to make a knitted piece without straight needles.",
+      "category": "Arts & Crafts",
       "tags": [
-        "Textiles",
-        "Crafts"
-      ]
+        "Arts & Crafts"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Frola"
     },
     {
       "id": "I27",
-      "name": "Cuisenaire rods",
-      "category": "Learning",
-      "subcategory": "Numeracy",
-      "brand": "Cuisenaire",
-      "specification": "Color-coded rods in different lengths",
-      "accessories": "Storage box",
-      "storage_location": "Learning shelf B4",
-      "description": "Color-coded rods of different lengths help compare sums and proportions by lining them up.",
+      "name": "Number Puzzle Flash Cards",
+      "description": "Cards for hands-on practice recognizing and matching numbers.",
+      "category": "STEAM Kits",
       "tags": [
-        "Numeracy",
-        "Learning"
-      ]
+        "STEAM Kits"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Dingliu Rubber & Plastic Technology (Huizhou) Co., Ltd."
     },
     {
       "id": "I28",
-      "name": "Pocket microscope",
-      "category": "Learning",
-      "subcategory": "Optics",
-      "brand": "Cloud Vista",
-      "specification": "60–120× LED",
-      "accessories": "Slide holder and batteries",
-      "storage_location": "Learning shelf B1",
-      "description": "A palm microscope that plugs no device in; rest the clear base against a leaf or printed page to focus.",
+      "name": "Handheld Microscope",
+      "description": "A portable magnifier for close inspection of small specimens.",
+      "category": "STEAM Kits",
       "tags": [
-        "Optics",
-        "Learning"
-      ]
+        "STEAM Kits"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "BEBANG"
     },
     {
       "id": "I29",
-      "name": "Tactile globe",
-      "category": "Learning",
-      "subcategory": "Geography",
-      "brand": "L. Hachette",
-      "specification": "Terrestrial relief globe",
-      "accessories": "Pedestal stand",
-      "storage_location": "Learning shelf B3",
-      "description": "A terrestrial globe with raised landforms you can feel, mounted in a meridian ring on a pedestal stand.",
+      "name": "United States Floor Puzzle",
+      "description": "Assemble a large puzzle on the floor to explore the United States.",
+      "category": "STEAM Kits",
       "tags": [
-        "Geography",
-        "Learning"
-      ]
+        "STEAM Kits"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Lakeshore"
     },
     {
       "id": "I30",
-      "name": "Counting frame",
-      "category": "Learning",
-      "subcategory": "Numeracy",
-      "brand": "Unbranded",
-      "specification": "Soroban wooden counting frame",
-      "accessories": "Activity cards",
-      "storage_location": "Learning shelf B4",
-      "description": "A Japanese abacus with sliding beads for practicing place value and arithmetic.",
+      "name": "Metal Wire Puzzle Set",
+      "description": "Untangle linked wire shapes to solve a set of small puzzles.",
+      "category": "STEAM Kits",
       "tags": [
-        "Numeracy",
-        "Learning"
-      ]
+        "STEAM Kits"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Coogam"
     },
     {
       "id": "I31",
-      "name": "Weather station console",
-      "category": "Learning",
-      "subcategory": "Geography",
-      "brand": "Unbranded",
-      "specification": "Electronic weather display console",
-      "accessories": "Power supply",
-      "storage_location": "Learning shelf B5",
-      "description": "An electronic console displays observations such as temperature and other local weather readings.",
+      "name": "Emergency Radio",
+      "description": "A portable radio for listening to emergency broadcasts.",
+      "category": "Home Safety",
       "tags": [
-        "Geography",
-        "Learning"
-      ]
+        "Home Safety"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "QAUYYW"
     },
     {
       "id": "I32",
-      "name": "Tangram kit",
-      "category": "Leisure",
-      "subcategory": "Puzzles",
-      "brand": "Lantern Games",
-      "specification": "Four seven-piece sets",
-      "accessories": "Challenge booklet",
-      "storage_location": "Games shelf C3",
-      "description": "Four differently colored wood sets let several players solve the same silhouettes from the booklet.",
+      "name": "Brain Teaser Puzzles",
+      "description": "A set of short puzzles to try individually or with a partner.",
+      "category": "STEAM Kits",
       "tags": [
-        "Puzzles",
-        "Leisure"
-      ]
+        "STEAM Kits"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "LFLQ"
     },
     {
       "id": "I33",
-      "name": "Travel chess",
-      "category": "Leisure",
-      "subcategory": "Tabletop",
-      "brand": "Lantern Games",
-      "specification": "25 cm folding board",
-      "accessories": "32 pieces and cloth bag",
-      "storage_location": "Games shelf C2",
-      "description": "The folding board stores its pegged playing pieces securely between moves and on the train ride home.",
+      "name": "Viking Chess Set",
+      "description": "A Viking chess lawn set for a turn-based outdoor game.",
+      "category": "Outdoor Recreation",
       "tags": [
-        "Tabletop",
-        "Leisure"
-      ]
+        "Outdoor Recreation"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "HARMIX"
     },
     {
       "id": "I34",
-      "name": "Domino set",
-      "category": "Leisure",
-      "subcategory": "Tabletop",
-      "brand": "Harbor Games",
-      "specification": "Double-nine, 55 tiles",
-      "accessories": "Zip case and quick rules",
-      "storage_location": "Games shelf C2",
-      "description": "Raised pips feel distinct on the large tiles; simple endings can be scored directly on the included card.",
+      "name": "Croquet Game Set",
+      "description": "Set up a croquet course on grass for a group game.",
+      "category": "Outdoor Recreation",
       "tags": [
-        "Tabletop",
-        "Leisure"
-      ]
+        "Outdoor Recreation"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Sports Beats"
     },
     {
       "id": "I35",
-      "name": "Story dice",
-      "category": "Leisure",
-      "subcategory": "Tabletop",
-      "brand": "Rory’s Story Cubes",
-      "specification": "Illustrated story dice",
-      "accessories": "Storage pouch",
-      "storage_location": "Games shelf C4",
-      "description": "Roll the illustrated dice and use their pictures to tell a short story.",
+      "name": "Creative Storytelling Dice Set",
+      "description": "Roll the picture dice and use the results as prompts for a story.",
+      "category": "Assistive Devices",
       "tags": [
-        "Tabletop",
-        "Leisure"
-      ]
+        "Assistive Devices"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Asmodee"
     },
     {
       "id": "I36",
-      "name": "Watercolor field kit",
-      "category": "Crafts",
-      "subcategory": "Painting",
-      "brand": "Unbranded",
-      "specification": "Portable watercolor paint box",
-      "accessories": "Brush",
-      "storage_location": "Craft shelf D6",
-      "description": "A portable paint box holds pan colors for working away from a studio.",
+      "name": "Color Deck",
+      "description": "Compare color swatches when choosing a palette for a project.",
+      "category": "Arts & Crafts",
       "tags": [
-        "Painting",
-        "Crafts"
-      ]
+        "Arts & Crafts"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Sherwin-Williams"
     },
     {
       "id": "I37",
-      "name": "Serving turntable",
-      "category": "Kitchen",
-      "subcategory": "Baking",
-      "brand": "Unbranded",
-      "specification": "Black wooden rotating platform",
-      "accessories": "Not listed",
-      "storage_location": "Kitchen shelf E1",
-      "description": "A freestanding round wooden turntable for serving shared dishes at the table.",
+      "name": "Digital Kitchen Scale",
+      "description": "Weigh ingredients before preparing a recipe.",
+      "category": "Health & Wellness (LOT)",
       "tags": [
-        "Baking",
-        "Kitchen"
-      ]
+        "Health & Wellness (LOT)"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Amazon"
     },
     {
       "id": "I38",
-      "name": "Citrus press",
-      "category": "Kitchen",
-      "subcategory": "Prep",
-      "brand": "Pearl Pantry",
-      "specification": "Aluminium, 8 cm bowl",
-      "accessories": "Cleaning brush",
-      "storage_location": "Kitchen shelf E2",
-      "description": "A hinged bowl press that strains most seeds while squeezing lemon or lime halves.",
+      "name": "Building Block Kit",
+      "description": "Use the supplied blocks to build and rearrange structures.",
+      "category": "STEAM Kits",
       "tags": [
-        "Prep",
-        "Kitchen"
-      ]
+        "STEAM Kits"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Yuanyi"
     },
     {
       "id": "I39",
-      "name": "Pasta roller",
-      "category": "Kitchen",
-      "subcategory": "Prep",
-      "brand": "Pearl Pantry",
-      "specification": "150 mm hand-crank roller",
-      "accessories": "Clamp and crank",
-      "storage_location": "Kitchen shelf E3",
-      "description": "Bench-clamp roller with numbered thickness settings for flattening small pasta sheets.",
+      "name": "Electric Mason Jar Vacuum Sealer",
+      "description": "Removes air from a compatible jar before sealing it.",
+      "category": "Household Tools",
       "tags": [
-        "Prep",
-        "Kitchen"
-      ]
+        "Household Tools"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Shen Zhen Yousheng Electrical Appliance Co., Ltd"
     },
     {
       "id": "I40",
-      "name": "Rolling pin",
-      "category": "Kitchen",
-      "subcategory": "Baking",
-      "brand": "Pearl Pantry",
-      "specification": "38 cm solid wood",
-      "accessories": "Storage bag",
-      "storage_location": "Kitchen shelf E1",
-      "description": "A round tapered pin with a smooth finish, long enough for pie crusts and narrow enough for dumpling wrappers.",
+      "name": "Crochet Hooks",
+      "description": "Hooks of different sizes for working yarn into crochet stitches.",
+      "category": "Arts & Crafts",
       "tags": [
-        "Baking",
-        "Kitchen"
-      ]
+        "Arts & Crafts"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "RealPlus"
     },
     {
       "id": "I41",
-      "name": "Fruit corer",
-      "category": "Kitchen",
-      "subcategory": "Prep",
-      "brand": "Pearl Pantry",
-      "specification": "20 mm steel tube",
-      "accessories": "Tip shield",
-      "storage_location": "Kitchen shelf E2",
-      "description": "A simple apple corer with a wide handle and removable shield that protects the tube in storage.",
+      "name": "Easy-Grip Animal Stampers",
+      "description": "Handle-mounted stamps for making animal shapes on paper.",
+      "category": "Arts & Crafts",
       "tags": [
-        "Prep",
-        "Kitchen"
-      ]
+        "Arts & Crafts"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Lakeshore"
     },
     {
       "id": "I42",
-      "name": "Muffin tray",
-      "category": "Kitchen",
-      "subcategory": "Baking",
-      "brand": "Unbranded",
-      "specification": "Multi-well muffin tray",
-      "accessories": "Not listed",
-      "storage_location": "Kitchen shelf E4",
-      "description": "A baking tray divides batter into individual portions for small baked goods.",
+      "name": "Alphabet Rubbing Plates",
+      "description": "Place paper over the raised letters and rub to reveal their shapes.",
+      "category": "Arts & Crafts",
       "tags": [
-        "Baking",
-        "Kitchen"
-      ]
+        "Arts & Crafts"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "Lakeshore"
     },
     {
       "id": "I43",
-      "name": "Seedling propagation tray",
-      "category": "Outdoors",
-      "subcategory": "Gardening",
-      "brand": "Unbranded",
-      "specification": "Multi-cell propagation tray",
-      "accessories": "Not listed",
-      "storage_location": "Garden rack G2",
-      "description": "A divided tray keeps seedlings separated during propagation.",
+      "name": "Bocce Ball Set",
+      "description": "Roll larger balls toward the smaller target ball in an outdoor game.",
+      "category": "Outdoor Recreation",
       "tags": [
-        "Gardening",
-        "Outdoors"
-      ]
+        "Outdoor Recreation"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "GoSports"
     },
     {
       "id": "I44",
-      "name": "Bean-bag toss kit",
-      "category": "Leisure",
-      "subcategory": "Outdoor play",
-      "brand": "Harbor Games",
-      "specification": "Four soft bags and target",
-      "accessories": "Drawstring case",
-      "storage_location": "Games shelf C5",
-      "description": "Bright lightweight bags and a printed target for practicing an underhand throw indoors or outside.",
+      "name": "Cornhole Game Set",
+      "description": "Toss bean bags toward a sloped game board.",
+      "category": "Outdoor Recreation",
       "tags": [
-        "Outdoor play",
-        "Leisure"
-      ]
+        "Outdoor Recreation"
+      ],
+      "storage_location": "Lending desk",
+      "brand": "P&P Imports, LLC"
     }
   ],
   "copies": [
