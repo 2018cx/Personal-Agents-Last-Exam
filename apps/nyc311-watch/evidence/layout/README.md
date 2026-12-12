@@ -2,15 +2,17 @@
 
 [Open the HTML report](report/index.html) or view the [raw #319 output](report.json)
 and [per-feature text](layout-compare.txt). Both matched comparisons exceed 0.50:
-**lookup 0.5710** and **closed detail 0.9546** (mean 0.7628).
+**lookup 0.6652** and **closed detail 0.9625** (mean 0.8138).
 
 - **Lookup:** initial, signed-out [official NYC311 reference](https://portal.311.nyc.gov/check-status/)
-  and [interactive App](../implementation/lookup-1363x936.png). The original
+  and [interactive App](../implementation/lookup-1363x936.png), with 429
+  Core-visible evaluation cases at November 28, 2026 12:00 New York time. The original
   screenshot and v9 DOM facts were taken in the same loaded-map pass at
   1363 × 936 CSS pixels, 2026-12-03 02:55:18 UTC. The map was visible with
   aggregate circles and no loading spinner; nothing was opened at a case
-  location. The App shows borough aggregates over a local schematic map and
-  should not be interpreted as city street/address data.
+  location. The App counts all matching records per borough, over the offline licensed
+  OpenStreetMap street image. The larger App map and richer result rows make
+  the v9 column/row metrics differ; individual case coordinates are not shown.
 - **Closed detail:** read-only Street Condition/Cave-in at 1280 × 850 CSS
   pixels. Reused the prior signed-out [original detail capture](../original/nyc-closed-cave-in-masked.png)
   and same-pass original DOM facts; case numbers, addresses, notes and
@@ -21,8 +23,8 @@ and [per-feature text](layout-compare.txt). Both matched comparisons exceed 0.50
   settings. No-result is an unscored diagnostic (the original has one
   warning), while city contact setup / local watch settings are qualitative.
 
-The interactive App screenshots were recaptured in Chromium 156.0.8078.79 on
-main Web Host `4d815e7c733d100a6783b1d59048c7eb0e450af6` (runtime 1.6.0 /
+The interactive App screenshots were recaptured in Chromium 156.0.8078.149 on
+this branch with main `40393ae0b3678ed39435542f184b6b4c48c08ea4` merged (runtime 1.6.0 /
 Core API 1.2.0); [the browser test](../../tests/browser.cjs) includes same-run
 independent Agent and Infra Core observations. No remote assets or requests
 are used by the App. Nothing was reported or subscribed on the city site.

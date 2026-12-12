@@ -150,6 +150,9 @@
                   }
                 ]
               },
+              "closed_at": {
+                "anyOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]
+              },
               "recorded_closed_at": {
                 "anyOf": [
                   {
@@ -190,6 +193,7 @@
               "last_updated_at",
               "descriptor",
               "recorded_closed_at",
+              "closed_at",
               "observation_basis"
             ],
             "additionalProperties": false
@@ -347,6 +351,9 @@
                 }
               ]
             },
+            "closed_at": {
+              "anyOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]
+            },
             "recorded_closed_at": {
               "anyOf": [
                 {
@@ -387,6 +394,7 @@
             "last_updated_at",
             "descriptor",
             "recorded_closed_at",
+            "closed_at",
             "observation_basis"
           ],
           "additionalProperties": false

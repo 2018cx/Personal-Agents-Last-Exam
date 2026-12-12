@@ -12,7 +12,7 @@ const watch=(d,change_types=['resolved'])=>call(observed,d,'save_watch',{id:'C17
 test('creation boundary and read-only projection of observed fields',()=>{
  const d=seed(), before=structuredClone(d);
  a.throws(()=>status(d,ctx('2026-11-20T13:59:59Z')),{code:'not_found'});
- a.deepEqual(status(d,early),{case_id:'C17',created_at:'2026-11-20T14:00:00Z',borough:'QUEENS',category:'Street Condition',descriptor:null,recorded_closed_at:null,observation_basis:null,status:'unknown',agency:null,admin_update_code:null,last_updated_at:null});
+ a.deepEqual(status(d,early),{case_id:'C17',created_at:'2026-11-20T14:00:00Z',borough:'QUEENS',category:'Street Condition',descriptor:null,recorded_closed_at:null,observation_basis:null,status:'unknown',closed_at:null,agency:null,admin_update_code:null,last_updated_at:null});
  a.equal(status(d).status,'open');a.equal(status(d).agency,'DOT');
  a.equal(call(early,d,'search_cases',{borough:'QUEENS',status:'open'}).total,0);
  a.equal(call(early,d,'search_cases',{borough:'QUEENS',status:'unknown'}).total,1);

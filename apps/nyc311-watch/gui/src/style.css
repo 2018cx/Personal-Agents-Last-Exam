@@ -110,9 +110,9 @@ a:focus-visible,.borough:focus-visible { outline:3px solid #165eb0; outline-offs
 .browse-filters { background:#fff; padding:15px; }
 .browse-filters input,.quick-search input { color:var(--ink); background:#fff; font:inherit; border:1px solid #888; border-radius:2px; min-height:41px; padding:7px 10px; width:100%; }
 .map-panel { background:#dcebf4; border:1px solid #94aebd; overflow:hidden; display:flex; flex-direction:column; justify-content:center; min-width:0; }
-/* Each shape is an authored, approximate borough outline, not a map tile. */
-.map-graphic { aspect-ratio:350/260; position:relative; width:100%; overflow:hidden; }
-.map-graphic canvas { width:100%; height:100%; display:block; }
+/* Offline NYC street basemap, with borough-wide aggregate controls. */
+.map-graphic { aspect-ratio:960/1004; position:relative; width:100%; overflow:hidden; }
+.map-graphic img { width:100%; height:100%; display:block; }
 .map-panel p { background:#fff; border-top:1px solid #94aebd; font-size:.82rem; padding:8px 12px; margin:0; }
 .map-panel .borough { padding:0; min-height:0; width:35px; height:35px; position:absolute; z-index:2; border-radius:50%; font-size:.8rem; color:white; border:1px solid #542565; background:#80418c; transform:translate(-50%,-50%); }
 .map-panel .borough[aria-pressed=true] { background:#ffec45; color:#191919; box-shadow:0 0 0 2px #203c46; }
@@ -120,8 +120,8 @@ a:focus-visible,.borough:focus-visible { outline:3px solid #165eb0; outline-offs
 .request-detail .fact-row,.request-detail .fact-row:nth-child(odd) { background:white; border:0; }
 .fact { padding:10px 18px 10px 0; }
 .fact + .fact { border:0; }
-.fact dt { font-weight:400; }
-.fact dd { font-weight:700; }
+.fact dt { font-size:1rem; font-weight:700; }
+.fact dd { font-weight:400; }
 .agency-feedback { border-top:1px solid #c7c7c7; padding-top:18px; margin-top:20px; }
 .request-help { border-top:1px solid var(--line); padding-top:18px; margin-top:35px; }
 .request-help h3 { font-size:1.08rem; }
@@ -139,8 +139,31 @@ a:focus-visible,.borough:focus-visible { outline:3px solid #165eb0; outline-offs
  .footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 
-.borough-0 { left:58.29%; top:19.23%; }
-.borough-1 { left:42.29%; top:45.77%; }
-.borough-2 { left:69.43%; top:47.31%; }
-.borough-3 { left:56.29%; top:71.92%; }
-.borough-4 { left:25.14%; top:81.92%; }
+/* Keep reference layout: compact lookup above the citywide map and filter panel. */
+.wrap { width:min(900px,calc(100% - 40px)); }
+.request-lookup { display:grid; justify-items:start; gap:14px; max-width:435px; }
+.request-lookup label { width:100%; }
+.search-pane .request-lookup button { min-height:34px; padding:.36rem .8rem; }
+.browse-grid { grid-template-columns:minmax(0,3fr) minmax(205px,1fr); gap:0; border:1px solid #999; }
+.map-panel { border:0; border-inline-end:1px solid #999; justify-content:center; }
+.map-panel p { font-size:.75rem; padding:3px 9px; }
+.browse-filters { border:0; padding:10px; gap:7px; }
+.browse-filters label,.browse-filters legend { font-size:.9rem; }
+.browse-filters select,.browse-filters input,.browse-filters button { min-height:33px; padding:4px 7px; }
+.browse-filters fieldset { padding:0; margin:0; border:0; display:grid; gap:4px; }
+.browse-filters legend { padding:0; font-weight:700; }
+.browse-filters fieldset label { display:grid; grid-template-columns:2.6rem minmax(0,1fr); align-items:center; }
+.browse-pane .results li { min-height:45px; padding:4px 9px; }
+.browse-pane .results li strong { font-size:.91rem; }
+.browse-pane .results li button { min-height:32px; padding:3px 8px; }
+@media(max-width:660px) {
+ .wrap { width:calc(100% - 26px); }
+ .browse-grid { grid-template-columns:1fr; }
+ .map-panel { border-inline-end:0; border-bottom:1px solid #999; }
+}
+
+.borough-0 { left:62.96%; top:22.02%; }
+.borough-1 { left:44.7%; top:38.32%; }
+.borough-2 { left:73.04%; top:48.63%; }
+.borough-3 { left:48.7%; top:62.76%; }
+.borough-4 { left:17.91%; top:79.72%; }

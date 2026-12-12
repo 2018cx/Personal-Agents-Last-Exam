@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "chromium": "156.0.8078.79",
+  "chromium": "156.0.8078.149",
   "viewport": {
     "width": 1280,
     "height": 850
@@ -23,7 +23,8 @@
     "15-evaluation-page-two.png",
     "16-evaluation-derived-open.png",
     "17-evaluation-recorded-close.png",
-    "18-matched-closed-cave-in-detail.png"
+    "18-matched-closed-cave-in-detail.png",
+    "19-evaluation-layout-lookup.png"
   ],
   "supplemental": [
     "supplement-map-borough-filter.png",

@@ -1,8 +1,8 @@
 {
  "pages": {
   "case-detail": {
-   "score": 0.9546,
-   "similarity": 0.926,
+   "score": 0.9625,
+   "similarity": 0.9336,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -38,16 +38,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 175,
+     "candidate": 190,
      "reference": 190,
-     "agree": 0.9211
+     "agree": 1.0
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 756,
+     "candidate": 730,
      "reference": 880,
-     "agree": 0.8591
+     "agree": 0.8295
     },
     {
      "key": "cards",
@@ -73,16 +73,16 @@
     {
      "key": "row_w",
      "label": "list row width",
-     "candidate": 930,
+     "candidate": 900,
      "reference": 890,
-     "agree": 0.957
+     "agree": 0.9889
     },
     {
      "key": "row_h",
      "label": "list row height",
-     "candidate": 68,
+     "candidate": 71,
      "reference": 57,
-     "agree": 0.8382
+     "agree": 0.8028
     },
     {
      "key": "row_cells",
@@ -138,11 +138,11 @@
    ],
    "shots": {
     "reference": "../original/nyc-closed-cave-in-masked.png",
-    "candidate": "../implementation/18-matched-closed-cave-in-detail.png"
+    "candidate": "../implementation/../implementation/18-matched-closed-cave-in-detail.png"
    },
    "urls": {
     "reference": "https://portal.311.nyc.gov/sr-details/",
-    "candidate": "Local Web Host #/request?request=R202608-06&case_id=R202608-06"
+    "candidate": "Local Web Host #/request?request=311-31058361&case_id=311-31058361"
    }
   },
   "local-activity": {
@@ -159,12 +159,12 @@
    },
    "urls": {
     "reference": null,
-    "candidate": "Local Web Host #/activity?request=C17&borough=QUEENS&status=unknown"
+    "candidate": "Local Web Host #/activity?request=311-06468088&borough=QUEENS"
    }
   },
   "lookup": {
-   "score": 0.571,
-   "similarity": 0.5539,
+   "score": 0.6434,
+   "similarity": 0.6241,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -186,30 +186,30 @@
     {
      "key": "cols",
      "label": "columns",
-     "candidate": null,
+     "candidate": 2,
      "reference": null,
-     "agree": null
+     "agree": 0.0
     },
     {
      "key": "col_w",
      "label": "widest column",
-     "candidate": null,
+     "candidate": 674,
      "reference": null,
-     "agree": null
+     "agree": 0.0
     },
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 217,
+     "candidate": 190,
      "reference": 224,
-     "agree": 0.9688
+     "agree": 0.8482
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 905,
+     "candidate": 882,
      "reference": 858,
-     "agree": 0.9481
+     "agree": 0.9728
     },
     {
      "key": "cards",
@@ -235,30 +235,30 @@
     {
      "key": "row_w",
      "label": "list row width",
-     "candidate": null,
+     "candidate": 900,
      "reference": 930,
-     "agree": 0.0
+     "agree": 0.9677
     },
     {
      "key": "row_h",
      "label": "list row height",
-     "candidate": null,
+     "candidate": 55,
      "reference": 33,
-     "agree": 0.0
+     "agree": 0.6
     },
     {
      "key": "row_cells",
      "label": "cells per row",
-     "candidate": null,
+     "candidate": 3,
      "reference": 1,
-     "agree": 0.0
+     "agree": 0.3333
     },
     {
      "key": "pictures",
      "label": "picture share",
-     "candidate": 0.147,
+     "candidate": 0.164,
      "reference": 0.15,
-     "agree": 0.98
+     "agree": 0.9146
     }
    ],
    "style": [
@@ -300,7 +300,7 @@
    ],
    "shots": {
     "reference": "../original/nyc-lookup-loaded.jpg",
-    "candidate": "../implementation/lookup-1363x936.png"
+    "candidate": "../implementation/19-evaluation-layout-lookup.png"
    },
    "urls": {
     "reference": "https://portal.311.nyc.gov/check-status/",
@@ -466,14 +466,14 @@
    },
    "urls": {
     "reference": "https://portal.311.nyc.gov/article/?kanumber=KA-03116",
-    "candidate": "Local Web Host #/preview?request=C17&borough=QUEENS&status=unknown&changes=resolved"
+    "candidate": "Local Web Host #/preview?request=311-06468088&borough=QUEENS&changes=resolved"
    }
   }
  },
  "pass_mark": 0.5,
  "ceiling": 0.97,
  "scored_pages": 2,
- "average": 0.7628,
+ "average": 0.803,
  "expected_pairs": 5,
  "unscored_pages": [
   "local-activity",

@@ -49,12 +49,13 @@ conditions and source/synthetic separation.
 
 See [GUI](gui/README.md) and [validation index](VALIDATION.md).
 
-The map is a schematic showing borough-level counts on the current page,
-not addresses, individual map points, or a live map service. Boroughs can be
-selected by keyboard or mouse. Date (New York reporting month) and problem
-search narrow the Core-visible cases before pagination. Both number modes
-look up App fixture identifiers only: the standard field also accepts a
-`311-` prefix on those identifiers. The Subscribe control creates the
+The offline street map shows complete matching counts by borough, not
+just the 15 visible results. Select a borough using keyboard or mouse. The
+inclusive Date from/to fields use New York reporting dates. Problem Area and
+Problem selections filter the Core-visible requests before pagination, and
+result titles use the recorded problem descriptor when available. The main
+and legacy forms both resolve local display aliases; neither queries NYC311.
+The Subscribe control creates the
 existing Core-backed watch and displays updates under Watches and activity;
 it does not request NYC subscriptions, collect credentials or send messages.
 The Agency Feedback section does not invent city notes; it shows the visible
@@ -68,7 +69,7 @@ capture-agency backfill, not proof of an agency's status at that historical
 time. A city's eligible recorded closure becomes a separate timestamped
 observation, not a proof of physical repair. The current source snapshot is
 only available at its capture, and December synthetic rows are separately
-labeled. Recorded closure and status basis are separate visible fields. Free
+labeled. MCP retains recorded closure and status-basis fields for audit; the GUI shows the effective status and Date Closed without dataset provenance labels. Free
 text, including agency resolution descriptions and addresses, is excluded.
 Once an authorized scenario event affects a case, later dataset observations
 do not overwrite the scenario branch. Historical projection alone emits no
@@ -91,3 +92,20 @@ The public app verifier covers the small smoke input. `test:core` checks
 the historical evaluation bundle and object constraints through real MCP.
 After `npm ci`, install test Chromium with `npx playwright install chromium`
 or set `CHROMIUM_PATH` to an existing Chromium. See [capture index](evidence/README.md).
+
+
+### Date status events after the first observation
+
+For a status change carrying `previous_status`, choose an event time after the target
+case's first status observation and set `previous_status` to what `civic311.read_case`
+shows as of the transition. An event dated before that first observation is rejected
+rather than treating the later status as known. Use the original Core case ID in
+MCP calls; browser request numbers are local display aliases and are not city IDs.
+
+The lookup map bundles the published [New York City OpenStreetMap image](https://commons.wikimedia.org/wiki/File:New_York_City_OpenStreetMap_2026-10-25.png),
+© OpenStreetMap contributors (image [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
+map data [ODbL 1.0](https://www.openstreetmap.org/copyright)), cropped and JPEG-encoded
+for this view. See [capture provenance](gui/nyc-basemap-provenance.json).
+Only aggregate borough counts are shown; no per-case location is loaded or retained.
+Address/radius and Community Board controls are outside the approved borough-only data scope.
+The non-code map retains its own license; it is not covered by the App's MIT code license.

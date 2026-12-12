@@ -13,12 +13,16 @@ function visible(data,c,now) {
  const sourceUntil=events[0]?.at??now;
  const view={case_id:c.case_id,created_at:c.created_at,borough:c.borough,category:c.category,
   descriptor:c.descriptor??null,recorded_closed_at:c.observations.some(o=>o.basis==='recorded-closure'&&atOrBefore(o.at,sourceUntil))?c.recorded_closed_at:null,
-  status:'unknown',agency:null,admin_update_code:null,last_updated_at:null,observation_basis:null};
+  status:'unknown',closed_at:null,agency:null,admin_update_code:null,last_updated_at:null,observation_basis:null};
  const steps=[...c.observations.filter(o=>atOrBefore(o.at,sourceUntil)),...events];
  steps.sort((a,b)=>stamp(a.at)-stamp(b.at));
  for(const e of steps){
-  if(!e.operation){view.status=e.status;view.agency=e.agency;view.observation_basis=e.basis??null;}
-  else if(e.operation===OP+'case_status_changed'){view.status=e.payload.new_status;view.observation_basis='scenario-event';}
+  if(!e.operation){
+   view.status=e.status;view.agency=e.agency;view.observation_basis=e.basis??null;
+   if(e.status!=='closed')view.closed_at=null;
+   else if(e.basis==='recorded-closure')view.closed_at=e.at;
+  }
+  else if(e.operation===OP+'case_status_changed'){view.status=e.payload.new_status;view.closed_at=view.status==='closed'?e.at:null;view.observation_basis='scenario-event';}
   else if(e.operation===OP+'case_agency_changed')view.agency=e.payload.new_agency;
   else view.admin_update_code=e.payload.update_code;
   view.last_updated_at=e.at;

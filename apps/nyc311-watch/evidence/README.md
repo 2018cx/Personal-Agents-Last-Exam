@@ -1,11 +1,11 @@
 # Page-by-page evidence
 
-## GUI review follow-up (December 3)
+## GUI review follow-up (December 12)
 
 - [Matched layouts](layout/pairs.html) · [official #319 report](layout/report/index.html) ·
   [raw results](layout/report.json) · [capture provenance](layout/README.md).
-  **Loaded lookup 0.5710** (1363 × 936) and **closed Street Condition/Cave-in
-  detail 0.9546** (1280 × 850), mean **0.7628**, threshold 0.50.
+  **Loaded lookup 0.6652** (1363 × 936) and **closed Street Condition/Cave-in
+  detail 0.9625** (1280 × 850), mean **0.8138**, threshold 0.50.
 - The lookup now pairs an interactive borough map with working filters and a
   separate legacy-number path. See [borough selection](implementation/supplement-map-borough-filter.png)
   and [legacy lookup](implementation/supplement-legacy-lookup.png). The detail
@@ -23,7 +23,7 @@ names, contact details, addresses, real case IDs, or personalized screens.
 
 | Surface | Original official reference | Implementation |
 | --- | --- | --- |
-| Lookup | [NYC311 lookup](https://portal.311.nyc.gov/check-status/) · [loaded capture](original/nyc-lookup-loaded.jpg) | [Lookup](implementation/01-lookup.png) and [history lookup](implementation/14-evaluation-lookup.png); request number and legacy entry above the borough map, filters and matches |
+| Lookup | [NYC311 lookup](https://portal.311.nyc.gov/check-status/) · [loaded capture](original/nyc-lookup-loaded.jpg) | [Lookup](implementation/01-lookup.png) and [history lookup](implementation/14-evaluation-lookup.png); request number and legacy entry above the borough map, filters and matches. The scored [evaluation lookup](implementation/lookup-1363x936.png) is distinct from the smoke-only click-through |
 | No result | [NYC311 no-result](https://portal.311.nyc.gov/sr-details/?srnum=311-00000000) · [same-state 2026-12-02 capture](layout/nyc311-synthetic-no-result.png) | [No match](implementation/02-not-found.png) |
 | Result | [NYC311 service request status](https://portal.311.nyc.gov/check-status/) · [masked result capture](original/nyc-result-masked.png) | [Derived open and problem descriptor](implementation/16-evaluation-derived-open.png) → [recorded closure](implementation/17-evaluation-recorded-close.png) |
 | Watch and notifications | [Official following options (KA-03116)](https://portal.311.nyc.gov/article/?kanumber=KA-03116), [public Subscribe setup capture](original/nyc-subscribe-preview.png), [follow help capture](original/nyc-follow-help.png), [status help capture](original/nyc-help.png) | See watch/reminder sequences below. This is a proposed substitute reference for review, not parity with NYC311's delivery or a private account. |
@@ -46,8 +46,9 @@ The original Subscribe setup capture was taken on December 1 UTC in the same Chr
 ## Implementation capture order
 
 Actual Chromium, viewport 1280×850 (separate mobile run at 390×844), shared PALE Web Host runtime 1.6.0 /
-Core API 1.2.0; run `browser`, local account `resident-demo`.
-Test runtime is current main `4d815e7c733d100a6783b1d59048c7eb0e450af6` (the App branch head itself is older); screenshot filenames and
+Core API 1.2.0; run `browser`, local account `resident-demo`. Desktop and
+[mobile interaction traces](implementation/mobile-browser.json) have 19 states apiece.
+The checkout includes main `40393ae0b3678ed39435542f184b6b4c48c08ea4`; screenshot filenames and
 browser build are in [browser.json](implementation/browser.json).
 The latest checked-out implementation is recorded by the enclosing commit
 rather than self-embedding its eventual hash. Independent Core Agent/Infra

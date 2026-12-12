@@ -20,21 +20,21 @@ root.replaceChildren(
   footerColumn('Service requests', [['Check request status',()=>toLookup('lookup-number')],['Search by legacy number',()=>toLookup('lookup-number',{legacy:'1'})]]),
   footerColumn('Neighborhoods', [['Service request map',()=>toLookup('service-map')],['Filter requests',()=>toLookup('borough-filter')]]),
   footerColumn('Subscriptions', [['Your watches',()=>navTo('Watches and activity').then(()=>focusTarget('subscriptions'))],['Activity',()=>navTo('Watches and activity').then(()=>focusTarget('activity'))]]),
-  footerColumn('Help', [['Finding your request number',()=>toLookup('number-help')],['How to follow a request',()=>toLookup('subscription-help')]]))));
-const label={'in_progress':'In progress',open:'Open',closed:'Agency closed',unknown:'Status not yet observed',resolved:'Agency closure',reopened:'Reopened',agency_changed:'Agency changed',admin_update:'Administrative update'};
+  footerColumn('Help', [['Finding your request number',()=>navTo('Help').then(()=>focusTarget('number-help'))],['How to follow a request',()=>navTo('Help').then(()=>focusTarget('subscription-help'))]]))));
+const label={'in_progress':'In progress',open:'Open',closed:'Closed',unknown:'—',resolved:'Agency closure',reopened:'Reopened',agency_changed:'Agency changed',admin_update:'Administrative update'};
 const choices=['resolved','reopened','agency_changed','admin_update'];
 const boroughs=['BRONX','BROOKLYN','MANHATTAN','QUEENS','STATEN ISLAND'];
 const when=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'});
 const boroughName=b=>b.toLowerCase().replace(/(^| )\p{L}/gu,m=>m.toUpperCase());
-const date=at=>at?when.format(new Date(at))+' (New York time)':'Not observed';
+const date=at=>at?when.format(new Date(at))+' (New York time)':'—';
 let csrf,allowed=new Set(),page='Lookup',id=null,step=0,busy=false,offset=0,filters={},draft=[];
-const routeNames={Lookup:'lookup',Case:'request','Not found':'not-found','Watches and activity':'activity','Watch settings':'watch','Watch preview':'preview','Remove watch':'remove'};
-const titles={Lookup:'Look Up Service Requests',Case:'Service Request Status','Not found':'Service Request Not Found','Watches and activity':'Watches and activity','Watch settings':'Watch Request Changes','Watch preview':'Review Watch','Remove watch':'Remove Watch'};
-const summaries={Lookup:'Check the status of a service request or browse requests on a map.',Case:'Review the request details and the latest agency status.','Not found':'','Watches and activity':'See the street-condition requests you are watching and recent updates.','Watch settings':'Choose the changes that to follow.','Watch preview':'Review your selections before saving.','Remove watch':'Review the change before removing this watch.'};
+const routeNames={Lookup:'lookup',Case:'request','Not found':'not-found','Watches and activity':'activity','Watch settings':'watch','Watch preview':'preview','Remove watch':'remove',Help:'help'};
+const titles={Lookup:'Look Up Service Requests',Case:'Service Request Status','Not found':'Service Request Not Found','Watches and activity':'Watches and activity','Watch settings':'Watch Request Changes','Watch preview':'Review Watch','Remove watch':'Remove Watch',Help:'Help with Service Requests'};
+const summaries={Lookup:'Check the status of a service request or browse requests on a map.',Case:'Review the request details and the latest agency status.','Not found':'','Watches and activity':'See the street-condition requests you are watching and recent updates.','Watch settings':'Choose the changes you want to follow.','Watch preview':'Review your selections before saving.','Remove watch':'Review the change before removing this watch.',Help:''};
 function href(next=page){
  const q=new URLSearchParams();
- if(id)q.set('request',id);
- for(const [k,v] of Object.entries(filters))q.set(k,v);
+ if(id&&next!=='Help')q.set('request',displayNumber(id));
+ if(next!=='Help')for(const [k,v] of Object.entries(filters))q.set(k,k==='case_id'?displayNumber(v):v);
  if(offset)q.set('offset',offset);
  if(['Watch settings','Watch preview'].includes(next)&&draft.length)q.set('changes',draft.join(','));
  const suffix=q.toString();
@@ -42,12 +42,12 @@ function href(next=page){
 }
 function restoreRoute(){
  const [path,query]=location.hash.replace(/^#\/?/,'').split('?',2),q=new URLSearchParams(query);
- page=Object.keys(routeNames).find(k=>routeNames[k]===path)||'Lookup';id=q.get('request')||null;
- const status=q.get('status'),borough=q.get('borough'),caseId=q.get('case_id'),rawOffset=q.get('offset'),created=q.get('created'),problem=q.get('problem');
+ page=Object.keys(routeNames).find(k=>routeNames[k]===path)||'Lookup';id=q.get('request')?parseNumber(q.get('request')):null;
+ const status=q.get('status'),borough=q.get('borough'),caseId=q.get('case_id'),rawOffset=q.get('offset'),from=q.get('from'),to=q.get('to'),kind=q.get('kind'),problem=q.get('problem');
  offset=/^\d{1,4}$/.test(rawOffset??'')?Number(rawOffset):0;
- filters={...(caseId?{case_id:caseId.slice(0,64)}:{}),...(boroughs.includes(borough)?{borough}:{}),
-  ...(['open','in_progress','closed','unknown'].includes(status)?{status}:{}),...(q.get('legacy')==='1'?{legacy:'1'}:{}),
-  ...(/^\d{4}-\d{2}$/.test(created??'')?{created}:{}),...(problem?{problem:problem.slice(0,80)}:{})};
+ filters={...(caseId?{case_id:parseNumber(caseId)}:{}),...(boroughs.includes(borough)?{borough}:{}),
+  ...(['open','in_progress','closed'].includes(status)?{status}:{}),...(q.get('legacy')==='1'?{legacy:'1'}:{}),
+  ...(validDay(from)?{from}:{}),...(validDay(to)?{to}:{}),...(kind?{kind:kind.slice(0,120)}:{}),...(problem?{problem:problem.slice(0,160)}:{})};
  draft=(q.get('changes')||'').split(',').filter(v=>choices.includes(v));
 }
 function navigation(next,replace=false,viewState=null){
@@ -90,84 +90,99 @@ function confirmation(panel,caption,operation,params,version,done,token){
 }
 const open=caseId=>{id=caseId;return navTo('Case')};
 const select=(title,values,selected)=>el('select',{'aria-label':title},el('option',{value:''},'Any'),...values.map(v=>el('option',{value:v,...(v===selected?{selected:true}:{})},label[v]??(boroughs.includes(v)?boroughName(v):v))));
-// Schematic map, with no per-case coordinates or network dependency.
-function boroughMap(selected,items,choose){
- const areas=[['BRONX','Bronx'],['MANHATTAN','Manhattan'],['QUEENS','Queens'],['BROOKLYN','Brooklyn'],['STATEN ISLAND','Staten Island']];
- const map=el('div',{class:'map-graphic',role:'group','aria-label':'Map of the five New York City boroughs'});
- const graphic=el('canvas',{width:1050,height:780,'aria-hidden':'true'});
- const g=graphic.getContext('2d');
- g.scale(3,3);g.translate(-70,-5);g.fillStyle='#cbe2f1';g.fillRect(70,5,350,260);
- const shape=(d,color,line)=>{
-  const p=new Path2D(d);g.fillStyle=color;g.fill(p);if(line){g.strokeStyle=line;g.lineWidth=1;g.stroke(p);}
- };
- shape('M70 5H219L208 55 199 73 196 107 177 138 179 155 154 164 118 173 95 195 70 205Z M337 5H420V72L391 83 368 71 347 73 329 57Z','#eef1e9');
- const outlines=[
-  'M237 27 279 19 303 37 309 58 290 83 264 84 254 100 238 87 245 64 233 53Z',
-  'M234 57 245 65 238 87 254 100 235 116 224 139 209 153 205 144 210 121 227 95Z',
-  'M263 95 283 89 295 79 320 89 359 86 370 105 354 131 369 150 346 172 335 188 303 181 295 159 273 156 257 139 247 128Z',
-  'M231 148 249 136 266 145 272 158 292 162 298 180 322 188 333 206 304 218 273 216 263 232 238 226 218 206 221 191 213 173Z',
-  'M137 189 160 187 173 177 192 187 197 207 182 216 173 234 151 247 129 245 122 227 128 207Z'
- ];
- outlines.forEach((part,i)=>shape(part,selected===areas[i][0]?'#fcf1a8':'#f3f4e9','#9ab1a7'));
- g.fillStyle='#4d666d';g.font='7px sans-serif';g.textAlign='center';
- g.fillText('Bronx',278,38);g.fillText('Manhattan',203,105);g.fillText('Queens',324,111);g.fillText('Brooklyn',274,175);g.fillText('Staten Island',153,198);
- map.append(graphic);
- const countByBorough=new Map();
- for(const item of items)countByBorough.set(item.borough,(countByBorough.get(item.borough)||0)+1);
- areas.forEach(([key,name],i)=>{
-  const count=countByBorough.get(key)||0,active=selected===key;
-  map.append(el('button',{type:'button',class:'borough borough-'+i,title:name+' · '+count+' on this page','aria-pressed':String(active),
-    'aria-label':name+' on map: '+count+' requests on this page',onclick:()=>choose(active?'':key)},String(count)));
+// Local, reversible display numbers; independent of source 311 identifiers.
+const numberMod=100000000n,numberMult=35653457n,numberInv=97500593n,numberOffset=71859319n;
+function displayNumber(id){
+ const real=id.match(/^R20(\d{2})(0[1-9]|1[0-2])-(\d{2})$/),fixture=id.match(/^C([1-9]\d{0,4})$/);
+ const value=real?Number(real[1])*1200+(Number(real[2])-1)*100+Number(real[3]):fixture?500000+Number(fixture[1]):null;
+ return value===null?id:'311-'+String((BigInt(value)*numberMult+numberOffset)%numberMod).padStart(8,'0');
+}
+function parseNumber(text){
+ const cleaned=text.trim().toUpperCase(),code=cleaned.match(/^(?:311-)?(\d{8})$/);
+ if(!code)return cleaned.replace(/^311-/,'').slice(0,64);
+ const x=Number(((BigInt(code[1])+numberMod-numberOffset)*numberInv)%numberMod);
+ if(x>=500001&&x<=599999)return 'C'+(x-500000);
+ if(x>=0&&x<120000)return 'R20'+String(Math.floor(x/1200)).padStart(2,'0')+
+   String(Math.floor((x%1200)/100)+1).padStart(2,'0')+'-'+String(x%100).padStart(2,'0');
+ return cleaned.slice(0,64);
+}
+const visibleNumber=(id,legacy=false)=>legacy?displayNumber(id).replace(/^311-/,''):displayNumber(id);
+const mapBoroughs=['BRONX','MANHATTAN','QUEENS','BROOKLYN','STATEN ISLAND'];
+function boroughMap(selected,countByBorough,choose){
+ const map=el('div',{class:'map-graphic',role:'group','aria-label':'Map of the five New York City boroughs'},
+   el('img',{src:'/nyc-basemap.jpg',alt:'New York City street map by OpenStreetMap contributors',width:960,height:1004}));
+ mapBoroughs.forEach((key,i)=>{
+  const name=boroughName(key),count=countByBorough.get(key)||0,active=selected===key;
+  map.append(el('button',{type:'button',class:'borough borough-'+i,title:name+' · '+count+' matching requests','aria-pressed':String(active),
+    'aria-label':name+' on map: '+count+' matching requests',onclick:()=>choose(active?'':key)},String(count)));
  });
- return el('div',{class:'map-panel'},map,el('p',{},'Requests on this page, grouped by borough'));
+ return el('div',{class:'map-panel'},map,el('p',{},'Matching requests by borough · © OpenStreetMap contributors · CC BY 4.0 / ODbL'));
 }
 function findRequest(value,legacy){
  if(busy)return;
- const entered=value.trim(),case_id=(legacy?entered:entered.replace(/^311-/i,'')).toUpperCase();
+ const case_id=parseNumber(value);
  if(!case_id)return;
  filters={case_id,...(legacy?{legacy:'1'}:{})};offset=0;id=null;void navTo('Lookup');
 }
-const month=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',timeZone:'America/New_York'});
-function monthKey(value){
- const ymd=Object.fromEntries(month.formatToParts(new Date(value)).map(p=>[p.type,p.value]));
- return ymd.year+'-'+ymd.month;
+const validDay=v=>/^\d{4}-\d{2}-\d{2}$/.test(v??'')&&!Number.isNaN(Date.parse(v));
+const localDay=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/New_York'});
+function localDayKey(value){
+ const d=Object.fromEntries(localDay.formatToParts(new Date(value)).map(p=>[p.type,p.value]));
+ return d.year+'-'+d.month+'-'+d.day;
 }
-async function browseCases(token,args){
- if(!filters.created&&!filters.problem)return call('search_cases',{...args,offset,limit:15});
- // Apply optional GUI filters over every Core-visible page, before display pagination.
- const selected=[];
- let cursor=0;const problem=filters.problem?.toLowerCase();
+const uniqueSorted=v=>[...new Set(v)].sort((a,b)=>a.localeCompare(b));
+const detail=c=>c.descriptor||c.category;
+const activityText={resolved:'The agency closed this case.',reopened:'The case was reopened.',agency_changed:'The case agency changed.',admin_update:'The agency updated the request.'};
+async function browseCases(token,case_id){
+ // Read all currently visible matches; pagination below is a view, not the map denominator.
+ const all=[];
+ let cursor=0;
  do{
-  const batch=await call('search_cases',{...args,offset:cursor,limit:100});
+  const batch=await call('search_cases',{...(case_id?{case_id}:{}),offset:cursor,limit:100});
   if(token!==step)return;
-  selected.push(...batch.items.filter(c=>(!filters.created||monthKey(c.created_at)===filters.created)&&
-   (!problem||(c.category+' '+(c.descriptor??'')).toLowerCase().includes(problem))));
-  cursor=batch.next_offset;
+  all.push(...batch.items);cursor=batch.next_offset;
  }while(cursor!==null);
- return {items:selected.slice(offset,offset+15),total:selected.length,next_offset:selected.length>offset+15?offset+15:null};
+ const f=filters;
+ const matching=all.filter(c=>{
+  if(f.borough&&f.borough!==c.borough||f.status&&f.status!==c.status||f.kind&&f.kind!==c.category||f.problem&&f.problem!==detail(c))return false;
+  const day=localDayKey(c.created_at);
+  return (!f.from||day>=f.from)&&(!f.to||day<=f.to);
+ });
+ const counts=new Map();
+ for(const c of matching)counts.set(c.borough,(counts.get(c.borough)||0)+1);
+ return {items:matching.slice(offset,offset+15),total:matching.length,counts,next_offset:matching.length>offset+15?offset+15:null,
+  areas:uniqueSorted(all.map(c=>c.category)), problems:kind=>uniqueSorted(all.filter(c=>!kind||c.category===kind).map(detail))};
 }
 async function lookup(token){
  const {case_id,borough:area,status:condition,legacy}=filters;
- const r=await browseCases(token,{...(case_id?{case_id}:{}),...(area?{borough:area}:{}),...(condition?{status:condition}:{})});if(token!==step||!r)return;
+ if(case_id&&!/^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$/.test(case_id)){await navTo('Not found',undefined,{replace:true});return;}
+ const r=await browseCases(token,case_id);if(token!==step||!r)return;
  if(case_id&&!r.items.length){await navTo('Not found',undefined,{replace:true});return;}
- const field=el('input',{id:'lookup-number',type:'text',maxlength:'64','aria-label':legacy?'Legacy request number':'Service request number',value:case_id??'',placeholder:legacy?'e.g. R202611-01':'e.g. 311-R202611-01',required:true});
+ const field=el('input',{id:'lookup-number',type:'text',maxlength:'64','aria-label':legacy?'Legacy request number':'Service request number',value:case_id?visibleNumber(case_id,!!legacy):'',placeholder:legacy?'e.g. 06468088':'e.g. 311-06468088',required:true});
  const toggle=el('a',{href:legacy?'#/lookup':'#/lookup?legacy=1',onclick:e=>{e.preventDefault();void toLookup('lookup-number',legacy?{}:{legacy:'1'})}},legacy?'Find a request that starts with 311-':'Find a request that does not start with 311-');
- const borough=select('Borough',boroughs,area),status=select('Status',['open','in_progress','closed','unknown'],condition);
+ const borough=select('Borough',boroughs,area),status=select('Status',['open','in_progress','closed'],condition);
  borough.id='borough-filter';
- const created=el('input',{type:'month','aria-label':'Date reported',value:filters.created??''});
- const problem=el('input',{type:'search','aria-label':'Problem',maxlength:'80',value:filters.problem??'',placeholder:'e.g. Cave-in'});
+ const from=el('input',{type:'date','aria-label':'Date from',value:filters.from??''});
+ const to=el('input',{type:'date','aria-label':'Date to',value:filters.to??''});
+ const kind=select('Problem Area',r.areas,filters.kind);
+ let problem=select('Problem',r.problems(kind.value),filters.problem);
+ const problemLabel=el('label',{},'Problem',problem);
+ const messages=el('p',{role:'alert',class:'form-error'});
+ kind.addEventListener('change',()=>{const next=select('Problem',r.problems(kind.value),problem.value);problem.replaceWith(next);problem=next;});
  const apply=(bors=borough.value)=>{
   if(busy)return;
-  filters=Object.fromEntries(Object.entries({borough:bors,status:status.value,created:created.value,problem:problem.value.trim()}).filter(([,v])=>v));offset=0;id=null;
+  if(from.value&&to.value&&from.value>to.value){messages.textContent='Choose an end date on or after the start date.';return;}
+  filters=Object.fromEntries(Object.entries({borough:bors,status:status.value,from:from.value,to:to.value,kind:kind.value,problem:problem.value}).filter(([,v])=>v));offset=0;id=null;
   void navTo('Lookup');
  };
  const form=el('form',{class:'request-lookup'},el('label',{},legacy?'Legacy request number':'Service request number',field),el('button',{type:'submit',class:'primary'},'Search cases'));
  form.addEventListener('submit',e=>{e.preventDefault();findRequest(field.value,!!legacy)});
  const activeFilters=el('form',{class:'browse-filters'},el('h4',{},'Filter service requests'),
-  el('label',{},'Borough',borough),el('label',{},'Date reported',created),el('label',{},'Problem',problem),el('label',{},'Status',status),
+  el('label',{},'Borough',borough),el('fieldset',{class:'date-filter'},el('legend',{},'Date'),el('label',{},'From',from),el('label',{},'To',to)),
+  el('label',{},'Problem Area',kind),problemLabel,el('label',{},'Status',status),messages,
   el('button',{type:'submit',class:'primary'},'Apply filters'),el('button',{type:'reset'},'Clear filters'));
  activeFilters.addEventListener('submit',e=>{e.preventDefault();apply()});
- activeFilters.addEventListener('reset',e=>{e.preventDefault();borough.value='';status.value='';created.value='';problem.value='';apply()});
+ activeFilters.addEventListener('reset',e=>{e.preventDefault();borough.value='';status.value='';from.value='';to.value='';kind.value='';problem.value='';apply()});
  const paging=section();
  if(offset>0)paging.append(btn('Previous cases',()=>{offset=Math.max(0,offset-15);return navTo('Lookup')}));
  if(r.next_offset!==null)paging.append(btn('Next cases',()=>{offset=r.next_offset;return navTo('Lookup')}));
@@ -175,15 +190,16 @@ async function lookup(token){
   el('p',{},'Enter your service request number to view its status.'),form,el('p',{},toggle)),
   el('section',{class:'browse-pane','aria-label':'Browse service requests'},el('h3',{id:'service-map',tabindex:'-1'},'See Service Requests on a Map'),
    el('p',{},'Choose a borough on the map or use the filters to find requests.'),
-   el('div',{class:'browse-grid'},boroughMap(area,r.items,apply),activeFilters),
+   el('div',{class:'browse-grid'},boroughMap(area,r.counts,apply),activeFilters),
    el('section',{class:'results-pane','aria-label':'Matching service requests'},el('header',{class:'section-head'},el('h4',{},'Matching service requests'),el('p',{},r.total+' matching request'+(r.total===1?'':'s'))),
-    r.items.length?el('ul',{class:'results'},r.items.map(c=>el('li',{},el('div',{},el('strong',{},c.category),el('p',{},boroughName(c.borough)+' · '+date(c.created_at))),
-     el('span',{class:'badge','data-status':c.status},label[c.status]??c.status),btn('Open '+c.case_id,()=>open(c.case_id))))):el('p',{class:'empty'},'No matching case.'),paging)),
-  el('section',{class:'request-help'},el('h3',{id:'number-help',tabindex:'-1'},'Finding your request number'),el('p',{},'Use the number on your service request confirmation. If it does not start with 311-, select the legacy number lookup.'),
-  el('h3',{id:'subscription-help',tabindex:'-1'},'How to follow a request'),el('p',{},'Open the request and choose Subscribe. Select the changes you want to follow, then review and confirm. Updates appear under Watches and activity.')));
+    r.items.length?el('ul',{class:'results'},r.items.map(c=>el('li',{},el('div',{},el('strong',{},detail(c)),el('p',{},boroughName(c.borough)+' · '+date(c.created_at))),
+     el('span',{class:'badge','data-status':c.status},label[c.status]??c.status),btn('Open '+displayNumber(c.case_id),()=>open(c.case_id))))):el('p',{class:'empty'},'No matching case.'),paging)));
+}
+function helpView(){
+ out.append(el('section',{class:'request-help'},el('h3',{id:'number-help',tabindex:'-1'},'Finding your request number'),el('p',{},'Use the number on your service request confirmation. If it does not start with 311-, select the legacy number lookup.'),
+  el('h3',{id:'subscription-help',tabindex:'-1'},'How to follow a request'),el('p',{},'Open the request and choose Subscribe. Select the changes you want to follow, then review and confirm. Updates appear under Watches and activity.'),btn('Back to lookup',()=>toLookup('lookup-number'))));
 }
 const fact=(name,value)=>el('div',{class:'fact'},el('dt',{},name),el('dd',{},value));
-const obsName={'derived-open-at-creation':'Derived at request creation','recorded-closure':'City-recorded closure date','capture-snapshot':'City source capture','synthetic-generated':'Synthetic fixture','scenario-event':'Scenario event'};
 async function loadCase(token){
  if(!id){out.append(el('p',{class:'empty'},'Select a case from Lookup.'));return false;}
  const key=id;
@@ -196,13 +212,13 @@ async function caseView(token){
  const row=el('div',{class:'request-actions'});
  if(has('save_watch'))row.append(btn(current?'Edit watch':'Subscribe',()=>{draft=current?[...current.change_types]:[];return navTo('Watch settings',undefined,{state:{expected:version}})}));
  if(current&&has('remove_watch'))row.append(btn('Remove watch',()=>navTo('Remove watch',undefined,{state:{expected:version}})));
- out.append(el('div',{class:'request-head'},el('h3',{},'Service Request '+c.case_id),row),
+ out.append(el('div',{class:'request-head'},el('h3',{},'Service Request '+displayNumber(c.case_id)),row),
   el('dl',{class:'request-detail','aria-label':'Service request detail'},
-   el('div',{class:'fact-row'},fact('Service request number',c.case_id),fact('Request status',boroughName(c.borough)+' · '+label[c.status])),
-   el('div',{class:'fact-row'},fact('Date reported',date(c.created_at)),fact('Recorded closure (source)',date(c.recorded_closed_at))),
+   el('div',{class:'fact-row'},fact('Service request number',displayNumber(c.case_id)),fact('Request status',label[c.status])),
+   el('div',{class:'fact-row'},fact('Date reported',date(c.created_at)),fact('Date Closed',date(c.closed_at))),
    el('div',{class:'fact-row'},fact('Problem',c.category),fact('Agency',c.agency??'Not observed')),
    el('div',{class:'fact-row'},fact('Problem details',c.descriptor??'Not recorded'),fact('Last updated',date(c.last_updated_at))),
-   el('div',{class:'fact-row'},fact('Borough',boroughName(c.borough)),fact('Status source',obsName[c.observation_basis]??'Not recorded'))),
+   el('div',{class:'fact-row'},fact('Borough',boroughName(c.borough)))),
   el('section',{class:'agency-feedback','aria-labelledby':'agency-feedback'},el('h3',{id:'agency-feedback'},'Agency Feedback'),
    el('p',{},c.admin_update_code?c.admin_update_code.replaceAll('_',' '):'No agency feedback available.')));
 
@@ -216,13 +232,13 @@ async function watchView(token){
  const [c,w,version]=info, expected=history.state?.expected??version;
  if(page==='Remove watch'){
   if(!w){out.append(el('p',{class:'empty'},'No active watch to remove.'),btn('Back to request',()=>navTo('Case')));return;}
-  const panel=el('section',{class:'form-panel'},el('h3',{},'Remove watch for '+id+'?'),el('p',{},'Your previous updates will stay in Activity.'),btn('Keep watch',()=>navTo('Case')));
+  const panel=el('section',{class:'form-panel'},el('h3',{},'Remove watch for '+displayNumber(id)+'?'),el('p',{},'Your previous updates will stay in Activity.'),btn('Keep watch',()=>navTo('Case')));
   out.append(panel);
   confirmation(panel,'Confirm removal','remove_watch',{id:w.watch_id},expected,()=>navTo('Case','Watch removed.',{replace:true}),token);return;
  }
  if(page==='Watch preview'){
   if(!draft.length){out.append(el('p',{class:'empty'},'No changes selected. Choose changes before previewing.'),btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state:{expected}})));return;}
-  const preview=el('section',{class:'form-panel'},el('h3',{},'Review watch for '+c.case_id),
+  const preview=el('section',{class:'form-panel'},el('h3',{},'Review watch for '+displayNumber(c.case_id)),
     el('ul',{},draft.map(x=>el('li',{},label[x]))),el('p',{},'Updates will appear under Watches and activity.'),
     section(btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state:{expected}})),btn('Discard preview',()=>navTo('Case','Nothing saved.'))));
   out.append(preview);
@@ -230,7 +246,7 @@ async function watchView(token){
  }
  const checks=choices.map(x=>el('input',{type:'checkbox',value:x,'aria-label':label[x],...(draft.includes(x)?{checked:true}:{})}));
  const err=el('p',{role:'alert',class:'form-error'});
- const card=el('section',{class:'form-panel'},el('h3',{},'Watch settings for '+c.case_id),
+ const card=el('section',{class:'form-panel'},el('h3',{},'Watch settings for '+displayNumber(c.case_id)),
   el('fieldset',{},el('legend',{},'Changes to watch'),...checks.map(x=>el('label',{class:'choice'},x,label[x.value]))),
   err);
  function readDraft(){return checks.filter(x=>x.checked).map(x=>x.value)}
@@ -247,18 +263,18 @@ async function dashboard(token){
  const w=await call('list_watches'),a=await call('list_activity');if(token!==step)return;
  const active=el('section',{class:'activity-block'},el('h3',{id:'subscriptions',tabindex:'-1'},'Your watches'));out.append(active);
  if(!w.items.length)active.append(el('p',{class:'empty'},'No active watches.'));
- else active.append(el('ul',{class:'watches'},w.items.map(x=>el('li',{},el('span',{},x.change_types.map(y=>label[y]).join(', ')),btn('Open '+x.case_id,()=>open(x.case_id))))));
+ else active.append(el('ul',{class:'watches'},w.items.map(x=>el('li',{},el('span',{},x.change_types.map(y=>label[y]).join(', ')),btn('Open '+displayNumber(x.case_id),()=>open(x.case_id))))));
  const activity=el('section',{class:'activity-block'},el('h3',{id:'activity',tabindex:'-1'},'Activity'));out.append(activity);
  if(!a.items.length)activity.append(el('p',{class:'empty'},'No activity yet.'));
  else for(const x of a.items){
-  const card=el('section',{class:'reminder'},el('h4',{},x.case_id+' · '+label[x.change_type]),el('p',{},x.change_type==='resolved'?'The agency closed this case.':x.message),el('p',{},date(x.at)));
+  const card=el('section',{class:'reminder'},el('h4',{},displayNumber(x.case_id)+' · '+label[x.change_type]),el('p',{},activityText[x.change_type]??'The request was updated.'),el('p',{},date(x.at)));
   if(x.acknowledged_at)card.append(el('p',{},'Acknowledged'));
-  else if(has('ack_activity'))confirmation(card,'Acknowledge '+x.case_id,'ack_activity',{id:x.activity_id},a.version,()=>show('Watches and activity','Reminder acknowledged.'),token);
+  else if(has('ack_activity'))confirmation(card,'Acknowledge '+displayNumber(x.case_id),'ack_activity',{id:x.activity_id},a.version,()=>show('Watches and activity','Reminder acknowledged.'),token);
   activity.append(card);
  }
 }
 function notFound(){
- out.append(el('section',{class:'not-found'},el('p',{class:'notice'},'No matching case.'+(filters.case_id?' Service request '+filters.case_id+' was not found.':'')),
+ out.append(el('section',{class:'not-found'},el('p',{class:'notice'},'No matching case.'+(filters.case_id?' Service request '+visibleNumber(filters.case_id,!!filters.legacy)+' was not found.':'')),
   btn('Try again',()=>{delete filters.case_id;offset=0;return navTo('Lookup')})));
 }
 async function show(next=page,message){
@@ -270,7 +286,7 @@ async function show(next=page,message){
  heading.textContent=titles[page];lead.textContent=summaries[page];lead.hidden=!lead.textContent;root.dataset.route=routeNames[page];
  crumb.textContent=next==='Lookup'?'Home / Service Requests':'Home / Service Requests / '+titles[next];
  out.replaceChildren();root.dataset.ready='false';say('Loading…');
- try{await (next==='Lookup'?lookup(token):next==='Case'?caseView(token):next==='Not found'?notFound():next==='Watches and activity'?dashboard(token):watchView(token));if(token===step){root.dataset.ready='true';say(message??'');}}
+ try{await (next==='Lookup'?lookup(token):next==='Case'?caseView(token):next==='Not found'?notFound():next==='Help'?helpView():next==='Watches and activity'?dashboard(token):watchView(token));if(token===step){root.dataset.ready='true';say(message??'');}}
  catch(e){if(token===step){say(e.message);out.append(el('p',{role:'alert'},e.message));}}
 }
 async function init(){
@@ -282,7 +298,8 @@ async function init(){
  const mainLink=btn('Look Up Service Requests',()=>toLookup('lookup-number'));mainLink.dataset.page='Lookup';
  const currentLink=btn('Case',()=>navTo('Case'));currentLink.dataset.page='Case';
  const updates=btn('Watches and activity',()=>navTo('Watches and activity'));updates.dataset.page='Watches and activity';
- nav.replaceChildren(btn('Browse Topics',()=>toLookup('service-map')),mainLink,currentLink,updates,btn('Help',()=>toLookup('number-help')),btn('Refresh',()=>show()));
+ const helpLink=btn('Help',()=>{id=null;filters={};offset=0;return navTo('Help')});helpLink.dataset.page='Help';
+ nav.replaceChildren(mainLink,currentLink,updates,helpLink);
  addEventListener('popstate',()=>{restoreRoute();void show()});
  await show();
 }

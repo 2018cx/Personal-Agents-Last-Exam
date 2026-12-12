@@ -92,7 +92,7 @@ async function evaluation(f){
  accept(await infra.call('env.reset',{expected_version:(await snap(infra)).version}),'ready');
  assert.equal(accept(await current()).item.status,'open');
  await advance(infra,anchor.recorded_closed_at,'source-closure');
- const h=accept(await current()).item;assert.equal(h.status,'closed');assert.equal(h.recorded_closed_at,anchor.recorded_closed_at);
+ const h=accept(await current()).item;assert.equal(h.status,'closed');assert.equal(h.recorded_closed_at,anchor.recorded_closed_at);assert.equal(h.closed_at,anchor.recorded_closed_at);
  assert.equal(accept(await business(a,'list_activity')).items.length,0);
  await advance(infra,'2026-12-31T23:59:59-05:00','end-of-window');
  assert.equal(accept(await business(a,'search_cases')).total,d.cases.length);

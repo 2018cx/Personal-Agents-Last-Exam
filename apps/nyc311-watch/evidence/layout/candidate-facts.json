@@ -3,7 +3,7 @@
     "facts_version": 9,
     "url": "Local Web Host #/lookup",
     "viewport": 1363,
-    "scroll_h": 1826,
+    "scroll_h": 2564,
     "top": {
       "h": 252,
       "bg": "rgb(246, 246, 246)"
@@ -12,16 +12,20 @@
       "w": 0
     },
     "columns": {
-      "n": 1,
-      "w": 905
+      "n": 2,
+      "w": 674
     },
     "content": {
-      "x": 217,
-      "w": 905
+      "x": 232,
+      "w": 882
     },
     "cards": null,
-    "rows": null,
-    "pictures": 0.147,
+    "rows": {
+      "w": 900,
+      "h": 55,
+      "cells": 3
+    },
+    "pictures": 0.152,
     "type": {
       "body_px": 16,
       "heading_px": 41
@@ -35,9 +39,9 @@
   },
   "case-detail": {
     "facts_version": 9,
-    "url": "Local Web Host #/request?request=R202608-06&case_id=R202608-06",
+    "url": "Local Web Host #/request?request=311-31058361&case_id=311-31058361",
     "viewport": 1280,
-    "scroll_h": 1055,
+    "scroll_h": 1072,
     "top": {
       "h": 252,
       "bg": "rgb(246, 246, 246)"
@@ -47,16 +51,16 @@
     },
     "columns": {
       "n": 1,
-      "w": 756
+      "w": 730
     },
     "content": {
-      "x": 175,
-      "w": 756
+      "x": 190,
+      "w": 730
     },
     "cards": null,
     "rows": {
-      "w": 930,
-      "h": 68,
+      "w": 900,
+      "h": 71,
       "cells": 2
     },
     "pictures": 0,
