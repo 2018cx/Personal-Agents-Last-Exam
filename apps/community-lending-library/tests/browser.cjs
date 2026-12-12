@@ -51,7 +51,7 @@ async function main(){
       layout[measure]={...f,url:'http://127.0.0.1/'+new URL(page.url()).hash,shot};
     }
     if(screenDir){fs.mkdirSync(screenDir,{recursive:true});await page.screenshot({path:path.join(screenDir,name),fullPage:false});}
-    assert.doesNotMatch(await page.locator('body').innerText(), /\b(?:fictional|simulated|demonstration)\b/i);
+    assert.doesNotMatch(await page.locator('body').innerText(), /\b(?:fictional|simulated|demonstration)\b|Lending state loaded|real handovers|[Cc]ustody is unchanged|[Ii]nvalidate this request|no custody change/i);
     const d=s.snapshot.data, heading=await page.getByRole('heading',{level:2}).innerText(), status=await page.locator('#status').innerText();
     const alerts=(await page.getByRole('alert').allTextContents()).filter(Boolean);
     const visible=(await page.locator('article h3').allTextContents()).slice(0,3).join(', ');
@@ -141,6 +141,21 @@ async function main(){
   await press('Current loans');await text('Loan date');await text('On loan');
   const originalLoan=(await read('list_loans')).loans[0];assert.equal(originalLoan.id,'L2');
   await screen('11-loan','Accepted replacement opens one loan; independent Agent sees L2.');
+  const noLoanActions=async()=>{
+   assert.equal(await page.getByRole('button',{name:'Request return for Magnifying glass · Copy 2',exact:true}).count(),0);
+   assert.equal(await page.getByRole('button',{name:'Preview renewal for Magnifying glass · Copy 2',exact:true}).count(),0);
+  };
+  await press('Request return for Magnifying glass · Copy 2');await text('Return request pending');
+  await noLoanActions();assert.equal((await read('list_loans')).loans[0].return_pending,true);
+  await page.reload();await text('Return request pending');await noLoanActions();
+  await press('Activity and receipts');
+  await press('Cancel return request for Magnifying glass · Copy 2');
+  const beforeKeep=await data();
+  await press('Keep request');await noChange(beforeKeep);
+  assert.equal((await read('list_loans')).loans[0].return_pending,true);
+  await press('Cancel return request for Magnifying glass · Copy 2');await press('Confirm cancellation');await text('Request cancelled.');
+  assert.equal((await read('list_loans')).loans[0].return_pending,false);
+  await press('Current loans');await text('On loan');
   await press('Preview renewal for Magnifying glass · Copy 2');await text('Proposed due:');
   const preRenew=await data();
   assert.equal(preRenew.snapshot.data.loans.at(-1).renewed,false);
@@ -148,13 +163,18 @@ async function main(){
   await press('Confirm renewal');await text('Renewal confirmed');
   const renewed=(await data()).snapshot.data.loans.at(-1);
   assert.equal(renewed.renewed,true);assert.equal(Date.parse(renewed.due_at)-Date.parse(originalLoan.due_at),3*86400000);
-  await screen('13-renew-confirmed','Core extended due date by exactly three days.');
-  await press('Request return for Magnifying glass · Copy 2');await text('Return requested');
-  assert.equal((await read('list_loans')).loans[0].returned_at,null);
-  await screen('14-return-pending','Return request did not close loan or release custody.');
-  await desk('return',1,'accepted','browser-return');
+  await screen('13-renew-confirmed','Core extended the due date by exactly three days; another renewal is not offered.');
+  assert.equal(await page.getByRole('button',{name:'Preview renewal for Magnifying glass · Copy 2',exact:true}).count(),0);
+  await page.reload();await text('On loan');
+  assert.equal(await page.getByRole('button',{name:'Preview renewal for Magnifying glass · Copy 2',exact:true}).count(),0);
+  await press('Request return for Magnifying glass · Copy 2');await text('Return request pending');await noLoanActions();
+  await page.reload();await text('Return request pending');await noLoanActions();
+  const pendingReturn=(await read('list_loans')).loans[0];
+  assert.equal(pendingReturn.returned_at,null);assert.equal(pendingReturn.return_pending,true);
+  await screen('14-return-pending','Return is pending after reload; the loan stays open; there is no duplicate return or renewal control.');
+  await desk('return',2,'accepted','browser-return');
   await press('Refresh');await text('Returned');
-  assert.ok((await read('list_loans')).loans[0].returned_at);
+  assert.ok((await read('list_loans')).loans[0].returned_at);assert.equal((await read('list_loans')).loans[0].return_pending,false);
   await screen('15-returned','Refreshed view reflects independent desk acceptance; loan closed.');
   await press('Activity and receipts');await text('Checkout');await text('Return');assert.equal(await page.getByText(/browser-checkout|browser-return|Attempt [0-9]|Catalog ID/).count(),0);
   await screen('16-receipts','Named checkout/return desk receipts after independent events.');
@@ -225,7 +245,7 @@ async function main(){
   assert.equal(renderedPhotos.length,44);
   assert.equal(new Set(renderedPhotos.map(i=>i.src)).size,44);
   assert.ok(renderedPhotos.every(i=>i.width>0&&i.height>0&&/^\/photos\/i[0-9]+\.jpg$/.test(i.src)));
-  for(const id of ['I6','I26','I29','I37']){
+  for(const id of ['I6','I7','I14','I19','I26','I28','I29','I32','I37']){
     const credit=photoCredits.find(r=>r.item_id===id), item=(await evaluation.agent.call(APP+'.get_item',{item_id:id})).item;
     const rendered=renderedPhotos.find(x=>x.src==='/'+credit.file);
     assert.equal(item.name,credit.catalog_title);

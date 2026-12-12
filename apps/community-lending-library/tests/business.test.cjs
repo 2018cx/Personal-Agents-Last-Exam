@@ -27,17 +27,25 @@ test('checkout exact tuple, cancellation and late outcome, rejected/accepted rec
  assert.equal(call(d,'list_loans').result.loans.length,0);
  const retry=call(d,'request_checkout',{hold_id:'H1'});d=retry.data;assert.equal(retry.result.attempt.attempt,3);
  d=send(d,payload('checkout',3),'desk_outcome',undefined,'accepted-checkout');
- const loan=call(d,'list_loans').result.loans[0];assert.equal(loan.copy_id,'C4');
+ const loan=call(d,'list_loans').result.loans[0];assert.equal(loan.copy_id,'C4');assert.equal(loan.return_pending,false);
  const preview=call(d,'preview_renewal',{loan_id:loan.id});assert.equal(preview.result.eligible,true);
  d=call(d,'confirm_renewal',{loan_id:loan.id}).data;
  assert.equal(call(d,'preview_renewal',{loan_id:loan.id}).result.reason,'already_renewed');
  const ret=call(d,'request_return',{loan_id:loan.id});d=ret.data;
- assert.equal(call(d,'list_loans').result.loans[0].returned_at,null);
+ const pending=call(d,'list_loans').result.loans[0];
+ assert.equal(pending.returned_at,null);assert.equal(pending.return_pending,true);
+ assert.deepEqual(call(d,'list_loans').data,d);
  d=send(d,payload('return',1,'rejected'),'desk_outcome',undefined,'rejected-return');
  assert.equal(call(d,'list_loans').result.loans[0].returned_at,null);
+ assert.equal(call(d,'list_loans').result.loans[0].return_pending,false);
+ const retryReturn=call(d,'request_return',{loan_id:loan.id});d=retryReturn.data;
+ assert.equal(call(d,'list_loans').result.loans[0].return_pending,true);
+ d=call(d,'cancel_request',{attempt_id:retryReturn.result.attempt.id}).data;
+ assert.equal(call(d,'list_loans').result.loans[0].return_pending,false);
  d=call(d,'request_return',{loan_id:loan.id}).data;
- d=send(d,payload('return',2),'desk_outcome',undefined,'accepted-return');
+ d=send(d,payload('return',3),'desk_outcome',undefined,'accepted-return');
  assert.ok(call(d,'list_loans').result.loans[0].returned_at);
+ assert.equal(call(d,'list_loans').result.loans[0].return_pending,false);
  assert.equal(call(d,'get_item',{item_id:'I2'}).result.copies.find(x=>x.id==='C4').status,'available');
 });
 test('FIFO promotes at historical expiry with committed-state equality on reads',()=>{
