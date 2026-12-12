@@ -116,10 +116,13 @@ test('waitlist denies the current borrower and maintenance-only items without at
  assert.equal(call(m2,'list_holds',{},ownCtx).result.member_name,'Arun Patel');
 });
 
-test('authored catalog metadata and labelled copy schedules are publicly useful without disclosing borrower identity',()=>{
+test('verified catalog metadata and synthetic copy schedules are publicly useful without disclosing borrower identity',()=>{
  const src=data(), r=call(src,'get_item',{item_id:'I2'}).result;
- assert.equal(r.item.category,'Learning');assert.equal(r.item.subcategory,'Optics');
- assert.ok(r.item.specification&&r.item.storage_location&&r.item.tags.length);
+ const factual=require('../data/indy-public-facts.json').rows.I2;
+ assert.equal(r.item.category,factual.source_category);
+ assert.equal(r.item.brand,factual.manufacturer);
+ assert.equal(r.item.specification,factual.model||undefined);
+ assert.ok(r.item.storage_location&&r.item.tags.length);
  const borrowedCopy=r.copies.find(c=>c.id==='C3');
  assert.equal(r.item.next_due_at,src.loans.find(l=>l.copy_id==='C3').due_at);
  assert.equal(borrowedCopy.due_at,r.item.next_due_at);
