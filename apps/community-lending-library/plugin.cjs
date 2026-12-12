@@ -110,6 +110,7 @@ function addQueue(d,m,id,t,sequence=d.next_sequence){
  if(d.queue.length>=200)fail('capacity_reached','Local queue limit reached.');
  d.next_sequence++;d.queue.push({item_id:id,member_id:m,sequence,joined_at:iso(t)});
 }
+const returnPending=(d,l)=>current(l)&&d.attempts.some(r=>pending(r)&&r.operation==='return'&&r.reference_id===l.id&&r.copy_id===l.copy_id&&own(r,l.member_id));
 function renewal(d,l,t){
  let reason='eligible';
  const item=lookup(d.copies,l.copy_id).item_id;
@@ -117,7 +118,7 @@ function renewal(d,l,t){
  else if(epoch(l.due_at)<=t||hasOverdue(d,l.member_id,t))reason='overdue';
  else if(l.renewed)reason='already_renewed';
  else if(forItem(d,item).some(q=>!own(q,l.member_id)))reason='member_waiting';
- else if(d.attempts.some(r=>pending(r)&&r.operation==='return'&&r.reference_id===l.id))reason='return_pending';
+ else if(returnPending(d,l))reason='return_pending';
  return {loan_id:l.id,eligible:reason==='eligible',due_at:l.due_at,proposed_due_at:reason==='eligible'?iso(epoch(l.due_at)+3*DAY):l.due_at,reason};
 }
 function makeAttempt(d,operation,r,t){
@@ -165,7 +166,7 @@ function handleTool(ctx,orig,name,a){
   }
   case 'get_item':return read({now,item:summary(d,a.item_id,m),copies:itemCopies(d,a.item_id).map(c=>{const loan=d.loans.find(l=>l.copy_id===c.id&&current(l));return {id:c.id,accession:c.accession,status:copyStatus(d,c),...(loan?{due_at:loan.due_at}:{}),...(own(loan,m)?{your_due_at:loan.due_at}:{})};})});
   case 'list_holds':return read({now,member_name:lookup(d.members,m).name,holds:d.holds.filter(h=>own(h,m)).map(h=>({...publicRow(h),checkout_pending:d.attempts.some(r=>pending(r)&&r.operation==='checkout'&&r.reference_id===h.id)})),queue:d.queue.filter(q=>own(q,m)).map(q=>({item_id:q.item_id,position:summary(d,q.item_id,m).your_position,length:forItem(d,q.item_id).length}))});
-  case 'list_loans':return read({now,loans:d.loans.filter(x=>own(x,m)).map(x=>({...publicRow(x),overdue:due(x,t)}))});
+  case 'list_loans':return read({now,loans:d.loans.filter(x=>own(x,m)).map(x=>({...publicRow(x),overdue:due(x,t),return_pending:returnPending(d,x)}))});
   case 'list_activity':return read({now,attempts:d.attempts.filter(x=>own(x,m)).map(publicRow)});
   case 'preview_renewal':return read(renewal(d,mine(d.loans,a.loan_id),t));
   case 'confirm_hold':{
