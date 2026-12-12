@@ -1,42 +1,26 @@
-# Subscription Exit: layout evidence
+# Subscription Exit layout evidence
 
-[Integrated review report](report/index.html) · [Raw #319 output](layout-compare.txt) · [Coverage by workflow](workflow-coverage.json) · [Independent Chromium/Core trace](../interaction-trace.json)
+[Three-pair official report](report/index.html) · [Raw v9 output](layout-compare.txt) · [Payment history supplemental comparison](sparse-payment/report/index.html) · [Chromium/Core trace](../interaction-trace.json)
 
-| Matching state | Spotify reference | Echo Arbor | Official #319 |
+| Signed-in Free state | Spotify | Echo Arbor | Official v9 |
 | --- | --- | --- | --- |
-| Signed-in Free account overview, never subscribed | [Live overview](https://www.spotify.com/us/account/overview/) · [December 3 capture](../reference/spotify-free-overview-2026-12-03.png) | [Frame 21](../implementation/21-free-overview-no-billing.png) | **0.75**, 0.50 pass mark; previous GUI at the same Free state measured 0.44 |
-| Signed-in Free subscription management, never subscribed | [Live manage page](https://www.spotify.com/us/account/subscription/manage/) · [December 3 capture](../reference/spotify-free-manage-2026-12-03.png) | [Frame 23](../implementation/23-free-manage-no-billing.png) | **0.82**, 0.50 pass mark. |
-| Signed-in Free payment history, no payments | [Live payment history](https://www.spotify.com/us/account/payment-history/) · [December 3 capture](../reference/spotify-free-empty-payment-2026-12-03.png) | [Frame 22](../implementation/22-free-empty-payment-history.png) | Side by side; N/A numerically. The original empty page has no measurable content column, card grid or list. [Measured DOM facts](empty-payment-facts.json). |
+| Account overview, never subscribed | [Original](../reference/spotify-free-overview-2026-12-03.png) | [Frame 21](../implementation/21-free-overview-no-billing.png) | 0.75 |
+| Manage subscription, never subscribed | [Original](../reference/spotify-free-manage-2026-12-03.png) | [Frame 23](../implementation/23-free-manage-no-billing.png) | 0.82 |
+| Payment history, no payments or refunds | [Original, December 12](../reference/spotify-free-payment-history-2026-12-12.jpg) | [Frame 22](../implementation/22-free-empty-payment-history.png) | Unscored: sparse original and App; [raw facts](empty-payment-facts.json) |
 
-The three original images are fresh Chrome screenshots from the authorized Free session, with the top-right account control masked after capture. No change to page layout or measured data and no credential, account detail or live payment record was exported. All matching pairs used at 1363×936 CSS pixels; the Spotify full-page image excludes its 15 px scrollbar. The overview and distinct subscription management page are scored. The captured Free account was never subscribed; it is compared to a matching clean Free binding, not the separate sandbox post-expiry state.
+All three requested pairs were included in the official v9 run. The scored mean is 0.79; v9 reports **incomplete** because this genuine empty state has fewer than 12 visible text boxes below the header and has no card grid or list. The photo is the live [signed-in Spotify payment history](https://www.spotify.com/us/account/payment-history/) from a Free test account with no payment records, not a support article. It contains no account details and is not the paid-history workflow.
 
-The whole App now uses the dark centered single-column account shell. The Free overview puts existing routes in five groups: Subscription, Payment, Security, Activity, and Library. The paid overview and management page expose real fixture status and date-dependent actions. Benefits, feedback, and final confirmation are standalone stages, followed by a receipt-like result with confirmation and effective dates. Withdrawal has a distinct review and result. The account identity screen is read-only. Spotify Edit personal info combines editable personal information and save controls; the App intentionally has no corresponding edit workflow, so that screen is not used for numerical comparison. Spotify Liked Songs is in the player surface, while this App shows a read-only, date-sorted account favourites list. We do not score an empty/free or anonymous player state against the populated account list.
+For the third pair we additionally ran the same v9 geometry calculation and comparison formula with just one declared extraction change: the minimum for detecting a text column is 4 visible boxes instead of 12, on **both** pages. [The supplemental result](sparse-payment/score.txt) is not an official v9 pass or a calibrated standalone metric. It lets review compare measured header height, content position and text-band width without adding fake rows. The candidate retains its own brand/header and the local View plans action. The plan panel, the empty-state explanation, and read-only navigation use the same workflow state as the reference.
 
-The three newly rendered App Free screenshots use the prior authorized, redacted same-state original captures; the originals themselves were not recaptured. The current report does not pair a Help page, older product crop, or historical exhibit with any paid App page. See the separate [official Spotify cancellation guide](https://support.spotify.com/us/article/cancel-premium/) and [receipts guide](https://support.spotify.com/us/article/check-receipts/) for workflow guidance only. For paid screenshots, overview, Manage Plan, all three pre-confirmation cancellation states, the already-canceled state, and the before/after withdrawal states require an authorized Spotify-direct-billed account at the corresponding lifecycle step. Receipt and history states additionally require matching private account records. No actual paid membership was purchased, canceled, or reactivated. The $0 promotion on the Free capture is an offer, not a paid account state. Its eligibility and payment requirements were not tested: redeeming would initiate a new subscription with post-trial recurring billing, outside the authorized Free-only measurement. Therefore the offer was not redeemed.
+Captured on December 12 at 1363×936 CSS pixels, DPR 1. The candidate runs on shared Web Host at upstream `40393ae0b3678ed39435542f184b6b4c48c08ea4` (runtime 1.6.0/Core 1.2.0), Chromium 156.0.8078.149 and Node 24.24.0. Replayed 24 full-page Chromium states with independent Core reads; payment history uses the never-subscribed synthetic fixture. Artifacts bind to the GUI and test files in this change. Older reference captures for the first two rows remain unchanged.
 
 ## Reproduce
 
-- Tested base: PR head `c428697afed531797d568991c1e0e1b83b92542f` plus this revision. December 3 upstream `4d815e7c733d100a6783b1d59048c7eb0e450af6` supplies runtime 1.6.0 / Core API 1.2.0 and official #319 v9 (identical runtime and skill trees to the previously pinned `a53babc328865678d04ca6d971ae7e4e0a3273ca`).
-- Capture: cloud Chrome with settled live Spotify document; App Chromium 158.0.8127.0 via the shared Web Host. App uses a state-driven Free seed bound through Core Infra; desktop walk-through is 1280×900, mobile 390×844, and matched Free passes use 1363×936. No private Spotify account data enters the application. Published plan facts and media catalogue identifiers are sourced separately from the live screen comparisons.
-- Originals: the [compatibility adapter](cua-facts-compat.py) emits v9 geometry metric logic for the cloud browser's read-only DOM bridge. It substitutes equivalent JS/DOM primitives (map cache, DFS text walker, number parsing, 0/1 array and SVG element check), not layout calculations or scoring. It excludes the session URL query parameters from the published facts. Compute candidate facts in local Chromium with unmodified upstream FACTS. Keep raw input captures private and redact before publication.
+Use the existing `cua-facts-compat.py` with the upstream `layout_facts.py` on the original live page. The App test captures pages and evaluates the official FACTS expression when `PALE_LAYOUT_JS` and `PALE_SCREENSHOTS` are set. To reproduce the supplemental extraction, change only `leaves.length >= 12` to `leaves.length >= 4` in the temporary expression on each side; leave upstream unchanged. The stored JSON avoids needing a signed-in capture to recompute the reports:
 
 ```sh
-S=/path/to/upstream/skills/env/skills/gui-layout-compare/scripts
-L=apps/subscription-exit/evidence/layout
-python3 "$L/cua-facts-compat.py" "$S/layout_facts.py" > /tmp/spotify-auth-facts.js
-# Evaluate the function printed above in the authorized settled Spotify tab using
-# the read-only browser bridge, recording displayed state and viewport, then capture it.
-python3 - "$S/layout_facts.py" > /tmp/pale-facts.js <<'PY'
-import ast, sys
-for node in ast.parse(open(sys.argv[1]).read()).body:
-    if isinstance(node, ast.Assign) and any(getattr(x, 'id', '') == 'FACTS' for x in node.targets):
-        print(ast.literal_eval(node.value))
-        break
-PY
-PALE_RUNTIME_ROOT=/path/to/upstream/runtime PLAYWRIGHT_MODULE=/path/to/playwright \
-CHROMIUM_PATH=/path/to/chromium PALE_LAYOUT_JS=/tmp/pale-facts.js \
-PALE_SCREENSHOTS=/tmp/subscription-exit-captures node apps/subscription-exit/tests/browser.cjs
-python3 "$L/render-review.py" "$S/layout_compare.py"
+python3 render-review.py /path/to/layout_compare.py
+python3 /path/to/layout_compare.py sparse-payment/reference.json sparse-payment/candidate.json --title 'Supplemental sparse page diagnostic (not official v9)'
 ```
 
-The generated report opens directly from a checkout and contains both images for each measured pair. It links the raw score, the App state trace, and the separate unscored capture pairs.
+The remaining paid and cancellation views retain their existing state-specific evidence. No Spotify purchase, renewal change, or account-data export was required.

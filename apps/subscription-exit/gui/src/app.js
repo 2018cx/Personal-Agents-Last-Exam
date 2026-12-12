@@ -12,7 +12,7 @@ css.replaceSync(`
 .se-pill{background:#385147;color:#d4ffdf;width:max-content;max-width:100%;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}.se-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.se-data{display:grid;gap:4px;background:var(--soft);padding:11px 13px;border-radius:9px}.se-data strong{font-size:15px;overflow-wrap:anywhere}
 .se-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.se-main button{border-radius:999px;padding:9px 17px;background:#242424;color:white;border:1px solid #858585;font-weight:700;min-height:44px}.se-main button:hover,.se-head-note:hover{background:#3b3b3b}.se-main button:focus-visible,.se-head-note:focus-visible{outline:2px solid #77f1a2;outline-offset:3px}
 .se-main .se-primary{background:#1ed760;color:#000;border-color:transparent}.se-main .se-primary:hover{background:#5bef8d}.se-main .se-danger{background:#f7f7f7;color:#111;border-color:transparent}.se-main .se-danger:hover{background:white}
-.se-empty{padding:42px 12px;text-align:center;color:var(--muted)}.se-group-actions button span:first-child{margin-left:0}.se-back-row{justify-self:start}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
+.se-free-payment .se-main{gap:0}.se-free-payment .se-main h1{font-size:clamp(32px,6vw,48px);margin:54px 0 34px}.se-main .se-payment-back{width:48px;height:48px;padding:0;justify-self:start;border:0;font-size:29px;line-height:1}.se-payment-plan{width:min(100%,400px);box-sizing:border-box;padding:15px 16px 0;border-radius:6px;background:#242424}.se-payment-plan p{margin:0 0 14px}.se-main .se-payment-plan button{background:transparent;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;padding:10px 0}.se-main .se-payment-plan button:hover{background:var(--soft)}.se-payment-empty{text-align:center;margin:46px 0 0}.se-payment-empty p{margin:12px 0 0;font-size:14px}.se-empty{padding:42px 12px;text-align:center;color:var(--muted)}.se-group-actions button span:first-child{margin-left:0}.se-back-row{justify-self:start}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
 .se-steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}.se-steps li{padding:7px 0;border-bottom:2px solid var(--line)}.se-steps [aria-current=step]{font-weight:700;color:var(--ink);border-color:#1ed760}
 .se-options{display:grid;gap:8px}.se-choice{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px}.se-choice:has(input:checked){border-color:#78d5a5;background:#233d31}
 .se-faq{padding:8px 0;border-top:1px solid var(--line)}.se-faq summary{cursor:pointer;font-weight:700}.se-faq p{margin:8px 0 0}.se-choice input{width:auto;min-width:0;accent-color:#1ed760}.se-notice:not(:empty){background:#233d31;border-left:4px solid #70e6a0;border-radius:6px;padding:11px 13px;font-weight:620}.se-error:not(:empty){background:#492e35;border-color:#fa91a7}
@@ -188,6 +188,7 @@ async function display(target=view,notice='',mode='push',route=null){
   root.querySelector('.se-frame').classList.toggle('se-free-overview',freshFree&&target==='account');
  root.querySelector('.se-frame').classList.toggle('se-free-manage',freshFree&&target==='manage');
   root.querySelector('.se-frame').classList.toggle('se-manage',!freshFree&&target==='manage');
+  root.querySelector('.se-frame').classList.toggle('se-free-payment',freshFree&&target==='billing');
   const matchingEpoch=route?route.epoch===x.version.epoch:routeEpoch===x.version.epoch;
   const ref=route?.ref||(route?null:target==='result'?result?.id:draft);
   const currentDraft=matchingEpoch?x.open_previews.find(p=>p.id===ref):undefined;
@@ -229,11 +230,19 @@ async function display(target=view,notice='',mode='push',route=null){
       bar,actions(button('Back to account',()=>display('account')))));
   }else if(target==='billing'){
    const billing=stateHistory(x).filter(r=>r.amount_minor!==undefined);
-   area.append(button('Back to account',()=>display('account'),'se-back-row'));
-   if(freshFree)area.append(card('Your subscription',muted('You are currently on our free service.'),button('View plans',()=>display('manage'))));
-   area.append(card('Order history',billing.length?
-    table(['Date (UTC)','Description','Amount'],billing.map(r=>[date(r.at),historyLabel[r.kind],price(x.plan,r.amount_minor)])):
-    el('p',{class:'se-empty'},'No payments found')));
+   if(freshFree&&!billing.length){
+    const back=button('‹',()=>display('account'),'se-payment-back');back.setAttribute('aria-label','Back to account');
+    area.replaceChildren(back,el('h1',{},'Payment history'),
+     el('section',{class:'se-payment-plan','aria-label':'Current subscription'},
+      el('p',{},'You are currently on our free service.'),button('View plans',()=>display('manage'))),
+     el('section',{class:'se-payment-empty','aria-labelledby':'se-no-payments'},
+      el('h2',{id:'se-no-payments'},'No payments found'),el('p',{},'You have no payments or refunds from the past two years.')),message);
+   }else{
+    area.append(button('Back to account',()=>display('account'),'se-back-row'));
+    area.append(card('Order history',billing.length?
+     table(['Date (UTC)','Description','Amount'],billing.map(r=>[date(r.at),historyLabel[r.kind],price(x.plan,r.amount_minor)])):
+     el('p',{class:'se-empty'},'No payments found')));
+   }
   }else if(target==='security'){
    area.append(card('Sign-in and security',data('Account name',x.account_name)));
   }else if(target==='library'){

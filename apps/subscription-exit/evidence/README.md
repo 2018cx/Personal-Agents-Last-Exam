@@ -8,9 +8,9 @@ Scope: [approved plan](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/b
 | --- | --- | --- |
 | Free account overview, never subscribed | [Authorized Spotify capture](reference/spotify-free-overview-2026-12-03.png) | [Current Free overview](implementation/21-free-overview-no-billing.png) |
 | Free subscription management | [Authorized Spotify capture](reference/spotify-free-manage-2026-12-03.png) | [Current Free management](implementation/23-free-manage-no-billing.png) |
-| Empty payment history, never subscribed | [Authorized Spotify capture](reference/spotify-free-empty-payment-2026-12-03.png) | [Current empty payment history](implementation/22-free-empty-payment-history.png) |
+| Empty payment history, never subscribed | [Authorized Spotify capture](reference/spotify-free-payment-history-2026-12-12.jpg) | [Current empty payment history](implementation/22-free-empty-payment-history.png) |
 
-See the [integrated report](layout/report/index.html) and [raw #319 score](layout/layout-compare.txt). The first two pairs are measured. The third is a genuine matching visual pair but the original lacks a measurable content list, grid or column. Remaining steps are App-only evidence with the relevant original-account requirements listed in the report. Official Spotify Help is linked only as a source for workflow behavior.
+See the [integrated report](layout/report/index.html) and [raw #319 score](layout/layout-compare.txt). All three matching pairs are captured. Official v9 scores two: its 12-text-box threshold leaves the original empty payment page unscored. The [supplemental empty-state comparison](layout/sparse-payment/report/index.html) applies a lower text-box threshold to both pages separately. Remaining steps are App-only evidence with the relevant original-account requirements listed in the report. Official Spotify Help is linked only as a source for workflow behavior.
 
 ## Reproduce current implementation
 

@@ -237,13 +237,19 @@ async function main(){
   await freePage.goBack();await heading('Echo Arbor Free',freePage);
  }
 
- await button('View order history',freePage).click();await heading('Order history',freePage);await text('No payments found',freePage);
+ await button('View order history',freePage).click();await heading('Payment history',freePage);await heading('No payments found',freePage);await text('You have no payments or refunds from the past two years.',freePage);
  a.equal(await freePage.locator('tbody tr').count(),0);
  const emptyUrl=freePage.url();
  await freePage.reload();await text('No payments found',freePage);
  await freePage.goBack();await heading('Echo Arbor Free',freePage);
  await freePage.goForward();await text('No payments found',freePage);a.equal(freePage.url(),emptyUrl);
+ const directBilling=await liveCtx.newPage();observe(directBilling);
+ await directBilling.goto(emptyUrl);await heading('Payment history',directBilling);await heading('No payments found',directBilling);
+ await directBilling.close();
  await cap('22-free-empty-payment-history','Signed-in Free account, no payments; read-only direct/reload/back/forward retain the empty history.',freePage);
+ await button('View plans',freePage).click();await heading('Subscription options',freePage);
+ await freePage.goBack();await heading('Payment history',freePage);
+ await button('Back to account',freePage).click();await heading('Echo Arbor Free',freePage);
  a.deepEqual(business(await snap()),business(beforePayment));
  await liveCtx.close();
  a.deepEqual(errors,[]);

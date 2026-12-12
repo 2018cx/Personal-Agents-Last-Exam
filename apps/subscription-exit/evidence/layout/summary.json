@@ -145,6 +145,151 @@
     "candidate": "/#page=account"
    }
   },
+  "22-free-empty-payment-history": {
+   "score": null,
+   "similarity": null,
+   "ceiling": 0.97,
+   "more_alike": null,
+   "unscored_reason": "the reference shows no content column, card grid or list",
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 120,
+     "reference": 127,
+     "agree": 0.9449
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(0, 0, 0)",
+     "reference": "rgb(29, 117, 222)",
+     "agree": 0.4281
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(18, 18, 18)",
+     "reference": "rgb(18, 18, 18)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(37, 49, 68)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 0.1997
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 14,
+     "reference": 16,
+     "agree": 0.875
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 48,
+     "reference": 48,
+     "agree": 1.0
+    }
+   ],
+   "shots": {
+    "reference": "../reference/spotify-free-payment-history-2026-12-12.jpg",
+    "candidate": "../implementation/22-free-empty-payment-history.png"
+   },
+   "urls": {
+    "reference": "https://www.spotify.com/us/account/payment-history/",
+    "candidate": "/#page=billing"
+   }
+  },
   "23-free-manage-no-billing": {
    "score": 0.823,
    "similarity": 0.7983,
@@ -295,11 +440,13 @@
  "ceiling": 0.97,
  "scored_pages": 2,
  "average": 0.7861,
- "expected_pairs": 2,
- "unscored_pages": [],
- "complete": true,
- "pass": true,
- "status": "pass",
+ "expected_pairs": 3,
+ "unscored_pages": [
+  "22-free-empty-payment-history"
+ ],
+ "complete": false,
+ "pass": false,
+ "status": "incomplete",
  "reference_only": [],
  "candidate_only": []
 }

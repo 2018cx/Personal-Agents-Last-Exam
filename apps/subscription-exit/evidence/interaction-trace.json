@@ -1,6 +1,6 @@
 {
   "runtime": "runtime",
-  "browser": "158.0.8127.0",
+  "browser": "156.0.8078.149",
   "desktop": {
     "width": 1280,
     "height": 900
@@ -1029,7 +1029,7 @@
     {
       "id": "22-free-empty-payment-history",
       "expected": "Signed-in Free account, no payments; read-only direct/reload/back/forward retain the empty history.",
-      "observed": "Echo Arbor\nAccount\nPayment and order history\n\nBack to account\nYour subscription\n\nYou are currently on our free service.\n\nView plans\nOrder history\n\nNo payments found",
+      "observed": "Echo Arbor\nAccount\n‹\nPayment history\n\nYou are currently on our free service.\n\nView plans\nNo payments found\n\nYou have no payments or refunds from the past two years.",
       "viewport": {
         "width": 1363,
         "height": 936
