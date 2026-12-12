@@ -67,12 +67,12 @@ function action(target,label,name,args,version,t,message){
   }
  },t);target.append(go,error);
 }
-function planned(target,start,label,explain,name,args,version,t,message){
+function planned(target,start,label,explain,name,args,version,t,message,dismiss='Discard preview'){
  if(!supported(name))return;
  target.append(button(start,()=>{
   const review=el('div',{class:'actions'},p(explain));
   action(review,label,name,args,version,t,message);
-  review.append(button('Discard preview',()=>{review.remove();say('Preview discarded; nothing was submitted.');},t));
+  review.append(button(dismiss,()=>{review.remove();say(dismiss==='Discard preview'?'Preview discarded; nothing was submitted.':'');},t));
   target.querySelector('[data-preview]')?.remove();review.dataset.preview='';target.append(review);
  },t));
 }
@@ -144,8 +144,8 @@ async function show(next=page,message){
  for(const b of nav.querySelectorAll('[data-page]')){
   if(b.dataset.page===(next==='Item'?'Catalog':next))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
- const title=el('h2',{},page);stage.replaceChildren(title);window.scrollTo(0,0);say('Reading current lending state…');
- const mount=(...nodes)=>{if(t===serial){stage.replaceChildren(el('div',{class:'fields'},title,...nodes));say(message||'Lending state loaded.');}};
+ const title=el('h2',{},page);stage.replaceChildren(title);window.scrollTo(0,0);say('Loading…');
+ const mount=(...nodes)=>{if(t===serial){stage.replaceChildren(el('div',{class:'fields'},title,...nodes));say(message||'');}};
  try{
   if(page==='Catalog'){
    const data=await call('search_items',query.trim()?{query:query.trim()}:{});if(t!==serial)return;
@@ -169,7 +169,7 @@ async function show(next=page,message){
    const label=items.length?String(part*per+1)+'–'+String(part*per+active.length)+' of '+items.length+' results':'0 results';
    const board=el('div',{},el('div',{class:'catalog-toolbar result-bar'},el('strong',{},label),select('Results per page',per,[[12,'12 per page'],[24,'24 per page'],[48,'48 per page']],value=>{per=Number(value);}),select('Sort results',sort,[['name','Name A–Z'],['reverse','Name Z–A'],['availability','Available first']],value=>{sort=value;}),button(mode==='list'?'Grid view':'List view',()=>{mode=mode==='list'?'grid':'list';navigate('Catalog');},t)),active.length?grid:p('No matching items.'));
    if(pages>1)board.append(el('div',{class:'catalog-toolbar'},part>0?button('Previous page',()=>{part--;navigate('Catalog');}):null,p('Page '+(part+1)+' of '+pages),part<pages-1?button('Next page',()=>{part++;navigate('Catalog');}):null));
-   mount(p('Search the cooperative catalog. No fees, delivery or real handovers.'),el('div',{class:'catalog-layout'},sidebar,board));
+   mount(p('Search the cooperative catalog.'),el('div',{class:'catalog-layout'},sidebar,board));
   } else if(page==='Item'){
    if(!selection){mount(p('Open an item from Catalog.'));return;}
    const [d,member]=await Promise.all([call('get_item',{item_id:selection}),call('list_holds')]);if(t!==serial)return;
@@ -197,8 +197,8 @@ async function show(next=page,message){
     if(h.status==='open'){
       view.append(p('Expires '+when(h.expires_at)));
       if(h.checkout_pending)view.append(p('Checkout request pending.'));
-      else action(view,'Request checkout for '+name+' · '+label,'request_checkout',{hold_id:h.id},d.version,t,'Checkout requested. Custody is unchanged until an accepted desk receipt.');
-      planned(view,'Cancel hold for '+name+' · '+label,'Confirm cancellation','Cancel this hold and its pending checkout.','cancel_hold',{hold_id:h.id},d.version,t,'Hold cancelled; pending checkout cannot be accepted.');
+      else action(view,'Request checkout for '+name+' · '+label,'request_checkout',{hold_id:h.id},d.version,t,'Checkout requested.');
+      planned(view,'Cancel hold for '+name+' · '+label,'Confirm cancellation','Cancel this hold and its pending checkout.','cancel_hold',{hold_id:h.id},d.version,t,'Hold cancelled.');
     }
     return view;
    };
@@ -209,17 +209,20 @@ async function show(next=page,message){
    const d=await call('list_loans');const names=await catalog(d.version.epoch);if(t!==serial)return;
    const showLoan=l=>{
     const {name,label}=identity(names,l.copy_id);
-    const ops=el('div',{class:'loan-actions'}),view=el('tr',{},cell(el('strong',{},name),desc(label)),cell(when(l.checked_out_at)),cell(when(l.due_at)),cell(l.returned_at?'Returned '+when(l.returned_at):l.overdue?'Overdue':'On loan'),cell(ops));
-    if(!l.returned_at){
-     const rev=el('div',{});ops.append(rev);
-     rev.append(button('Preview renewal for '+name+' · '+label,async()=>{
-      const r=await call('preview_renewal',{loan_id:l.id});if(t!==serial||!rev.isConnected)return;
-      const review=el('div',{class:'actions'},p(r.eligible?'Proposed due: '+when(r.proposed_due_at):'Renewal unavailable: '+nice(r.reason)+'. Due date remains '+when(r.due_at)));
-      if(r.eligible)action(review,'Confirm renewal','confirm_renewal',{loan_id:l.id},r.version,t,'Renewal confirmed; current due date refreshed.');
-      review.append(button('Discard preview',()=>{review.remove();say('Preview discarded; the due date was not changed.');},t));
-      rev.querySelector('[data-preview]')?.remove();review.dataset.preview='';rev.append(review);
-     },t));
-     action(ops,'Request return for '+name+' · '+label,'request_return',{loan_id:l.id},d.version,t,'Return requested. Loan remains open until the desk accepts.');
+    const state=l.returned_at?'Returned '+when(l.returned_at):l.return_pending?'Return request pending':l.overdue?'Overdue':'On loan';
+    const ops=el('div',{class:'loan-actions'}),view=el('tr',{},cell(el('strong',{},name),desc(label)),cell(when(l.checked_out_at)),cell(when(l.due_at)),cell(state),cell(ops));
+    if(!l.returned_at&&!l.return_pending){
+     if(!l.renewed&&supported('preview_renewal')){
+      const rev=el('div',{});ops.append(rev);
+      rev.append(button('Preview renewal for '+name+' · '+label,async()=>{
+       const r=await call('preview_renewal',{loan_id:l.id});if(t!==serial||!rev.isConnected)return;
+       const review=el('div',{class:'actions'},p(r.eligible?'Proposed due: '+when(r.proposed_due_at):'Renewal unavailable: '+nice(r.reason)+'. Due date remains '+when(r.due_at)));
+       if(r.eligible)action(review,'Confirm renewal','confirm_renewal',{loan_id:l.id},r.version,t,'Renewal confirmed.');
+       review.append(button('Discard preview',()=>{review.remove();say('Preview discarded; the due date was not changed.');},t));
+       rev.querySelector('[data-preview]')?.remove();review.dataset.preview='';rev.append(review);
+      },t));
+     }
+     action(ops,'Request return for '+name+' · '+label,'request_return',{loan_id:l.id},d.version,t,'Return requested.');
     }
     return view;
    };
@@ -231,7 +234,7 @@ async function show(next=page,message){
    const showAttempt=r=>{
     const {name,label}=identity(names,r.copy_id);
     const actions=el('div',{});const view=el('tr',{},cell(el('strong',{},name),desc(label)),cell(r.operation==='checkout'?'Checkout':'Return'),cell(when(r.requested_at)),cell(nice(r.status)),cell(actions));
-    if(r.status==='pending')planned(actions,'Cancel '+(r.operation==='checkout'?'checkout':'return')+' request for '+name+' · '+label,'Confirm cancellation','Invalidate this request before desk acceptance.','cancel_request',{attempt_id:r.id},d.version,t,'Request cancelled; no custody change.');
+    if(r.status==='pending')planned(actions,'Cancel '+(r.operation==='checkout'?'checkout':'return')+' request for '+name+' · '+label,'Confirm cancellation','Do you want to cancel this request?','cancel_request',{attempt_id:r.id},d.version,t,'Request cancelled.','Keep request');
     return view;
    };
    const attempts=(pending)=>d.attempts.filter(r=>(r.status==='pending')===pending).sort(newest('requested_at')).map(showAttempt);
