@@ -83,12 +83,23 @@ const field=(name,value)=>el('tr',{},el('th',{scope:'row'},name),el('td',{},Arra
 const table=(headers,lines,empty)=>lines.length?el('div',{class:'scroll-table'},el('table',{},el('thead',{},el('tr',{},...headers.map(h=>el('th',{scope:'col'},h)))),el('tbody',{},...lines))):p(empty);
 const cell=(...x)=>el('td',{},...x);
 const short=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',day:'numeric',month:'short',year:'numeric'}).format(new Date(t));
-// Exactly one local, source-attributed photograph per known catalog record.
-const photoNames = ["Measuring tape", "Magnifying glass", "Jigsaw puzzle", "Board game", "Reading stand", "Knit guide", "Plant pot", "Craft ruler", "Socket set", "Stud finder", "Hex key roll", "Soft-jaw clamp pair", "Furniture dolly", "Picture level", "Bike pump", "Birding binoculars", "Balcony watering can", "Soil sieve", "Tent mallet", "Mummy sleeping bag", "Sewing scissors", "Embroidery hoop set", "Rotary mat", "Bone folder", "Bead sorting tray", "Hand loom", "Cuisenaire rods", "Pocket microscope", "Tactile globe", "Counting frame", "Weather station console", "Tangram kit", "Travel chess", "Domino set", "Story dice", "Watercolor field kit", "Serving turntable", "Citrus press", "Pasta roller", "Rolling pin", "Fruit corer", "Muffin tray", "Seedling propagation tray", "Bean-bag toss kit"];
+// Render only a locally shipped photograph matched to this exact catalog record.
+let photoManifest={};
+async function loadPhotos(){
+ try{const r=await fetch('/photos/credits.json',{credentials:'same-origin'});
+  if(r.ok)photoManifest=Object.fromEntries((await r.json()).map(p=>[p.item_id,p]));
+ }catch{}
+}
+function photoFor(item){
+ const a=photoManifest[item.id];
+ return a?.catalog_title===item.name&&a.file?.match(/^photos\/i[1-9]\d*\.(?:jpg|png|webp)$/)&&a.file.split('/').at(-1).split('.')[0]===item.id.toLowerCase()?a:null;
+}
 function cover(item){
- const n=/^I([1-9][0-9]?)$/.exec(item.id);
- if(!n||photoNames[Number(n[1])-1]!==item.name)return el('div',{class:'no-photo'},'No photo available');
- return el('img',{src:'/photos/'+item.id.toLowerCase()+'.jpg',alt:item.name,class:'cover',decoding:'async'});
+ const a=photoFor(item);
+ return a?el('img',{src:'/'+a.file,alt:item.name,class:'cover',decoding:'async'}):el('div',{class:'no-photo'},'No photo available');
+}
+function creditLink(item){
+ return photoFor(item)?el('a',{class:'photo-credit',href:'/photos/credits.html#'+encodeURIComponent(item.id)},'Catalog photo source'):null;
 }
 function calendar(item,copies,clock){
  const base=new Date(clock), cal=el('section',{class:'availability-calendar'},el('h3',{},'Availability'),p('Due dates are expected, not guaranteed. Reservable copies are verified on confirmation.'));
@@ -184,7 +195,7 @@ async function show(next=page,message){
     return view;
    });
    const locationCard=el('aside',{class:'pickup-panel'},el('h3',{},'Pickup location'),p(i.storage_location||'Not listed'),p('Check out and return items at the lending desk.'));
-   const details=el('div',{class:'item-intro'},el('div',{class:'item-media'},cover(i),el('a',{class:'photo-credit',href:'/photos/credits.html#'+encodeURIComponent(i.id)},'Catalog photo source'),el('table',{class:'attribute-table'},el('tbody',{},field('Brand',i.brand),field('Specification',i.specification),field('Accessories',i.accessories)))),
+   const details=el('div',{class:'item-intro'},el('div',{class:'item-media'},cover(i),creditLink(i),el('table',{class:'attribute-table'},el('tbody',{},field('Brand',i.brand),field('Specification',i.specification),field('Accessories',i.accessories)))),
     el('div',{class:'item-information'},p(itemLine(i)),p(i.description),el('div',{class:'catalog-tags'},...(i.tags||[]).map(tag=>el('span',{},tag))),calendar(i,d.copies,d.now||member.now||'2026-01-01T00:00:00+08:00')));
    mount(el('div',{class:'breadcrumbs'},button('Back to catalog',()=>navigate('Catalog'),t),el('span',{},category(i)+(i.subcategory?' / '+i.subcategory:''))),
     el('div',{class:'item-layout'},el('section',{class:'item-body'},details,el('h3',{},'Copies and reservations'),p('At most two copies; one-day holds; seven-day loans; one three-day renewal if eligible and nobody else is waiting.'),rows(copies,'There are no copies of this item.'),operations),locationCard));
@@ -320,6 +331,7 @@ async function init(){
  nav.replaceChildren(...pages.map(label=>{const b=button(label,()=>navigate(label));b.dataset.page=label;return b;}),button('Refresh',()=>show()));
  if(supported('list_holds')){const {member_name}=await call('list_holds');signedIn.textContent='Signed in as '+member_name;}
  window.addEventListener('popstate',()=>show(readRoute()));
+ await loadPhotos();
  const first=readRoute();saveRoute(first,true);await show(first);
 }
 init().catch(e=>{
