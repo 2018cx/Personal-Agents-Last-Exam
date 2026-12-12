@@ -12,11 +12,11 @@
     },
     "columns": {
       "n": 1,
-      "w": 684
+      "w": 682
     },
     "content": {
       "x": 144,
-      "w": 684
+      "w": 682
     },
     "cards": null,
     "rows": null,
@@ -59,7 +59,7 @@
       "heading_px": 21
     },
     "palette": {
-      "page_bg": "rgb(255, 255, 255)",
+      "page_bg": "rgb(246, 247, 250)",
       "text": "rgb(37, 49, 68)"
     },
     "url": "#page=review&order=order-1&request=RR-1",
@@ -68,7 +68,7 @@
   "04-official-playground-return-submitted": {
     "facts_version": 9,
     "viewport": 740,
-    "scroll_h": 1182,
+    "scroll_h": 1135,
     "top": {
       "h": 66,
       "bg": null
@@ -82,7 +82,7 @@
     },
     "content": {
       "x": 51,
-      "w": 547
+      "w": 539
     },
     "cards": {
       "cols": 1,
@@ -96,7 +96,7 @@
       "heading_px": 21
     },
     "palette": {
-      "page_bg": "rgb(255, 255, 255)",
+      "page_bg": "rgb(246, 247, 250)",
       "text": "rgb(37, 49, 68)"
     },
     "url": "#page=status&order=order-1&request=RR-1",

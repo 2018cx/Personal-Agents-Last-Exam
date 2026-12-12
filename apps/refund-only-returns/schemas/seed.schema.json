@@ -87,7 +87,8 @@
           "currency": {
             "type": "string",
             "enum": [
-              "CNY"
+              "CNY",
+              "EUR"
             ]
           },
           "refundable": {
@@ -130,6 +131,10 @@
               "pickup",
               "expedited"
             ]
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time"
           }
         },
         "required": [

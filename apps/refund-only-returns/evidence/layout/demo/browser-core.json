@@ -1,34 +1,40 @@
 {
-  "browser": "158.0.8127.0",
+  "browser": "156.0.8078.149",
   "viewport": {
     "width": 740,
     "height": 600
   },
   "console_errors": [],
   "checkedProductPhotos": [
-    "Desk organizer",
-    "Cotton tote",
-    "Sketchbook",
-    "Water bottle",
-    "Lamp shade",
-    "Book stand"
+    "Arduino® UNO R4 Minima",
+    "Arduino Nano Every",
+    "Arduino Due",
+    "Arduino Micro",
+    "Arduino® UNO R4 WiFi",
+    "Arduino Plug and Make Kit"
   ],
   "checkedFiles": [
-    "adjustable-desktop-easel.jpg",
-    "book-stand.jpg",
-    "canvas-art-portfolio.jpg",
-    "collapsible-water-bottle.jpg",
-    "cotton-tote.jpg",
-    "desk-organizer.jpg",
-    "drawing-compass.jpg",
-    "geometry-stencil-set.jpg",
-    "ink-cartridge-bundle.jpg",
-    "lamp-shade.jpg",
-    "paper-lantern-shade.jpg",
-    "pocket-sewing-kit.jpg",
-    "sketchbook.jpg",
-    "water-bottle.jpg",
-    "watercolor-palette.jpg"
+    "arduino-arduino-mega-2560-rev3.jpg",
+    "arduino-arduino-nano-33-iot.jpg",
+    "arduino-arduino-nano-rp2040-connect.jpg",
+    "arduino-arduino-nano.jpg",
+    "arduino-arduino-starter-kit-multi-language.jpg",
+    "arduino-arduino-student-kit.jpg",
+    "arduino-arduino-uno-rev3.jpg",
+    "arduino-due.jpg",
+    "arduino-ethernet-shield-rev2.jpg",
+    "arduino-giga-r1-wifi.jpg",
+    "arduino-micro.jpg",
+    "arduino-mkr-wifi-1010.jpg",
+    "arduino-modulino-buttons.jpg",
+    "arduino-modulino-distance.jpg",
+    "arduino-modulino-knob.jpg",
+    "arduino-motor-shield-rev3.jpg",
+    "arduino-nano-esp32.jpg",
+    "arduino-nano-every.jpg",
+    "arduino-plug-and-make-kit.jpg",
+    "arduino-uno-r4-minima.jpg",
+    "arduino-uno-r4-wifi.jpg"
   ],
   "cases": [
     {

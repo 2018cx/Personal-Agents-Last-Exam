@@ -11,6 +11,8 @@ function validateSeed(ctx,d){
  if(new Set(orderNumbers).size!==orderNumbers.length||orderNumbers.some(n=>ids.includes(n)))fail('invalid_seed','Conflicting order numbers.');
  for(const o of d.orders){
   if(o.policy_id!==d.policy.id||after('2025-01-01T00:00:00Z',o.ordered_at)||after(o.ordered_at,o.return_deadline)||after(o.ordered_at,ctx.virtual_now))fail('invalid_seed','Invalid order dates or policy.');
+  if(o.received_at&&(after(o.ordered_at,o.received_at)||after(o.received_at,ctx.virtual_now)||after(o.received_at,o.return_deadline)))fail('invalid_seed','Invalid receipt date.');
+  if(d.policy.version==='received-30d-v1'&&(!o.received_at||Date.parse(o.return_deadline)-Date.parse(o.received_at)!==30*86400000))fail('invalid_seed','Return deadline must be 30 days after receipt.');
   const commerce=['quantity','unit_minor','order_total_minor','shipping_minor','payment_method','shipping_method'];
   const n=commerce.filter(k=>k in o).length;
   if(n&&(n!==commerce.length||o.quantity*o.unit_minor!==o.refund_minor||o.refund_minor+o.shipping_minor!==o.order_total_minor))
@@ -22,7 +24,7 @@ function validateSeed(ctx,d){
  }
  for(const r of d.requests){
   const o=d.orders.find(o=>o.id===r.order_id);
-  if(!o||!o.refundable||after(o.ordered_at,r.created_at)||after(r.created_at,o.return_deadline)||after(r.created_at,ctx.virtual_now))fail('invalid_seed','Invalid request history.');
+  if(!o||!o.refundable||after(o.received_at??o.ordered_at,r.created_at)||after(r.created_at,o.return_deadline)||after(r.created_at,ctx.virtual_now))fail('invalid_seed','Invalid request history.');
   if(r.submitted_at&&(!['confirmed','cancelled','dispatched','rejected'].includes(r.status)||after(r.created_at,r.submitted_at)||after(r.submitted_at,o.return_deadline)||after(r.submitted_at,ctx.virtual_now)))fail('invalid_seed','Invalid request submission time.');
   if(r.resolved_at&&((r.status==='rejected'&&!r.submitted_at)||!['cancelled','dispatched','rejected'].includes(r.status)||
    after(r.submitted_at??r.created_at,r.resolved_at)||after(r.resolved_at,ctx.virtual_now)))fail('invalid_seed','Invalid request resolution time.');

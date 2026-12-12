@@ -28,10 +28,6 @@ npm test
 - Live Web Host HTTP and browser mode verifies shared Core state, administrative denial, layout and input feedback, same-time reattempts, and complete scene transitions including confirmed state after a stale refresh. See [GUI evidence and reference comparison](evidence/README.md).
 - Dataset: see [evaluation instructions and coverage](evaluation/README.md). The evaluation dataset is separate from smoke fixtures; for a Task at an earlier initial time, generate a loadable profile with matching metadata and no future records.
 
-## December 2 routed GUI candidate
+## December 12 review follow-up
 
-The [new evidence and limitations](evidence/layout/README.md) separate official lookup-only measurement from unavailable authentically matched states and include direct-link, reload, back/forward, retry/keep, stale and denied-route readbacks. Independent browser navigation checks run without storing any business state in the browser, and report browser console/request errors directly.
-
-## December 3 re-review evidence
-
-The [regenerated #319 report](evidence/layout/report/index.html) includes the fresh loaded public lookup and three matching Loop-published workflow images. Browser navigation and independent Core checks were re-run at 898 × 936, 480 × 992, 1363 × 936, and 390 × 844. Set `PALE_BROWSER_WIDTH` and `PALE_BROWSER_HEIGHT` for the reference frame sizes. The business implementation and fixtures are unchanged.
+The shared runtime used for this validation is upstream main `40393ae0b3678ed39435542f184b6b4c48c08ea4`. The prior pinned release remains Core API 1.2.0 / runtime 1.6.0. [The regenerated #319 report](evidence/layout/report/index.html) keeps the three scored same-stage pairs and adds the image-complete Loop selection visual alongside the current App. Desktop and mobile Chromium runs exercise all 57 evaluation order photos and independent Core state. Navigation checks exercise reload/back/forward, confirmed/cancelled readback, stale cross-tab cancellation, scoped route rejection, six smoke order photos and 21 photo hashes, with zero console or HTTP errors. Reference widths were 1363 × 936 and 740 × 600; mobile was 390 × 844.

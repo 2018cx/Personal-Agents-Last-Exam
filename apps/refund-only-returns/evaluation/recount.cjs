@@ -14,50 +14,39 @@ function generatedTimeline(){
   [1,17,19,27],[3,4,10,21,27],[8],[2,11,24],[9,22],[10,21,25],[18],[11,29],
   [4,8,22,29],[10],[4,7,18],[29],[3,15,29],[2,8,23,31]
  ];
- const catalog=[
-  ['A5 weekly planner',2479],['Woven laundry basket',6495],['Natural rubber eraser',329],['12-pocket file wallet',1937],
-  ['Folding bookstand',3690],['Window herb planter',5099],['Linen market tote',3175],['Ink cartridge bundle',1249],
-  ['Oak pen rest',1836],['Cotton travel pouch',2215],['Brass binder clips',1089],['Steel travel mug',4742],
-  ['Pocket field notebook',1385],['Grid composition book',1668],['Clip-on reading light',4489],['Recycled pencil folio',2364],
-  ['Watercolor palette',4173],['Drawing compass',1620],['Postcard watercolor pads',2534],['Adjustable desktop easel',5805],
-  ['Kraft gift labels',894],['Pressed-flower stationery',2829],['Canvas paint roll',3198],['Frosted glass pen tray',4297],
-  ['Glass hanging planter',5831],['Holiday paper star kit',2522],['Linen recipe box',4538],['Pocket sewing kit',1977],
-  ['Clay ring dish',2119],['Silver reading bookmark',1297],['Ceramic memo holder',2821],['USB desk timer',3583],
-  ['Travel journal',3023],['Envelope address guide',1072],['Felt coaster set',2651],['Mini mending hoop',1963],
-  ['Modular sock organizer',4515],['Double-wall camp cup',2726],['Luggage tag set',2131],['Collapsible water bottle',3898],
-  ['Plant care notebook',1827],['Bamboo cable box',5235],['Desk cleaning brush',1646],['Cotton pencil wrap',2271],
-  ['Geometry stencil set',1344],['Resealable document sleeves',3096],['Canvas art portfolio',5497],['Fabric book sleeve',2828],
-  ['Rigid watercolor sketchbook',2765],['Rechargeable desk clock',7813],['Moon-phase desk calendar',3176],['Snap-close accessory tin',1466],
-  ['Linen gift ribbon pack',1283],['Porcelain pencil cup',3510],['Paper lantern shade',4649],['Cardboard photo folio',2076],
-  ['Wool wrist rest',3853],['Glass drinking straw kit',1891],['Writing paper sampler',1754],['Double-zip cable case',2707],
-  ['Travel pen set',3266],['Desk label stamp',5115],['Color clip set',1270],['Compact stationery sorter',4206]
- ];
+ const catalog=require('./catalogue.json').products;
  const scenarios=new Map([
   ['0:20',[[35,29,'cancelled'],[161,43,'dispatched']]], ['4:16',[[201,41,'rejected']]],
   ['7:23',[[134,79,'dispatched']]], ['11:10',[[62,8,'cancelled'],[143,37,'rejected']]],
   ['13:11',[[220,46,'dispatched']]], ['15:25',[[87,32,'cancelled'],[249,72,'dispatched']]],
   ['18:8',[[112,52,'dispatched']]], ['21:29',[[77,90,'rejected']]],
-  ['22:15',[[147,40,'dispatched']]], ['23:23',[[195,null,'confirmed']]]
+  ['22:15',[[147,40,'dispatched']]], ['23:23',[[165,null,'confirmed']]]
  ]);
  // Independent keyed draws: full minute/second ranges, bounded day/evening
  // preference, per-attempt duration variation, no shared fixed price delta.
  const number=(key,n)=>require('node:crypto').createHash('sha256').update('paperfield-v3:'+key).digest().readUInt32LE()%n;
- const orders=[],episodes=[],smoke=require('../fixtures/minimal.json');
+ const orders=[],episodes=[],productCounts=new Map(),smoke=require('../fixtures/minimal.json');
  for(let m=0;m<dates.length;m++)for(const d of dates[m]){
-  const idx=orders.length+1,key=m+':'+d, scenario=scenarios.get(key), [item_name,unit_minor]=catalog[idx-1];
+  const idx=orders.length+1,key=m+':'+d,scenario=scenarios.get(key);
   const localHour=number(key+'h',100)<84?8+number(key+'w',15):number(key+'n',24);
   const utc=Math.max(0,localHour-8)+(localHour<8?16:0);
   const when=Date.UTC(2025,m,d,utc,number(key+'m',60),number(key+'s',60));
+  const prior=(entry)=>productCounts.get(entry.name)??0;
+  const entry=catalog.filter(e=>!e.available_from||Date.parse(e.available_from)<=when).sort((a,b)=>prior(a)-prior(b)
+    ||number(key+a.name,1000003)-number(key+b.name,1000003))[0];
+  productCounts.set(entry.name,prior(entry)+1);
+  const item_name=entry.name,unit_minor=entry.unit_minor;
   const quantity=[9,17,22,35,44,57].includes(idx)?2:1;
-  const shipping_method=idx%9===0?'pickup':idx%11===0?'expedited':'standard';
-  const shipping_minor=shipping_method==='pickup'||quantity*unit_minor>5000?0:shipping_method==='expedited'?880:310;
-  const payment_method=idx%17===0?'store_credit':number(key+'p',5)===0?'digital_wallet':'original_card';
+  const shipping_method=idx%11===0?'expedited':'standard';
+  const shipping_minor=shipping_method==='expedited'?899:499;
+  const payment_method=number(key+'p',5)===0?'digital_wallet':'original_card';
+  const arrival=when+(16+number(key+'delivery',5))*hour+number(key+'delivery-minute',59)*minute;
   const ord={id:'history-'+idx,item_id:'history-item-'+idx,item_name,policy_id:smoke.policy.id,
-   ordered_at:new Date(when).toISOString(),return_deadline:new Date(when+30*day).toISOString(),
-   refund_minor:unit_minor*quantity,currency:'CNY',refundable:!!scenario||number(key+'policy',9)!==0,order_number:String(20000+idx),
+   ordered_at:new Date(when).toISOString(),received_at:new Date(arrival).toISOString(),return_deadline:new Date(arrival+30*day).toISOString(),
+   refund_minor:unit_minor*quantity,currency:entry.currency,refundable:!!scenario||number(key+'policy',9)!==0,order_number:String(20000+idx),
    quantity,unit_minor,shipping_minor,order_total_minor:unit_minor*quantity+shipping_minor,payment_method,shipping_method};
   orders.push(ord);
-  let cursor=when;
+  let cursor=arrival;
   for(const [j,[delay,resolution,outcome]] of (scenario||[]).entries()){
    const created=cursor+delay*hour+number(key+'lead'+j,59)*minute+number(key+'second'+j,60)*1000;
    const submitted=created+(1+number(key+'review'+j,47))*minute;
@@ -76,43 +65,55 @@ function profileAt(until=fullClock,timeline=generatedTimeline()){
  const cut=Date.parse(until);
  if(cut<Date.parse(firstClock)||cut>Date.parse(fullClock))throw Error('Timestamp outside the evaluation window.');
  const virtual_now=new Date(cut).toISOString(),smoke=require('../fixtures/minimal.json');
- const orders=timeline.orders.filter(o=>Date.parse(o.ordered_at)<=cut);
+ const orders=timeline.orders.filter(o=>Date.parse(o.received_at)<=cut);
  const ids=new Set(orders.map(o=>o.id));
  // A request is visible only once it was actually submitted. No historical discarded drafts.
  const requests=timeline.episodes.filter(e=>ids.has(e.order_id)&&Date.parse(e.submitted_at)<=cut).map(({resolved_at,outcome,...e})=>
   resolved_at&&Date.parse(resolved_at)<=cut?{...e,status:outcome,resolved_at}:{...e,status:'confirmed'});
- const data={...smoke,policy:{...smoke.policy,version:'1.1',summary:'Eligible items: 30 days from purchase, including the deadline. Cancel before dispatch. Policy-excluded items are not refundable.'},orders,requests};
+ const data={...smoke,orders,requests};
  const dataset={
   schema_version:'pale.dataset.v1',dataset_id:'refund-only-returns-evaluation-v3',version:'3.0.0',
-  description:'Synthetic evaluation history materialized as of '+virtual_now+'.',
+  description:'Synthetic shopper orders and return requests grounded in published products and a receipt-based policy, as of '+virtual_now+'.',
   record_source_ids:['synthetic-evaluation'],sources:[{
-   source_id:'synthetic-evaluation',kind:'synthetic',description:'Original fictional product names, prices, and order/request episodes. No external records or media.',
+   source_id:'synthetic-evaluation',kind:'synthetic',description:'Original shopper orders and request episodes. Private shopper and return events are synthetic; product facts and policy are separately sourced in catalogue.json.',
    uri:null,license:'MIT',usage:'permitted',collection:null,generation:{
     method:'deterministic_rule_based',tool:'evaluation/recount.cjs',tool_version:'3.0.0',
-    seed:'paperfield-v3',parameters:{counting_zone:'UTC',return_window_days:30,as_of:virtual_now}
+    seed:'paperfield-v3',parameters:{counting_zone:'UTC',return_window_days_from_receipt:30,as_of:virtual_now}
    }}],
-  transformations:['Cutoff filters future orders and submissions, then projects each submitted request to the latest known status.'],
+  transformations:['Cutoff filters orders not yet received and requests not yet submitted, then selects each submitted request’s latest observed status.'],
   expected_counts:{records:orders.length+requests.length,assets:0},
   quality_policy:{duplicate_records:'reject',duplicate_assets:'reject',missing_assets:'allow_declared'},
-  review:{status:'pending',reviewer:null,notes:'Original fictional catalog, orders and request timing; no external shopper, store, payment or parcel records or assets. Xiao Cui (@2018cx) owns the human provenance and license sign-off, which is pending.'}
+  review:{status:'pending',reviewer:null,notes:'Private order and request events are synthesized. Public product fact snapshot and policy in catalogue.json. Photo provenance and licence in gui/photos/credits.json.'}
  };
  return {virtual_now,data,dataset};
 }
 function report(data,raw){
+ const catalogue=require('./catalogue.json'), c=new Map(catalogue.products.map(row=>[row.name,row]));
+ const credits=require('../gui/photos/credits.json');
+ const covered=data.orders.filter(o=>{const x=c.get(o.item_name);return x&&x.currency===o.currency&&x.unit_minor===o.unit_minor
+  &&credits.some(y=>y.asset===x.photo&&y.sha256===digest(fs.readFileSync(path.join(__dirname,'../gui/photos',x.photo))));});
+ a.equal(covered.length,data.orders.length,'Every shipped order must join through its real listed name, currency, unit price and exact photo.');
  const days=new Set(),months=Object.fromEntries(Array.from({length:24},(_,i)=>[
-  new Date(Date.UTC(2025,i,1)).toISOString().slice(0,7),{orders:0,requests:0,real:0,synthetic:0,days:new Set()}]));
+  new Date(Date.UTC(2025,i,1)).toISOString().slice(0,7),{orders:0,requests:0,real:0,synthetic:0,orders_with_sourced_products:0,monthly_distinct_product_references:new Set(),days:new Set()}]));
  for(const [field,kind] of [['ordered_at','orders'],['created_at','requests']]){
   for(const r of data[kind]){
    const date=new Date(r[field]).toISOString().slice(0,10),m=months[date.slice(0,7)];
    a.ok(m,'Date must fall in the two-year window');
    m[kind]++;m.synthetic++;m.days.add(date);days.add(date);
+   if (kind==='orders'){m.orders_with_sourced_products++;m.monthly_distinct_product_references.add(r.item_name);}
   }
  }
- for(const m of Object.values(months))m.days=m.days.size;
+ for(const m of Object.values(months)){m.days=m.days.size;m.monthly_distinct_product_references=m.monthly_distinct_product_references.size;}
+ const kinds={published_product:{real:c.size,synthetic:0},published_return_policy:{real:1,synthetic:0},
+  private_order:{real:0,synthetic:data.orders.length},private_refund_request:{real:0,synthetic:data.requests.length}};
  const dates=[...days].sort();
- return {schema:'refund-only-returns.coverage.v3',source:'synthetic-evaluation',counting_zone:'UTC',
+ return {schema:'refund-only-returns.coverage.v3',source:'mixed-public-reference-and-synthetic-private-events',counting_zone:'UTC',
   counted_fields:{orders:'ordered_at',requests:'created_at'},requested_window:['2025-01-01','2026-12-31'],
-  observed_window:[dates[0],dates.at(-1)],real:0,synthetic:data.orders.length+data.requests.length,
+  observed_window:[dates[0],dates.at(-1)],real:c.size+1,synthetic:data.orders.length+data.requests.length,
+  record_kinds:kinds,real_share:(c.size+1)/(c.size+1+data.orders.length+data.requests.length),
+  photo_coverage:{covered:covered.length,total:data.orders.length},
+  public_observation:{date:catalogue.policy.collected_at,unique_products:c.size,store_policies:1},
+  monthly_note:'Monthly rows count private activity dates only; product/policy facts are a separate public snapshot. The product-reference columns show reuse, not historical price observations.',
   distinct_dates:dates.length,missing_months:Object.entries(months).filter(([,m])=>!m.synthetic).map(([k])=>k),
   return_order_count:new Set(data.requests.map(x=>x.order_id)).size,
   return_order_fraction:data.orders.length?new Set(data.requests.map(x=>x.order_id)).size/data.orders.length:0,

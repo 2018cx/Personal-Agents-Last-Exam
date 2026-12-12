@@ -74,7 +74,7 @@ async function main(){
  const {profileAt,fullClock}=require('../evaluation/recount.cjs');
  const timeline=require('../evaluation/timeline.json'),coverage=require('../evaluation/coverage.json');
  a.equal(coverage.missing_months.length,0);
- a.ok(coverage.return_order_fraction<0.2);a.equal(coverage.unique_products,timeline.orders.length);
+ a.ok(coverage.return_order_fraction<0.2);a.equal(coverage.photo_coverage.covered,timeline.orders.length);a.ok(coverage.unique_products>=10);
  const volumes=Object.values(coverage.monthly).map(m=>m.orders);
  a.notDeepEqual(volumes.slice(0,12),volumes.slice(12));
  a.ok(coverage.utc_order_hours.length>=14);
@@ -101,7 +101,7 @@ async function main(){
    a.deepEqual(data,require('../evaluation/seed.json'));a.deepEqual(dataset,require('../evaluation/dataset.json'));
    a.equal(data.orders[0].ordered_at.slice(0,10),'2025-01-01');a.equal(data.orders.at(-1).ordered_at.slice(0,10),'2026-12-31');
    a.deepEqual([...new Set(data.requests.map(q=>q.status))].sort(),['cancelled','confirmed','dispatched','rejected']);
-   a.ok(data.orders.every(x=>Date.parse(x.return_deadline)-Date.parse(x.ordered_at)===30*86400000));
+   a.ok(data.orders.every(x=>Date.parse(x.return_deadline)-Date.parse(x.received_at)===30*86400000));
    const repeat=data.requests.filter(q=>q.attempt===2);a.equal(repeat.length,3);
    for(const row of repeat){
     const previous=data.requests.find(q=>q.order_id===row.order_id&&q.attempt===1);

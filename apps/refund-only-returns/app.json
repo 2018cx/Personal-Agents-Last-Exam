@@ -31,7 +31,7 @@
     "real_delivery": false
   },
   "limitations": [
-    "Offline synthetic data only; no refund execution, payment, carrier, or live merchant interactions."
+    "Offline synthetic shopper events with attributed public product facts; no refund execution, payment, carrier, or live merchant interactions."
   ],
   "dataset": "contribution/dataset.json",
   "contribution": "contribution/contribution.json"

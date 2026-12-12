@@ -1,5 +1,5 @@
 {
-  "chromium": "156.0.8078.79",
+  "chromium": "156.0.8078.149",
   "viewport": {
     "width": 1280,
     "height": 900
@@ -333,7 +333,7 @@
       "file": "24-historical-rejected.png",
       "action": "Open a materialized historical rejection",
       "expected": "Rejected progress step and time; no cancellation",
-      "observed": "rejected at 2025-05-26T09:07:13.000Z",
+      "observed": "rejected at 2025-05-27T04:47:13.000Z",
       "infra": {
         "snapshot_call": "env.snapshot",
         "version": {

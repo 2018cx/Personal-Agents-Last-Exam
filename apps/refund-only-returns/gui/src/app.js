@@ -43,7 +43,7 @@ layout.replaceSync(`
 #app .lookup-policy { border-top:1px solid #e3dfec; padding-top:13px; margin:0 auto 17px; color:#514c66; text-align:center; }
 #app .lookup-policy p+p { margin-top:9px; }
 #app .lookup-footnote { padding:12px 0 0; margin:15px 0 0; color:#514c66; border-top:1px solid #e3dfec; }
-#app[data-view=lookup] nav.actions { justify-content:center; margin:0; }
+#app nav.actions:empty { display:none; }
 #app .primary { background:#37247c; border-color:#37247c; }
 #app .primary:hover { background:#4b3492; }
 #app .lookup-panel form { display:grid; gap:12px; }
@@ -95,8 +95,8 @@ const requestName=q=>q.attempt?'Request '+q.attempt:'Refund request';
 const statusName=s=>({draft:'Preview',confirmed:'Confirmed',cancelled:'Cancelled',discarded:'Discarded preview',dispatched:'Dispatched',rejected:'Rejected'})[s];
 const field=(k,v)=>el('div',{class:'metadata-line'},el('span',{},k),el('strong',{},v));
 const guidance=o=>!o.refundable?'This item is excluded by the store’s return policy. Check your order confirmation or look up a different order.':o.deadline_passed?'The refund request window for this item has closed. Check your order confirmation or look up another order.':'';
-// Photos match explicit item names; legacy records without a verified source stay text-only.
-const productPhotos=new Map([["Adjustable desktop easel","adjustable-desktop-easel.jpg"],["Book stand","book-stand.jpg"],["Canvas art portfolio","canvas-art-portfolio.jpg"],["Collapsible water bottle","collapsible-water-bottle.jpg"],["Cotton tote","cotton-tote.jpg"],["Desk organizer","desk-organizer.jpg"],["Drawing compass","drawing-compass.jpg"],["Geometry stencil set","geometry-stencil-set.jpg"],["Ink cartridge bundle","ink-cartridge-bundle.jpg"],["Lamp shade","lamp-shade.jpg"],["Paper lantern shade","paper-lantern-shade.jpg"],["Pocket sewing kit","pocket-sewing-kit.jpg"],["Sketchbook","sketchbook.jpg"],["Water bottle","water-bottle.jpg"],["Watercolor palette","watercolor-palette.jpg"]]);
+// Every shipped fixture product points to its exact, locally licensed marketplace photograph.
+const productPhotos=new Map([["Arduino Mega 2560 Rev3","arduino-arduino-mega-2560-rev3.jpg"],["Arduino Nano 33 IoT","arduino-arduino-nano-33-iot.jpg"],["Arduino Nano RP2040 Connect","arduino-arduino-nano-rp2040-connect.jpg"],["Arduino Nano","arduino-arduino-nano.jpg"],["Arduino Starter Kit Multi-Language","arduino-arduino-starter-kit-multi-language.jpg"],["Arduino Student Kit","arduino-arduino-student-kit.jpg"],["Arduino Uno Rev3","arduino-arduino-uno-rev3.jpg"],["Arduino Due","arduino-due.jpg"],["Arduino Ethernet Shield 2","arduino-ethernet-shield-rev2.jpg"],["Arduino GIGA R1 WiFi","arduino-giga-r1-wifi.jpg"],["Arduino Micro","arduino-micro.jpg"],["Arduino MKR WiFi 1010","arduino-mkr-wifi-1010.jpg"],["Modulino™ Buttons","arduino-modulino-buttons.jpg"],["Modulino™ Distance","arduino-modulino-distance.jpg"],["Modulino™ Knob","arduino-modulino-knob.jpg"],["Arduino Motor Shield Rev3","arduino-motor-shield-rev3.jpg"],["Arduino® Nano ESP32","arduino-nano-esp32.jpg"],["Arduino Nano Every","arduino-nano-every.jpg"],["Arduino Plug and Make Kit","arduino-plug-and-make-kit.jpg"],["Arduino® UNO R4 Minima","arduino-uno-r4-minima.jpg"],["Arduino® UNO R4 WiFi","arduino-uno-r4-wifi.jpg"]]);
 function productArt(name){
  const filename=productPhotos.get(name);
  if(!filename)return null;
@@ -109,16 +109,17 @@ const payment=o=>({original_card:'Original card',digital_wallet:'Original digita
 const details=(o,requests=[])=>el('section',{class:'portal-card','aria-label':'Order summary'},
  el('h3',{},'Items in your order'),
  el('div',{class:'tags'},el('span',{class:'tag'},eligibility(o,requests))),
- item(o),field('Order number',orderNumber(o)),field('Ordered',date(o.ordered_at)),field('Return deadline',date(o.return_deadline)),
+ item(o),field('Order number',orderNumber(o)),field('Ordered',date(o.ordered_at)),o.received_at?field('Received',date(o.received_at)):null,field('Return deadline',date(o.return_deadline)),
  field('Order total',money(o,o.order_total_minor??o.refund_minor)),
  o.shipping_method?field('Fulfillment',({standard:'Standard delivery',expedited:'Expedited delivery',pickup:'Store pickup'})[o.shipping_method]):null,
  guidance(o)&&el('p',{class:'quiet'},guidance(o))||null);
+const noRefund=()=>el('p',{class:'quiet'},'No refund is available for this order.');
+const available=o=>o.refundable&&!o.deadline_passed;
 const amount=o=>[field('Item subtotal',money(o)),field('Shipping in order',money(o,o.shipping_minor??0)),
  field('Refund fees',money(o,0)),
  el('div',{class:'quiet'},'Refund total'),el('div',{class:'amount'},money(o)),
  field('Refund goes to',payment(o))];
 const nextBlock=message=>el('div',{class:'next'},el('h3',{},'What happens next'),el('p',{},message));
-const steps=['Order lookup','Order detail','Request review','Request status'];
 const slugByView={'Order lookup':'lookup','Order detail':'order','Request review':'review','Request status':'status'};
 const ident=/^[A-Za-z0-9_-]{1,80}$/;
 function routeURL(target){
@@ -145,16 +146,15 @@ function openRoute(mode='replace'){
 function enterView(target){
  view=target;root.dataset.view=slugByView[target];document.title=target+' · Paperfield Goods';
  const previous=target==='Order detail'?'Order lookup':target==='Request review'||target==='Request status'?'Order detail':null;
- nav.replaceChildren(...(previous?[btn('Back',()=>render(previous))]:[]),
-  ...(target==='Request review'?[]:[el('ol',{class:'steps','aria-label':'Return steps'},steps.map((n,i)=>el('li',{'aria-current':n===target?'step':null},(i+1)+'. '+n)))]));
+ nav.replaceChildren(...(previous?[btn('Back',()=>render(previous))]:[]));
  const h=el('h2',{tabindex:'-1'},target);stage.replaceChildren(h);return h;
 }
 function progress(q){
  const terminal=['dispatched','cancelled','rejected'].includes(q.status);
  const step=(label,time,current)=>el('li',{'aria-current':current?'step':null},el('strong',{},label),
-  el('small',{},time?date(time):'Time not recorded'));
+  el('small',{},time?date(time):'—'));
  if(q.status==='discarded')return el('ol',{class:'progress','aria-label':'Return progress'},step('Preview opened',q.created_at,false),step('Preview discarded',null,true));
- return el('ol',{class:'progress','aria-label':'Return progress'},step('Submitted',q.submitted_at,!terminal),
+ return el('ol',{class:'progress','aria-label':'Return progress'},step('Submitted',q.submitted_at??q.created_at,!terminal),
   terminal?step(statusName(q.status),q.resolved_at,true):el('li',{},el('strong',{},'Awaiting dispatch'),el('small',{},'Dispatch has not been recorded.')));
 }
 function returnsHistory(requests){
@@ -209,7 +209,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
    catch(e){if(op===generation)invalid(e.code==='not_found'?'No order matched that number in this account. Check it and try again.':explain(e));}
    finally{button.disabled=false;}
   });
-  stage.replaceChildren(el('div',{class:'portal-card lookup-panel'},h,el('p',{class:'lead'},'Begin with the order number from your confirmation. We’ll show the refundable item and any requests already on file.'),el('div',{class:'lookup-policy'},el('p',{},el('strong',{},'Refund requests only.'),' This portal does not offer exchanges or print shipping labels.')),form,el('p',{class:'lookup-footnote'},el('strong',{},'Can’t find the number? '),'Check the order confirmation, including any leading #. See My returns after opening an order.')));if(notice)say(notice);if(moveFocus)h.focus();return;
+  stage.replaceChildren(el('div',{class:'portal-card lookup-panel'},h,el('p',{class:'lead'},'Begin with the order number from your confirmation. We’ll show the refundable item and any requests already on file.'),el('div',{class:'lookup-policy'},el('p',{},el('strong',{},'Refund requests only.'),' Start within 30 days of receipt for an unused item in its original packaging.')),form,el('p',{class:'lookup-footnote'},el('strong',{},'Can’t find the number? '),'Check the order confirmation, including any leading #. See My returns after opening an order.')));if(notice)say(notice);if(moveFocus)h.focus();return;
  }
  if(!orderId)return render('Order lookup','Find an order first.');
  try{
@@ -219,7 +219,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
    const draft=r.requests.find(x=>x.status==='draft');
    if(draft)bar.append(btn('Review preview',()=>{requestId=draft.id;return render('Request review');}));
    else if(r.order.eligibility==='eligible')write(bar,'Prepare refund preview','prepare_preview',{order_id:orderId},r.version,token,async x=>{requestId=x.request.id;await render('Request review');});
-   stage.append(el('div',{class:'portal-grid'},details(r.order,r.requests),el('section',{class:'portal-card portal-summary','aria-label':'Refund summary'},el('h3',{},'Refund summary'),amount(r.order),el('p',{class:'quiet'},r.policy.summary),bar)),returnsHistory(r.requests));
+   stage.append(el('div',{class:'portal-grid'},details(r.order,r.requests),el('section',{class:'portal-card portal-summary','aria-label':'Refund summary'},el('h3',{},'Refund summary'),available(r.order)?amount(r.order):noRefund(),el('p',{class:'quiet'},r.policy.summary),bar)),returnsHistory(r.requests));
   }else{
    if(!requestId)return render('Order detail','Open a preview or request first.');
    const r=await call('read_request',{refund_request_id:requestId});if(token!==generation)return;
@@ -241,7 +241,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
     confirmed:'You can cancel this request before dispatch.',
     cancelled:'No action is needed. If this order is still eligible, you can start a new request.',
     discarded:'This preview was never submitted. Go back to the order to start again.',
-    rejected:'This historical request was not approved. Review the store policy before attempting a new request.',
+    rejected:'This request was not approved. Review the store policy before attempting a new request.',
     dispatched:'Dispatched requests cannot be cancelled.'
    };
    const review=target==='Request review';
@@ -258,8 +258,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
     submittedSteps,
     nextBlock(next[q.status]??'Open the preview to continue.'));
    const right=el('section',{class:'portal-card portal-summary','aria-label':'Refund summary'},
-    el('h3',{},review?'Return summary':'Refund summary'),amount(r.order),
-    review&&r.order.eligibility!=='eligible'?el('p',{class:'quiet'},'This order is no longer eligible for a refund.'):null,
+    el('h3',{},review?'Return summary':'Refund summary'),review&&!available(r.order)?noRefund():amount(r.order),
     bar);
    stage.append(el('div',{class:'portal-grid'},left,right));
   }

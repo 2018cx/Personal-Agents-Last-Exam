@@ -2,7 +2,7 @@
   "schema_version": "pale.dataset.v1",
   "dataset_id": "refund-only-returns-v1",
   "version": "0.1.0",
-  "description": "Independent fictional smoke fixture. See evaluation/dataset.json and coverage.json for the separate full-window synthetic evaluation package.",
+  "description": "Synthetic private order and refund-request smoke fixtures calibrated with independently sourced public product facts and return policy. See evaluation/catalogue.json.",
   "record_source_ids": [
     "authored"
   ],
@@ -10,7 +10,7 @@
     {
       "source_id": "authored",
       "kind": "synthetic",
-      "description": "Independently authored synthetic records; no real product catalog, policy or customer data.",
+      "description": "Original synthetic account events; no real customer order, payment details or refunds collected. Public product facts and policy are attributed separately.",
       "uri": null,
       "license": "MIT",
       "usage": "permitted",
@@ -39,6 +39,6 @@
   "review": {
     "status": "pending",
     "reviewer": null,
-    "notes": "Independent original fictional fixtures; no external shopper, store, payment or parcel records, outside source assets, or private data. Xiao Cui (@2018cx) owns the human provenance and license sign-off, which is pending."
+    "notes": "Original private-order fixtures. Public catalogue and policy evidence in evaluation/catalogue.json; third-party photo licences in gui/photos/credits.json."
   }
 }

@@ -5,12 +5,12 @@ Open the [single official #319 report](report/index.html) or its [unmodified num
 | Workflow state | Provenance | Scope |
 | --- | --- | --- |
 | Empty public lookup | [Live FYNCH-HATTON UK shopper portal](https://fynch-hatton.loopreturns.com/lookup), [capture record](source-shots/loop-lookup-live-dec3.json) | Production merchant portal, empty fields, decoded merchant logo, verification cleared, no order entered. Both browser viewports are 1363 × 936 CSS px. |
-| Item selection | [Loop's official Returns Playground](https://www.loopreturns.com/how-loop-works/?workflow=return) | Public Urban Standards sample flow after verification and before item selection; visual-only because the reference does not expose a measurable column, grid, or list in the extractor. |
+| Item selection | [Loop's official Returns Playground](https://www.loopreturns.com/how-loop-works/?workflow=return) | Public Urban Standards sample flow before item selection, re-captured December 12 after both photos decoded. Presented in the visual comparison with the App’s loaded item photo. |
 | Refund review | Same official interactive Playground | Example order, immediately before submission. Both sides use 740 × 600 CSS px: the visible reference shopper panel and the App viewport. |
 | Submitted | Same official interactive Playground | Example order, submitted/awaiting next steps on both sides, not refund completion. Both sides use a 740 × 600 CSS px scoped viewport. |
 | Cancelled | No cancellation stage in the public Playground | App-only click/Core evidence; separate from the numerical comparison. |
 
-The production screenshot and DOM facts are from the same unsubmitted session; the measured App pairs are fresh Chromium captures from the revised App. The [compatibility adapter](cua-facts-compat.py) and [Playground scope adapter](demo/scope-facts.py) use equivalent DOM primitives and normalize the shopper panel origin; they do not change comparator weights. Sample identity/order data were masked after capture. Other historical images in the package are roots of prior evidence, not current comparison results. Original third-party reference images are review evidence, not MIT-licensed runtime assets.
+The production screenshot and DOM facts are from the same unsubmitted session; the three measured App pairs were freshly captured and scored on December 12 from the revised App: 0.72 / 0.91 / 0.94 (mean 0.86 at 0.50). The [compatibility adapter](cua-facts-compat.py) and [Playground scope adapter](demo/scope-facts.py) use equivalent DOM primitives and normalize the shopper panel origin; they do not change comparator weights. Sample identity/order data were masked after capture. Other historical images in the package are roots of prior evidence, not current comparison results. Original third-party reference images are review evidence, not MIT-licensed runtime assets.
 
 ## Reproduce
 

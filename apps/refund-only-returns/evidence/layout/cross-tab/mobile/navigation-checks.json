@@ -1,10 +1,41 @@
 {
-  "browser": "156.0.8078.79",
+  "browser": "156.0.8078.149",
   "viewport": {
     "width": 390,
     "height": 844
   },
   "console_errors": [],
+  "checkedProductPhotos": [
+    "Arduino® UNO R4 Minima",
+    "Arduino Nano Every",
+    "Arduino Due",
+    "Arduino Micro",
+    "Arduino® UNO R4 WiFi",
+    "Arduino Plug and Make Kit"
+  ],
+  "checkedFiles": [
+    "arduino-arduino-mega-2560-rev3.jpg",
+    "arduino-arduino-nano-33-iot.jpg",
+    "arduino-arduino-nano-rp2040-connect.jpg",
+    "arduino-arduino-nano.jpg",
+    "arduino-arduino-starter-kit-multi-language.jpg",
+    "arduino-arduino-student-kit.jpg",
+    "arduino-arduino-uno-rev3.jpg",
+    "arduino-due.jpg",
+    "arduino-ethernet-shield-rev2.jpg",
+    "arduino-giga-r1-wifi.jpg",
+    "arduino-micro.jpg",
+    "arduino-mkr-wifi-1010.jpg",
+    "arduino-modulino-buttons.jpg",
+    "arduino-modulino-distance.jpg",
+    "arduino-modulino-knob.jpg",
+    "arduino-motor-shield-rev3.jpg",
+    "arduino-nano-esp32.jpg",
+    "arduino-nano-every.jpg",
+    "arduino-plug-and-make-kit.jpg",
+    "arduino-uno-r4-minima.jpg",
+    "arduino-uno-r4-wifi.jpg"
+  ],
   "cases": [
     {
       "key": "lookup",
@@ -93,7 +124,7 @@
     },
     {
       "key": "status",
-      "action": "Confirm draft; inspect submitted state",
+      "action": "Confirm once; inspect the submitted, dispatch and refund-destination cards",
       "view": "#page=status&order=order-1&request=RR-1",
       "version": {
         "epoch": 1,

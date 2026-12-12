@@ -1,6 +1,6 @@
 {
   "schema": "refund-only-returns.coverage.v3",
-  "source": "synthetic-evaluation",
+  "source": "mixed-public-reference-and-synthetic-private-events",
   "counting_zone": "UTC",
   "counted_fields": {
     "orders": "ordered_at",
@@ -14,13 +14,42 @@
     "2025-01-01",
     "2026-12-31"
   ],
-  "real": 0,
+  "real": 22,
   "synthetic": 70,
+  "record_kinds": {
+    "published_product": {
+      "real": 21,
+      "synthetic": 0
+    },
+    "published_return_policy": {
+      "real": 1,
+      "synthetic": 0
+    },
+    "private_order": {
+      "real": 0,
+      "synthetic": 57
+    },
+    "private_refund_request": {
+      "real": 0,
+      "synthetic": 13
+    }
+  },
+  "real_share": 0.2391304347826087,
+  "photo_coverage": {
+    "covered": 57,
+    "total": 57
+  },
+  "public_observation": {
+    "date": "2026-12-12",
+    "unique_products": 21,
+    "store_policies": 1
+  },
+  "monthly_note": "Monthly rows count private activity dates only; product/policy facts are a separate public snapshot. The product-reference columns show reuse, not historical price observations.",
   "distinct_dates": 69,
   "missing_months": [],
   "return_order_count": 10,
   "return_order_fraction": 0.17543859649122806,
-  "unique_products": 57,
+  "unique_products": 21,
   "utc_order_hours": [
     0,
     1,
@@ -51,6 +80,8 @@
       "requests": 2,
       "real": 0,
       "synthetic": 4,
+      "orders_with_sourced_products": 2,
+      "monthly_distinct_product_references": 2,
       "days": 4
     },
     "2025-02": {
@@ -58,6 +89,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 2,
+      "orders_with_sourced_products": 2,
+      "monthly_distinct_product_references": 2,
       "days": 2
     },
     "2025-03": {
@@ -65,6 +98,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 1,
+      "orders_with_sourced_products": 1,
+      "monthly_distinct_product_references": 1,
       "days": 1
     },
     "2025-04": {
@@ -72,6 +107,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 2,
+      "orders_with_sourced_products": 2,
+      "monthly_distinct_product_references": 2,
       "days": 2
     },
     "2025-05": {
@@ -79,6 +116,8 @@
       "requests": 1,
       "real": 0,
       "synthetic": 2,
+      "orders_with_sourced_products": 1,
+      "monthly_distinct_product_references": 1,
       "days": 2
     },
     "2025-06": {
@@ -86,6 +125,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 3,
+      "orders_with_sourced_products": 3,
+      "monthly_distinct_product_references": 3,
       "days": 3
     },
     "2025-07": {
@@ -93,6 +134,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 1,
+      "orders_with_sourced_products": 1,
+      "monthly_distinct_product_references": 1,
       "days": 1
     },
     "2025-08": {
@@ -100,6 +143,8 @@
       "requests": 1,
       "real": 0,
       "synthetic": 5,
+      "orders_with_sourced_products": 4,
+      "monthly_distinct_product_references": 4,
       "days": 5
     },
     "2025-09": {
@@ -107,6 +152,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 2,
+      "orders_with_sourced_products": 2,
+      "monthly_distinct_product_references": 2,
       "days": 2
     },
     "2025-10": {
@@ -114,6 +161,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 2,
+      "orders_with_sourced_products": 2,
+      "monthly_distinct_product_references": 2,
       "days": 2
     },
     "2025-11": {
@@ -121,6 +170,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 4,
+      "orders_with_sourced_products": 4,
+      "monthly_distinct_product_references": 4,
       "days": 4
     },
     "2025-12": {
@@ -128,6 +179,8 @@
       "requests": 2,
       "real": 0,
       "synthetic": 7,
+      "orders_with_sourced_products": 5,
+      "monthly_distinct_product_references": 5,
       "days": 7
     },
     "2026-01": {
@@ -135,6 +188,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 1,
+      "orders_with_sourced_products": 1,
+      "monthly_distinct_product_references": 1,
       "days": 1
     },
     "2026-02": {
@@ -142,6 +197,8 @@
       "requests": 1,
       "real": 0,
       "synthetic": 4,
+      "orders_with_sourced_products": 3,
+      "monthly_distinct_product_references": 3,
       "days": 4
     },
     "2026-03": {
@@ -149,6 +206,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 2,
+      "orders_with_sourced_products": 2,
+      "monthly_distinct_product_references": 2,
       "days": 2
     },
     "2026-04": {
@@ -156,6 +215,8 @@
       "requests": 1,
       "real": 0,
       "synthetic": 4,
+      "orders_with_sourced_products": 3,
+      "monthly_distinct_product_references": 3,
       "days": 4
     },
     "2026-05": {
@@ -163,6 +224,8 @@
       "requests": 1,
       "real": 0,
       "synthetic": 2,
+      "orders_with_sourced_products": 1,
+      "monthly_distinct_product_references": 1,
       "days": 2
     },
     "2026-06": {
@@ -170,6 +233,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 2,
+      "orders_with_sourced_products": 2,
+      "monthly_distinct_product_references": 2,
       "days": 2
     },
     "2026-07": {
@@ -177,6 +242,8 @@
       "requests": 1,
       "real": 0,
       "synthetic": 5,
+      "orders_with_sourced_products": 4,
+      "monthly_distinct_product_references": 4,
       "days": 5
     },
     "2026-08": {
@@ -184,6 +251,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 1,
+      "orders_with_sourced_products": 1,
+      "monthly_distinct_product_references": 1,
       "days": 1
     },
     "2026-09": {
@@ -191,6 +260,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 3,
+      "orders_with_sourced_products": 3,
+      "monthly_distinct_product_references": 3,
       "days": 3
     },
     "2026-10": {
@@ -198,6 +269,8 @@
       "requests": 0,
       "real": 0,
       "synthetic": 1,
+      "orders_with_sourced_products": 1,
+      "monthly_distinct_product_references": 1,
       "days": 1
     },
     "2026-11": {
@@ -205,6 +278,8 @@
       "requests": 2,
       "real": 0,
       "synthetic": 5,
+      "orders_with_sourced_products": 3,
+      "monthly_distinct_product_references": 3,
       "days": 5
     },
     "2026-12": {
@@ -212,8 +287,10 @@
       "requests": 1,
       "real": 0,
       "synthetic": 5,
+      "orders_with_sourced_products": 4,
+      "monthly_distinct_product_references": 4,
       "days": 4
     }
   },
-  "seed_sha256": "17459f6548729adc5ce0ae930204ad034c6e835cca5f1b55bf4485b64ade7b7f"
+  "seed_sha256": "05222c65e0495bff0500e191e8dca6b2c888cc0c10d8e3b382acd20513b43778"
 }

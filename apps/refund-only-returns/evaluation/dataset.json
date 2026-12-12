@@ -2,7 +2,7 @@
   "schema_version": "pale.dataset.v1",
   "dataset_id": "refund-only-returns-evaluation-v3",
   "version": "3.0.0",
-  "description": "Synthetic evaluation history materialized as of 2026-12-31T23:59:59.000Z.",
+  "description": "Synthetic shopper orders and return requests grounded in published products and a receipt-based policy, as of 2026-12-31T23:59:59.000Z.",
   "record_source_ids": [
     "synthetic-evaluation"
   ],
@@ -10,7 +10,7 @@
     {
       "source_id": "synthetic-evaluation",
       "kind": "synthetic",
-      "description": "Original fictional product names, prices, and order/request episodes. No external records or media.",
+      "description": "Original shopper orders and request episodes. Private shopper and return events are synthetic; product facts and policy are separately sourced in catalogue.json.",
       "uri": null,
       "license": "MIT",
       "usage": "permitted",
@@ -22,14 +22,14 @@
         "seed": "paperfield-v3",
         "parameters": {
           "counting_zone": "UTC",
-          "return_window_days": 30,
+          "return_window_days_from_receipt": 30,
           "as_of": "2026-12-31T23:59:59.000Z"
         }
       }
     }
   ],
   "transformations": [
-    "Cutoff filters future orders and submissions, then projects each submitted request to the latest known status."
+    "Cutoff filters orders not yet received and requests not yet submitted, then selects each submitted request’s latest observed status."
   ],
   "expected_counts": {
     "records": 70,
@@ -43,6 +43,6 @@
   "review": {
     "status": "pending",
     "reviewer": null,
-    "notes": "Original fictional catalog, orders and request timing; no external shopper, store, payment or parcel records or assets. Xiao Cui (@2018cx) owns the human provenance and license sign-off, which is pending."
+    "notes": "Private order and request events are synthesized. Public product fact snapshot and policy in catalogue.json. Photo provenance and licence in gui/photos/credits.json."
   }
 }

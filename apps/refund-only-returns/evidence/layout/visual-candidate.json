@@ -2,7 +2,7 @@
   "02-official-playground-order-selection": {
     "facts_version": 9,
     "viewport": 740,
-    "scroll_h": 981,
+    "scroll_h": 978,
     "top": {
       "h": 66,
       "bg": null
@@ -11,8 +11,8 @@
       "w": 0
     },
     "columns": {
-      "n": 1,
-      "w": 585
+      "n": 2,
+      "w": 373
     },
     "content": {
       "x": 51,
@@ -26,7 +26,7 @@
       "heading_px": 21
     },
     "palette": {
-      "page_bg": "rgb(255, 255, 255)",
+      "page_bg": "rgb(246, 247, 250)",
       "text": "rgb(37, 49, 68)"
     },
     "url": "#page=order&order=order-1",
