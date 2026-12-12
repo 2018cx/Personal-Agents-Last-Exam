@@ -1,14 +1,11 @@
-# Catalog photographs and visible lending copy
+# Catalog photograph verification
 
-Baseline: `4921dca1ae8557807521f3c01f0120f8b7f2e43e`. The previous I26 bytes (`343dbf0d…50a5`) were reconstructed bit-for-bit from “Traditional loom for weaving.jpg”, but the credits named a different tapestry photo (`8b9cc150…d208`). The replacement image and its full source/license/creator/SHA-256 are now generated together. The integrity check runs in `npm test`.
+All 44 substitutes were replaced by original Indianapolis Public Library Library of Things catalog photographs paired with the verified public item records. This revision replaces the old attributes and photos for the same stable item IDs. For example, I19 is now the IndyPL Compass with its matching source photo; no previous mallet photo or credit is carried forward.
 
-| Record | Actual object pictured | Browser detail |
-| --- | --- | --- |
-| I6 Knit guide | The original bound cover and facing illustrated knitting instructions from *The Knitting Book*, 3rd ed. (1848). The contact sheet uses only archived views of that physical volume. | [Image, text and availability](layout/photo-detail-i6.png) |
-| I26 Hand loom | Wooden hand lap loom shown threaded for sprang; both sides of the frame and working threads visible. | [Item detail](layout/photo-detail-i26.png) |
-| I29 Tactile globe | The [BnF’s tactile globe with raised continents and mountain relief](https://www.bnf.fr/fr/mediatheque/globe-terrestre-en-relief), pictured on its own meridian ring and pedestal. | [Item detail](layout/photo-detail-i29.png) |
-| I37 Serving turntable | Own-work product photograph of the freestanding black wooden Lazy Susan, top side; the circular base and tray edges are visible. | [Item detail](layout/photo-detail-i37.png) |
+- [Public record facts](../data/indy-public-facts.json)
+- [Photo credit and source links](../gui/photos/credits.html)
+- [Source and local SHA-256 per item](../gui/photos/credits.json)
 
-[All 44 source records and licenses](../gui/photos/credits.html) · [Machine-readable file attribution and full SHA-256](../gui/photos/credits.json). Chromium checked each replacement against the matching item from the independent Agent connection and hashed the HTTP response. Catalog browsing and reading those details leave the Infra snapshot unchanged.
+Each browser-rendered image is checked against its content type and packaged SHA-256, its catalog title, and a fresh lookup of the same local ID through a separate Agent MCP connection. All photos are the original catalog compositions normalized locally to JPEG; no photo is fetched while using the App. Permission is project-specific as confirmed by the submission owner, not a general license. Individual photographer names are not claimed where none were published.
 
-The header now presents only the library identity, member and navigation. The one-day hold and lending-desk instructions describe what the member can do. Dataset and desk-simulation notes are in the README.
+The reference and screenshots under the older layout directory record a previous revision and do not validate this revision's items or photography. Use the exact-candidate browser evidence archive for the current item detail, catalog, and checkout-to-return workflow.

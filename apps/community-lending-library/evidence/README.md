@@ -1,4 +1,9 @@
-# Community Lending Library: reference and Chromium evidence
+# IndyPL catalog replacement and circulation validation
+
+The local catalog now reflects 44 [IndyPL source item records](../data/indy-public-facts.json) and 44 individually matched original [photographs and credits](../gui/photos/credits.html). The [machine-readable manifest](../gui/photos/credits.json) links each record and source rendition, and distinguishes original and packaged SHA-256. Photos are included only with project-specific permission, not MIT. The renderer uses local bytes, never hotlinks, and matches each ID and title before showing any photo. The browser test checks all 44 decoded photos, HTTP content type/hash and matching independent Core item lookups. The same existing photo paths now contain the matching photographs rather than unrelated stand-ins.
+
+The separate earlier KDLA comparison and implementation screenshots linked below are prior-revision evidence. They compare layout on a public myTurn-powered collection. It is not the inventory source; IndyPL is. The published review evidence package contains full current Chromium workflow frames, exact revision metadata and logs. No real stock, borrower information or circulation actions were imported. The original synthetic checkout, queue, renewal and return histories remain structurally identical to the prior revision outside item definitions.
+
 
 **December 3 catalog-photo and workflow-copy follow-up.** See [photo-loaded same-workflow comparison](layout/report/index.html), [official scores](layout/layout-compare.txt), and [44 local photo source records](../gui/photos/credits.html). [Four corrected catalog details and provenance audit](catalog-photo-review.md).
 
