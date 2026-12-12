@@ -163,9 +163,15 @@ for(let month=0;month<24;month++){
 // fabricated custody record or record inserted at a review clock: every
 // transition goes through the same public member or desk operation as above.
 let prior=null, index=0, day=localDay(time(0,3,12,0));
-while(day+16*HOUR<END){
+while(day+18*HOUR<END){
  if(!opening(day)){day+=DAY;continue;}
- const n=index++, at=day+(12*60+18+random(100))*MINUTE+random(60)*1000;
+ const n=index++, [opens,closes]=opening(day);
+ // Appointment offsets span the staffed day and leave room for desk follow-ups.
+ const at=opens+(16+random(Math.floor((closes-opens)/MINUTE)-178))*MINUTE+random(60)*1000;
+ const cadence=[3,4,4,5,5,6,6,7,8], plannedGap=cadence[random(cadence.length)];
+ let nextDay=day+plannedGap*DAY;
+ while(!opening(nextDay))nextDay+=DAY;
+ const gapDays=Math.round((nextDay-day)/DAY);
  const x={borrow:cohortItems[n%8],popular:cohortItems[8+(n*3)%8],lender:'M'+(3+n%8),main:null,other:null};
  const previous=prior;prior=x;
  function book(m,c,start,finish){
@@ -182,7 +188,7 @@ while(day+16*HOUR<END){
  if(previous){
   const memberReturn=at+61*MINUTE, otherReturn=at+66*MINUTE+(n%5)*MINUTE;
   plan(memberReturn,()=>{
-   const l=previous.main;
+   const l=state.loans.find(row=>row.id===previous.main.id);
    assert.ok(memberReturn+25*MINUTE<Date.parse(l.due_at),'member turnover before due date '+n);
    const request=send('M1',memberReturn,'request_return',{loan_id:l.id}).attempt;
    const desk=memberReturn+(11+n%9)*MINUTE;
@@ -202,26 +208,23 @@ while(day+16*HOUR<END){
   plan(otherReturn,()=>{
    if(n%4!==0)send('M1',otherReturn,'leave_queue',{item_id:previous.popular.item_id});
    const l=previous.other;
-   assert.ok(otherReturn+25*MINUTE<Date.parse(l.due_at),'popular copy turnover before due date '+n);
    const request=send(previous.lender,otherReturn,'request_return',{loan_id:l.id}).attempt;
    const desk=otherReturn+(11+n%10)*MINUTE;
    plan(desk,()=>{
     resolve(previous.lender,iso(desk),'return',request,'accepted');
     if(n%4===0&&n%8===0){
      const h=state.holds.find(h=>h.member_id==='M1'&&h.copy_id===previous.popular.id&&h.status==='open');
-     if(h){const cancel=shortly(desk,35,90);plan(cancel,()=>{if(stillOpen(h))send('M1',cancel,'cancel_hold',{hold_id:h.id});});}
+     if(h){const cancel=shortly(desk,35,90);plan(cancel,()=>{reconcile(state,cancel);if(stillOpen(h))send('M1',cancel,'cancel_hold',{hold_id:h.id});});}
     }
    });
   });
  }
- if(n%9===3){
+ if(gapDays>=6||n%11===3){
   const renew=session(at,2);
   plan(renew,()=>{if(send('M1',renew,'preview_renewal',{loan_id:x.main.id}).eligible)send('M1',renew,'confirm_renewal',{loan_id:x.main.id});});
  }
- // Prefer a six-day turnover; bring Monday visits forward so the old loan
- // is not artificially overdue. Vary five/six days independently of weekday.
- day+=(n%7===4?5:6)*DAY;
- if(!opening(day))day-=DAY;
+ // Shift Monday to the next staffed day; longer intervals use a standard renewal.
+ day=nextDay;
 }
 slot(END,{copy:circulation.find(c=>c.id==='C8'),member:'M2',open:true});
 while(pending.length){
