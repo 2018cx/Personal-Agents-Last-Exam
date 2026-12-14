@@ -78,22 +78,24 @@ async function urlFrom(child){
   supplemental.push(await extra('map-borough-filter'));
   await qMap().click();await ready();
   assert.equal(await qMap().getAttribute('aria-pressed'),'false');
-  await page.getByRole('link',{name:'Find by legacy request number'}).click();await ready();
-  await page.getByRole('textbox',{name:'Legacy request number'}).fill('06468088');
-  await click('Search cases');await ready();
-  assert.ok(page.url().includes('legacy=1'));
+  await page.getByRole('link',{name:'Where is my request number?'}).click();await ready();
+  await see('Finding your request number');await click('Back to lookup');await ready();
+  await page.getByRole('textbox',{name:'Service request number'}).fill('06468088');
+  await click('Search cases');await see('Service request 06468088 was not found.');
   supplemental.push(await extra('legacy-lookup'));
+  await click('Try again');await ready();await page.getByRole('textbox',{name:'Service request number'}).fill('C17');
+  await click('Search cases');await ready();
   await click('Open C17');await unobserved(page);
   await click('Look Up Service Requests');await ready();
   await shot('lookup');
   await page.getByRole('textbox',{name:'Service request number'}).fill('absent');
-  await click('Search cases');await see('No matching case.');
+  await click('Search cases');await see('Service request absent was not found.');
   const missingURL=page.url();assert.ok(missingURL.includes('case_id=absent'));
-  await page.reload();await see('No matching case.');
+  await page.reload();await see('Service request absent was not found.');
   assert.match(page.url(),/#\/not-found\?/);await shot('not-found');
   await page.goBack();await ready();
   assert.equal(await page.getByRole('textbox',{name:'Service request number'}).inputValue(),'');
-  await page.goForward();await see('No matching case.');assert.equal(page.url(),missingURL);
+  await page.goForward();await see('Service request absent was not found.');assert.equal(page.url(),missingURL);
   await click('Try again');await ready();
   await page.getByRole('textbox',{name:'Service request number'}).fill('');
   await page.getByRole('combobox',{name:'Borough'}).selectOption('QUEENS');
@@ -149,16 +151,16 @@ async function urlFrom(child){
   await page.getByRole('checkbox',{name:'Reopened'}).check();
   await click('Preview watch');
   await advance(i,'2026-11-21T14:00:30Z','invalidate-preview');
-  await click('Confirm watch');await page.getByRole('alert').filter({hasText:/version/i}).waitFor();
+  await click('Confirm watch');await see('This watch changed in another window. Review it again.');await ready();
   assert.deepEqual((await watches())[0].change_types,['resolved']);await shot('stale-preview');
   await requestCrumb.click();await see('Watching: Agency closure');
   accept(await apply(i,agency),'committed');
-  await reload();await see('DEP');assert.equal((await read()).agency,'DEP');assert.deepEqual(await activity(),[]);
+  await reload();await see('Department of Environmental Protection');assert.equal((await read()).agency,'DEP');assert.deepEqual(await activity(),[]);
   await shot('unmatched-agency');
   accept(await apply(i,closure),'committed');assert.equal((await apply(i,closure)).duplicate,true);
   await click('Watches and activity');await see('The agency closed this case.');assert.equal((await activity()).length,1);
   await shot('single-closure');
-  await click('Acknowledge C17');await see('Reminder acknowledged.');
+  await click('Acknowledge C17');await see('Activity acknowledged.');
   assert.ok((await activity())[0].acknowledged_at);await shot('acknowledged');
   await click('Open C17');
   await click('Edit watch');await page.getByRole('checkbox',{name:'Reopened'}).check();
@@ -167,7 +169,7 @@ async function urlFrom(child){
   await click('Remove watch');await ready();assert.match(page.url(),/#\/remove\?/);
   await page.reload();await see('Remove watch for C17?');
   await noCaseTab();assert.equal(await requestCrumb.count(),1);
-  await click('Keep watch');await see('Watching: Reopened, Agency closure');assert.equal((await watches()).length,1);
+  await click('Keep watch');await see('Watching: Agency closure, Reopened');assert.equal((await watches()).length,1);
   await click('Remove watch');await click('Confirm removal');await see('Watch removed.');
   assert.deepEqual(await watches(),[]);assert.equal((await activity()).length,1);await shot('removed-watch');
   await click('Watches and activity');await see('Acknowledged');
@@ -262,9 +264,79 @@ async function urlFrom(child){
   assert.equal(page.url(),currentURL);
   await click('Clear filters');await ready();
 
+  // Reproduce malformed/absent IDs and public navigation against the review clock.
+  const review={visible:totals.reduce((x,y)=>x+y,0),invalidLinks:[],retries:[],conflicts:[],focus:[],widths:{}};
+  const directRoute=async(route,expectedRoute,p=page)=>{
+   await p.goto(new URL('/#/'+route,url).href);
+   await p.locator('#app[data-route="'+expectedRoute+'"][data-ready=true]').waitFor();
+  };
+  const focused=async(p,selector)=>{
+   await p.waitForFunction(s=>document.activeElement===document.querySelector(s),selector,{timeout:5000});
+   review.focus.push([new URL(p.url()).hash.split('?')[0],selector]);
+  };
+  const measureWidth=async(name,p=page)=>{
+   const width=await p.evaluate(()=>document.documentElement.scrollWidth);
+   assert.equal(width,viewport.width,name);review.widths[name]=width;
+  };
+  const mainTitle='.title-band h2';
+  assert.equal(review.visible,429);
+  const untouched=stable(await snap(i));
+  for(const bad of ['request?request=%E0%A4%A','request?request=R209912-99','request','request?request=','watch?request=%3Cscript%3E','preview?request=R209912-99','remove?request=R209912-99']){
+   await directRoute(bad,'not-found');await focused(page,mainTitle);
+   assert.equal(await page.locator(mainTitle).innerText(),'Service Request Not Found');
+   assert.doesNotMatch(await page.locator('body').innerText(),/schema|No visible case|No matching case|invalid_arguments|not_found/i);
+   await measureWidth(bad);
+   review.invalidLinks.push([bad,new URL(page.url()).hash]);
+   if(bad==='request?request=R209912-99')supplemental.push(await extra('unknown-request'));
+   await click('Try again');await ready();await focused(page,'#lookup-number');
+  }
+  for(const [control,name] of [[page.getByRole('searchbox'),'Search'],[page.locator('#lookup-number'),'Search cases']]){
+   await control.fill('   ');await click(name);await see('Enter a service request number.');
+   assert.ok(await control.evaluate(n=>n===document.activeElement));
+   await control.fill('a'.repeat(80));await click(name);await see('Service request '+'a'.repeat(80)+' was not found.');
+   await measureWidth('long-'+name);
+   if(name==='Search cases')supplemental.push(await extra('long-number'));
+   await click('Try again');await ready();await focused(page,'#lookup-number');
+  }
+  const header=await page.getByRole('searchbox').evaluate(n=>{
+   const s=getComputedStyle(n),c=document.createElement('canvas').getContext('2d');c.font=s.font;
+   return {placeholder:n.placeholder,width:Math.floor(n.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)),text:Math.ceil(c.measureText(n.placeholder).width)};
+  });
+  assert.ok(header.width>header.text+12);review.header=header;
+  for(const filter of ['problem=%3Cscript%3E','kind=Unknown&problem=Unknown&borough=Moon&status=Unknown','kind=Street+Condition&problem=Unknown']){
+   await directRoute('lookup?'+filter,'lookup');
+   await see('Showing 1–15 of 429');
+   assert.equal(await page.getByRole('combobox',{name:'Problem',exact:true}).inputValue(),'');
+   assert.doesNotMatch(page.url(),/Unknown|script|problem=/i);
+  }
+  await directRoute('lookup?offset=9999','lookup');await see('Showing 421–429 of 429');
+  assert.match(page.url(),/offset=420$/);assert.equal(await page.locator('.results li').count(),9);
+  assert.equal(await page.getByRole('button',{name:'Next cases'}).count(),0);
+  await measureWidth('last-page');
+  supplemental.push(await extra('last-page'));
+  await reload();await see('Showing 421–429 of 429');
+  await click('Previous cases');await see('Showing 406–420 of 429');await focused(page,'#matches');
+  await click('Next cases');await see('Showing 421–429 of 429');await focused(page,'#matches');
+  await click('Clear filters');await see('Showing 1–15 of 429');
+  await click('Next cases');await see('Showing 16–30 of 429');await focused(page,'#matches');
+  const bronx=page.getByRole('button',{name:/^Bronx on map/});
+  await bronx.focus();await page.keyboard.press('Enter');await ready();
+  await page.locator('#map-0[aria-pressed=true]').waitFor();
+  await focused(page,'#map-0');await page.keyboard.press('Tab');await focused(page,'#map-1');
+  assert.equal(await page.getByRole('combobox',{name:'Borough'}).inputValue(),'BRONX');
+  await click('Help');await ready();await focused(page,mainTitle);
+  await click('Watches and activity');await ready();await focused(page,mainTitle);
+  await see('No activity yet.');await click('Refresh');await see('Watches and activity refreshed.');
+  await click('Look Up Service Requests');await ready();await focused(page,'#lookup-number');
+  assert.deepEqual(stable(await snap(i)),untouched);
+
   // Reproduce the reviewed handoff using the public evaluation seed, not only C17.
   const previous='311-76669660', expected='R202611-13';
   await page.goto(new URL('/#/request?request='+previous,url).href);
+  await see('Service request '+previous+' was not found.');
+  assert.equal((await business(a,'read_case',{id:previous})).status,'not_found');
+  assert.equal(accept(await business(a,'search_cases',{case_id:previous})).items.length,0);
+  await page.goto(new URL('/#/request?request='+expected,url).href);
   await see('Service Request '+expected);await noCaseTab();
   const copied=await numberField.innerText();
   assert.equal(copied,expected);
@@ -277,9 +349,10 @@ async function urlFrom(child){
   await page.locator('.trail').getByRole('link',{name:'Service Requests',exact:true}).click();await ready();
   await page.getByRole('searchbox').fill(previous);await click('Search');await ready();
   assert.equal(await page.getByRole('searchbox').inputValue(),'');
-  assert.equal(await page.getByRole('textbox',{name:'Service request number',exact:true}).inputValue(),copied);
-  await page.getByRole('searchbox').fill(copied);await click('Search');await ready();
+  await see('Service request '+previous+' was not found.');
+  await page.getByRole('searchbox').fill(copied.toLowerCase());await click('Search');await ready();
   assert.equal(await page.locator('.results li').count(),1);
+  await focused(page,mainTitle);
   await click('Open '+copied);await see('Service Request '+copied);
   supplemental.push(await extra('request-number'));
   await click('Subscribe');await ready();await noCaseTab();
@@ -289,22 +362,175 @@ async function urlFrom(child){
   assert.deepEqual(await watches(),[]);
   await click('Subscribe');await page.getByRole('checkbox',{name:'Reopened'}).check();
   await click('Preview watch');await click('Confirm watch');await see('Watch saved.');
-  const watched=await watches();
+  let watched=await watches();
   assert.deepEqual(watched.map(x=>x.case_id),[copied]);
+  await focused(page,mainTitle);
+  assert.equal(await page.evaluate(()=>scrollY),0);
+  await see('Department of Transportation');
+  await measureWidth('saved');
+  await click('Watches and activity');await ready();await see('No activity yet.');
+  await focused(page,mainTitle);
+  const activityRoute=page.url();
+  const opening=page.getByRole('button',{name:'Open '+copied,exact:true});
+  await opening.focus();
+  const secondCase='R202611-15';
+  const secondWatch=accept(await business(a,'save_watch',{id:secondCase,change_types:['resolved','reopened'],request_id:'other-client-watch',expected_version:(await snap(i)).version}),'committed').watch;
+  assert.equal(secondWatch.case_id,secondCase);
+
   accept(await apply(i,{event_id:'request-number-reopen',at:'2026-11-28T17:01:00Z',
    operation:'civic311.case_status_changed',payload:{case_id:copied,previous_status:'closed',new_status:'open'}}),'committed');
-  await click('Watches and activity');await see('The case was reopened.');
+  // No input, reload or navigation: a visible dashboard sees both external changes.
+  await see('The case was reopened.');await see('Open '+secondCase);
+  assert.equal(page.url(),activityRoute);
+  assert.ok(await opening.evaluate(n=>document.activeElement===n));
+  assert.equal(await page.locator('.watches li').filter({hasText:secondCase}).locator('span').innerText(),'Agency closure, Reopened');
+  await measureWidth('live-activity');
+  review.live={urlUnchanged:true,focused:await opening.textContent(),watches:await page.locator('.watches button').allTextContents(),
+   activity:await page.locator('.reminder h4').allTextContents()};
+  await page.getByRole('searchbox').fill('R2026');
+  await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+  await click('Refresh');await see('Watches and activity refreshed.');
+  assert.equal(await page.getByRole('searchbox').inputValue(),'R2026');await page.getByRole('searchbox').clear();
+
   await see(copied+' · Reopened');
   const changes=await activity();
   assert.deepEqual(changes.map(x=>[x.case_id,x.change_type]),[[copied,'reopened']]);
   assert.equal(accept(await business(a,'read_case',{id:copied})).item.status,'open');
   supplemental.push(await extra('request-activity'));
+  watched=await watches();
   await click('Open '+copied);await click('Remove watch');await ready();await noCaseTab();
   await see('Remove watch for '+copied+'?');supplemental.push(await extra('remove-breadcrumb'));
   await requestCrumb.click();await see('Service Request '+copied);
   assert.deepEqual(await watches(),watched);
   const handoff={page:copied,search_cases:searched.items[0].case_id,read_case:record.case_id,
    list_watches:watched[0].case_id,list_activity:changes[0].case_id,event:changes[0].change_type};
+
+  // Tab B previews an edit; tab A removes it. Recover in B without any implicit write.
+  const otherTab=await context.newPage();
+  otherTab.on('pageerror',e=>errors.push(e.message));
+  otherTab.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  otherTab.on('requestfailed',r=>errors.push(r.method()+' '+new URL(r.url()).pathname+' '+r.failure()?.errorText));
+  const otherClick=name=>otherTab.getByRole('button',{name,exact:true}).click();
+  const otherSee=text=>otherTab.getByText(text,{exact:false}).first().waitFor();
+  const staleNotice='This watch changed in another window. Review it again.';
+  const otherChecks=()=>otherTab.locator('input[type=checkbox]:checked').evaluateAll(els=>els.map(n=>n.value));
+  const otherExpected=()=>otherTab.evaluate(()=>history.state.expected);
+  const otherEvidence=async name=>{
+   const filename='supplement-'+name+'.png';
+   await otherTab.screenshot({path:path.join(output,filename),fullPage:true});supplemental.push(filename);
+  };
+  const requests=[];
+  otherTab.on('request',r=>{if(new URL(r.url()).pathname==='/api/call')requests.push(r.postDataJSON().name)});
+  await directRoute('watch?request='+copied,'watch',otherTab);
+  assert.equal(await otherTab.getByRole('button',{name:'Cancel',exact:true}).count(),1);
+  assert.equal(await otherTab.getByRole('button',{name:'Discard preview'}).count(),0);
+  await otherClick('Cancel');await otherSee('Nothing saved.');
+  assert.deepEqual(await watches(),watched);
+  await directRoute('watch?request='+copied,'watch',otherTab);
+  await otherTab.getByRole('checkbox',{name:'Agency closure'}).check();
+  await otherTab.getByRole('checkbox',{name:'Reopened'}).check();
+  const originalVersion=await otherExpected();
+  const desired=['resolved','reopened'];
+  assert.deepEqual(await otherChecks(),desired);
+  await otherClick('Preview watch');await otherSee('Review watch for '+copied);
+  assert.deepEqual(await otherTab.locator('.form-panel li').allTextContents(),['Agency closure','Reopened']);
+  await click('Remove watch');await click('Confirm removal');await see('Watch removed.');
+  const afterRemoval=stable(await snap(i));
+  const beforeReject=requests.length;
+  await otherClick('Confirm watch');await otherSee(staleNotice);
+  await focused(otherTab,mainTitle);assert.deepEqual(await otherChecks(),desired);
+  assert.deepEqual(stable(await snap(i)),afterRemoval);
+  assert.deepEqual(await otherExpected(),afterRemoval[0]);assert.notDeepEqual(afterRemoval[0],originalVersion);
+  assert.equal(requests.slice(beforeReject).filter(n=>n==='civic311.save_watch').length,1);
+  assert.ok(requests.slice(beforeReject).includes('civic311.list_watches'));
+  assert.doesNotMatch(await otherTab.locator('body').innerText(),/stale|version|schema/i);
+  await measureWidth('stale-recovery',otherTab);
+  await otherEvidence('cross-tab-recovery');
+  review.conflicts.push({operation:'save_watch',before:originalVersion,after:afterRemoval[0],checked:await otherChecks(),unmodified:true});
+  await otherTab.reload();await otherSee('Watch settings for '+copied);assert.deepEqual(await otherChecks(),desired);
+  assert.deepEqual(await otherExpected(),afterRemoval[0]);
+  await otherClick('Preview watch');await otherSee('Review watch for '+copied);
+  await otherClick('Back to watch settings');await otherSee('Watch settings for '+copied);
+  await otherClick('Preview watch');await otherSee('Review watch for '+copied);
+  assert.deepEqual(stable(await snap(i)),afterRemoval);
+
+  // Lose just the first reply after Core commits. The retry must retain its entire
+  // envelope, return a duplicate receipt and leave data, version and receipts intact.
+  const lostReply=async(operation,caption,success)=>{
+   const records=[];
+   const intercept=async route=>{
+    const body=route.request().postDataJSON();
+    if(body.name!=='civic311.'+operation)return route.continue();
+    const response=await route.fetch();
+    const outcome=await response.json();
+    records.push({body,outcome});
+    if(records.length===1)return route.fulfill({status:200,contentType:'application/json',body:'{'});
+    await route.fulfill({response});
+   };
+   await otherTab.route('**/api/call',intercept);
+   try{
+    await otherClick(caption);await otherSee('No confirmation received.');
+    assert.equal(records[0].outcome.status,'committed');
+    const committed=stable(await snap(i));
+    await otherTab.evaluate(()=>window.dispatchEvent(new Event('focus')));
+    await otherClick(caption);await otherSee(success);
+    assert.equal(records.length,2);assert.deepEqual(records[0].body,records[1].body);
+    assert.equal(records[1].outcome.duplicate,true);
+    assert.deepEqual(stable(await snap(i)),committed);
+    review.retries.push({operation,version:committed[0],sameRequest:true,duplicate:true,extraWrites:0});
+   }finally{await otherTab.unroute('**/api/call',intercept)}
+  };
+  await lostReply('save_watch','Confirm watch','Watch saved.');
+  await focused(otherTab,mainTitle);
+  await otherSee('Watching: Agency closure, Reopened');
+  assert.deepEqual((await watches()).find(w=>w.case_id===copied).change_types,['reopened','resolved']);
+  assert.equal((await watches()).filter(w=>w.case_id===copied).length,1);
+  await otherEvidence('reconfirmed');
+  await otherClick('Watches and activity');await otherSee('Acknowledge '+copied);
+  // Make acknowledgement stale after the click, before it reaches Core.
+  const staleAck=async route=>{
+   if(route.request().postDataJSON().name==='civic311.ack_activity'){
+    await advance(i,'2026-11-28T17:01:30Z','newer-before-ack');
+   }
+   await route.continue();
+  };
+  await otherTab.route('**/api/call',staleAck);
+  await otherClick('Acknowledge '+copied);await otherSee('Activity changed in another window. Review it again.');
+  await otherTab.unroute('**/api/call',staleAck);
+  assert.equal((await activity())[0].acknowledged_at,null);
+  review.conflicts.push({operation:'ack_activity',acknowledged:false});
+  await lostReply('ack_activity','Acknowledge '+copied,'Activity acknowledged.');
+  assert.ok((await activity())[0].acknowledged_at);
+  await otherClick('Open '+copied);await otherClick('Remove watch');await otherSee('Remove watch for '+copied+'?');
+  const originalRemoval=await otherExpected();
+  await advance(i,'2026-11-28T17:02:00Z','other-client-clock');
+  const afterAdvance=stable(await snap(i));
+  await otherClick('Confirm removal');await otherSee(staleNotice);
+  assert.deepEqual(stable(await snap(i)),afterAdvance);
+  assert.deepEqual(await otherExpected(),afterAdvance[0]);
+  review.conflicts.push({operation:'remove_watch',before:originalRemoval,after:afterAdvance[0],unmodified:true});
+  await lostReply('remove_watch','Confirm removal','Watch removed.');
+  assert.deepEqual((await watches()).map(w=>w.case_id),[secondCase]);
+  assert.equal((await activity()).length,1);
+
+  // A restored stale preview must return to settings before the current version can be used.
+  await otherClick('Subscribe');await otherTab.getByRole('checkbox',{name:'Reopened'}).check();
+  const startDraft=requests.length;
+  const draftUrl=otherTab.url();
+  await otherTab.getByRole('checkbox',{name:'Reopened'}).focus();
+  await otherTab.evaluate(()=>{window.dispatchEvent(new Event('focus'));document.dispatchEvent(new Event('visibilitychange'))});
+  await otherTab.waitForTimeout(5200);
+  assert.deepEqual(requests.slice(startDraft),[]);
+  assert.equal(otherTab.url(),draftUrl);assert.deepEqual(await otherChecks(),['reopened']);
+  await focused(otherTab,'input[value=reopened]');
+  await otherClick('Preview watch');await otherSee('Review watch for '+copied);
+  await advance(i,'2026-11-28T17:03:00Z','newer-version-before-reload');
+  const newer=stable(await snap(i));
+  await otherTab.reload();await otherSee(staleNotice);
+  assert.match(otherTab.url(),/#\/watch\?/);assert.deepEqual(await otherExpected(),newer[0]);
+  assert.equal(await otherTab.getByRole('button',{name:'Confirm watch'}).count(),0);
+  assert.deepEqual(stable(await snap(i)),newer);
+  await otherTab.close();
 
   // A separate, genuine read-only Web Host must refuse bookmarked write pages.
   const ro=await f.make('infra','readonly','scenario');
@@ -328,8 +554,8 @@ async function urlFrom(child){
   assert.equal(await page.getByRole('button',{name:'Subscribe',exact:true}).count(),0);
   assert.deepEqual(stable(await snap(ro)),unchanged);
   assert.deepEqual(errors,[]);
-  fs.writeFileSync(path.join(output,'browser.json'),JSON.stringify({status:'passed',chromium:browser.version(),viewport,captures,supplemental,handoff,
-   verified:['shared request ID in evaluation lookup, detail, watch, removal and activity; old numeric bookmark resolves to that ID','no Case header item; preview and removal breadcrumbs leave the watch unchanged','read-only scenario Web Host deep link shows plain wording and no write controls; no state change','borough map click and keyboard filter with matching Core results, legacy lookup and a request ID copied verbatim from the GUI into Agent MCP, date and problem filters, and not found','unknown and time rollback','discard no-op','persisted save','stale preview','nonmatching agency event','closure with exact replay','acknowledgement and persistence','edit and removal','reset','evaluation pagination and derived/recorded status','read-only matched closed Cave-in detail and reload, independent Core category/detail/state and zero changes to watch/activity','Agency Feedback code confirmed with Admin event via Infra and independent Agent readback','no JS errors, console errors or failed requests','lookup filter, pagination, request, watch, preview, removal and activity links survive reload; browser back/forward restores filters and read-only preview']},null,2));
+  fs.writeFileSync(path.join(output,'browser.json'),JSON.stringify({status:'passed',chromium:browser.version(),viewport,captures,supplemental,handoff,review,
+   verified:['invalid requests and retired aliases; 80-character strings; no hidden URL filters; last page bounds and range; active keyboard focus','cross-tab removal during watch preview, reload and explicit re-confirmation; stale removal and stale preview on reload','truncated reply after commit for save, acknowledge and remove; identical retry with one mutation per operation','open dashboard reflects an external watch and an Infra reopen without navigation; a draft retains focus and makes no idle reads','shared request ID in evaluation lookup, detail, watch, removal and activity; retired numeric lookup rejected in URL, both input forms and MCP','no Case header item; preview and removal breadcrumbs leave the watch unchanged','read-only scenario Web Host deep link shows plain wording and no write controls; no state change','borough map click and keyboard filter with matching Core results, number help and a request ID copied verbatim from the GUI into Agent MCP, date and problem filters, and not found','unknown and time rollback','discard no-op','persisted save','stale preview','nonmatching agency event','closure with exact replay','acknowledgement and persistence','edit and removal','reset','evaluation pagination and derived/recorded status','read-only matched closed Cave-in detail and reload, independent Core category/detail/state and zero changes to watch/activity','Agency Feedback code confirmed with Admin event via Infra and independent Agent readback','no JS errors, console errors or failed requests','lookup filter, pagination, request, watch, preview, removal and activity links survive reload; browser back/forward restores filters and read-only preview']},null,2));
   if(measure)fs.writeFileSync(path.join(output,'candidate-facts.json'),JSON.stringify(facts,null,2)+'\n');
   console.log('PASS: Chromium + independent public Core Agent/Infra checks. Evidence:',output);
  }finally{await browser?.close();host?.kill();readOnlyHost?.kill();await f.close()}
