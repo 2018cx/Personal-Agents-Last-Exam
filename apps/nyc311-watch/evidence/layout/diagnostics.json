@@ -138,11 +138,11 @@
    ],
    "shots": {
     "reference": "../original/nyc-closed-cave-in-masked.png",
-    "candidate": "../implementation/../implementation/18-matched-closed-cave-in-detail.png"
+    "candidate": "../implementation/18-matched-closed-cave-in-detail.png"
    },
    "urls": {
     "reference": "https://portal.311.nyc.gov/sr-details/",
-    "candidate": "Local Web Host #/request?request=311-31058361&case_id=311-31058361"
+    "candidate": "Local Web Host #/request?request=R202608-06&case_id=R202608-06"
    }
   },
   "local-activity": {
@@ -159,7 +159,7 @@
    },
    "urls": {
     "reference": null,
-    "candidate": "Local Web Host #/activity?request=311-06468088&borough=QUEENS"
+    "candidate": "Local Web Host #/activity?request=C17&borough=QUEENS"
    }
   },
   "lookup": {
@@ -449,7 +449,7 @@
    },
    "urls": {
     "reference": "https://portal.311.nyc.gov/sr-details/?srnum=311-00000000",
-    "candidate": "Local Web Host #/not-found?case_id=ABSENT"
+    "candidate": "Local Web Host #/not-found?case_id=absent"
    }
   },
   "watch-preview": {
@@ -466,7 +466,7 @@
    },
    "urls": {
     "reference": "https://portal.311.nyc.gov/article/?kanumber=KA-03116",
-    "candidate": "Local Web Host #/preview?request=311-06468088&borough=QUEENS&changes=resolved"
+    "candidate": "Local Web Host #/preview?request=C17&borough=QUEENS&changes=resolved"
    }
   }
  },

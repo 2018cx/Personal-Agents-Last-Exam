@@ -1,7 +1,7 @@
 {
   "not-found": {
     "facts_version": 9,
-    "url": "Local Web Host #/not-found?case_id=ABSENT",
+    "url": "Local Web Host #/not-found?case_id=absent",
     "viewport": 1280,
     "scroll_h": 850,
     "top": {
@@ -32,7 +32,7 @@
   },
   "watch-preview": {
     "facts_version": 9,
-    "url": "Local Web Host #/preview?request=311-06468088&borough=QUEENS&changes=resolved",
+    "url": "Local Web Host #/preview?request=C17&borough=QUEENS&changes=resolved",
     "viewport": 1280,
     "scroll_h": 995,
     "top": {
@@ -63,7 +63,7 @@
   },
   "local-activity": {
     "facts_version": 9,
-    "url": "Local Web Host #/activity?request=311-06468088&borough=QUEENS",
+    "url": "Local Web Host #/activity?request=C17&borough=QUEENS",
     "viewport": 1280,
     "scroll_h": 995,
     "top": {
@@ -94,7 +94,7 @@
   },
   "case-detail": {
     "facts_version": 9,
-    "url": "Local Web Host #/request?request=311-31058361&case_id=311-31058361",
+    "url": "Local Web Host #/request?request=R202608-06&case_id=R202608-06",
     "viewport": 1280,
     "scroll_h": 1072,
     "top": {
@@ -128,7 +128,7 @@
       "text": "rgb(34, 34, 34)"
     },
     "title": "NYC 311 | Service Requests",
-    "shot": "../implementation/../implementation/18-matched-closed-cave-in-detail.png"
+    "shot": "../implementation/18-matched-closed-cave-in-detail.png"
   },
   "lookup": {
     "facts_version": 9,

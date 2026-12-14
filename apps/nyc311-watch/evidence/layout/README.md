@@ -23,13 +23,21 @@ and [per-feature text](layout-compare.txt). Both matched comparisons exceed 0.50
   settings. No-result is an unscored diagnostic (the original has one
   warning), while city contact setup / local watch settings are qualitative.
 
-The interactive App screenshots were recaptured in Chromium 156.0.8078.149 on
-this branch with main `40393ae0b3678ed39435542f184b6b4c48c08ea4` merged (runtime 1.6.0 /
+The App screenshots and DOM facts were collected again on December 14,
+2026 using Chromium 156.0.8078.79. The branch and upstream main
+`ee1be4bf7f991443a531f49180a6b27f900ba746` share the same runtime (1.6.0 /
 Core API 1.2.0); [the browser test](../../tests/browser.cjs) includes same-run
 independent Agent and Infra Core observations. No remote assets or requests
 are used by the App. Nothing was reported or subscribed on the city site.
 
 ## Reproduce
+
+To recapture candidate data, set `PALE_LAYOUT_FACTS` to a file containing
+the unchanged `FACTS` JavaScript string from the upstream `layout_facts.py`.
+Run `node tests/browser.cjs` from the App root with `PALE_WIDTH`, `PALE_HEIGHT`
+and a separate `PALE_EVIDENCE_DIR` for each viewport. Take `lookup` from
+1363 × 936 and `case-detail` from 1280 × 850; only the screenshot paths
+need rebasing for this directory.
 
 Use the upstream comparator (v9 facts), with this directory as the cwd.
 The inputs contain unmodified collector geometry for the two matching pairs;
