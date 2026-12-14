@@ -32,9 +32,9 @@ async function main(){
   };
   await page.goto(host.accessUrl);await page.locator('.result-bar').getByText('1–12 of 44 results').waitFor();
   await measure('catalog-browse');
-  await page.getByRole('searchbox',{name:'Search catalog'}).fill('Measuring tape');
+  await page.getByRole('searchbox',{name:'Search catalog'}).fill('2-in-1 Laser Tape Measure');
   await page.getByRole('button',{name:'Search',exact:true}).click();
-  await page.getByRole('button',{name:'Open Measuring tape',exact:true}).click();
+  await page.getByRole('button',{name:'Open 2-in-1 Laser Tape Measure',exact:true}).click();
   await page.getByRole('table',{name:'Monthly availability'}).waitFor();
   await measure('item-availability');
   const snapBefore=await infra.call('env.snapshot');
