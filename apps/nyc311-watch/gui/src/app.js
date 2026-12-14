@@ -2,9 +2,9 @@ import {el} from '/shared/client.js';
 const root=document.querySelector('#app'), live=el('p',{role:'status','aria-live':'polite'}),
  nav=el('nav',{'aria-label':'Service navigation'}),out=el('article',{id:'content'});
 const heading=el('h2',{tabindex:'-1'}), lead=el('p',{}), crumb=el('p',{class:'trail'});
-const fastField=el('input',{type:'search','aria-label':'Search by service request number',placeholder:'Search request number',maxlength:'64',required:true});
+const fastField=el('input',{type:'search','aria-label':'Search by service request number',placeholder:'Search request number',maxlength:'80',required:true});
 const fast=el('form',{class:'quick-search',role:'search'},fastField,el('button',{type:'submit'},'Search'));
-fast.addEventListener('submit',e=>{e.preventDefault();findRequest(fastField.value,false)});
+fast.addEventListener('submit',e=>{e.preventDefault();findRequest(fastField.value,false);fast.reset()});
 const toLookup=(target,options={})=>{id=null;offset=0;filters=options;return navTo('Lookup').then(()=>focusTarget(target));};
 const focusTarget=target=>{const e=document.getElementById(target);if(e){e.focus();e.scrollIntoView({block:'start'});}};
 const brand=el('a',{href:'#/lookup',class:'brand','aria-label':'NYC 311 home',onclick:e=>{e.preventDefault();void toLookup('lookup-number')}},el('span',{},'NYC'),el('span',{},'311'));
@@ -33,8 +33,8 @@ const titles={Lookup:'Look Up Service Requests',Case:'Service Request Status','N
 const summaries={Lookup:'Check the status of a service request or browse requests on a map.',Case:'Review the request details and the latest agency status.','Not found':'','Watches and activity':'See the street-condition requests you are watching and recent updates.','Watch settings':'Choose the changes you want to follow.','Watch preview':'Review your selections before saving.','Remove watch':'Review the change before removing this watch.',Help:''};
 function href(next=page){
  const q=new URLSearchParams();
- if(id&&next!=='Help')q.set('request',displayNumber(id));
- if(next!=='Help')for(const [k,v] of Object.entries(filters))q.set(k,k==='case_id'?displayNumber(v):v);
+ if(id&&next!=='Help')q.set('request',id);
+ if(next!=='Help')for(const [k,v] of Object.entries(filters))q.set(k,v);
  if(offset)q.set('offset',offset);
  if(['Watch settings','Watch preview'].includes(next)&&draft.length)q.set('changes',draft.join(','));
  const suffix=q.toString();
@@ -48,6 +48,12 @@ function restoreRoute(){
  filters={...(caseId?{case_id:parseNumber(caseId)}:{}),...(boroughs.includes(borough)?{borough}:{}),
   ...(['open','in_progress','closed'].includes(status)?{status}:{}),...(q.get('legacy')==='1'?{legacy:'1'}:{}),
   ...(validDay(from)?{from}:{}),...(validDay(to)?{to}:{}),...(kind?{kind:kind.slice(0,120)}:{}),...(problem?{problem:problem.slice(0,160)}:{})};
+ // Normalize old numeric bookmarks without adding a back-button entry.
+ if((id&&id!==q.get('request'))||(caseId&&caseId!==filters.case_id)){
+  if(id)q.set('request',id);
+  if(caseId)q.set('case_id',filters.case_id);
+  history.replaceState(history.state,'','#/'+path+'?'+q);
+ }
  draft=(q.get('changes')||'').split(',').filter(v=>choices.includes(v));
 }
 function navigation(next,replace=false,viewState=null){
@@ -66,7 +72,7 @@ async function req(url,body){
  const j=await res.json();if(!res.ok)throw Object.assign(Error(j.error||'Could not load the request. Try again.'),{known:true});return j;
 }
 async function call(n,args={}){
- if(!has(n))throw Object.assign(Error('This action is unavailable in the current access policy.'),{known:true});
+ if(!has(n))throw Object.assign(Error('This option is not available right now.'),{known:true});
  const j=await req('/api/call',{name:'civic311.'+n,arguments:args});
  if(!['ok','committed'].includes(j.status))throw Object.assign(Error(j.message||j.status),{known:true});
  return j;
@@ -90,23 +96,17 @@ function confirmation(panel,caption,operation,params,version,done,token){
 }
 const open=caseId=>{id=caseId;return navTo('Case')};
 const select=(title,values,selected)=>el('select',{'aria-label':title},el('option',{value:''},'Any'),...values.map(v=>el('option',{value:v,...(v===selected?{selected:true}:{})},label[v]??(boroughs.includes(v)?boroughName(v):v))));
-// Local, reversible display numbers; independent of source 311 identifiers.
-const numberMod=100000000n,numberMult=35653457n,numberInv=97500593n,numberOffset=71859319n;
-function displayNumber(id){
- const real=id.match(/^R20(\d{2})(0[1-9]|1[0-2])-(\d{2})$/),fixture=id.match(/^C([1-9]\d{0,4})$/);
- const value=real?Number(real[1])*1200+(Number(real[2])-1)*100+Number(real[3]):fixture?500000+Number(fixture[1]):null;
- return value===null?id:'311-'+String((BigInt(value)*numberMult+numberOffset)%numberMod).padStart(8,'0');
-}
+// Backward compatibility for saved links from the previous presentation layer.
+const numberMod=100000000n,numberInv=97500593n,numberOffset=71859319n;
 function parseNumber(text){
- const cleaned=text.trim().toUpperCase(),code=cleaned.match(/^(?:311-)?(\d{8})$/);
- if(!code)return cleaned.replace(/^311-/,'').slice(0,64);
+ const cleaned=text.trim(),code=cleaned.match(/^(?:311-)?(\d{8})$/);
+ if(!code)return /^(?:c\d{1,5}|r20\d{4}-\d{2})$/i.test(cleaned)?cleaned.toUpperCase():cleaned.slice(0,80);
  const x=Number(((BigInt(code[1])+numberMod-numberOffset)*numberInv)%numberMod);
  if(x>=500001&&x<=599999)return 'C'+(x-500000);
  if(x>=0&&x<120000)return 'R20'+String(Math.floor(x/1200)).padStart(2,'0')+
    String(Math.floor((x%1200)/100)+1).padStart(2,'0')+'-'+String(x%100).padStart(2,'0');
- return cleaned.slice(0,64);
+ return cleaned.slice(0,80);
 }
-const visibleNumber=(id,legacy=false)=>legacy?displayNumber(id).replace(/^311-/,''):displayNumber(id);
 const mapBoroughs=['BRONX','MANHATTAN','QUEENS','BROOKLYN','STATEN ISLAND'];
 function boroughMap(selected,countByBorough,choose){
  const map=el('div',{class:'map-graphic',role:'group','aria-label':'Map of the five New York City boroughs'},
@@ -158,8 +158,8 @@ async function lookup(token){
  if(case_id&&!/^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$/.test(case_id)){await navTo('Not found',undefined,{replace:true});return;}
  const r=await browseCases(token,case_id);if(token!==step||!r)return;
  if(case_id&&!r.items.length){await navTo('Not found',undefined,{replace:true});return;}
- const field=el('input',{id:'lookup-number',type:'text',maxlength:'64','aria-label':legacy?'Legacy request number':'Service request number',value:case_id?visibleNumber(case_id,!!legacy):'',placeholder:legacy?'e.g. 06468088':'e.g. 311-06468088',required:true});
- const toggle=el('a',{href:legacy?'#/lookup':'#/lookup?legacy=1',onclick:e=>{e.preventDefault();void toLookup('lookup-number',legacy?{}:{legacy:'1'})}},legacy?'Find a request that starts with 311-':'Find a request that does not start with 311-');
+ const field=el('input',{id:'lookup-number',type:'text',maxlength:'80','aria-label':legacy?'Legacy request number':'Service request number',value:case_id??'',placeholder:legacy?'Enter saved number':'e.g. R202611-13',required:true});
+ const toggle=el('a',{href:legacy?'#/lookup':'#/lookup?legacy=1',onclick:e=>{e.preventDefault();void toLookup('lookup-number',legacy?{}:{legacy:'1'})}},legacy?'Find by service request number':'Find by legacy request number');
  const borough=select('Borough',boroughs,area),status=select('Status',['open','in_progress','closed'],condition);
  borough.id='borough-filter';
  const from=el('input',{type:'date','aria-label':'Date from',value:filters.from??''});
@@ -193,10 +193,10 @@ async function lookup(token){
    el('div',{class:'browse-grid'},boroughMap(area,r.counts,apply),activeFilters),
    el('section',{class:'results-pane','aria-label':'Matching service requests'},el('header',{class:'section-head'},el('h4',{},'Matching service requests'),el('p',{},r.total+' matching request'+(r.total===1?'':'s'))),
     r.items.length?el('ul',{class:'results'},r.items.map(c=>el('li',{},el('div',{},el('strong',{},detail(c)),el('p',{},boroughName(c.borough)+' · '+date(c.created_at))),
-     el('span',{class:'badge','data-status':c.status},label[c.status]??c.status),btn('Open '+displayNumber(c.case_id),()=>open(c.case_id))))):el('p',{class:'empty'},'No matching case.'),paging)));
+     el('span',{class:'badge','data-status':c.status},label[c.status]??c.status),btn('Open '+c.case_id,()=>open(c.case_id))))):el('p',{class:'empty'},'No matching case.'),paging)));
 }
 function helpView(){
- out.append(el('section',{class:'request-help'},el('h3',{id:'number-help',tabindex:'-1'},'Finding your request number'),el('p',{},'Use the number on your service request confirmation. If it does not start with 311-, select the legacy number lookup.'),
+ out.append(el('section',{class:'request-help'},el('h3',{id:'number-help',tabindex:'-1'},'Finding your request number'),el('p',{},'Use the request number shown on the request details page. For an older saved number, use legacy lookup.'),
   el('h3',{id:'subscription-help',tabindex:'-1'},'How to follow a request'),el('p',{},'Open the request and choose Subscribe. Select the changes you want to follow, then review and confirm. Updates appear under Watches and activity.'),btn('Back to lookup',()=>toLookup('lookup-number'))));
 }
 const fact=(name,value)=>el('div',{class:'fact'},el('dt',{},name),el('dd',{},value));
@@ -212,9 +212,9 @@ async function caseView(token){
  const row=el('div',{class:'request-actions'});
  if(has('save_watch'))row.append(btn(current?'Edit watch':'Subscribe',()=>{draft=current?[...current.change_types]:[];return navTo('Watch settings',undefined,{state:{expected:version}})}));
  if(current&&has('remove_watch'))row.append(btn('Remove watch',()=>navTo('Remove watch',undefined,{state:{expected:version}})));
- out.append(el('div',{class:'request-head'},el('h3',{},'Service Request '+displayNumber(c.case_id)),row),
+ out.append(el('div',{class:'request-head'},el('h3',{},'Service Request '+c.case_id),row),
   el('dl',{class:'request-detail','aria-label':'Service request detail'},
-   el('div',{class:'fact-row'},fact('Service request number',displayNumber(c.case_id)),fact('Request status',label[c.status])),
+   el('div',{class:'fact-row'},fact('Service request number',c.case_id),fact('Request status',label[c.status])),
    el('div',{class:'fact-row'},fact('Date reported',date(c.created_at)),fact('Date Closed',date(c.closed_at))),
    el('div',{class:'fact-row'},fact('Problem',c.category),fact('Agency',c.agency??'Not observed')),
    el('div',{class:'fact-row'},fact('Problem details',c.descriptor??'Not recorded'),fact('Last updated',date(c.last_updated_at))),
@@ -227,18 +227,18 @@ async function caseView(token){
 async function watchView(token){
  const info=await loadCase(token);if(!info)return;
  if(!has(page==='Remove watch'?'remove_watch':'save_watch')){
-  out.append(el('p',{class:'empty'},'This action is unavailable in the current access policy.'),btn('Back to request',()=>navTo('Case')));return;
+  out.append(el('p',{class:'empty'},"You can't change this watch right now."),btn('Back to request',()=>navTo('Case')));return;
  }
  const [c,w,version]=info, expected=history.state?.expected??version;
  if(page==='Remove watch'){
   if(!w){out.append(el('p',{class:'empty'},'No active watch to remove.'),btn('Back to request',()=>navTo('Case')));return;}
-  const panel=el('section',{class:'form-panel'},el('h3',{},'Remove watch for '+displayNumber(id)+'?'),el('p',{},'Your previous updates will stay in Activity.'),btn('Keep watch',()=>navTo('Case')));
+  const panel=el('section',{class:'form-panel'},el('h3',{},'Remove watch for '+id+'?'),el('p',{},'Your previous updates will stay in Activity.'),btn('Keep watch',()=>navTo('Case')));
   out.append(panel);
   confirmation(panel,'Confirm removal','remove_watch',{id:w.watch_id},expected,()=>navTo('Case','Watch removed.',{replace:true}),token);return;
  }
  if(page==='Watch preview'){
   if(!draft.length){out.append(el('p',{class:'empty'},'No changes selected. Choose changes before previewing.'),btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state:{expected}})));return;}
-  const preview=el('section',{class:'form-panel'},el('h3',{},'Review watch for '+displayNumber(c.case_id)),
+  const preview=el('section',{class:'form-panel'},el('h3',{},'Review watch for '+c.case_id),
     el('ul',{},draft.map(x=>el('li',{},label[x]))),el('p',{},'Updates will appear under Watches and activity.'),
     section(btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state:{expected}})),btn('Discard preview',()=>navTo('Case','Nothing saved.'))));
   out.append(preview);
@@ -246,7 +246,7 @@ async function watchView(token){
  }
  const checks=choices.map(x=>el('input',{type:'checkbox',value:x,'aria-label':label[x],...(draft.includes(x)?{checked:true}:{})}));
  const err=el('p',{role:'alert',class:'form-error'});
- const card=el('section',{class:'form-panel'},el('h3',{},'Watch settings for '+displayNumber(c.case_id)),
+ const card=el('section',{class:'form-panel'},el('h3',{},'Watch settings for '+c.case_id),
   el('fieldset',{},el('legend',{},'Changes to watch'),...checks.map(x=>el('label',{class:'choice'},x,label[x.value]))),
   err);
  function readDraft(){return checks.filter(x=>x.checked).map(x=>x.value)}
@@ -263,28 +263,30 @@ async function dashboard(token){
  const w=await call('list_watches'),a=await call('list_activity');if(token!==step)return;
  const active=el('section',{class:'activity-block'},el('h3',{id:'subscriptions',tabindex:'-1'},'Your watches'));out.append(active);
  if(!w.items.length)active.append(el('p',{class:'empty'},'No active watches.'));
- else active.append(el('ul',{class:'watches'},w.items.map(x=>el('li',{},el('span',{},x.change_types.map(y=>label[y]).join(', ')),btn('Open '+displayNumber(x.case_id),()=>open(x.case_id))))));
+ else active.append(el('ul',{class:'watches'},w.items.map(x=>el('li',{},el('span',{},x.change_types.map(y=>label[y]).join(', ')),btn('Open '+x.case_id,()=>open(x.case_id))))));
  const activity=el('section',{class:'activity-block'},el('h3',{id:'activity',tabindex:'-1'},'Activity'));out.append(activity);
  if(!a.items.length)activity.append(el('p',{class:'empty'},'No activity yet.'));
  else for(const x of a.items){
-  const card=el('section',{class:'reminder'},el('h4',{},displayNumber(x.case_id)+' · '+label[x.change_type]),el('p',{},activityText[x.change_type]??'The request was updated.'),el('p',{},date(x.at)));
+  const card=el('section',{class:'reminder'},el('h4',{},x.case_id+' · '+label[x.change_type]),el('p',{},activityText[x.change_type]??'The request was updated.'),el('p',{},date(x.at)));
   if(x.acknowledged_at)card.append(el('p',{},'Acknowledged'));
-  else if(has('ack_activity'))confirmation(card,'Acknowledge '+displayNumber(x.case_id),'ack_activity',{id:x.activity_id},a.version,()=>show('Watches and activity','Reminder acknowledged.'),token);
+  else if(has('ack_activity'))confirmation(card,'Acknowledge '+x.case_id,'ack_activity',{id:x.activity_id},a.version,()=>show('Watches and activity','Reminder acknowledged.'),token);
   activity.append(card);
  }
 }
 function notFound(){
- out.append(el('section',{class:'not-found'},el('p',{class:'notice'},'No matching case.'+(filters.case_id?' Service request '+visibleNumber(filters.case_id,!!filters.legacy)+' was not found.':'')),
+ out.append(el('section',{class:'not-found'},el('p',{class:'notice'},'No matching case.'+(filters.case_id?' Service request '+filters.case_id+' was not found.':'')),
   btn('Try again',()=>{delete filters.case_id;offset=0;return navTo('Lookup')})));
 }
 async function show(next=page,message){
  page=next;const token=++step;
  for(const b of nav.querySelectorAll('[data-page]')){
   if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
-  if(b.dataset.page==='Case')b.hidden=!id;
  }
  heading.textContent=titles[page];lead.textContent=summaries[page];lead.hidden=!lead.textContent;root.dataset.route=routeNames[page];
- crumb.textContent=next==='Lookup'?'Home / Service Requests':'Home / Service Requests / '+titles[next];
+ crumb.replaceChildren('Home / ',el('a',{href:'#/lookup',onclick:e=>{e.preventDefault();void toLookup('lookup-number')}},'Service Requests'));
+ if(['Watch settings','Watch preview','Remove watch'].includes(next)&&id)
+  crumb.append(' / ',el('a',{href:href('Case'),onclick:e=>{e.preventDefault();void navTo('Case')}},'Service Request Status'));
+ if(next!=='Lookup')crumb.append(' / '+titles[next]);
  out.replaceChildren();root.dataset.ready='false';say('Loading…');
  try{await (next==='Lookup'?lookup(token):next==='Case'?caseView(token):next==='Not found'?notFound():next==='Help'?helpView():next==='Watches and activity'?dashboard(token):watchView(token));if(token===step){root.dataset.ready='true';say(message??'');}}
  catch(e){if(token===step){say(e.message);out.append(el('p',{role:'alert'},e.message));}}
@@ -296,10 +298,9 @@ async function init(){
  allowed=new Set((await req('/api/tools')).tools.map(x=>x.name));
  restoreRoute();
  const mainLink=btn('Look Up Service Requests',()=>toLookup('lookup-number'));mainLink.dataset.page='Lookup';
- const currentLink=btn('Case',()=>navTo('Case'));currentLink.dataset.page='Case';
  const updates=btn('Watches and activity',()=>navTo('Watches and activity'));updates.dataset.page='Watches and activity';
  const helpLink=btn('Help',()=>{id=null;filters={};offset=0;return navTo('Help')});helpLink.dataset.page='Help';
- nav.replaceChildren(mainLink,currentLink,updates,helpLink);
+ nav.replaceChildren(mainLink,updates,helpLink);
  addEventListener('popstate',()=>{restoreRoute();void show()});
  await show();
 }
