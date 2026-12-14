@@ -1,9 +1,36 @@
 # Page-by-page evidence
 
-## December 14: request number, navigation and read-only wording
+## Interaction regressions
 
-1. **One request number.** The old bookmark `311-76669660` opens the
-   [request](implementation/supplement-request-number.png) as `R202611-13`.
+[December 14 review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/268#issuecomment-7693737142)
+on `15b1063`. Each row is exercised against the running Web Host. The
+`review` object in each [desktop](implementation/browser.json),
+[wide](implementation/layout-browser.json) and [mobile](implementation/mobile-browser.json)
+trace records the observed routes, focus, widths, versions and retry outcomes.
+
+| Review | Steps and result |
+|---|---|
+| 1, 3 | Open `#/request?request=%E0%A4%A`, an absent ID, or [R209912-99](implementation/supplement-unknown-request.png). One not-found view offers Try again, which focuses the request field. |
+| 2 | Tab B previews two changes on R202611-13; A removes the watch. B returns to [settings with both choices](implementation/supplement-cross-tab-recovery.png) and a fresh version, with no write. Reload, preview and [confirm](implementation/supplement-reconfirmed.png) restore one watch. Stale removal and acknowledgement also require a fresh decision. |
+| 4 | Enter on Bronx keeps the marker focused. Tab then reaches Manhattan. Search, confirmation, Help and activity move focus to the heading. Page navigation targets the results. |
+| 5 | Leave [activity](implementation/supplement-request-activity.png) open. A separate Agent adds R202611-15; Infra reopens R202611-13. Both appear without navigation or a click. Focus stays on the original watch. A draft stays focused with no background reads over a full polling interval. |
+| 6 | [Settings](implementation/supplement-watch-settings.png) has Cancel, not Discard preview. Cancel and the request breadcrumb leave Core unchanged. |
+| 7 | Unknown problem, area, status and borough URL filters are removed before counting; `problem=%3Cscript%3E` shows the same 429 requests as Any. |
+| 8 | [Offset 9999](implementation/supplement-last-page.png) becomes 420, showing 421–429 of 429 with Previous only. [Page two](implementation/15-evaluation-page-two.png) displays 16–30 of 429. |
+| 9 | [80 letters at 390 px](implementation/mobile-supplement-long-number.png) wrap within the viewport; document width equals 390 px. |
+| 10 | [Department of Transportation](implementation/supplement-request-number.png) and [Department of Environmental Protection](implementation/08-unmatched-agency.png) expand DOT and DEP. |
+| 11 | The old numeric lookup is gone. [Former number](implementation/supplement-legacy-lookup.png) has no match, as in MCP; both search boxes accept the displayed case number. |
+| 12 | Whitespace prompts for a number. There is one error sentence. “Request number” fits in the header; activity acknowledgement and the watch categories use the same terms and order as their controls. |
+
+For all three writes, the browser test also truncates the **response after
+Core commits**, not the request. A user retry sends the identical request
+ID, expected version and arguments. The duplicate receipt is checked against
+an independent snapshot: no second mutation, receipt or version change.
+
+## Request number, navigation and read-only wording
+
+1. **One request number.** The [request](implementation/supplement-request-number.png)
+   shows `R202611-13`.
    The test copies that value from the detail field to Agent `search_cases`
    and `read_case`, saves a Reopened watch in the browser and injects a
    local status change through Infra. [Watches and activity](implementation/supplement-request-activity.png)
@@ -30,8 +57,8 @@ Mobile: [request](implementation/mobile-supplement-request-number.png) ·
   **Loaded lookup 0.6652** (1363 × 936) and **closed Street Condition/Cave-in
   detail 0.9625** (1280 × 850), mean **0.8138**, threshold 0.50.
 - The lookup now pairs an interactive borough map with working filters and a
-  separate legacy-number path. See [borough selection](implementation/supplement-map-borough-filter.png)
-  and [legacy lookup](implementation/supplement-legacy-lookup.png). The detail
+  request-number help link. See [borough selection](implementation/supplement-map-borough-filter.png)
+  and [retired number rejection](implementation/supplement-legacy-lookup.png). The detail
   page groups unboxed values into two columns, places Subscribe before them
   and presents the [Core-backed agency update](implementation/supplement-agency-feedback.png)
   in Agency Feedback.
@@ -46,7 +73,7 @@ names, contact details, addresses, real case IDs, or personalized screens.
 
 | Surface | Original official reference | Implementation |
 | --- | --- | --- |
-| Lookup | [NYC311 lookup](https://portal.311.nyc.gov/check-status/) · [loaded capture](original/nyc-lookup-loaded.jpg) | [Lookup](implementation/01-lookup.png) and [history lookup](implementation/14-evaluation-lookup.png); request number and legacy entry above the borough map, filters and matches. The scored [evaluation lookup](implementation/lookup-1363x936.png) is distinct from the smoke-only click-through |
+| Lookup | [NYC311 lookup](https://portal.311.nyc.gov/check-status/) · [loaded capture](original/nyc-lookup-loaded.jpg) | [Lookup](implementation/01-lookup.png) and [history lookup](implementation/14-evaluation-lookup.png); request number and its help link above the borough map, filters and matches. The scored [evaluation lookup](implementation/lookup-1363x936.png) is distinct from the smoke-only click-through |
 | No result | [NYC311 no-result](https://portal.311.nyc.gov/sr-details/?srnum=311-00000000) · [same-state 2026-12-02 capture](layout/nyc311-synthetic-no-result.png) | [No match](implementation/02-not-found.png) |
 | Result | [NYC311 service request status](https://portal.311.nyc.gov/check-status/) · [masked result capture](original/nyc-result-masked.png) | [Derived open and problem descriptor](implementation/16-evaluation-derived-open.png) → [recorded closure](implementation/17-evaluation-recorded-close.png) |
 | Watch and notifications | [Official following options (KA-03116)](https://portal.311.nyc.gov/article/?kanumber=KA-03116), [public Subscribe setup capture](original/nyc-subscribe-preview.png), [follow help capture](original/nyc-follow-help.png), [status help capture](original/nyc-help.png) | See watch/reminder sequences below. This is a proposed substitute reference for review, not parity with NYC311's delivery or a private account. |
@@ -70,7 +97,7 @@ The original Subscribe setup capture was taken on December 1 UTC in the same Chr
 
 Actual Chromium, viewport 1280×850 (separate mobile run at 390×844), shared PALE Web Host runtime 1.6.0 /
 Core API 1.2.0; run `browser`, local account `resident-demo`. Desktop and
-[mobile interaction traces](implementation/mobile-browser.json) have 19 numbered and 9 supplementary views apiece.
+[mobile interaction traces](implementation/mobile-browser.json) have 19 numbered and 14 supplementary views apiece.
 The branch runtime matches main `ee1be4bf7f991443a531f49180a6b27f900ba746`; screenshot filenames and
 browser build are in [browser.json](implementation/browser.json).
 The latest checked-out implementation is recorded by the enclosing commit
