@@ -54,7 +54,7 @@ just the 15 visible results. Select a borough using keyboard or mouse. The
 inclusive Date from/to fields use New York reporting dates. Problem Area and
 Problem selections filter the Core-visible requests before pagination, and
 result titles use the recorded problem descriptor when available. The main
-and legacy forms both resolve local display aliases; neither queries NYC311.
+and legacy forms both resolve local Core IDs and older saved lookup numbers.
 The Subscribe control creates the
 existing Core-backed watch and displays updates under Watches and activity;
 it does not request NYC subscriptions, collect credentials or send messages.
@@ -99,8 +99,11 @@ or set `CHROMIUM_PATH` to an existing Chromium. See [capture index](evidence/REA
 For a status change carrying `previous_status`, choose an event time after the target
 case's first status observation and set `previous_status` to what `civic311.read_case`
 shows as of the transition. An event dated before that first observation is rejected
-rather than treating the later status as known. Use the original Core case ID in
-MCP calls; browser request numbers are local display aliases and are not city IDs.
+rather than treating the later status as known. The request number on the page is the local Core case ID, not a city ID.
+For example, copy `R202611-13` into `search_cases({case_id:"R202611-13"})`
+or `read_case({id:"R202611-13"})`. The same `case_id` appears in
+`list_watches` and `list_activity`. Older numeric bookmarks are translated
+on entry; new links use the Core ID.
 
 The lookup map bundles the published [New York City OpenStreetMap image](https://commons.wikimedia.org/wiki/File:New_York_City_OpenStreetMap_2026-10-25.png),
 © OpenStreetMap contributors (image [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
