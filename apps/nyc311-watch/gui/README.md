@@ -16,8 +16,11 @@ profiles hide unavailable write controls.
 
 The offline base picture is a real OpenStreetMap street image with visible
 credit and [asset provenance](nyc-basemap-provenance.json). Markers report
-borough aggregates only, never individual addresses or points. Request numbers are local aliases; entering
-a real NYC confirmation number does not access city records. Watch and
+borough aggregates only, never individual addresses or points. Request
+numbers are the same local case IDs used by Core and Agent MCP. Older
+numeric links open the corresponding canonical request route. Use the
+Service Requests breadcrumb to return to lookup or Service Request Status
+to leave settings, preview or removal without changing a watch. Watch and
 activity controls do not connect to a NYC account.
 
 ## Routes and Host
