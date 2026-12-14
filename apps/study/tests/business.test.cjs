@@ -83,3 +83,18 @@ test('pause/resume cursor, latest same-day undo, and repeat rating',()=>{
   const tomorrow={virtual_now:'2027-01-09T00:00:00+08:00'};
   assert.equal(call(s,'get_history',{},tomorrow).undoable_review_id,null);
 });
+
+test('reveal previews both rating intervals without writing; dates match recorded choices',()=>{
+  for(const [card_id,expected] of [['C2',{Again:1,Good:1}],['C1',{Again:1,Good:3}],['C4',{Again:1,Good:7}]]){
+    for(const rating of ['Again','Good']){
+      const s=structuredClone(start),before=structuredClone(s);
+      const revealed=call(s,'reveal',{card_id});
+      assert.deepEqual(revealed.rating_intervals,expected);
+      assert.deepEqual(s,before);
+      const {review}=rate(s,card_id,rating);
+      assert.equal(review.due_day,revealed.review_day+expected[rating]);
+      assert.equal(review.rating,rating);
+      assert.equal(call(s,'get_card',{card_id}).card.due_day,review.due_day);
+    }
+  }
+});

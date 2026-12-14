@@ -18,7 +18,7 @@ async function run(){
   observerInfra=new Client('study','infra','study-observer',stateDir,'observer-infra',opts); await observerInfra.initialize();
   const snap=()=>infra.call('env.snapshot');
   const before=(await snap()).snapshot, observerBefore=(await observerInfra.call('env.snapshot')).snapshot;
-  browser=await chromium.launch({chromiumSandbox:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+  browser=await chromium.launch({chromiumSandbox:process.env.PALE_CHROMIUM_NO_SANDBOX!=='1',...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
   const context=await browser.newContext({viewport:{width:Number(process.env.PALE_WIDTH||1280),height:Number(process.env.PALE_HEIGHT||820)}});
   const p=await context.newPage(), errors=[];p.setDefaultTimeout(8000);
   const capture=async name=>{if(process.env.EVIDENCE_DIR)await p.screenshot({path:path.join(process.env.EVIDENCE_DIR,name+'.png'),fullPage:true,animations:'disabled'});}; p.on('pageerror',e=>errors.push(e.message));
@@ -98,21 +98,69 @@ async function run(){
     assert.deepEqual((await observerInfra.call('env.snapshot')).snapshot.data,observerBefore.data);
   }
   await p.goto(host.url); await b('Reveal Train station').waitFor(); assert.equal(await b('Reveal Station entrance').count(),0);
-  await click('Decks');await click('Open Train station');
+  await click('Decks');await click('Open Window seat');
   await p.getByRole('textbox',{name:'Prompt',exact:true}).fill('This is a pencil.');
   await p.getByRole('textbox',{name:'Answer',exact:true}).fill('Este es un lápiz.');
   await click('Save card');await b('Open This is a pencil.').waitFor();
-  const same=(await call('get_card',{card_id:'C1'})).card;
-  assert.equal(same.prompt,'This is a pencil.');assert.equal(same.answer,'Este es un lápiz.');
+  const same=(await call('get_card',{card_id:'C2'})).card;
+  assert.equal(same.reviewed,false);assert.equal(same.prompt,'This is a pencil.');assert.equal(same.answer,'Este es un lápiz.');
   await click('Queue');await b('Reveal This is a pencil.').waitFor();await capture('spanish-before');
-  await click('Reveal This is a pencil.');await seen('Este es un lápiz.');await b('Good').waitFor();await capture('spanish-revealed');
+  await click('Reveal This is a pencil.');await seen('Este es un lápiz.');await b('Good').waitFor();
+  const reviewGeometry=await p.evaluate(()=>{
+    const names=['.review-content h3','.answer-block p','.rating-buttons','.rating-again','.rating-good'];
+    return Object.fromEntries(names.map(name=>{const r=document.querySelector(name).getBoundingClientRect();return [name,{x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}];}));
+  });
+  const viewport=p.viewportSize();
+  assert(reviewGeometry['.rating-buttons'].bottom<=viewport.height+1);
+  assert(viewport.height-reviewGeometry['.rating-buttons'].bottom<=24);
+  assert.equal(reviewGeometry['.rating-again'].y,reviewGeometry['.rating-good'].y);
+  assert(reviewGeometry['.rating-again'].width+reviewGeometry['.rating-good'].width<=220);
+  assert.equal(await b('Hard').count(),0);assert.equal(await b('Easy').count(),0);
+  const intervalFor=async rating=>b(rating).evaluate(e=>document.getElementById(e.getAttribute('aria-describedby')).textContent);
+  assert.equal(await intervalFor('Again'),'1 day');assert.equal(await intervalFor('Good'),'1 day');
+  const pencilPreview=await call('reveal',{card_id:'C2'});
+  assert.deepEqual(pencilPreview.rating_intervals,{Again:1,Good:1});
+  const studyHistory=await call('get_history');
+  assert.equal(studyHistory.history.length,0);
+  await capture('spanish-revealed');
   if(process.env.PALE_FACTS_JS&&process.env.EVIDENCE_DIR){
     const facts=await p.evaluate('('+fs.readFileSync(process.env.PALE_FACTS_JS,'utf8')+')()');
-    Object.assign(facts,{url:'PALE Web Host / Study Workspace, revealed synthetic card',shot:path.join(process.env.EVIDENCE_DIR,'spanish-revealed.png')});
+    Object.assign(facts,{url:'http://127.0.0.1 (PALE Web Host; Queue → Reveal This is a pencil.)',shot:'../desktop/spanish-revealed.png'});
     fs.writeFileSync(path.join(process.env.EVIDENCE_DIR,'facts.json'),JSON.stringify({'review-answer-revealed':facts},null,2)+'\n');
   }
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await click('Good');await seen('Recorded: Good');
+  await p.reload();await click('History');
+  let cardRecord=p.locator('[aria-label="Review results"] > article').filter({hasText:'This is a pencil.'});
+  await cardRecord.getByText('Travel Spanish · Jan 8, 2027 · Good · Recorded',{exact:true}).waitFor();
+  await cardRecord.getByText('Next review: Jan 9, 2027',{exact:true}).waitFor();
+  await capture('spanish-history-after-reload');
+  const pencilRecord=(await call('get_history')).history.find(r=>r.card_id==='C2');
+  assert.equal(pencilRecord.rating,'Good');
+  assert.equal(pencilRecord.due_day,pencilPreview.review_day+pencilPreview.rating_intervals.Good);
+  assert.equal((await call('get_card',{card_id:'C2'})).card.due_day,pencilRecord.due_day);
+  await click('Queue');await click('Reveal Open today');await seen('abierto hoy');
+  assert.equal(await intervalFor('Again'),'1 day');assert.equal(await intervalFor('Good'),'7 days');
+  const otherPreview=await call('reveal',{card_id:'C4'});
+  assert.deepEqual(otherPreview.rating_intervals,{Again:1,Good:7});
+  await capture('different-intervals');
+  await click('Again');await seen('Recorded: Again');
+  await p.reload();await click('History');
+  cardRecord=p.locator('[aria-label="Review results"] > article').filter({hasText:'Open today'});
+  await cardRecord.getByText('Everyday Spanish · Jan 8, 2027 · Again · Recorded',{exact:true}).waitFor();
+  await cardRecord.getByText('Next review: Jan 9, 2027',{exact:true}).waitFor();
+  await capture('again-history-after-reload');
+  const otherRecord=(await call('get_history')).history.find(r=>r.card_id==='C4');
+  assert.equal(otherRecord.rating,'Again');
+  assert.equal(otherRecord.due_day,otherPreview.review_day+otherPreview.rating_intervals.Again);
+  assert.equal((await call('get_card',{card_id:'C4'})).card.due_day,otherRecord.due_day);
+  if(process.env.EVIDENCE_DIR)fs.writeFileSync(path.join(process.env.EVIDENCE_DIR,'rating-proof.json'),JSON.stringify({
+    chromium:browser.version(),viewport,reviewGeometry,
+    scenarios:[{card:'This is a pencil.',preview:pencilPreview.rating_intervals,expectedDate:'2027-01-09',coreRecord:pencilRecord},
+      {card:'Open today',preview:otherPreview.rating_intervals,expectedDate:'2027-01-09',coreRecord:otherRecord}]
+  },null,2)+'\n');
   assert.deepEqual(errors,[]);
+  console.log('PASS Chromium/independent Core: Good and Again interval labels match committed due date; History retains both ratings and next review dates after reload.');
   console.log('PASS Chromium: card save/discard/suspend, plan preview/discard/commit/stale, pause/reload, review/undo, correction/stale, target/capacity, observer and two resets.');
  }finally{await browser?.close(); await Promise.all([infra?.close(),agent?.close(),observerInfra?.close(),...hosts.map(h=>h.close())]); assembly.cleanup(); fs.rmSync(stateDir,{recursive:true,force:true});}
 }
