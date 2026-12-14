@@ -92,7 +92,7 @@ const anchors=Object.keys(publicFacts.rows);
 assert.deepEqual(d.items.map(i=>i.id),anchors);
 const dated={holds:'created_at',loans:'checked_out_at',attempts:'requested_at',queue:'joined_at',queue_history:'joined_at'};
 const record_sources={
- by_record_kind:Object.fromEntries(Object.entries(collectionReasons).map(([k,reason])=>[k,{total:d[k].length,wholly_imported_real:0,reason}])),
+ by_record_kind:Object.fromEntries(Object.entries(collectionReasons).map(([k,reason])=>[k,{total:d[k].length,wholly_imported_real:0,mixed_real_and_authored:k==='items'?anchors.length:0,real_or_mixed_share:k==='items'?1:0,reason}])),
  monthly_dated_record_sources:Object.fromEntries(Object.keys(months).sort().map(month=>[month,Object.fromEntries(Object.entries(dated).map(([k,field])=>[k,{authored:d[k].filter(row=>date(row[field]).slice(0,7)===month).length,real:0}]))])),
  public_catalog_snapshot:{observed_on:publicFacts.observed_on,owner:publicFacts.catalogue,items_with_verified_public_facts:anchors.length,items_with_original_photos:photoCredits.length,date_assignment:'undated; never counted as monthly account activity'},
  public_listing_anchored_item_ids:anchors,
@@ -107,7 +107,7 @@ assert.ok(new Set(gaps).size>=5,'loan gaps should span multiple intervals');
 assert.ok(assembledReturns.filter(l=>elapsed(l)===6).length*2<assembledReturns.length,'six-day returns must not dominate');
 const report={
  record_sources,
- source:'indypl-public-catalog-facts plus synthetic-lending-v1',real_records:44,real_record_definition:'44 local item definitions contain individually linked public catalog facts. All circulation and membership events are synthetic.',timezone,
+ source:'indypl-public-catalog-facts plus synthetic-lending-v1',real_records:anchors.length,real_record_definition:'44 local item definitions contain individually linked public catalog facts. All circulation and membership events are synthetic.',timezone,
  sha256:createHash('sha256').update(bytes).digest('hex'),
  first_date:sorted[0],last_date:sorted.at(-1),distinct_dates:overall.size,
  realism:{

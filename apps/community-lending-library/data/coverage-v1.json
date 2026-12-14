@@ -4,41 +4,57 @@
       "members": {
         "total": 20,
         "wholly_imported_real": 0,
+        "mixed_real_and_authored": 0,
+        "real_or_mixed_share": 0,
         "reason": "Private identities and roles are synthetic."
       },
       "items": {
         "total": 44,
         "wholly_imported_real": 0,
+        "mixed_real_and_authored": 44,
+        "real_or_mixed_share": 1,
         "reason": "Original public listing facts are individually linked; descriptions are authored, and no entire source record or live stock was copied."
       },
       "copies": {
         "total": 62,
         "wholly_imported_real": 0,
+        "mixed_real_and_authored": 0,
+        "real_or_mixed_share": 0,
         "reason": "Local accessions, counts and circulation condition are synthetic so the fixtures do not imply real stock."
       },
       "holds": {
         "total": 378,
         "wholly_imported_real": 0,
+        "mixed_real_and_authored": 0,
+        "real_or_mixed_share": 0,
         "reason": "Per-member reservations are private."
       },
       "loans": {
         "total": 316,
         "wholly_imported_real": 0,
+        "mixed_real_and_authored": 0,
+        "real_or_mixed_share": 0,
         "reason": "Per-member checkouts, renewals and returns are private."
       },
       "queue": {
         "total": 1,
         "wholly_imported_real": 0,
+        "mixed_real_and_authored": 0,
+        "real_or_mixed_share": 0,
         "reason": "Per-member waitlist membership is private."
       },
       "queue_history": {
         "total": 147,
         "wholly_imported_real": 0,
+        "mixed_real_and_authored": 0,
+        "real_or_mixed_share": 0,
         "reason": "Per-member waitlist activity is private."
       },
       "attempts": {
         "total": 652,
         "wholly_imported_real": 0,
+        "mixed_real_and_authored": 0,
+        "real_or_mixed_share": 0,
         "reason": "Private checkout and return requests and desk outcomes are simulated."
       }
     },
