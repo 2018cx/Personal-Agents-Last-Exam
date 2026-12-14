@@ -22,7 +22,7 @@ try{
  await pg.goto(h.accessUrl);
   await pg.getByRole('heading',{name:'Library records'}).waitFor();await capture('01-library');
   await pg.getByText('Filters',{exact:true}).click();await label('Tag').fill('no-match');await click('Search');await text('No results.');await capture('02-no-results');
-  await label('Tag').fill('methods');await click('Search');await click('Field Notes');await text('Field Notes');await capture('03-item'); 
+  if(!(await label('Tag').isVisible()))await pg.getByText('Filters',{exact:true}).click();await label('Tag').fill('methods');await click('Search');await click('Field Notes');await text('Field Notes');await capture('03-item');
   await click('Catalog');await click('Import Synthetic Survey');await click('Cancel');await dialog.waitFor({state:'hidden'});
   await click('Import Synthetic Survey');await click('Confirm');await dialog.getByRole('alert').filter({hasText:/denied|not permitted/i}).waitFor();await capture('04-import-denied');
   assert.equal((await data()).records.length,2);await click('Cancel');
