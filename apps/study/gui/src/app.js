@@ -9,7 +9,7 @@ root.replaceChildren(el('div',{class:'app-shell'},el('aside',{class:'sidebar'},e
 
 let csrf='',allow=new Set(),section='Queue',generation=0;
 const ready=name=>allow.has('study.'+name);
-const status=text=>{notice.textContent=text;};
+const status=text=>{notice.textContent=text;notice.toggleAttribute('data-routine',text==='Study state loaded.');};
 const list=items=>el('ul',{},items.map(text=>el('li',{},text)));
 const paragraph=text=>el('p',{},text);
 // The App contract defines relative days from 2027-01-08 in Asia/Shanghai.
@@ -195,7 +195,7 @@ async function showPlan(token,title){
 async function showQueue(token,title){
   const q=await call('get_queue');if(token!==generation)return;
   const pane=group('Review card');let local=0;
-  const rendered=writeArea();
+  const rendered=writeArea();rendered.className='queue-workspace';
   const activeCard=q.cards.find(c=>c.id===q.session?.card_id);
   const sessionInfo=activeCard?paragraph('Session '+(q.session.paused?'paused':'active')+' · '+activeCard.prompt):null;
   if(sessionInfo)rendered.append(sessionInfo);
@@ -207,25 +207,34 @@ async function showQueue(token,title){
   }
   rendered.append(qActions);
   const open=async c=>{
-    const seq=++local;
+    const seq=++local, opener=document.activeElement;
     pane.replaceChildren();
     const r=await call('reveal',{card_id:c.id});
     if(token!==generation||seq!==local)return;
     const ratings=el('div',{role:'group','aria-label':'Rate this card',class:'rating-buttons'});
-    const actions=controls();const review=writeArea(el('small',{},'Prompt'),el('h3',{},c.prompt),
-      el('div',{class:'answer-block'},el('small',{},'Answer'),paragraph(r.answer)),ratings,actions);
+    const actions=controls();
+    const card=el('div',{class:'review-content'},el('h3',{tabindex:'-1'},c.prompt),
+      el('div',{class:'answer-block'},paragraph(r.answer)));
+    const summary=el('span',{class:'review-summary'},q.remaining+' review slot'+(q.remaining===1?'':'s')+' · '+q.new_remaining+' new-card slot'+(q.new_remaining===1?'':'s'));
+    const review=writeArea(el('div',{class:'review-toolbar'},actions,summary),card,ratings);
+    review.className='review-panel';
     if(ready('record_review')&&!q.session?.paused){
       for(const rating of ['Again','Good']){
-        const rate=trackedWrite(token,ratings,'record_review',rating,()=>({card_id:r.card_id,card_version:r.card_version,review_day:r.review_day,rating}),r.version,
+        const intervalId='review-interval-'+rating.toLowerCase(),days=r.rating_intervals[rating];
+        const interval=el('span',{class:'rating-interval',id:intervalId},days+(days===1?' day':' days'));
+        const option=el('div',{class:'rating-option'},interval);
+        const rate=trackedWrite(token,option,'record_review',rating,()=>({card_id:r.card_id,card_version:r.card_version,review_day:r.review_day,rating}),r.version,
           ()=>updated(token,'Queue','Recorded: '+rating));
         rate.className=rating==='Good'?'primary rating-good':'rating-again';
+        rate.setAttribute('aria-describedby',intervalId);
+        ratings.append(option);
       }
-    }else {ratings.remove();actions.append(paragraph(q.session?.paused?'Resume before recording a review.':'Rating is disabled by the current study policy.'));}
+    }else {ratings.remove();review.append(el('p',{class:'review-unavailable'},q.session?.paused?'Resume before recording a review.':'Rating is disabled by the current study policy.'));}
     if(ready('set_session')&&!q.session?.paused&&q.session?.card_id!==r.card_id)
       trackedWrite(token,actions,'set_session','Pause at this card',()=>({card_id:r.card_id,paused:true}),r.version,
         ()=>updated(token,'Queue','Session paused.'));
-    actions.append(button('Close revealed card',()=>{++local;pane.replaceChildren();status('Review form closed; no rating recorded.');},token));
-    review.className='query-result';pane.replaceChildren(review);
+    actions.append(button('Close revealed card',()=>{++local;pane.replaceChildren();if(opener?.isConnected)opener.focus({preventScroll:true});status('Review form closed; no rating recorded.');},token));
+    pane.replaceChildren(review);card.querySelector('h3').focus({preventScroll:true});
   };
   const next=activeCard||q.cards[0];
   if(next&&!q.session?.paused){
@@ -234,7 +243,7 @@ async function showQueue(token,title){
   }
   const rows=el('ul',{class:'queue-list'},q.cards.map(c=>el('li',{},c.prompt,' ',button('Reveal '+c.prompt,()=>open(c),token))));
   rendered.append(pane,q.cards.length?el('section',{class:'queue-items'},el('h3',{},'Due cards'),rows):paragraph('No eligible cards.'));
-  mount(token,title,paragraph(displayDate(q.day)+' · '+q.remaining+' review slots and '+q.new_remaining+' new-card slots left'),rendered);
+  mount(token,title,el('p',{class:'queue-summary'},displayDate(q.day)+' · '+q.remaining+' review slots and '+q.new_remaining+' new-card slots left'),rendered);
 }
 async function showHistory(token,title){
   const data=await call('get_history');if(token!==generation)return;
