@@ -17,7 +17,7 @@
     },
     "content": {
       "x": 85,
-      "w": 1043
+      "w": 1053
     },
     "cards": {
       "cols": 3,
@@ -38,9 +38,9 @@
   },
   "item-availability": {
     "facts_version": 9,
-    "url": "http://127.0.0.1/#view=item&item=I1&q=Measuring+tape",
+    "url": "http://127.0.0.1/#view=item&item=I1&q=2-in-1+Laser+Tape+Measure",
     "viewport": 1280,
-    "scroll_h": 1271,
+    "scroll_h": 1250,
     "top": {
       "h": 148,
       "bg": "rgb(238, 239, 243)"
@@ -62,7 +62,7 @@
       "h": 56,
       "cells": 7
     },
-    "pictures": 0.034,
+    "pictures": 0.035,
     "type": {
       "body_px": 14,
       "heading_px": 21
