@@ -1,39 +1,37 @@
 'use strict';
-const a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const root=path.resolve(__dirname,'../gui'), facts=require('../data/indy-public-facts.json').rows;
-const credits=require('../gui/photos/credits.json');
+const a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const gui=path.resolve(__dirname,'../gui'), facts=require('../data/indy-public-facts.json').rows;
 const evaluation=require('../data/evaluation-v1.json').items;
 const smoke=require('../fixtures/minimal.json').items;
-const html=fs.readFileSync(path.join(root,'photos/credits.html'),'utf8');
-a.doesNotMatch(html,/SHA-?256|[0-9a-f]{64}|PALE project/i);
-a.match(html,/redistribution/i);
-const keys=Object.keys(facts);
-a.equal(keys.length,44);
-a.deepEqual(credits.map(x=>x.item_id),keys);
-a.deepEqual(evaluation.map(x=>x.id),keys);
-a.equal(new Set(credits.map(x=>x.sha256)).size,44);
-a.equal(new Set(credits.map(x=>x.original_sha256)).size,44);
-a.equal(new Set(credits.map(x=>x.source_file)).size,44);
-a.equal(new Set(credits.map(x=>x.source_url)).size,44);
-a.deepEqual(fs.readdirSync(path.join(root,'photos')).filter(f=>/^i\d+\.(jpg|png|webp)$/.test(f)).sort(),credits.map(x=>path.basename(x.file)).sort());
-for(const c of credits){
- const id=c.item_id,f=facts[id],e=evaluation.find(x=>x.id===id),s=smoke.find(x=>x.id===id);
- a.equal(c.catalog_title,f.name,id);a.equal(c.source_url,f.record_url,id);
- a.equal(e.name,f.name,id);a.equal(e.category,f.source_category,id);a.equal(e.brand,f.manufacturer||undefined,id);a.equal(e.specification,f.model||undefined,id);
- if(s)a.deepEqual(s,e,id);
- a.match(c.file,new RegExp('^photos/'+id.toLowerCase()+'\\.(jpg|png|webp)$'));
- a.match(c.source_url,/^https:\/\/indypl-lot\.myturn\.com\/library\/inventory\/show\/\d+$/);
- a.match(c.source_file,/^https:\/\//);a.match(c.original_sha256,/^[a-f0-9]{64}$/);a.ok(c.creator&&c.permission&&c.changes,id);
- a.match(c.permission,/project-specific/i);a.match(c.permission,/no general license or MIT grant/i);
- const row=html.split('<li id="'+id+'">')[1]?.split('</li>')[0];
- a.ok(row,id);
- const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
- for (const v of [c.catalog_title,c.creator,c.source_url,c.source_file]) a.ok(row.includes(esc(v)),id);
- a.match(c.permission,/no rights-holder grant is on file/i);
- const b=fs.readFileSync(path.join(root,c.file));
- a.equal(b.length,c.bytes);
- a.equal(crypto.createHash('sha256').update(b).digest('hex'),c.sha256);
- const detected=b.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex'))?'image/png':b.readUInt16BE(0)===0xffd8?'image/jpeg':b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP'?'image/webp':null;
- a.equal(c.mime,detected,id);
+const ids=Object.keys(facts);
+a.equal(ids.length,44);
+a.deepEqual(evaluation.map(x=>x.id),ids);
+a.equal(new Set(Object.values(facts).map(f=>f.record_url)).size,44);
+for(const {id,...item} of evaluation){
+ const f=facts[id], s=smoke.find(i=>i.id===id);
+ a.match(f.record_url,/^https:\/\/indypl-lot\.myturn\.com\/library\/inventory\/show\/\d+$/);
+ a.equal(item.name,f.name,id);a.equal(item.description,f.description,id);
+ a.equal(item.category,f.source_category,id);a.equal(item.brand,f.manufacturer||undefined,id);
+ a.equal(item.specification,f.model||undefined,id);
+ if(s)a.deepEqual(s,{id,...item},id);
 }
-console.log('44/44 IndyPL records: unique links and images, source hash fields, verified local hashes and Core metadata, offline storage and plain-language photo credits.');
+a.equal(smoke.length,8);
+a.ok(smoke.every(i=>ids.includes(i.id)));
+a.deepEqual(require('../gui/credits.json'),[]);
+const credits=fs.readFileSync(path.join(gui,'credits.html'),'utf8');
+a.match(credits,/No product photographs are included/);
+a.doesNotMatch(credits,/SHA-?256|[0-9a-f]{64}|PALE|Original photo|<img\b/i);
+function inspect(dir){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+  const file=path.join(dir,entry.name);
+  if(entry.isDirectory()){inspect(file);continue;}
+  a.ok(entry.isFile(),file);
+  a.doesNotMatch(file,/\.(?:jpe?g|png|gif|webp|avif|svg)$/i);
+  a.doesNotMatch(fs.readFileSync(file,'utf8'),/data:image\/|\/photos\/|<img\b|background-image\s*:\s*url/i,file);
+ }
+}
+inspect(gui);
+const report=require('../data/coverage-v1.json').record_sources;
+a.equal(report.public_catalog_snapshot.items_with_original_photos,0);
+a.equal(report.by_record_kind.items.mixed_real_and_authored,44);
+console.log('PASS: 44 distinct IndyPL records match the catalog, eight smoke items match, zero packaged photos or image references.');

@@ -6,7 +6,7 @@ const {prepare}=require(path.join(root,'prepare.cjs')),{start}=require(path.join
 const {build}=require('../fixtures/scenarios.cjs');
 const screenDir=process.env.PALE_LENDING_SCREEN_DIR;
 const {datasetFor}=require('../data/provenance.cjs');
-const photoCredits=require('../gui/photos/credits.json'), {createHash}=require('node:crypto');
+const facts=require('../data/indy-public-facts.json').rows;
 const when=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',dateStyle:'medium',timeStyle:'short'}).format(new Date(t))+' (Shanghai time)';
 
 async function main(){
@@ -33,6 +33,7 @@ async function main(){
    const host=await start({app:APP,registry:p.registry,run,stateDir,profile:'sandbox'});hosts.push(host);
    const page=await browser.newPage({viewport:{width:1280,height:850}}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
+   page.on('request',r=>{if(r.resourceType()==='image'||new URL(r.url()).origin!==host.url)errors.push('Unexpected asset or external request');});
    page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text());});
    const press=label=>page.getByRole('button',{name:label,exact:true}).click();
    const text=str=>page.getByText(str,{exact:false}).first().waitFor({state:'visible'});
@@ -45,11 +46,8 @@ async function main(){
     const name=id+'.png',s=await data();
     if(screenDir||layoutDir){
      await page.evaluate('document.fonts.ready');
-     await page.locator('img.cover').evaluateAll(async images=>{
-      await Promise.all(images.map(i=>i.decode()));
-      if(images.some(i=>!i.complete||!i.naturalWidth||!i.naturalHeight))throw Error('Undecoded photo at capture');
-      await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
-     });
+     await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+     assert.equal(await page.locator('article img, article .photo-credit').count(),0);
     }
     const measure={'30-evaluation-catalog':'catalog-browse','02-item':'item-availability'}[id];
     if(measure&&layoutDir&&layoutSource){
@@ -76,8 +74,8 @@ async function main(){
   assert.equal(await page.locator('.attachment-grid .record').count(),8);
   await text('Signed in as Mei Lin');
   assert.equal(await page.getByRole('button',{name:'Item',exact:true}).count(),0);
-  assert.equal(await page.locator('img.cover').count(),8);
-  await page.evaluate(async()=>{const covers=[...document.querySelectorAll('img.cover')];await Promise.all(covers.map(i=>i.decode()));if(covers.some(i=>i.naturalWidth===0)||new Set(covers.map(i=>i.src)).size!==covers.length)throw Error('Missing or reused catalog photos');});
+  assert.equal(await page.locator('.item-grid .no-photo').count(),8);
+  assert.equal(await page.locator('article img').count(),0);
   await press('List view');await page.locator('.item-grid.is-list').waitFor();
   await press('Grid view'); await page.locator('.item-grid:not(.is-list)').waitFor();
   const opening=()=>page.locator('.item-grid button').allTextContents();
@@ -111,7 +109,8 @@ async function main(){
   await page.goForward();await page.getByText(nextMonth,{exact:true}).waitFor();
   await press('Previous month');assert.equal(await page.locator('.availability-calendar strong').innerText(),month);
   await press('Next month');await press('Current month');assert.equal(await page.locator('.availability-calendar strong').innerText(),month);
-  assert.equal(await page.getByRole('img',{name:'2-in-1 Laser Tape Measure',exact:true}).count(),1);
+  assert.equal(await page.locator('.item-media .no-photo').innerText(),'No photo available');
+  assert.equal(await page.locator('.item-media .item-summary p').innerText(),facts.I1.description);
   assert.equal(await page.getByText('Specification',{exact:true}).count(),0);assert.equal(await page.getByText('Accessories',{exact:true}).count(),0);
   await screen('02-item','Named item with availability badges and copy-specific hold controls.');
   await press('Preview hold for Copy 1');await text('Hold only 2-in-1 Laser Tape Measure');
@@ -254,27 +253,22 @@ async function main(){
   assert.equal(await evaluation.page.locator('.filter-panel .subcategory').count(),0);
   await evaluation.page.getByLabel('Results per page').selectOption('48');
   await evaluation.page.getByText('1–44 of 44 results',{exact:true}).waitFor();
-  const renderedPhotos=await evaluation.page.locator('img.cover').evaluateAll(async covers=>{
-    await Promise.all(covers.map(i=>i.decode()));
-    return covers.map(i=>({name:i.alt,src:new URL(i.src).pathname,width:i.naturalWidth,height:i.naturalHeight}));
-  });
-  assert.equal(renderedPhotos.length,44);
-  assert.equal(new Set(renderedPhotos.map(i=>i.src)).size,44);
-  assert.ok(renderedPhotos.every(i=>i.width>0&&i.height>0&&/^\/photos\/i[0-9]+\.(?:jpg|png|webp)$/.test(i.src)));
-  for(const id of Object.keys(require('../data/indy-public-facts.json').rows)){
-    const credit=photoCredits.find(r=>r.item_id===id), item=(await evaluation.agent.call(APP+'.get_item',{item_id:id})).item;
-    const rendered=renderedPhotos.find(x=>x.src==='/'+credit.file);
-    assert.equal(item.name,credit.catalog_title);
-    assert.equal(rendered.name,item.name);
-    const r=await evaluation.page.request.get(new URL(rendered.src,evaluation.page.url()).href);
-    assert.equal(r.status(),200);
-    assert.equal(r.headers()["content-type"],credit.mime);
-    assert.equal(createHash('sha256').update(await r.body()).digest('hex'),credit.sha256);
-    console.log('Verified rendered photo bytes and independent Core item: '+id+' '+credit.sha256);
+  const cards=await evaluation.page.locator('.item-grid .record').evaluateAll(nodes=>nodes.map(n=>({
+   name:n.querySelector('h3').innerText,summary:n.querySelector('.item-summary p').innerText,
+   message:n.querySelector('.no-photo').innerText
+  })));
+  assert.equal(cards.length,44);
+  assert.equal(new Set(cards.map(c=>c.name)).size,44);
+  assert.equal(await evaluation.page.locator('article img, article .photo-credit').count(),0);
+  for(const [id,fact] of Object.entries(facts)){
+    const {item}=await evaluation.agent.call(APP+'.get_item',{item_id:id});
+    assert.equal(item.name,fact.name);assert.equal(item.description,fact.description);
+    assert.deepEqual(cards.find(c=>c.name===item.name),{name:item.name,summary:item.description,message:'No photo available'},id);
   }
+  console.log('PASS: all 44 catalog summaries match independent Core reads, with no image requests or credit links.');
   await evaluation.page.getByLabel('Results per page').selectOption('12');
   await evaluation.page.getByText('1–12 of 44 results',{exact:true}).waitFor();
-  await evaluation.screen('30-evaluation-catalog','44 distinct real photographs decoded offline; category sidebar, result count, paging and sorting.');
+  await evaluation.screen('30-evaluation-catalog','44 item summaries checked against Core, with text in place of photos; category sidebar, result count, paging and sorting.');
   const firstCategory=evaluation.page.locator('.filter-panel > div button').first();
   if(await firstCategory.count()){const name=(await firstCategory.innerText()).split(' · ')[0];await firstCategory.click();await evaluation.page.locator('.filter-panel button[aria-pressed="true"]').filter({hasText:name}).waitFor();assert.ok(await evaluation.page.locator('.item-grid .record').count()>0);}
   await evaluation.press('Current loans');await evaluation.text('On loan now');await evaluation.text('Returned loans');await evaluation.text('Loan date');

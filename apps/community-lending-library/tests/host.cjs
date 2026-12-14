@@ -18,6 +18,10 @@ async function main(){
   for(const [url,marker] of [['/','Community Lending Library'],['/app.js','Activity and receipts']]){
    const r=await get(url);assert.equal(r.status,200);assert.ok((await r.text()).includes(marker));
   }
+  for(let n=1;n<=44;n++)assert.equal((await get('/photos/i'+n+'.jpg')).status,404);
+  assert.deepEqual(await (await get('/credits.json')).json(),[]);
+  assert.match(await (await get('/credits.html')).text(),/No product photographs are included/);
+  console.log('Verified Web Host: all 44 former image URLs return 404; empty photo manifest and text credits served.');
   const t=(await (await get('/api/tools')).json()).tools;
   assert.equal(t.length,14);assert.ok(t.every(x=>x.name.startsWith(APP+'.')));
   assert.equal((await post('/api/call',{name:'env.snapshot',arguments:{}},headers)).status,403);
