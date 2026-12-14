@@ -71,15 +71,16 @@ function profileAt(until=fullClock,timeline=generatedTimeline()){
  const requests=timeline.episodes.filter(e=>ids.has(e.order_id)&&Date.parse(e.submitted_at)<=cut).map(({resolved_at,outcome,...e})=>
   resolved_at&&Date.parse(resolved_at)<=cut?{...e,status:outcome,resolved_at}:{...e,status:'confirmed'});
  const data={...smoke,orders,requests};
+ const publicSources=require('./public-sources.cjs');
  const dataset={
   schema_version:'pale.dataset.v1',dataset_id:'refund-only-returns-evaluation-v3',version:'3.0.0',
   description:'Synthetic shopper orders and return requests grounded in published products and a receipt-based policy, as of '+virtual_now+'.',
-  record_source_ids:['synthetic-evaluation'],sources:[{
+  record_source_ids:['synthetic-evaluation',...publicSources.map(s=>s.source_id)],sources:[{
    source_id:'synthetic-evaluation',kind:'synthetic',description:'Original shopper orders and request episodes. Private shopper and return events are synthetic; product facts and policy are separately sourced in catalogue.json.',
    uri:null,license:'MIT',usage:'permitted',collection:null,generation:{
     method:'deterministic_rule_based',tool:'evaluation/recount.cjs',tool_version:'3.0.0',
     seed:'paperfield-v3',parameters:{counting_zone:'UTC',return_window_days_from_receipt:30,as_of:virtual_now}
-   }}],
+   }},...publicSources],
   transformations:['Cutoff filters orders not yet received and requests not yet submitted, then selects each submitted request’s latest observed status.'],
   expected_counts:{records:orders.length+requests.length,assets:0},
   quality_policy:{duplicate_records:'reject',duplicate_assets:'reject',missing_assets:'allow_declared'},
