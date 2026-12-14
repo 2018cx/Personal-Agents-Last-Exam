@@ -17,8 +17,10 @@ profiles hide unavailable write controls.
 The offline base picture is a real OpenStreetMap street image with visible
 credit and [asset provenance](nyc-basemap-provenance.json). Markers report
 borough aggregates only, never individual addresses or points. Request
-numbers are the same local case IDs used by Core and Agent MCP. Older
-numeric links open the corresponding canonical request route. Use the
+numbers are the same local case IDs used by Core and Agent MCP. The request-number
+help link explains where to find one. A retired display alias, unknown ID,
+malformed URL or missing number in a detail link opens Service Request Not
+Found with a Try again action. Use the
 Service Requests breadcrumb to return to lookup or Service Request Status
 to leave settings, preview or removal without changing a watch. Watch and
 activity controls do not connect to a NYC account.
@@ -35,5 +37,19 @@ App view within a fresh browser context, append `&route=` plus the
 URL-encoded route (without its leading `#`) to your Host access link. That token is
 removed immediately upon initialization. Browser navigation preserves lookup,
 selection and draft fields; it never writes a watch or acknowledgement on load.
-Preview and removal versions are retained for the current history entry.
-Confirmation, optimistic concurrency and policy remain Core-backed.
+The saved preview version is compared with fresh reads on entry. A stale
+preview returns to settings with the selections intact; the user must preview
+and confirm again. Removal and acknowledgement refresh their own views.
+A missing confirmation is different: retry reuses the same request ID,
+version and payload. Only explicit confirmation calls a write tool.
+
+## Keyboard and live updates
+
+Page changes focus the destination heading or the relevant control. Keyboard
+borough selection keeps focus on the marker and pagination targets the
+results. The activity view pairs watch and activity reads from the same
+revision, on entry, every five seconds while visible, when the window regains
+focus or visibility, and on Refresh. It keeps the focused item when the list
+changes and leaves the header field in place. No other route runs background
+reads. A write in flight or a pending retry prevents an activity refresh
+from replacing the action.
