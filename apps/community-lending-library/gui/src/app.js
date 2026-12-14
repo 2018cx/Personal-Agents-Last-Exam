@@ -83,23 +83,9 @@ const field=(name,value)=>el('tr',{},el('th',{scope:'row'},name),el('td',{},Arra
 const table=(headers,lines,empty)=>lines.length?el('div',{class:'scroll-table'},el('table',{},el('thead',{},el('tr',{},...headers.map(h=>el('th',{scope:'col'},h)))),el('tbody',{},...lines))):p(empty);
 const cell=(...x)=>el('td',{},...x);
 const short=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',day:'numeric',month:'short',year:'numeric'}).format(new Date(t));
-// Render only a locally shipped photograph matched to this exact catalog record.
-let photoManifest={};
-async function loadPhotos(){
- try{const r=await fetch('/photos/credits.json',{credentials:'same-origin'});
-  if(r.ok)photoManifest=Object.fromEntries((await r.json()).map(p=>[p.item_id,p]));
- }catch{}
-}
-function photoFor(item){
- const a=photoManifest[item.id];
- return a?.catalog_title===item.name&&a.file?.match(/^photos\/i[1-9]\d*\.(?:jpg|png|webp)$/)&&a.file.split('/').at(-1).split('.')[0]===item.id.toLowerCase()?a:null;
-}
-function cover(item){
- const a=photoFor(item);
- return a?el('img',{src:'/'+a.file,alt:item.name,class:'cover',decoding:'async'}):el('div',{class:'no-photo'},'No photo available');
-}
-function creditLink(item){
- return photoFor(item)?el('a',{class:'photo-credit',href:'/photos/credits.html#'+encodeURIComponent(item.id)},'Catalog photo source'):null;
+// Text-only catalog: product descriptions come from the same Core records as availability.
+function itemSummary(i){
+ return el('div',{class:'item-summary'},p(i.description),el('small',{class:'no-photo'},'No photo available'));
 }
 function calendar(item,copies,clock){
  const base=new Date(clock), cal=el('section',{class:'availability-calendar'},el('h3',{},'Availability'),p('Due dates are expected, not guaranteed. Reservable copies are verified on confirmation.'));
@@ -120,7 +106,7 @@ function calendar(item,copies,clock){
   grid.replaceChildren(el('thead',{},el('tr',{},...week.map(name=>el('th',{scope:'col'},name)))),el('tbody',{},...weeks));
  };
  const setMonth=value=>{if(Math.abs(value)>120)return;offset=monthOffset=value;saveRoute('Item');render();};
- cal.append(el('div',{class:'catalog-toolbar'},title,today,prev,next),grid,p(item.available+' copies currently available.'));render();return cal;
+ cal.append(el('div',{class:'catalog-toolbar'},title,today,prev,next),grid,p(item.available+(item.available===1?' copy':' copies')+' currently available.'));render();return cal;
 }
 let query='',facet='all',sort='name',mode='grid',per=12,part=0,group='all',monthOffset=0;
 const routes={Catalog:'catalog',Item:'item','Holds and queue':'holds','Current loans':'loans','Activity and receipts':'activity'};
@@ -175,7 +161,7 @@ async function show(next=page,message){
    const select=(label,v,options,change)=>{const n=el('select',{'aria-label':label},...options.map(([id,text])=>el('option',{value:id},text)));n.value=v;n.addEventListener('change',()=>{change(n.value);part=0;navigate('Catalog');});return n;};
    const pages=Math.max(1,Math.ceil(items.length/per));if(part>=pages){part=pages-1;saveRoute('Catalog',true);}
    const active=items.slice(part*per,(part+1)*per);
-   const grid=el('div',{class:'attachment-grid item-grid '+(mode==='list'?'is-list':'')},...active.map(i=>card(cover(i),titleRow(i.name,i.next_due_at&&!i.available?'Due '+short(i.next_due_at):'Check availability'),desc(category(i)+(i.subcategory?' / '+i.subcategory:'')+' · '+i.available+' available'),button('Open '+i.name,()=>pick(i.id),t))));
+   const grid=el('div',{class:'attachment-grid item-grid '+(mode==='list'?'is-list':'')},...active.map(i=>card(titleRow(i.name,i.next_due_at&&!i.available?'Due '+short(i.next_due_at):'Check availability'),itemSummary(i),desc(category(i)+(i.subcategory?' / '+i.subcategory:'')+' · '+i.available+' available'),button('Open '+i.name,()=>pick(i.id),t))));
    const sidebar=el('aside',{class:'filter-panel','aria-label':'Catalog filters'},form,el('h3',{},'Availability'),el('label',{for:'available-only',class:'checkbox'},check,'Available now only'),el('h4',{},'Category'),...groupNodes,el('h4',{},'Status'),filter);
    const label=items.length?String(part*per+1)+'–'+String(part*per+active.length)+' of '+items.length+' results':'0 results';
    const board=el('div',{},el('div',{class:'catalog-toolbar result-bar'},el('strong',{},label),select('Results per page',per,[[12,'12 per page'],[24,'24 per page'],[48,'48 per page']],value=>{per=Number(value);}),select('Sort results',sort,[['name','Name A–Z'],['reverse','Name Z–A'],['availability','Available first']],value=>{sort=value;}),button(mode==='list'?'Grid view':'List view',()=>{mode=mode==='list'?'grid':'list';navigate('Catalog');},t)),active.length?grid:p('No matching items.'));
@@ -195,10 +181,13 @@ async function show(next=page,message){
     return view;
    });
    const locationCard=el('aside',{class:'pickup-panel'},el('h3',{},'Pickup location'),p(i.storage_location||'Not listed'),p('Check out and return items at the lending desk.'));
-   const details=el('div',{class:'item-intro'},el('div',{class:'item-media'},cover(i),creditLink(i),el('table',{class:'attribute-table'},el('tbody',{},...[['Brand',i.brand],['Specification',i.specification],['Accessories',i.accessories]].filter(([,v])=>Array.isArray(v)?v.length>0:Boolean(v?.trim())).map(([label,v])=>field(label,v))))),
-    el('div',{class:'item-information'},p(itemLine(i)),p(i.description),el('div',{class:'catalog-tags'},...(i.tags||[]).map(tag=>el('span',{},tag))),calendar(i,d.copies,d.now||member.now||'2026-01-01T00:00:00+08:00')));
+   const details=el('div',{class:'item-intro'},el('div',{class:'item-media'},el('h3',{},'Item details'),itemSummary(i),
+    el('div',{class:'catalog-tags'},...(i.tags||[]).map(tag=>el('span',{},tag))),
+    el('table',{class:'attribute-table'},el('tbody',{},...[['Brand',i.brand],['Specification',i.specification],['Accessories',i.accessories]].filter(([,v])=>Array.isArray(v)?v.length>0:Boolean(v?.trim())).map(([label,v])=>field(label,v)))),
+    el('div',{class:'loan-terms'},el('h3',{},'Borrowing terms'),el('ul',{},el('li',{},'Up to two copies at a time'),el('li',{},'One-day holds and seven-day loans'),el('li',{},'One three-day renewal if eligible and nobody else is waiting')))),
+    el('div',{class:'item-information'},p(itemLine(i)),calendar(i,d.copies,d.now||member.now||'2026-01-01T00:00:00+08:00')));
    mount(el('div',{class:'breadcrumbs'},button('Back to catalog',()=>navigate('Catalog'),t),el('span',{},category(i)+(i.subcategory?' / '+i.subcategory:''))),
-    el('div',{class:'item-layout'},el('section',{class:'item-body'},details,el('h3',{},'Copies and reservations'),p('At most two copies; one-day holds; seven-day loans; one three-day renewal if eligible and nobody else is waiting.'),rows(copies,'There are no copies of this item.'),operations),locationCard));
+    el('div',{class:'item-layout'},el('section',{class:'item-body'},details,el('h3',{},'Copies and reservations'),rows(copies,'There are no copies of this item.'),operations),locationCard));
 
   } else if(page==='Holds and queue'){
    const d=await call('list_holds');const names=await catalog(d.version.epoch);if(t!==serial)return;
@@ -287,7 +276,7 @@ async function init(){
    '#app .availability-calendar .catalog-toolbar strong {margin-right:auto;font-size:19px;font-weight:500;}',
    '#app .availability-calendar .calendar-grid {gap:0;border-top:1px solid #dce1e8;border-left:1px solid #dce1e8;}',
    '#app .availability-calendar .calendar-grid th,#app .availability-calendar .calendar-grid td {border:1px solid #dce1e8;background:#fff;padding:.25rem .4rem;}',
-   '#app .availability-calendar .calendar-grid td {height:56px;text-align:right;}',
+   '#app .availability-calendar .calendar-grid td {height:62px;text-align:right;}',
   '#app .availability-calendar .calendar-grid th {text-align:center;}',
    '#app .availability-calendar .calendar-grid td.due-day {background:#d6e8f6;}',
    '#app .lending-header .masthead p {font-size:12px;}',
@@ -307,9 +296,14 @@ async function init(){
   '#app .item-grid.attachment-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;}',
   '#app .item-grid.is-list {grid-template-columns:1fr;}',
   '#app .item-grid .row-top {display:block;}',
-  '#app .cover {width:100%;aspect-ratio:258/156;object-fit:contain;background:#f6f7f8;max-width:320px;border-radius:.36rem;display:block;}',
-  '#app .photo-credit {display:block;font-size:.78rem;margin:.35rem 0;color:#526373;}',
-  '#app .no-photo {min-height:3rem;font-size:.85rem;background:#f6f7f8;padding:.6rem;}',
+  '#app .item-summary {display:flex;flex-direction:column;justify-content:space-between;gap:.8rem;padding:.9rem 1rem;background:#f4f7fa;border-left:3px solid #c8d7e4;border-radius:3px;color:#33445c;}',
+  '#app .item-summary p {margin:0;font-size:14px;line-height:1.5;}',
+  '#app .no-photo {display:block;font-size:12px;color:#536579;}',
+  '#app .item-grid .record {display:grid;grid-template-rows:auto 1fr auto auto;align-items:stretch;}',
+  '#app .item-grid .record > button {align-self:end;}',
+  '#app .item-media {display:flex;flex-direction:column;gap:1rem;}',
+  '#app .loan-terms ul {margin:.5rem 0 0;padding-left:1.2rem;line-height:1.55;color:#33445c;}',
+  '#app .item-media h3,#app .item-media .catalog-tags {margin:0;}',
   '#app .item-intro {display:grid;grid-template-columns:minmax(160px,1fr) minmax(230px,2fr);gap:1.1rem;align-items:start;}',
   '#app .scroll-table {overflow-x:auto;}',
   '#app table {border-collapse:collapse;width:100%;} ',
@@ -331,7 +325,6 @@ async function init(){
  nav.replaceChildren(...pages.map(label=>{const b=button(label,()=>navigate(label));b.dataset.page=label;return b;}),button('Refresh',()=>show()));
  if(supported('list_holds')){const {member_name}=await call('list_holds');signedIn.textContent='Signed in as '+member_name;}
  window.addEventListener('popstate',()=>show(readRoute()));
- await loadPhotos();
  const first=readRoute();saveRoute(first,true);await show(first);
 }
 init().catch(e=>{
