@@ -53,8 +53,10 @@ The offline street map shows complete matching counts by borough, not
 just the 15 visible results. Select a borough using keyboard or mouse. The
 inclusive Date from/to fields use New York reporting dates. Problem Area and
 Problem selections filter the Core-visible requests before pagination, and
-result titles use the recorded problem descriptor when available. The main
-and legacy forms both resolve local Core IDs and older saved lookup numbers.
+result titles use the recorded problem descriptor when available. Both
+search boxes and request links use the same case numbers as Agent MCP. The
+list shows the current range; unsupported Problem Area and Problem values
+are removed and out-of-range links open the last available page.
 The Subscribe control creates the
 existing Core-backed watch and displays updates under Watches and activity;
 it does not request NYC subscriptions, collect credentials or send messages.
@@ -102,8 +104,9 @@ shows as of the transition. An event dated before that first observation is reje
 rather than treating the later status as known. The request number on the page is the local Core case ID, not a city ID.
 For example, copy `R202611-13` into `search_cases({case_id:"R202611-13"})`
 or `read_case({id:"R202611-13"})`. The same `case_id` appears in
-`list_watches` and `list_activity`. Older numeric bookmarks are translated
-on entry; new links use the Core ID.
+`list_watches` and `list_activity`. The former display-only number
+`311-76669660` is not an alias. Both forms, deep links and the two MCP
+lookups agree that this number has no match.
 
 The lookup map bundles the published [New York City OpenStreetMap image](https://commons.wikimedia.org/wiki/File:New_York_City_OpenStreetMap_2026-10-25.png),
 © OpenStreetMap contributors (image [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
