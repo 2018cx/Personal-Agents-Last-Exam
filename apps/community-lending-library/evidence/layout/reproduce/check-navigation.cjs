@@ -30,18 +30,17 @@ async function main(){
    const page=await browser.newPage({viewport,deviceScaleFactor:1});
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
+   page.on('request',r=>{if(r.resourceType()==='image'||new URL(r.url()).origin!==host.url)errors.push('Unexpected asset or external request');});
    page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
    const button=name=>page.getByRole('button',{name,exact:true});
    const result=txt=>page.locator('.result-bar').getByText(txt,{exact:true}).waitFor();
    const visible=()=>page.locator('.item-grid h3').allTextContents();
    const readyForCapture=async expected=>{
     await page.evaluate('document.fonts.ready');
-    const names=await page.locator('img.cover').evaluateAll(async images=>{
-     await Promise.all(images.map(i=>i.decode()));
-     if(images.some(i=>!i.complete||!i.naturalWidth||!i.naturalHeight))throw Error('Undecoded catalog image');
-     await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
-     return images.map(i=>i.alt);
-    });
+    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+    assert.equal(await page.locator('article img, article .photo-credit').count(),0);
+    const names=await page.locator('.item-grid h3, article h2:not(:text-is("Catalog"))').allTextContents();
+    assert.deepEqual(await page.locator('.item-summary .no-photo').allTextContents(),expected.map(()=>'No photo available'));
     assert.deepEqual(names,expected);
    };
    const fit=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
@@ -71,7 +70,7 @@ async function main(){
    await page.goForward();await page.getByRole('heading',{name:last,exact:true}).waitFor();
    await page.getByRole('table',{name:'Monthly availability'}).waitFor();
    assert.deepEqual(errors,[]);
-   proof.viewports.push({viewport,displayed_page_2:all.slice(24),item:{name:detail.item.name,id:detail.item.id,copies:detail.copies.length},observations:['Core catalog match','page size 24', 'reload keeps page 2', 'Core item/copy match','back restores page 2','20/20 page 2 photos and detail photo decoded before capture','forward restores item','no horizontal overflow','no browser errors']});
+   proof.viewports.push({viewport,displayed_page_2:all.slice(24),item:{name:detail.item.name,id:detail.item.id,copies:detail.copies.length},observations:['Core catalog match','page size 24', 'reload keeps page 2', 'Core item/copy match','back restores page 2','20/20 page 2 summaries and detail show text in place of photos','forward restores item','no horizontal overflow','no browser errors']});
    await page.close();
   }
   const after=await infra.call('env.snapshot');
