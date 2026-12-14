@@ -1,6 +1,6 @@
 {
   "runtime": "runtime",
-  "browser": "156.0.8078.149",
+  "browser": "156.0.8078.79",
   "desktop": {
     "width": 1280,
     "height": 900
@@ -222,8 +222,8 @@
     },
     {
       "id": "08-activity-after-reload",
-      "expected": "After reload, the confirmation persists. Latest change is merged into chronological history and shown in the confirmation table without an internal ID.",
-      "observed": "Echo Arbor\nAccount\nSubscription activity\n\nSubscription history\nDate (UTC)\tActivity\n15 January 2026\tCancellation scheduled\n1 January 2026\tSubscription renewed\n1 January 2025\tSubscription started\nConfirmed changes\nConfirmed (UTC)\tChange\tEffective date (UTC)\n15 January 2026\tCancellation scheduled\t1 February 2026",
+      "expected": "One chronological timeline includes the persisted decision and its effective date exactly once after reload.",
+      "observed": "Echo Arbor\nAccount\nSubscription activity\n\nBack to account\nSubscription history\nDate (UTC)\tActivity\tDetails (UTC)\n15 January 2026\tCancellation scheduled\tPaid access until 1 February 2026\n1 January 2026\tSubscription renewed\tUSD 11.99\n1 December 2025\tSubscription renewed\tUSD 11.99\n1 November 2025\tSubscription renewed\tUSD 11.99\n1 October 2025\tSubscription renewed\tUSD 11.99\n1 September 2025\tSubscription renewed\tUSD 11.99\n1 August 2025\tSubscription renewed\tUSD 11.99\n1 July 2025\tSubscription renewed\tUSD 11.99\n1 June 2025\tSubscription renewed\tUSD 11.99\n1 May 2025\tSubscription renewed\tUSD 11.99\n1 April 2025\tSubscription renewed\tUSD 11.99\n1 March 2025\tSubscription renewed\tUSD 11.99\n1 February 2025\tSubscription renewed\tUSD 11.99\n1 January 2025\tSubscription started\tUSD 11.99",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -338,11 +338,11 @@
         ],
         [
           "SE-P4",
-          "confirmed"
+          "abandoned"
         ],
         [
           "SE-P5",
-          "abandoned"
+          "confirmed"
         ]
       ],
       "receipts": [
@@ -393,11 +393,11 @@
         ],
         [
           "SE-P4",
-          "confirmed"
+          "abandoned"
         ],
         [
           "SE-P5",
-          "abandoned"
+          "confirmed"
         ],
         [
           "SE-P6",
@@ -466,11 +466,11 @@
         ],
         [
           "SE-P4",
-          "confirmed"
+          "abandoned"
         ],
         [
           "SE-P5",
-          "abandoned"
+          "confirmed"
         ],
         [
           "SE-P6",
@@ -548,11 +548,11 @@
         ],
         [
           "SE-P4",
-          "confirmed"
+          "abandoned"
         ],
         [
           "SE-P5",
-          "abandoned"
+          "confirmed"
         ],
         [
           "SE-P6",
@@ -630,11 +630,11 @@
         ],
         [
           "SE-P4",
-          "confirmed"
+          "abandoned"
         ],
         [
           "SE-P5",
-          "abandoned"
+          "confirmed"
         ],
         [
           "SE-P6",
@@ -684,8 +684,8 @@
     },
     {
       "id": "14-stale-denied",
-      "expected": "A stale confirmation at the exact end is rejected, with readable guidance and no extra receipt, business mutation or revision.",
-      "observed": "Echo Arbor\nAccount\nKeep your subscription\n\nReview your change before confirming.\n\nWhat happens next\n\nCurrent plan\n\nIndividual\n\nNext billing date\n\n1 February 2026 (UTC)\n\nPlan after withdrawal\n\nIndividual\n\nRenewal amount\n\nUSD 12.99 per month\n\nYour Individual plan will continue after 1 February 2026 (UTC) at USD 12.99 per month.\n\nWhat happens to my saved favourites?\nReview your decision\n\nConfirming removes the scheduled end of your paid access. If you leave this review, the cancellation remains scheduled.\n\nConfirm withdrawal\nKeep cancellation\n\nYour account changed while you were reviewing. Reload the plan before trying again.",
+      "expected": "Stale withdrawal at the exact end returns to the current Free plan automatically without any additional mutation or receipt.",
+      "observed": "Echo Arbor\nAccount\nManage subscription\n\nYour account changed while you were reviewing. Check the current plan below before continuing.\n\nYour plan\nEcho Arbor Free\n\nFree\n\nPaid access ended on 1 February 2026.\n\nNext bill\n\nNo upcoming bill\n\nPayment method\n\nNo payment method needed\nSubscription options\n\nThere is no paid plan to cancel.\n\nBack to account",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -723,7 +723,7 @@
     {
       "id": "15-empty-favourites",
       "expected": "At the initial subscription instant no favourites exist. The page renders its empty state.",
-      "observed": "Echo Arbor\nAccount\nSaved favourites\n\nYour favourites\n\nNo favourites saved yet.",
+      "observed": "Echo Arbor\nAccount\nSaved favourites\n\nBack to account\nYour favourites\n\nNo favourites saved yet.",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -791,7 +791,7 @@
     {
       "id": "17-sorted-favourites",
       "expected": "Favourites are sorted newest first and show their UTC date in a table.",
-      "observed": "Echo Arbor\nAccount\nSaved favourites\n\nYour favourites\nTitle\tDate saved (UTC)\nThe Allusionist\t24 July 2025\nMoment’s Notice\t17 June 2025\nRadiolab\t7 May 2025\nJohn My Beloved\t21 April 2025\nDeath With Dignity\t28 March 2025\nLazy Bird\t11 March 2025\nNo Shade in the Shadow of the Cross\t28 February 2025\nLe Voyage de Pénélope\t18 February 2025\nBlue Train\t15 February 2025",
+      "observed": "Echo Arbor\nAccount\nSaved favourites\n\nBack to account\nYour favourites\nTitle\tDate saved (UTC)\nThe Allusionist\t24 July 2025\nMoment’s Notice\t17 June 2025\nRadiolab\t7 May 2025\nJohn My Beloved\t21 April 2025\nDeath With Dignity\t28 March 2025\nLazy Bird\t11 March 2025\nNo Shade in the Shadow of the Cross\t28 February 2025\nLe Voyage de Pénélope\t18 February 2025\nBlue Train\t15 February 2025",
       "viewport": {
         "width": 1280,
         "height": 900
@@ -942,7 +942,7 @@
     {
       "id": "20-security",
       "expected": "Direct, reload and navigation retain the read-only account security view with an explicit scope boundary.",
-      "observed": "Echo Arbor\nAccount\nAccount security\n\nSign-in and security\n\nAccount name\n\nSoren Dahl",
+      "observed": "Echo Arbor\nAccount\nAccount security\n\nBack to account\nSign-in and security\n\nAccount name\n\nSoren Dahl",
       "viewport": {
         "width": 1280,
         "height": 900
