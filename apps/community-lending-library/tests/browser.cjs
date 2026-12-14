@@ -43,6 +43,14 @@ async function main(){
    };
    const screen=async(id,expected)=>{
     const name=id+'.png',s=await data();
+    if(screenDir||layoutDir){
+     await page.evaluate('document.fonts.ready');
+     await page.locator('img.cover').evaluateAll(async images=>{
+      await Promise.all(images.map(i=>i.decode()));
+      if(images.some(i=>!i.complete||!i.naturalWidth||!i.naturalHeight))throw Error('Undecoded photo at capture');
+      await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+     });
+    }
     const measure={'30-evaluation-catalog':'catalog-browse','02-item':'item-availability'}[id];
     if(measure&&layoutDir&&layoutSource){
       fs.mkdirSync(layoutDir,{recursive:true});await page.evaluate('document.fonts.ready');
@@ -93,7 +101,7 @@ async function main(){
   await page.reload();await text('Copy 1');
   const visitor=await browser.newPage();
   try{await visitor.goto(itemUrl);await visitor.getByRole('status').getByText('Open the access link printed by the Host').waitFor();assert.equal(await visitor.getByText('2-in-1 Laser Tape Measure',{exact:true}).count(),0);
-   const deepHash=new URL(itemUrl).hash.slice(1);await visitor.goto(host.accessUrl+'&'+deepHash);await visitor.getByText('Specification',{exact:true}).waitFor();assert.equal(new URL(visitor.url()).hash,'#'+deepHash);
+   const deepHash=new URL(itemUrl).hash.slice(1);await visitor.goto(host.accessUrl+'&'+deepHash);await visitor.getByRole('table',{name:'Monthly availability'}).waitFor();assert.equal(new URL(visitor.url()).hash,'#'+deepHash);
   }finally{await visitor.close();}
 
   const month=await page.locator('.availability-calendar strong').innerText();
@@ -104,7 +112,7 @@ async function main(){
   await press('Previous month');assert.equal(await page.locator('.availability-calendar strong').innerText(),month);
   await press('Next month');await press('Current month');assert.equal(await page.locator('.availability-calendar strong').innerText(),month);
   assert.equal(await page.getByRole('img',{name:'2-in-1 Laser Tape Measure',exact:true}).count(),1);
-  await text('Specification');
+  assert.equal(await page.getByText('Specification',{exact:true}).count(),0);assert.equal(await page.getByText('Accessories',{exact:true}).count(),0);
   await screen('02-item','Named item with availability badges and copy-specific hold controls.');
   await press('Preview hold for Copy 1');await text('Hold only 2-in-1 Laser Tape Measure');
   await screen('03-preview','One-day C1 preview, no write yet.');
@@ -236,6 +244,14 @@ async function main(){
   assert.deepEqual(queue.errors,[]);
   const evaluation=await boot('lending-review-evaluation','evaluation');
   assert.ok((await evaluation.agent.call(APP+'.search_items')).items.length>=30);
+  const categoryButtons=evaluation.page.locator('.filter-panel button[aria-pressed]');
+  const categories=await categoryButtons.allTextContents();
+  const expectedCategories=new Map();
+  for(const x of Object.values(require('../data/indy-public-facts.json').rows)){
+   expectedCategories.set(x.source_category,(expectedCategories.get(x.source_category)||0)+1);
+  }
+  assert.deepEqual(categories,['All categories · 44',...[...expectedCategories.entries()].sort().map(([k,n])=>k+' · '+n)]);
+  assert.equal(await evaluation.page.locator('.filter-panel .subcategory').count(),0);
   await evaluation.page.getByLabel('Results per page').selectOption('48');
   await evaluation.page.getByText('1–44 of 44 results',{exact:true}).waitFor();
   const renderedPhotos=await evaluation.page.locator('img.cover').evaluateAll(async covers=>{

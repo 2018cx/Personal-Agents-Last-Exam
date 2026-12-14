@@ -5,6 +5,8 @@ const credits=require('../gui/photos/credits.json');
 const evaluation=require('../data/evaluation-v1.json').items;
 const smoke=require('../fixtures/minimal.json').items;
 const html=fs.readFileSync(path.join(root,'photos/credits.html'),'utf8');
+a.doesNotMatch(html,/SHA-?256|[0-9a-f]{64}|PALE project/i);
+a.match(html,/redistribution/i);
 const keys=Object.keys(facts);
 a.equal(keys.length,44);
 a.deepEqual(credits.map(x=>x.item_id),keys);
@@ -23,11 +25,15 @@ for(const c of credits){
  a.match(c.source_url,/^https:\/\/indypl-lot\.myturn\.com\/library\/inventory\/show\/\d+$/);
  a.match(c.source_file,/^https:\/\//);a.match(c.original_sha256,/^[a-f0-9]{64}$/);a.ok(c.creator&&c.permission&&c.changes,id);
  a.match(c.permission,/project-specific/i);a.match(c.permission,/no general license or MIT grant/i);
- a.ok(html.includes('id="'+id+'"'),id);
+ const row=html.split('<li id="'+id+'">')[1]?.split('</li>')[0];
+ a.ok(row,id);
+ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+ for (const v of [c.catalog_title,c.creator,c.source_url,c.source_file]) a.ok(row.includes(esc(v)),id);
+ a.match(c.permission,/no rights-holder grant is on file/i);
  const b=fs.readFileSync(path.join(root,c.file));
  a.equal(b.length,c.bytes);
  a.equal(crypto.createHash('sha256').update(b).digest('hex'),c.sha256);
  const detected=b.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex'))?'image/png':b.readUInt16BE(0)===0xffd8?'image/jpeg':b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP'?'image/webp':null;
  a.equal(c.mime,detected,id);
 }
-console.log('44/44 IndyPL verified original photos, exact source/output hashes, unique per-item record links and images, matching Core metadata, offline storage and project-use attribution.');
+console.log('44/44 IndyPL records: unique links and images, source hash fields, verified local hashes and Core metadata, offline storage and plain-language photo credits.');
