@@ -47,6 +47,20 @@ async function main(){
   if(width>=620){a.equal(left.y,right.y);a.ok(right.x>left.x+left.width);a.ok(right.x+right.width-left.x>width*.70);}
   else{a.equal(left.x,right.x);a.ok(right.y>left.y+left.height);}
  }
+ async function assertNoPayout(){
+  const summary=page.getByRole('region',{name:'Refund summary'});
+  await summary.getByText('No refund was issued.',{exact:true}).waitFor();
+  a.doesNotMatch(await page.locator('#app').innerText(),/Refund total|Refund goes to|Refund destination|Original (card|digital wallet|store credit|payment method)/i);
+  a.equal(await summary.locator('.amount').count(),0);
+  a.equal(await btn('Cancel request…').count(),0);
+ }
+ async function assertAmount(){
+  const summary=page.getByRole('region',{name:'Refund summary'});
+  await summary.getByText('Refund total',{exact:true}).waitFor();
+  await summary.getByText('Refund goes to',{exact:true}).waitFor();
+  a.match(await summary.locator('.amount').innerText(),/€[0-9]/);
+  a.doesNotMatch(await summary.innerText(),/No refund was issued/);
+ }
  const snap=()=>i.call('env.snapshot'),base=await snap();
  const frame=async (slug,action,expected,check)=>{
   await readable();const s=await snap();a.equal(s.status,'ok');
@@ -83,6 +97,9 @@ async function main(){
   await frame('discard-'+pass+'-preview','Open refund preview '+(pass+1),'New draft; no confirmed request',s=>{a.equal(s.data.requests.find(r=>r.id===id).status,'draft');return id+' draft';});
   await btn('Discard preview').click();await status.getByText('Preview discarded. No refund request was submitted.').waitFor();
   await frame('discard-'+pass+'-result','Discard preview','Draft becomes discarded without a confirmed request',s=>{a.equal(s.data.requests.find(r=>r.id===id).status,'discarded');a.equal(s.data.requests.filter(r=>r.order_id==='order-1'&&r.status==='confirmed').length,0);return id+' discarded; confirmed count 0';});
+  await btn('View request '+(pass+2)+' · discarded preview').click();
+  await assertNoPayout();
+  await btn('Back').click();await btn('Prepare refund preview').waitFor();
  }
  for(let pass=0;pass<2;pass++){
   await reset();
@@ -103,11 +120,13 @@ async function main(){
   await accessibleView('Request status');await twoCards('Request progress');await visible('What happens next');await visible('Return deadline');
   await visible('Submitted');await page.getByRole('list',{name:'Return progress'}).getByText('Awaiting dispatch',{exact:true}).waitFor();await visible('You can cancel this request before dispatch.');
   const id='RR-'+(pass+1);
+  await assertAmount();
   await frame('cancel-'+pass+'-confirmed','Confirm the '+(pass+1)+' refund request','Current request is confirmed',s=>{a.equal(s.data.requests.find(r=>r.id===id).status,'confirmed');return id+' confirmed';});
   await btn('Cancel request…').click();
   await frame('cancel-'+pass+'-prompt','Open cancellation confirmation','Prompt visible; request still confirmed',s=>{a.equal(s.data.requests.find(r=>r.id===id).status,'confirmed');return id+' still confirmed';});
   await btn('Confirm cancellation').click();await status.getByText('Refund request cancelled.').waitFor();
   a.equal(await page.locator('.progress [aria-current=step] strong').textContent(),'Cancelled');
+  await assertNoPayout();
   await frame('cancel-'+pass+'-result','Confirm cancellation','Same-clock previously cancelled request does not block this attempt',s=>{a.equal(s.data.requests.find(r=>r.id===id).status,'cancelled');a.equal(s.virtual_now,base.snapshot.virtual_now);return id+' cancelled, clock unchanged';});
   await btn('Back').click();await btn('Prepare refund preview').waitFor();
  }
@@ -115,11 +134,14 @@ async function main(){
  await open('#10422');await btn('Review preview').click();await btn('Confirm refund request').click();
  await status.getByText('Refund request submitted.').waitFor();
  await forward('browser-after-confirm');await btn('Refresh status').click();await visible('Confirmed');
+ await assertAmount();
  await frame('confirmed-after-cutoff','Advance past deadline after confirmation, then refresh','Request remains confirmed',s=>{a.equal(s.data.requests.find(r=>r.id==='request-1').status,'confirmed');return 'request-1 confirmed after deadline';});
  await btn('Cancel request…').click();await btn('Confirm cancellation').click();await status.getByText('Refund request cancelled.').waitFor();
+ await assertNoPayout();
  a.equal((await snap()).snapshot.data.requests.find(r=>r.id==='request-1').status,'cancelled');
  await open('#10426');await visible('Request already dispatched');await btn('View request 1 · dispatched').click();await visible('Dispatched requests cannot be cancelled.');
  a.equal(await btn('Cancel request…').count(),0);
+ await assertAmount();
  await frame('dispatched','Open dispatched request','Status stays dispatched; no cancellation button',s=>{a.equal(s.data.requests.find(r=>r.id==='request-4').status,'dispatched');return 'request-4 dispatched';});
  await reset();await open('#10422');await btn('Review preview').click();await btn('Confirm refund request').waitFor();
  const other=new Client(p.app,'agent',h.run,h.stateDir,'other-browser-session',{registry:p.registry});
@@ -152,29 +174,56 @@ async function main(){
  } finally {await chinese.close();}
  await frame('reset','Reset through independent Infra, then look up again','Baseline and clock restored',noWrite);
  const full=require('../evaluation/seed.json'),dataset=require('../evaluation/dataset.json'),old=await snap();
- const staged=await i.call('env.load_seed',{expected_version:old.version,request_id:'visual-rejected',data:full,virtual_now:'2026-12-31T23:59:59Z',bundle:{...old.snapshot.resources.bundle,dataset}});
+ const staged=await i.call('env.load_seed',{expected_version:old.version,request_id:'visual-history',data:full,virtual_now:'2026-12-31T23:59:59Z',bundle:{...old.snapshot.resources.bundle,dataset}});
  a.equal(staged.status,'ready');
  for(const ord of full.orders){
   await open('#'+ord.order_number);
   const photo=page.getByRole('img',{name:ord.item_name,exact:true});await photo.waitFor();
   a.ok(await photo.evaluate(async n=>{await n.decode();return n.naturalWidth>=100;}));
  }
- const rejectedRows=full.requests.filter(x=>x.status==='rejected');
- a.ok(rejectedRows.some(q=>q.attempt===1&&full.orders.some(o=>o.id===q.order_id&&o.order_number==='20050')));
- for(const rejected of rejectedRows){
-  const order=full.orders.find(x=>x.id===rejected.order_id);
-  await open('#'+order.order_number);await btn('View request '+rejected.attempt+' · rejected').click();
-  await page.locator('.progress [aria-current=step]').getByText('Rejected',{exact:true}).waitFor();
-  a.equal(await btn('Cancel request…').count(),0);
-  const rejectedSummary=page.getByRole('region',{name:'Refund summary'});
-  await rejectedSummary.getByText('No refund was issued.',{exact:true}).waitFor();
-  a.doesNotMatch(await page.locator('#app').innerText(),/Refund total|Refund goes to/i);
-  await frame('historical-rejected-'+order.order_number,'Open #'+order.order_number+', request '+rejected.attempt,
-   'Rejected progress step and time; no refund issued, payout amount, destination or cancellation action',s=>{
-    const row=s.data.requests.find(x=>x.id===rejected.id);a.deepEqual(row,rejected);
+ const unpaid=full.requests.filter(x=>['rejected','cancelled'].includes(x.status));
+ a.ok(unpaid.some(q=>q.order_id==='history-50'&&q.attempt===1&&q.status==='rejected'));
+ a.ok(unpaid.some(q=>q.order_id==='history-27'&&q.attempt===1&&q.status==='cancelled'));
+ for(const request of unpaid){
+  const order=full.orders.find(x=>x.id===request.order_id);
+  await open('#'+order.order_number);await btn('View request '+request.attempt+' · '+request.status).click();
+  const label=request.status==='rejected'?'Rejected':'Cancelled';
+  await page.locator('.progress [aria-current=step]').getByText(label,{exact:true}).waitFor();
+  await assertNoPayout();
+  if(order.order_number==='20027'){await page.reload();await assertNoPayout();}
+  await frame('historical-'+request.status+'-'+order.order_number,'Open #'+order.order_number+', request '+request.attempt,
+   label+' progress step and time; no refund issued, payout amount, destination or cancellation action',s=>{
+    const row=s.data.requests.find(x=>x.id===request.id);a.deepEqual(row,request);
     return row.status+' at '+row.resolved_at+'; No refund was issued. No payout amount or destination labels.';
    });
  }
+ // Reproduce the GUI-to-MCP cancellation against the December 11 evaluation projection.
+ const {data,virtual_now,dataset:projected}=require('../evaluation/recount.cjs').profileAt('2026-12-11T09:00:00Z');
+ const before=await snap();
+ a.equal((await i.call('env.load_seed',{expected_version:before.version,request_id:'cross-channel',data,virtual_now,
+  bundle:{...before.snapshot.resources.bundle,dataset:projected}})).status,'ready');
+ await open('#20053');await btn('Prepare refund preview').click();await btn('Confirm refund request').waitFor();
+ const agent=new Client(p.app,'agent',h.run,h.stateDir,'status-check',{registry:p.registry});
+ try{
+  await agent.initialize();
+  const ref={refund_request_id:'RR-1'};
+  const read=()=>agent.call(p.app+'.read_request',ref);
+  const draft=await read();a.equal(draft.request.order_id,'history-53');a.equal(draft.request.status,'draft');
+  await btn('Confirm refund request').click();await status.getByText('Refund request submitted.').waitFor();
+  const confirmed=await read();a.equal(confirmed.request.status,'confirmed');
+  await assertAmount();a.equal(await page.locator('.amount').innerText(),'€30.50');
+  await frame('projection-confirmed','Submit #20053 from the browser','Confirmed request with refund total and destination',s=>{
+   a.deepEqual(s.data.requests.find(x=>x.id===ref.refund_request_id),confirmed.request);return 'RR-1 confirmed; €30.50 shown';
+  });
+  const cancelled=await agent.call(p.app+'.cancel_request',{...ref,expected_version:confirmed.version,request_id:'mcp-cancel-20053'});
+  a.equal(cancelled.status,'committed');a.equal(cancelled.request.status,'cancelled');
+  await btn('Refresh status').click();await assertNoPayout();
+  await page.locator('.progress [aria-current=step]').getByText('Cancelled',{exact:true}).waitFor();
+  await frame('projection-cancelled','Cancel #20053 via MCP, then refresh in the browser','Cancelled with neither refund total nor destination',s=>{
+   a.deepEqual(s.data.requests.find(x=>x.id===ref.refund_request_id),cancelled.request);return 'RR-1 cancelled; No refund was issued.';
+  });
+  await page.reload();await assertNoPayout();a.deepEqual((await read()).request,cancelled.request);
+ }finally{await agent.close();}
  a.deepEqual(errors,[]);
  if(out)fs.writeFileSync(path.join(out,'sequence.json'),JSON.stringify({chromium:b.version(),viewport,timezone:'Asia/Shanghai',run,steps},null,2)+'\n');
  console.log('PASS: actual Chromium and independent Infra checks for lookup, malformed/missing order, two same-clock discards and cancellations, stale expiry, confirmed-after-deadline, dispatch cutoff and reset/replay at '+viewport.width+'×'+viewport.height+'; responsive geometry, text/contrast, focus, page state and localized currency asserted.');

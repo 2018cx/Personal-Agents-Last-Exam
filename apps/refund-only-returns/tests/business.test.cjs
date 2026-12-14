@@ -30,3 +30,31 @@ test('same-clock terminal attempts have distinct business bodies',()=>{
  d.requests.at(-1).attempt=d.requests.at(-2).attempt;
  a.throws(()=>p.validateSeed({binding,virtual_now:t},d),{code:'invalid_seed'});
 });
+
+test('each product photo links to the Arduino picture guide, independently of sales terms',()=>{
+ const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
+ const photos=path.join(__dirname,'../gui/photos');
+ const guide='https://www.arduino.cc/en/trademark/guides/trademark-guide-for-websites-and-publications/#content-from-arduinocc';
+ const credits=require('../gui/photos/credits.json'),{products}=require('../evaluation/catalogue.json');
+ const byName=new Map(credits.map(c=>[c.asset,c]));
+ a.equal(byName.size,credits.length);
+ a.deepEqual([...byName.keys()].sort(),products.map(p=>p.photo).sort());
+ for(const product of products){
+  const credit=byName.get(product.photo);
+  a.equal(credit.license_evidence,guide);
+  a.equal(product.license_evidence,guide);
+  a.equal(credit.title,product.name);
+  a.equal(credit.source,product.photo_source);
+  a.equal(credit.creator,product.publisher);
+  a.equal(credit.changes,product.adaptation);
+  a.equal(credit.license,product.license);
+  a.equal(credit.license_url,product.license_url);
+  a.equal(credit.sha256,product.sha256);
+  a.equal(createHash('sha256').update(fs.readFileSync(path.join(photos,credit.asset))).digest('hex'),credit.sha256);
+ }
+ a.ok(fs.readFileSync(path.join(photos,'credits.html'),'utf8').includes('href="'+guide+'"'));
+ for(const fact of require('../evaluation/public-sources.cjs')){
+  a.match(fact.license,/store[.]arduino[.]cc\/policies\/terms-of-service/);
+  a.ok(!fact.license.includes(guide));
+ }
+});
