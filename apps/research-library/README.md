@@ -123,3 +123,31 @@ Local evidence excludes browser bootstrap values, live run directories and priva
 ### December 2 GUI iteration
 
 [Verified live comparison and #319 status](evidence/gui-dec2/README.md).
+
+### Populated collection follow-up
+
+The collection rail identifies the selected collection and shows its total
+membership count. The search bar keeps applied filters visible as labelled chips,
+and the result header separately reports the filtered count. Compact result
+rows keep titles, authors and years readable at desktop and narrow widths.
+Opening a result keeps the list in place. Confirming a catalog import creates one
+library record; adding it to a collection remains an explicit collection action.
+Reload restores the last library and collection from this browser session;
+records and their membership are read from Core, not browser storage.
+
+Run the ordered follow-up on a disposable Web Host with the public runtime
+and Playwright installed:
+
+```sh
+PALE_RUNTIME_ROOT=/absolute/path/to/runtime \
+PALE_PLAYWRIGHT_MODULE=/absolute/path/to/node_modules/playwright \
+EVIDENCE_DIR=/existing/directory \
+node apps/research-library/tests/workspace-followup.cjs
+```
+
+The script uses the opt-in synthetic history seed plus one test-only catalog
+item, captures all seven matching results, and exercises result inspection,
+import cancellation and confirmation, adding the new record to the collection,
+and browser reload. Separate Agent and Infra MCP readbacks confirm the exact
+collection member IDs and exactly one imported record. Set `PALE_WIDTH=390`
+and `PALE_HEIGHT=844` to repeat the same actions at a narrow viewport.
