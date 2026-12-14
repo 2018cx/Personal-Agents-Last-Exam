@@ -1,13 +1,10 @@
-# IndyPL catalog replacement and circulation validation
+# IndyPL catalog and circulation validation
 
-The local catalog now reflects 44 [IndyPL source item records](../data/indy-public-facts.json) and 44 individually matched original [photographs and credits](../gui/photos/credits.html). The [machine-readable manifest](../gui/photos/credits.json) links each record and source rendition, and distinguishes original and packaged SHA-256. Record links and file hashes document source and identity only. The photos are outside the software license; see the [rights record](catalog-photo-review.md#rights-record). The renderer uses local bytes, never hotlinks, and matches each ID and title before showing any photo. The browser test checks all 44 decoded photos, HTTP content type/hash and matching independent Core item lookups. The same existing photo paths now contain the matching photographs rather than unrelated stand-ins.
+All [44 item records](../data/indy-public-facts.json) are retained. The catalog and detail pages use Core text descriptions in place of photographs. The [catalog checks](catalog-photo-review.md) cover all 44 item pages, the old image routes and the zero, singular and plural availability labels. The [photo manifest](../gui/credits.json) is empty.
 
-The two public layout comparisons pair the original KDLA myTurn references with fresh IndyPL candidate captures. KDLA is the workflow reference, not the inventory source. Older private workflow frames in implementation/ are historical, not the basis for either score. No real stock, borrower information or circulation actions were imported. The original synthetic checkout, queue, renewal and return histories remain structurally identical to the prior revision outside item definitions.
+The two public layout comparisons pair the existing KDLA myTurn references with freshly captured IndyPL candidate states. KDLA is a workflow reference, not the inventory source. No real stock, borrower information or circulation actions were imported. All 34 implementation screens below were recaptured through the shared Web Host.
 
-
-**IndyPL layout and workflow follow-up.** See [photo-loaded same-workflow comparison](layout/report/index.html), [official scores](layout/layout-compare.txt), and [44 local photo source records](../gui/photos/credits.html). [Four corrected catalog details and provenance audit](catalog-photo-review.md).
-
-[Approved plan](https://github.com/2018cx/Personal-Agents-Last-Exam/blob/8dc6998b3520e093e17f73aa4263dedd36be8b98/proposals/environment/community-lending-library.md) · [Photo and coverage review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50#issuecomment-7361191255) · [Prior capture manifest](revision.json). Public reference and desktop implementation captures use a 1280 × 850 viewport.
+[Approved plan](https://github.com/2018cx/Personal-Agents-Last-Exam/blob/8dc6998b3520e093e17f73aa4263dedd36be8b98/proposals/environment/community-lending-library.md) · [Re-review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50#issuecomment-7693083527) · [Capture manifest](revision.json) · [Layout report](layout/report/index.html) · [Official comparator output](layout/layout-compare.txt)
 
 ## Same-state desktop layout comparison
 
@@ -17,7 +14,7 @@ The current IndyPL catalog and detail views were captured on December 14 and sco
 
 | Workflow | Original myTurn reference | Synthetic PALE implementation |
 | --- | --- | --- |
-| Browse catalog | [![myTurn catalog](layout/reference-catalog-browse.jpg)](layout/reference-catalog-browse.jpg) · [public URL](https://kdla.myturn.com/library/inventory/browse) | [![PALE catalog](layout/candidate-catalog-browse.jpg)](layout/candidate-catalog-browse.jpg) · availability and top-level category counts; real photographs; results per page, grid/list, paging and sorting. |
+| Browse catalog | [![myTurn catalog](layout/reference-catalog-browse.jpg)](layout/reference-catalog-browse.jpg) · [public URL](https://kdla.myturn.com/library/inventory/browse) | [![PALE catalog](layout/candidate-catalog-browse.jpg)](layout/candidate-catalog-browse.jpg) · availability and top-level category counts; item descriptions; results per page, grid/list, paging and sorting. |
 | Item and availability | [![myTurn item detail](layout/reference-item-availability.jpg)](layout/reference-item-availability.jpg) · [public item URL](https://kdla.myturn.com/library/inventory/show/1284319) | [![PALE item detail and calendar](layout/candidate-item-availability.jpg)](layout/candidate-item-availability.jpg) · [own due date](implementation/20b-own-borrower.png) · [copy-specific preview](implementation/03-preview.png). The calendar marks expected copy due dates, not reservations, and the synthetic hold is still one day for one copy. |
 | Managing holds and loans | [Publisher reservation documentation](https://support.myturn.com/hc/en-us/articles/212531058-Reserving-items) and [publisher self-renewal documentation](https://support.myturn.com/hc/en-us/articles/229562248-Self-Renewal-of-Loans) | [Open/past holds](implementation/28-evaluation-holds.png) · [Loan table](implementation/26-evaluation-loans.png) · [Renewal preview](implementation/12-renew-preview.png). Fixed three-day extension, no real booking or payment. |
 | Desk request and receipt activity | [Publisher reference](https://support.myturn.com/hc/en-us/articles/206389387-Item-Check-In-Check-Out-and-Renewal), not access to a private desk view | [Pending and past requests](implementation/29-evaluation-activity.png), separate tables with visible business status, no internal IDs. Only the separately bound Infra runner simulates desk decisions. |
@@ -41,7 +38,7 @@ All implementation shots are from the local shared Web Host with sandboxed Chrom
 | 27 | Exact-time 2025 history prefix still loads and exposes the full catalog without future transactions. |
 | 28 | Open holds above historical holds; creation dates present and expiration only on open holds. |
 | 29 | Prefix while request is pending: pending and past request tables, newest first, no internal identifiers. |
-| 30 | Full evaluation catalog, real photographs and category filters in the normal UI. |
+| 30 | Full evaluation catalog, text summaries and category filters in the normal UI. |
 | 31–32 | At 2025-03-01 00:00 Shanghai time, the bound member sees [one current loan](implementation/31-mar01-current-loan.png) and [one live waitlist entry](implementation/32-mar01-waitlist.png). The queue is above past holds. Separate Agent MCP reads assert both. |
 
 [111 exact Core/Agent reads](as-of-coverage.jsonl) · [Continuous interval coverage](../data/coverage-v1.json) · [Reproduction](../VALIDATION.md). The timeline starts on January 1; the continuous active interval starts on January 4 after normal ramp-up. In the JSONL, each inventory array lists unreturned loans, live queue entries, open holds and pending desk requests, in that order; `all` is the Infra snapshot and `own` is the bound Agent view.

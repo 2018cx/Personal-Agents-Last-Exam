@@ -1,19 +1,18 @@
-# Catalog photograph verification
+# Catalog image removal and item availability
 
-All 44 substitutes were replaced by original Indianapolis Public Library Library of Things catalog photographs paired with the verified public item records. This revision replaces the old attributes and photos for the same stable item IDs. For example, I19 is now the IndyPL Compass with its matching source photo; no previous mallet photo or credit is carried forward.
+The App includes no product photographs. The text-only catalog preserves [44 linked IndyPL records](../data/indy-public-facts.json) and their item IDs. Each description is read from Core. The [photo manifest](../gui/credits.json) is empty, and the [catalog credits](../gui/credits.html) identify the source of factual metadata. The former photo directory, conversion script and photo links are removed.
 
-- [Public record facts](../data/indy-public-facts.json)
-- [Photo credit and source links](../gui/photos/credits.html)
-- [Source and local SHA-256 per item](../gui/photos/credits.json)
+- [Catalog checks](../tests/photos.cjs) compare all 44 records with the source facts, check the eight smoke items and reject images or image references in the GUI.
+- [Web Host checks](../tests/host.cjs) verify all 44 former photo URLs return HTTP 404.
+- [Browser checks](../tests/browser.cjs) read all 44 catalog summaries through a separate Agent connection. [Detail checks](layout/reproduce/capture-candidate.cjs) open each of those items and compare the line under the calendar to the number of available copies read from Core. Neither path permits an image request or an external request.
+- The full evaluation seed yields four items with zero available copies, 24 with one and 16 with two. All 44 show the correct count and noun. The checks retain the original item IDs and confirm the same Infra snapshot and version after browsing.
 
-Each browser-rendered image is checked against its content type and packaged SHA-256, its catalog title, and a fresh lookup of the same local ID through a separate Agent MCP connection. All photos are the original catalog compositions normalized locally to JPEG; no photo is fetched while using the App. Photographer names are not inferred from catalog, host, or manufacturer names.
+| Available | Example on the current Web Host | Calendar line |
+| ---: | --- | --- |
+| 0 | [Knitting Needle Set, I6](layout/photo-detail-i6.png) | 0 copies currently available. |
+| 1 | [United States Floor Puzzle, I29](layout/photo-detail-i29.png) · [Digital Kitchen Scale, I37](layout/photo-detail-i37.png) · [Knitting Loom Craft Kit, I26](layout/photo-detail-i26.png) | 1 copy currently available. |
+| 2 | [2-in-1 Laser Tape Measure, I1](layout/candidate-item-availability.jpg) | 2 copies currently available. |
 
-The [current catalog](layout/candidate-catalog-browse.jpg) and [item detail](layout/candidate-item-availability.jpg) use the same IndyPL assets as this manifest. [Comparison report](layout/report/index.html).
+[Catalog](layout/candidate-catalog-browse.jpg) · [Official comparison](layout/report/index.html) · [Reproduction](layout/README.md)
 
-## Rights record
-
-The [44-entry manifest](../gui/photos/credits.json) identifies I1–I44 individually by title, listing and source URLs, original SHA-256, packaged path and JPEG SHA-256. Its credit identifies the **catalog source**, not the photographer or a party authorized to grant rights. These hashes verify identity, not permission.
-
-The submission owner reported project-specific clearance. The materials available here do not identify a rights holder or a grantor authorized to speak for each image, including any manufacturer images. They contain no dated grant identifying covered files and permitted uses. The catalog observation date is not a permission date. The software MIT license does not cover these photographs.
-
-For a verifiable grant, map its scope to the item IDs or original hashes above and record the grantor, authority, date and permitted uses, including any public repository, App distribution, image conversion and screenshot terms. A source link or a catalog host alone cannot establish this.
+The public KDLA myTurn reference screenshots in the comparison document that site's workflow. They are separate from the App and its IndyPL catalog.
