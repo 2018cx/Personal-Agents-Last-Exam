@@ -258,7 +258,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
     submittedSteps,
     nextBlock(next[q.status]??'Open the preview to continue.'));
    const right=el('section',{class:'portal-card portal-summary','aria-label':'Refund summary'},
-    el('h3',{},review?'Return summary':'Refund summary'),review&&!available(r.order)?noRefund():amount(r.order),
+    el('h3',{},review?'Return summary':'Refund summary'),q.status==='rejected'?el('p',{class:'quiet'},'No refund was issued.'):review&&!available(r.order)?noRefund():amount(r.order),
     bar);
    stage.append(el('div',{class:'portal-grid'},left,right));
   }
