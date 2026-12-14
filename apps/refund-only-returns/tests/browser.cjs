@@ -16,6 +16,8 @@ async function main(){
  const open=async id=>{for(let n=0;n<2&&!await field.isVisible();n++)await btn('Back').click();await field.fill(id);await field.press('Enter');};
  const accessibleView=async(view,navFocus=true)=>{
   const heading=page.getByRole('heading',{level:2,name:view,exact:true});await heading.waitFor();
+  // The heading mounts before read_order/read_request resolves. Verify focus after the view renders.
+  if(view!=='Order lookup')await btn('Refresh status').waitFor();
   a.equal(await page.title(),view+' · Paperfield Goods');
   a.equal(await page.getByRole('list',{name:'Return steps'}).count(),0);
   a.equal(await page.getByRole('navigation').locator('button').count(),view==='Order lookup'?0:1);
@@ -157,14 +159,22 @@ async function main(){
   const photo=page.getByRole('img',{name:ord.item_name,exact:true});await photo.waitFor();
   a.ok(await photo.evaluate(async n=>{await n.decode();return n.naturalWidth>=100;}));
  }
- const rejected=full.requests.find(x=>x.status==='rejected'),order=full.orders.find(x=>x.id===rejected.order_id);
- await open('#'+order.order_number);await btn('View request '+rejected.attempt+' · rejected').click();
- await page.locator('.progress [aria-current=step]').getByText('Rejected',{exact:true}).waitFor();
- a.equal(await btn('Cancel request…').count(),0);
- await frame('historical-rejected','Open a materialized historical rejection','Rejected progress step and time; no cancellation',s=>{
-  const row=s.data.requests.find(x=>x.id===rejected.id);a.equal(row.status,'rejected');a.equal(row.resolved_at,rejected.resolved_at);
-  return row.status+' at '+row.resolved_at;
- });
+ const rejectedRows=full.requests.filter(x=>x.status==='rejected');
+ a.ok(rejectedRows.some(q=>q.attempt===1&&full.orders.some(o=>o.id===q.order_id&&o.order_number==='20050')));
+ for(const rejected of rejectedRows){
+  const order=full.orders.find(x=>x.id===rejected.order_id);
+  await open('#'+order.order_number);await btn('View request '+rejected.attempt+' · rejected').click();
+  await page.locator('.progress [aria-current=step]').getByText('Rejected',{exact:true}).waitFor();
+  a.equal(await btn('Cancel request…').count(),0);
+  const rejectedSummary=page.getByRole('region',{name:'Refund summary'});
+  await rejectedSummary.getByText('No refund was issued.',{exact:true}).waitFor();
+  a.doesNotMatch(await page.locator('#app').innerText(),/Refund total|Refund goes to/i);
+  await frame('historical-rejected-'+order.order_number,'Open #'+order.order_number+', request '+rejected.attempt,
+   'Rejected progress step and time; no refund issued, payout amount, destination or cancellation action',s=>{
+    const row=s.data.requests.find(x=>x.id===rejected.id);a.deepEqual(row,rejected);
+    return row.status+' at '+row.resolved_at+'; No refund was issued. No payout amount or destination labels.';
+   });
+ }
  a.deepEqual(errors,[]);
  if(out)fs.writeFileSync(path.join(out,'sequence.json'),JSON.stringify({chromium:b.version(),viewport,timezone:'Asia/Shanghai',run,steps},null,2)+'\n');
  console.log('PASS: actual Chromium and independent Infra checks for lookup, malformed/missing order, two same-clock discards and cancellations, stale expiry, confirmed-after-deadline, dispatch cutoff and reset/replay at '+viewport.width+'×'+viewport.height+'; responsive geometry, text/contrast, focus, page state and localized currency asserted.');
