@@ -56,7 +56,7 @@
     "Stable synthetic IDs and fixed UTC instants."
   ],
   "expected_counts": {
-    "records": 5,
+    "records": 16,
     "assets": 0
   },
   "quality_policy": {
