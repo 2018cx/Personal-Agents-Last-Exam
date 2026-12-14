@@ -167,3 +167,10 @@ a:focus-visible,.borough:focus-visible { outline:3px solid #165eb0; outline-offs
 .borough-2 { left:73.04%; top:48.63%; }
 .borough-3 { left:48.7%; top:62.76%; }
 .borough-4 { left:17.91%; top:79.72%; }
+
+.not-found .notice { overflow-wrap:anywhere; }
+.quick-search { width:min(275px,100%); min-width:0; }
+.quick-search input { flex:1; min-width:0; }
+.title-band h2:focus-visible,.results-pane h4:focus-visible,.activity-block h3:focus-visible {
+ outline:2px solid #165eb0; outline-offset:3px;
+}
