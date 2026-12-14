@@ -59,3 +59,22 @@ test('Same-time repeat preview records remain distinct after abandon',()=>{
  a.equal(new Set(plugin.records(d).map(fingerprint)).size,plugin.records(d).length);
  a.deepEqual(d.previews.map(p=>p.status),['abandoned','abandoned']);
 });
+
+test('Smoke bills are monthly at the applicable rate; the next rate is not retroactive',()=>{
+ const {rate}=require('../prices.cjs');
+ for(const name of ['minimal','pending','free']){
+  const d=require('../fixtures/'+name+'.json');
+  const orders=d.history.filter(row=>row.amount_minor!==undefined);
+  a.equal(orders.length,13);
+  orders.forEach((row,index)=>{
+   a.equal(Date.parse(row.at),Date.UTC(2025,index,1));
+   a.equal(row.kind,index?'period_started':'subscription_started');
+   a.equal(row.amount_minor,rate(d.plan_code,row.at));
+   a.equal(row.amount_minor,1199);
+  });
+ }
+ const d=seed();
+ a.equal(run(d,'read_status').result.plan.renewal_minor,1299);
+ a.equal(plugin.records(d).length,require('../contribution/dataset.json').expected_counts.records);
+ a.deepEqual(binding.objects['subscription-exit'],plugin.objects(d).filter(id=>id!==d.account_id));
+});
