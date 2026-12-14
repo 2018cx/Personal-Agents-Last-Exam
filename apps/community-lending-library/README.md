@@ -1,6 +1,6 @@
 # Community Lending Library
 
-The catalog is anchored to [44 verified IndyPL Library of Things listings](data/indy-public-facts.json), with separately credited original catalog photographs. All member, inventory and circulation state is fictional.
+The catalog is anchored to [44 verified IndyPL Library of Things listings](data/indy-public-facts.json), with individually written item descriptions. All member, inventory and circulation state is fictional.
 
 Implementation and ongoing maintenance: Xiao Cui (@2018cx). The App follows
 [PALE #50](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50) at
@@ -8,7 +8,7 @@ approved proposal revision `8dc6998b3520e093e17f73aa4263dedd36be8b98`.
 It has no dependency other than Node 18+ and PALE’s official public runtime
 1.6.0 / Core API 1.2.0. See the exact runtime baseline in [validation](VALIDATION.md).
 No network services, fees, physical handovers, external messages or runtime use
-of proprietary myTurn code. Catalog photo provenance is listed separately; no rights-holder grant is included in this repository. Captured public comparisons live under evidence only.
+of proprietary myTurn code. Captured public comparisons live under evidence only.
 
 ## Verify
 
@@ -105,8 +105,11 @@ member IDs and renewal event timestamps remain available only through Infra.
 the scoped differences: no login, fixed one-day holds and simulated desk
 outcomes rather than live reservations or handovers.
 
-Catalog records use [44 individually credited real photographs](gui/photos/credits.html), served as local GUI assets by the current Web Host. All library stock, member and circulation state remains synthetic and Core-backed. The submission owner reported project-use clearance, but the underlying rights-holder grant is not included here. These photos are not MIT-licensed.
+## Catalog sources
 
-## Data and photo credits
-
-Member accounts, inventory and shelf labels, borrowing histories, and lending-desk outcomes are synthetic. The catalog-photo and metadata check runs as part of `npm test`. Catalog photographs credit the collecting institution and link the item and original photo. Individual photographers were not listed. See [catalog credits](gui/photos/credits.html) and original and packaged SHA-256 hashes in [credits.json](gui/photos/credits.json). Public listing facts and the photo source are distinct from the synthetic 24-month circulation data.
+The App displays item summaries, category and brand information from Core.
+It includes no product photographs and makes no image requests. See the
+[catalog credits](gui/credits.html), [empty photo manifest](gui/credits.json)
+and [44 sources](data/indy-public-facts.json). The source records describe
+items, not the library’s stock or members. The metadata, text-only GUI and
+photo manifest are checked by `npm test`.
