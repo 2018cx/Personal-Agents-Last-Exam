@@ -5,11 +5,6 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const {june:anchor,since}=require('./history.cjs');
 const {runtime,early,observed,closure,agency,accept,business,stable,session,snap,apply,advance,load}=require('./session.cjs');
 const run='browser';
-const alias=id=>{
- const m=id.match(/^R20(\d{2})(\d{2})-(\d{2})$/);
- const code=m?Number(m[1])*1200+(Number(m[2])-1)*100+Number(m[3]):500000+Number(id.slice(1));
- return '311-'+String((35653457*code+71859319)%100000000).padStart(8,'0');
-};
 const output=process.env.PALE_EVIDENCE_DIR||fs.mkdtempSync(path.join(os.tmpdir(),'civic311-browser-'));
 fs.mkdirSync(output,{recursive:true});
 async function urlFrom(child){
@@ -25,7 +20,7 @@ async function urlFrom(child){
  });
 }
 (async()=>{
- const f=session();let browser,host;
+ const f=session();let browser,host,readOnlyHost;
  try{
   const i=await f.make('infra',run),a=await f.make('agent',run);
   await load(i,early);
@@ -42,6 +37,12 @@ async function urlFrom(child){
   const unobserved=p=>p.locator('.fact').filter({has:p.getByText('Request status',{exact:true})}).locator('dd').getByText('—',{exact:true}).waitFor();
   const see=t=>page.getByText(t,{exact:false}).first().waitFor({state:'visible'});
   const ready=()=>page.locator('#app[data-ready=true]').waitFor();
+  const noCaseTab=async()=>{
+   assert.deepEqual(await page.locator('nav button').allTextContents(),['Look Up Service Requests','Watches and activity','Help']);
+   assert.equal(await page.locator('nav').getByText('Case',{exact:true}).count(),0);
+  };
+  const requestCrumb=page.locator('.trail').getByRole('link',{name:'Service Request Status',exact:true});
+  const numberField=page.locator('.fact').filter({has:page.getByText('Service request number',{exact:true})}).locator('dd');
   const captures=[],facts={};
   const measure=process.env.PALE_LAYOUT_FACTS?fs.readFileSync(process.env.PALE_LAYOUT_FACTS,'utf8'):null;
   const measureNames={'evaluation-layout-lookup':'lookup','not-found':'not-found','matched-closed-cave-in-detail':'case-detail','watch-preview':'watch-preview','single-closure':'local-activity'};
@@ -73,21 +74,21 @@ async function urlFrom(child){
   assert.equal(await qMap().getAttribute('aria-pressed'),'true');
   assert.equal(await page.getByRole('combobox',{name:'Borough'}).inputValue(),'QUEENS');
   const coreQueens=accept(await business(a,'search_cases',{borough:'QUEENS'}));
-  assert.equal(await page.getByRole('button',{name:/^Open 311-/}).count(),coreQueens.items.length);
+  assert.equal(await page.getByRole('button',{name:/^Open (?:C|R)\d/}).count(),coreQueens.items.length);
   supplemental.push(await extra('map-borough-filter'));
   await qMap().click();await ready();
   assert.equal(await qMap().getAttribute('aria-pressed'),'false');
-  await page.getByRole('link',{name:'Find a request that does not start with 311-'}).click();await ready();
-  await page.getByRole('textbox',{name:'Legacy request number'}).fill(alias('C17').slice(4));
+  await page.getByRole('link',{name:'Find by legacy request number'}).click();await ready();
+  await page.getByRole('textbox',{name:'Legacy request number'}).fill('06468088');
   await click('Search cases');await ready();
   assert.ok(page.url().includes('legacy=1'));
   supplemental.push(await extra('legacy-lookup'));
-  await click('Open '+alias('C17'));await unobserved(page);
+  await click('Open C17');await unobserved(page);
   await click('Look Up Service Requests');await ready();
   await shot('lookup');
   await page.getByRole('textbox',{name:'Service request number'}).fill('absent');
   await click('Search cases');await see('No matching case.');
-  const missingURL=page.url();assert.ok(missingURL.includes('case_id=ABSENT'));
+  const missingURL=page.url();assert.ok(missingURL.includes('case_id=absent'));
   await page.reload();await see('No matching case.');
   assert.match(page.url(),/#\/not-found\?/);await shot('not-found');
   await page.goBack();await ready();
@@ -97,9 +98,14 @@ async function urlFrom(child){
   await page.getByRole('textbox',{name:'Service request number'}).fill('');
   await page.getByRole('combobox',{name:'Borough'}).selectOption('QUEENS');
 
-  await click('Apply filters');assert.equal(await page.getByRole('button',{name:'Open '+alias('C18'),exact:true}).count(),0);await click('Open '+alias('C17'));
+  await click('Apply filters');assert.equal(await page.getByRole('button',{name:'Open C18',exact:true}).count(),0);await click('Open C17');
   await unobserved(page);assert.equal((await read()).agency,null);const caseURL=page.url();await shot('case-before-observation');
-  assert.match(caseURL,/#\/request\?request=311-\d{8}/);
+  assert.match(caseURL,/#\/request\?request=C17(?:&|$)/);
+  await noCaseTab();
+  const shown=await numberField.innerText();
+  assert.equal(shown,'C17');
+  assert.equal(accept(await business(a,'read_case',{id:shown})).item.case_id,shown);
+  assert.equal(accept(await business(a,'search_cases',{case_id:shown})).items[0].case_id,shown);
   await page.reload();await unobserved(page);
   const direct=await page.context().newPage();
   await direct.goto(caseURL);await direct.getByRole('heading',{name:'Service Request Status'}).waitFor();
@@ -117,6 +123,8 @@ async function urlFrom(child){
   await advance(i,observed,'observe-browser');
   await reload();await page.locator('.fact').filter({has:page.getByText('Request status',{exact:true})}).locator('dd').getByText('Open',{exact:true}).waitFor();assert.equal((await read()).status,'open');
   await click('Subscribe');
+  await noCaseTab();
+  assert.equal(await requestCrumb.count(),1);
   assert.ok((await page.getByRole('checkbox',{name:'Agency closure'}).boundingBox()).width<32);
   supplemental.push(await extra('watch-settings'));
   await click('Preview watch');await see('Select at least one change.');
@@ -124,12 +132,13 @@ async function urlFrom(child){
   const watchURL=page.url();assert.match(watchURL,/#\/watch\?/);
   await page.reload();await ready();
   assert.equal(await page.getByRole('checkbox',{name:'Agency closure'}).isChecked(),true);
-  await click('Preview watch');await see('Review watch for '+alias('C17'));const previewURL=page.url();assert.match(previewURL,/#\/preview\?/);
-  await page.reload();await see('Review watch for '+alias('C17'));assert.deepEqual(await watches(),[]);
+  await click('Preview watch');await see('Review watch for C17');const previewURL=page.url();assert.match(previewURL,/#\/preview\?/);
+  await page.reload();await see('Review watch for C17');assert.deepEqual(await watches(),[]);
   await page.goBack();await ready();assert.equal(page.url(),watchURL);
   assert.equal(await page.getByRole('checkbox',{name:'Agency closure'}).isChecked(),true);
-  await page.goForward();await see('Review watch for '+alias('C17'));assert.equal(page.url(),previewURL);
-  await click('Back to watch settings');await ready();await click('Preview watch');await see('Review watch for '+alias('C17'));
+  await page.goForward();await see('Review watch for C17');assert.equal(page.url(),previewURL);
+  await click('Back to watch settings');await ready();await click('Preview watch');await see('Review watch for C17');
+  await noCaseTab();assert.equal(await requestCrumb.count(),1);
   await shot('watch-preview');
   await click('Discard preview');await see('Nothing saved.');assert.deepEqual(await watches(),[]);
   assert.deepEqual(await activity(),[]);await shot('discard-no-write');
@@ -142,21 +151,22 @@ async function urlFrom(child){
   await advance(i,'2026-11-21T14:00:30Z','invalidate-preview');
   await click('Confirm watch');await page.getByRole('alert').filter({hasText:/version/i}).waitFor();
   assert.deepEqual((await watches())[0].change_types,['resolved']);await shot('stale-preview');
-  await click('Case');await see('Watching: Agency closure');
+  await requestCrumb.click();await see('Watching: Agency closure');
   accept(await apply(i,agency),'committed');
   await reload();await see('DEP');assert.equal((await read()).agency,'DEP');assert.deepEqual(await activity(),[]);
   await shot('unmatched-agency');
   accept(await apply(i,closure),'committed');assert.equal((await apply(i,closure)).duplicate,true);
   await click('Watches and activity');await see('The agency closed this case.');assert.equal((await activity()).length,1);
   await shot('single-closure');
-  await click('Acknowledge '+alias('C17'));await see('Reminder acknowledged.');
+  await click('Acknowledge C17');await see('Reminder acknowledged.');
   assert.ok((await activity())[0].acknowledged_at);await shot('acknowledged');
-  await click('Open '+alias('C17'));
+  await click('Open C17');
   await click('Edit watch');await page.getByRole('checkbox',{name:'Reopened'}).check();
   await click('Preview watch');await click('Confirm watch');await see('Watch saved.');
   assert.deepEqual((await watches())[0].change_types,['reopened','resolved']);await shot('edited-watch');
   await click('Remove watch');await ready();assert.match(page.url(),/#\/remove\?/);
-  await page.reload();await see('Remove watch for '+alias('C17')+'?');
+  await page.reload();await see('Remove watch for C17?');
+  await noCaseTab();assert.equal(await requestCrumb.count(),1);
   await click('Keep watch');await see('Watching: Reopened, Agency closure');assert.equal((await watches()).length,1);
   await click('Remove watch');await click('Confirm removal');await see('Watch removed.');
   assert.deepEqual(await watches(),[]);assert.equal((await activity()).length,1);await shot('removed-watch');
@@ -172,22 +182,22 @@ async function urlFrom(child){
   await page.getByRole('combobox',{name:'Problem Area',exact:true}).selectOption('Street Condition');
   await page.getByRole('combobox',{name:'Problem',exact:true}).selectOption(anchor.descriptor);
   await click('Apply filters');await ready();
-  await click('Open '+alias(anchor.case_id));await see(anchor.descriptor);
+  await click('Open '+anchor.case_id);await see(anchor.descriptor);
   await click('Look Up Service Requests');await ready();
   const monthDate=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',timeZone:'America/New_York'});
   const parts=Object.fromEntries(monthDate.formatToParts(new Date(anchor.created_at)).map(p=>[p.type,p.value]));
   await page.getByLabel('Date from',{exact:true}).fill(parts.year+'-'+parts.month+'-01');
   await page.getByLabel('Date to',{exact:true}).fill(parts.year+'-'+parts.month+'-30');
-  await click('Apply filters');await ready();await click('Open '+alias(anchor.case_id));await see(anchor.descriptor);
+  await click('Apply filters');await ready();await click('Open '+anchor.case_id);await see(anchor.descriptor);
   await click('Look Up Service Requests');await ready();
-  const first=await page.getByRole('button',{name:/^Open 311-/}).first().textContent();
+  const first=await page.getByRole('button',{name:/^Open (?:C|R)\d/}).first().textContent();
   await click('Next cases');await ready();
-  assert.notEqual(await page.getByRole('button',{name:/^Open 311-/}).first().textContent(),first);
+  assert.notEqual(await page.getByRole('button',{name:/^Open (?:C|R)\d/}).first().textContent(),first);
   const pageTwo=page.url();await page.reload();await ready();assert.equal(page.url(),pageTwo);
-  assert.notEqual(await page.getByRole('button',{name:/^Open 311-/}).first().textContent(),first);await shot('evaluation-page-two');
+  assert.notEqual(await page.getByRole('button',{name:/^Open (?:C|R)\d/}).first().textContent(),first);await shot('evaluation-page-two');
   await click('Previous cases');await ready();
-  assert.equal(await page.getByRole('button',{name:/^Open 311-/}).first().textContent(),first);
-  await page.getByRole('textbox',{name:'Service request number'}).fill(alias(anchor.case_id));await click('Search cases');await click('Open '+alias(anchor.case_id));
+  assert.equal(await page.getByRole('button',{name:/^Open (?:C|R)\d/}).first().textContent(),first);
+  await page.getByRole('textbox',{name:'Service request number'}).fill(anchor.case_id);await click('Search cases');await click('Open '+anchor.case_id);
   await see('Date Closed');await see(anchor.descriptor);await shot('evaluation-derived-open');
   await advance(i,anchor.recorded_closed_at,'evaluation-projected-close');await reload();
   await see('Date Closed');await page.locator('.fact').filter({has:page.getByText('Request status',{exact:true})}).locator('dd').getByText('Closed',{exact:true}).waitFor();await shot('evaluation-recorded-close');
@@ -195,13 +205,13 @@ async function urlFrom(child){
   assert.equal((await activity()).length,0);
 
   // Category, descriptor, borough and closed state match the live public intersection reference.
-  // These are separate records; the case ID shown below is the App's synthetic local alias.
+  // These are separate records; the case ID shown below is the local Core ID.
   const matched=evaluation.cases.find(x=>x.case_id==='R202608-06');
   assert.equal(matched.descriptor,'Cave-in');
   await advance(i,matched.recorded_closed_at,'matched-closed-cave-in');
   await page.goto(new URL('/#/lookup',url).href);await ready();
-  await page.getByRole('textbox',{name:'Service request number'}).fill(alias(matched.case_id));
-  await click('Search cases');await click('Open '+alias(matched.case_id));
+  await page.getByRole('textbox',{name:'Service request number'}).fill(matched.case_id);
+  await click('Search cases');await click('Open '+matched.case_id);
   await see('Date Closed');await page.locator('.fact').filter({has:page.getByText('Request status',{exact:true})}).locator('dd').getByText('Closed',{exact:true}).waitFor();await see('Cave-in');
   const matchedRead=accept(await business(a,'read_case',{id:matched.case_id})).item;
   assert.equal(matchedRead.status,'closed');assert.equal(matchedRead.category,'Street Condition');
@@ -238,8 +248,8 @@ async function urlFrom(child){
   assert.ok(totals.reduce((x,y)=>x+y,0)>15);
   assert.deepEqual(await page.locator('.borough').allTextContents(),totals.map(String));
   assert.equal(await page.locator('.results li').count(),15);
-  assert.match(await page.locator('.results li').first().innerText(),/311-\d{8}/);
-  assert.doesNotMatch(await page.locator('.results').innerText(),/R20\d{4}|Open C1[78]/);
+  assert.match(await page.locator('.results li').first().innerText(),/R20\d{4}-\d{2}/);
+  assert.doesNotMatch(await page.locator('.results').innerText(),/Open C1[78]/);
   assert.ok((await page.locator('.results strong').allTextContents()).some(x=>x!=='Street Condition'));
   await shot('evaluation-layout-lookup');
   await click('Next cases');await ready();
@@ -252,10 +262,75 @@ async function urlFrom(child){
   assert.equal(page.url(),currentURL);
   await click('Clear filters');await ready();
 
+  // Reproduce the reviewed handoff using the public evaluation seed, not only C17.
+  const previous='311-76669660', expected='R202611-13';
+  await page.goto(new URL('/#/request?request='+previous,url).href);
+  await see('Service Request '+expected);await noCaseTab();
+  const copied=await numberField.innerText();
+  assert.equal(copied,expected);
+  assert.equal(new URL(page.url()).hash,'#/request?request='+copied);
+  assert.equal(await page.locator('#content').getByText(previous,{exact:false}).count(),0);
+  const searched=accept(await business(a,'search_cases',{case_id:copied}));
+  const record=accept(await business(a,'read_case',{id:copied})).item;
+  assert.deepEqual(searched.items.map(x=>x.case_id),[copied]);
+  assert.equal(record.case_id,copied);assert.equal(record.status,'closed');
+  await page.locator('.trail').getByRole('link',{name:'Service Requests',exact:true}).click();await ready();
+  await page.getByRole('searchbox').fill(previous);await click('Search');await ready();
+  assert.equal(await page.getByRole('searchbox').inputValue(),'');
+  assert.equal(await page.getByRole('textbox',{name:'Service request number',exact:true}).inputValue(),copied);
+  await page.getByRole('searchbox').fill(copied);await click('Search');await ready();
+  assert.equal(await page.locator('.results li').count(),1);
+  await click('Open '+copied);await see('Service Request '+copied);
+  supplemental.push(await extra('request-number'));
+  await click('Subscribe');await ready();await noCaseTab();
+  await page.getByRole('checkbox',{name:'Reopened'}).check();
+  await click('Preview watch');await ready();await noCaseTab();
+  await requestCrumb.click();await see('Service Request '+copied);
+  assert.deepEqual(await watches(),[]);
+  await click('Subscribe');await page.getByRole('checkbox',{name:'Reopened'}).check();
+  await click('Preview watch');await click('Confirm watch');await see('Watch saved.');
+  const watched=await watches();
+  assert.deepEqual(watched.map(x=>x.case_id),[copied]);
+  accept(await apply(i,{event_id:'request-number-reopen',at:'2026-11-28T17:01:00Z',
+   operation:'civic311.case_status_changed',payload:{case_id:copied,previous_status:'closed',new_status:'open'}}),'committed');
+  await click('Watches and activity');await see('The case was reopened.');
+  await see(copied+' · Reopened');
+  const changes=await activity();
+  assert.deepEqual(changes.map(x=>[x.case_id,x.change_type]),[[copied,'reopened']]);
+  assert.equal(accept(await business(a,'read_case',{id:copied})).item.status,'open');
+  supplemental.push(await extra('request-activity'));
+  await click('Open '+copied);await click('Remove watch');await ready();await noCaseTab();
+  await see('Remove watch for '+copied+'?');supplemental.push(await extra('remove-breadcrumb'));
+  await requestCrumb.click();await see('Service Request '+copied);
+  assert.deepEqual(await watches(),watched);
+  const handoff={page:copied,search_cases:searched.items[0].case_id,read_case:record.case_id,
+   list_watches:watched[0].case_id,list_activity:changes[0].case_id,event:changes[0].change_type};
+
+  // A separate, genuine read-only Web Host must refuse bookmarked write pages.
+  const ro=await f.make('infra','readonly','scenario');
+  await load(ro,observed);
+  const unchanged=stable(await snap(ro));
+  readOnlyHost=spawn(process.execPath,[path.join(runtime,'web/server.cjs'),'--app','civic311','--run','readonly','--profile','scenario','--state-dir',f.state,'--registry',f.staged.registry]);
+  const readOnlyUrl=new URL(await urlFrom(readOnlyHost));
+  readOnlyUrl.hash+='&route='+encodeURIComponent('/watch?request=C17');
+  await page.goto(readOnlyUrl.href);await ready();
+  await see("You can't change this watch right now.");
+  assert.doesNotMatch(await page.locator('body').innerText(),/access policy/i);
+  await noCaseTab();supplemental.push(await extra('read-only-watch'));
+  for(const route of ['preview?request=C17&changes=resolved','remove?request=C17']){
+   await page.goto(new URL('/#/'+route,readOnlyUrl).href);
+   await page.locator('#app[data-route="'+route.split('?')[0]+'"][data-ready=true]').waitFor();
+   await see("You can't change this watch right now.");
+   await noCaseTab();
+   assert.equal(await page.getByRole('button',{name:/^Confirm/}).count(),0);
+  }
+  await requestCrumb.click();await see('Service Request C17');
+  assert.equal(await page.getByRole('button',{name:'Subscribe',exact:true}).count(),0);
+  assert.deepEqual(stable(await snap(ro)),unchanged);
   assert.deepEqual(errors,[]);
-  fs.writeFileSync(path.join(output,'browser.json'),JSON.stringify({status:'passed',chromium:browser.version(),viewport,captures,supplemental,
-   verified:['borough map click and keyboard filter with matching Core results, legacy and 311-prefixed lookup, date and problem filters, and not found','unknown and time rollback','discard no-op','persisted save','stale preview','nonmatching agency event','closure with exact replay','acknowledgement and persistence','edit and removal','reset','evaluation pagination and derived/recorded status','read-only matched closed Cave-in detail and reload, independent Core category/detail/state and zero changes to watch/activity','Agency Feedback code confirmed with Admin event via Infra and independent Agent readback','no JS errors, console errors or failed requests','lookup filter, pagination, request, watch, preview, removal and activity links survive reload; browser back/forward restores filters and read-only preview']},null,2));
+  fs.writeFileSync(path.join(output,'browser.json'),JSON.stringify({status:'passed',chromium:browser.version(),viewport,captures,supplemental,handoff,
+   verified:['shared request ID in evaluation lookup, detail, watch, removal and activity; old numeric bookmark resolves to that ID','no Case header item; preview and removal breadcrumbs leave the watch unchanged','read-only scenario Web Host deep link shows plain wording and no write controls; no state change','borough map click and keyboard filter with matching Core results, legacy lookup and a request ID copied verbatim from the GUI into Agent MCP, date and problem filters, and not found','unknown and time rollback','discard no-op','persisted save','stale preview','nonmatching agency event','closure with exact replay','acknowledgement and persistence','edit and removal','reset','evaluation pagination and derived/recorded status','read-only matched closed Cave-in detail and reload, independent Core category/detail/state and zero changes to watch/activity','Agency Feedback code confirmed with Admin event via Infra and independent Agent readback','no JS errors, console errors or failed requests','lookup filter, pagination, request, watch, preview, removal and activity links survive reload; browser back/forward restores filters and read-only preview']},null,2));
   if(measure)fs.writeFileSync(path.join(output,'candidate-facts.json'),JSON.stringify(facts,null,2)+'\n');
   console.log('PASS: Chromium + independent public Core Agent/Infra checks. Evidence:',output);
- }finally{await browser?.close();host?.kill();await f.close()}
+ }finally{await browser?.close();host?.kill();readOnlyHost?.kill();await f.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
