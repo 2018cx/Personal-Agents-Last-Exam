@@ -2,6 +2,8 @@
 const {createHash}=require('node:crypto');
 const DAY=86400000, ORIGIN=Date.parse('2027-01-08T00:00:00+08:00');
 const stageDelay=[1,1,3,7];
+const nextStage=(stage,rating)=>rating==='Good'?Math.min(stageDelay.length-1,stage+1):0;
+const reviewIntervals=stage=>Object.fromEntries(['Again','Good'].map(rating=>[rating,stageDelay[nextStage(stage,rating)]]));
 const today=ctx=>Math.floor((Date.parse(ctx.virtual_now)-ORIGIN)/DAY);
 function reject(code,message){throw Object.assign(new Error(message),{code});}
 const order=(a,b)=>a.due_day-b.due_day||(a.id<b.id?-1:a.id>b.id?1:0);
@@ -123,7 +125,7 @@ function handleTool(ctx,s,name,a){
    const c=q().cards.find(c=>c.id===a.card_id);
    if(!c)reject('not_eligible','Card is not eligible in this queue.');
    if(q().session?.paused&&q().session.card_id===c.id)reject('session_paused','Resume the card before revealing it.');
-   result={card_id:c.id,card_version:c.card_version,answer:c.answer,review_day:day};break;
+   result={card_id:c.id,card_version:c.card_version,answer:c.answer,review_day:day,rating_intervals:reviewIntervals(c.stage)};break;
   }
   case 'study.get_history':result={history:s.history,undoable_review_id:undoCandidate(s,day)?.id??null};break;
   case 'study.record_review':{
@@ -134,7 +136,7 @@ function handleTool(ctx,s,name,a){
    if(a.card_version!==c.card_version)reject('stale_card','Card version changed.');
    if(s.history.length>=1000)reject('capacity_reached','Review ledger limit reached.');
    const was_new=!c.reviewed,previous_stage=c.stage,previous_due_day=c.due_day,previous_reviewed=c.reviewed;
-   c.stage=a.rating==='Good'?Math.min(3,c.stage+1):0;c.due_day=day+stageDelay[c.stage];c.reviewed=true;
+   c.stage=nextStage(c.stage,a.rating);c.due_day=day+stageDelay[c.stage];c.reviewed=true;
    const n=s.history.filter(r=>r.card_id===c.id&&r.day===day).length;
    const review={id:'review:'+createHash('sha256').update(JSON.stringify(n?[c.id,day,n]:[c.id,day])).digest('hex').slice(0,32),card_id:c.id,day,rating:a.rating,was_new,stage:c.stage,due_day:c.due_day,undone:false,previous_stage,previous_due_day,previous_reviewed};
    s.history.push(review);if(s.session?.card_id===c.id)s.session=null;
