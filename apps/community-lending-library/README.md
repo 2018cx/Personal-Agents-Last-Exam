@@ -8,7 +8,7 @@ approved proposal revision `8dc6998b3520e093e17f73aa4263dedd36be8b98`.
 It has no dependency other than Node 18+ and PALE’s official public runtime
 1.6.0 / Core API 1.2.0. See the exact runtime baseline in [validation](VALIDATION.md).
 No network services, fees, physical handovers, external messages or runtime use
-of proprietary myTurn code. Original catalog photos are shipped locally for this project under separately arranged permission. Captured public comparisons live under evidence only.
+of proprietary myTurn code. Catalog photo provenance is listed separately; no rights-holder grant is included in this repository. Captured public comparisons live under evidence only.
 
 ## Verify
 
@@ -105,7 +105,7 @@ member IDs and renewal event timestamps remain available only through Infra.
 the scoped differences: no login, fixed one-day holds and simulated desk
 outcomes rather than live reservations or handovers.
 
-Catalog records use [44 individually credited real photographs](gui/photos/credits.html), served as local GUI assets by the current Web Host. All library stock, member and circulation state remains synthetic and Core-backed. The images are included only under the project-specific permission confirmed by the submission owner, not MIT or a general reuse license.
+Catalog records use [44 individually credited real photographs](gui/photos/credits.html), served as local GUI assets by the current Web Host. All library stock, member and circulation state remains synthetic and Core-backed. The submission owner reported project-use clearance, but the underlying rights-holder grant is not included here. These photos are not MIT-licensed.
 
 ## Data and photo credits
 
