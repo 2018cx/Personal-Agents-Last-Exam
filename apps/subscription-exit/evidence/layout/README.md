@@ -12,7 +12,7 @@ All three requested pairs were included in the official v9 run. The scored mean 
 
 For the third pair we additionally ran the same v9 geometry calculation and comparison formula with just one declared extraction change: the minimum for detecting a text column is 4 visible boxes instead of 12, on **both** pages. [The supplemental result](sparse-payment/score.txt) is not an official v9 pass or a calibrated standalone metric. It lets review compare measured header height, content position and text-band width without adding fake rows. The candidate retains its own brand/header and the local View plans action. The plan panel, the empty-state explanation, and read-only navigation use the same workflow state as the reference.
 
-Captured on December 12 at 1363×936 CSS pixels, DPR 1. The candidate runs on shared Web Host at upstream `40393ae0b3678ed39435542f184b6b4c48c08ea4` (runtime 1.6.0/Core 1.2.0), Chromium 156.0.8078.149 and Node 24.24.0. Replayed 24 full-page Chromium states with independent Core reads; payment history uses the never-subscribed synthetic fixture. Artifacts bind to the GUI and test files in this change. Older reference captures for the first two rows remain unchanged.
+The Free capture comparison used 1363×936 CSS pixels at DPR 1. On December 14 the updated candidate ran on the shared Web Host at upstream `ee1be4bf7f991443a531f49180a6b27f900ba746` (runtime 1.6.0/Core 1.2.0), Chromium 156.0.8078.79 and Node 24.24.0. All three implementation captures match the December 12 PNGs byte-for-byte, and their newly collected [v9 observations](app-observations.json) reproduce the stored geometry. View plans now opens a distinct, read-only comparison page. The authorized Spotify originals are unchanged.
 
 ## Reproduce
 

@@ -253,7 +253,7 @@
     "facts_version": 9,
     "url": "/#page=activity",
     "viewport": 1280,
-    "scroll_h": 900,
+    "scroll_h": 1064,
     "top": {
       "h": 120,
       "bg": "rgb(0, 0, 0)"
@@ -263,17 +263,17 @@
     },
     "columns": {
       "n": 1,
-      "w": 625
+      "w": 565
     },
     "content": {
-      "x": 248,
-      "w": 625
+      "x": 273,
+      "w": 565
     },
     "cards": null,
     "rows": {
       "w": 734,
       "h": 42,
-      "cells": 2
+      "cells": 3
     },
     "pictures": 0,
     "type": {
@@ -285,7 +285,7 @@
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/08-activity-after-reload.png",
-    "expected_state": "After reload, the confirmation persists. Latest change is merged into chronological history and shown in the confirmation table without an internal ID."
+    "expected_state": "One chronological timeline includes the persisted decision and its effective date exactly once after reload."
   },
   "09-withdraw-review": {
     "facts_version": 9,
@@ -501,7 +501,7 @@
   },
   "14-stale-denied": {
     "facts_version": 9,
-    "url": "/#page=confirm",
+    "url": "/#page=manage",
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
@@ -513,11 +513,11 @@
     },
     "columns": {
       "n": 1,
-      "w": 585
+      "w": 611
     },
     "content": {
       "x": 248,
-      "w": 585
+      "w": 611
     },
     "cards": null,
     "rows": null,
@@ -531,7 +531,7 @@
       "text": "rgb(37, 49, 68)"
     },
     "shot": "implementation/14-stale-denied.png",
-    "expected_state": "A stale confirmation at the exact end is rejected, with readable guidance and no extra receipt, business mutation or revision."
+    "expected_state": "Stale withdrawal at the exact end returns to the current Free plan automatically without any additional mutation or receipt."
   },
   "15-empty-favourites": {
     "facts_version": 9,
@@ -616,11 +616,11 @@
     },
     "columns": {
       "n": 1,
-      "w": 486
+      "w": 493
     },
     "content": {
-      "x": 273,
-      "w": 486
+      "x": 266,
+      "w": 493
     },
     "cards": null,
     "rows": {
@@ -769,7 +769,7 @@
     "pictures": 0,
     "type": {
       "body_px": 14,
-      "heading_px": 43
+      "heading_px": 48
     },
     "palette": {
       "page_bg": "rgb(18, 18, 18)",
