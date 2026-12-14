@@ -163,14 +163,14 @@ async function show(next=page,message){
    const search=el('input',{type:'search','aria-label':'Search catalog',placeholder:'Search by item name',maxlength:160,value:query});
    const filter=el('select',{'aria-label':'Availability'},...['all','available','unavailable'].map((v,i)=>el('option',{value:v},['All statuses','Available now','Not available now'][i])));filter.value=facet;
    const check=el('input',{type:'checkbox',id:'available-only'});check.checked=facet==='available';check.addEventListener('change',()=>{facet=check.checked?'available':'all';part=0;navigate('Catalog');});
-   const groups=new Map();for(const i of data.items){const k=category(i),subs=groups.get(k)||new Map();const sub=i.subcategory||'Other';subs.set(sub,(subs.get(sub)||0)+1);groups.set(k,subs);}
+   const groups=new Map();for(const i of data.items){const k=category(i);groups.set(k,(groups.get(k)||0)+1);}
    const groupButton=(key,label)=>el('button',{type:'button','aria-pressed':String(group===key),onclick:()=>{group=key;part=0;navigate('Catalog');}},label);
    const groupNodes=[groupButton('all','All categories · '+data.items.length)];
-   for(const [k,subs] of [...groups.entries()].sort())groupNodes.push(el('div',{},groupButton(k,k+' · '+[...subs.values()].reduce((x,y)=>x+y,0)),el('div',{class:'subcategory'},...[...subs.entries()].sort().map(([sub,n])=>groupButton(k+'/'+sub,sub+' · '+n)))));
+   for(const [k,n] of [...groups.entries()].sort())groupNodes.push(el('div',{},groupButton(k,k+' · '+n)));
    const form=el('form',{class:'catalog-search'},search,el('button',{type:'submit',class:'primary'},'Search'));
    form.addEventListener('submit',e=>{e.preventDefault();query=search.value;group='all';part=0;navigate('Catalog');});
    filter.addEventListener('change',()=>{facet=filter.value;part=0;navigate('Catalog');});
-   const items=data.items.filter(i=>(group==='all'||group===category(i)||group===category(i)+'/'+(i.subcategory||'Other'))&&(facet==='all'||(facet==='available'?i.available>0:i.available===0)));
+   const items=data.items.filter(i=>(group==='all'||group===category(i)||group.split('/')[0]===category(i))&&(facet==='all'||(facet==='available'?i.available>0:i.available===0)));
    if(sort==='reverse')items.sort((a,b)=>b.name.localeCompare(a.name));else if(sort==='availability')items.sort((a,b)=>b.available-a.available||a.name.localeCompare(b.name));else items.sort((a,b)=>a.name.localeCompare(b.name));
    const select=(label,v,options,change)=>{const n=el('select',{'aria-label':label},...options.map(([id,text])=>el('option',{value:id},text)));n.value=v;n.addEventListener('change',()=>{change(n.value);part=0;navigate('Catalog');});return n;};
    const pages=Math.max(1,Math.ceil(items.length/per));if(part>=pages){part=pages-1;saveRoute('Catalog',true);}
@@ -195,7 +195,7 @@ async function show(next=page,message){
     return view;
    });
    const locationCard=el('aside',{class:'pickup-panel'},el('h3',{},'Pickup location'),p(i.storage_location||'Not listed'),p('Check out and return items at the lending desk.'));
-   const details=el('div',{class:'item-intro'},el('div',{class:'item-media'},cover(i),creditLink(i),el('table',{class:'attribute-table'},el('tbody',{},field('Brand',i.brand),field('Specification',i.specification),field('Accessories',i.accessories)))),
+   const details=el('div',{class:'item-intro'},el('div',{class:'item-media'},cover(i),creditLink(i),el('table',{class:'attribute-table'},el('tbody',{},...[['Brand',i.brand],['Specification',i.specification],['Accessories',i.accessories]].filter(([,v])=>Array.isArray(v)?v.length>0:Boolean(v?.trim())).map(([label,v])=>field(label,v))))),
     el('div',{class:'item-information'},p(itemLine(i)),p(i.description),el('div',{class:'catalog-tags'},...(i.tags||[]).map(tag=>el('span',{},tag))),calendar(i,d.copies,d.now||member.now||'2026-01-01T00:00:00+08:00')));
    mount(el('div',{class:'breadcrumbs'},button('Back to catalog',()=>navigate('Catalog'),t),el('span',{},category(i)+(i.subcategory?' / '+i.subcategory:''))),
     el('div',{class:'item-layout'},el('section',{class:'item-body'},details,el('h3',{},'Copies and reservations'),p('At most two copies; one-day holds; seven-day loans; one three-day renewal if eligible and nobody else is waiting.'),rows(copies,'There are no copies of this item.'),operations),locationCard));
