@@ -1,6 +1,29 @@
 # Page-by-page evidence
 
-## GUI review follow-up (December 12)
+## December 14: request number, navigation and read-only wording
+
+1. **One request number.** The old bookmark `311-76669660` opens the
+   [request](implementation/supplement-request-number.png) as `R202611-13`.
+   The test copies that value from the detail field to Agent `search_cases`
+   and `read_case`, saves a Reopened watch in the browser and injects a
+   local status change through Infra. [Watches and activity](implementation/supplement-request-activity.png)
+   and both MCP lists show the same ID. Compare the `handoff` values in
+   [1280](implementation/browser.json), [1363](implementation/layout-browser.json)
+   and [390](implementation/mobile-browser.json) runs.
+2. **Breadcrumbs.** The header keeps lookup, watches and Help. Service
+   Requests opens lookup. Service Request Status takes the user from
+   [preview](implementation/04-watch-preview.png) or [removal](implementation/supplement-remove-breadcrumb.png)
+   back to detail without saving or removing anything.
+3. **Read-only mode.** On a separate scenario Web Host, direct links to
+   settings, preview and removal show [plain guidance](implementation/supplement-read-only-watch.png)
+   and no confirmation control. The independent Core state is unchanged.
+
+Mobile: [request](implementation/mobile-supplement-request-number.png) ·
+[watch and activity](implementation/mobile-supplement-request-activity.png) ·
+[removal](implementation/mobile-supplement-remove-breadcrumb.png) ·
+[read-only](implementation/mobile-supplement-read-only-watch.png).
+
+## Layout and interaction checks
 
 - [Matched layouts](layout/pairs.html) · [official #319 report](layout/report/index.html) ·
   [raw results](layout/report.json) · [capture provenance](layout/README.md).
@@ -47,8 +70,8 @@ The original Subscribe setup capture was taken on December 1 UTC in the same Chr
 
 Actual Chromium, viewport 1280×850 (separate mobile run at 390×844), shared PALE Web Host runtime 1.6.0 /
 Core API 1.2.0; run `browser`, local account `resident-demo`. Desktop and
-[mobile interaction traces](implementation/mobile-browser.json) have 19 states apiece.
-The checkout includes main `40393ae0b3678ed39435542f184b6b4c48c08ea4`; screenshot filenames and
+[mobile interaction traces](implementation/mobile-browser.json) have 19 numbered and 9 supplementary views apiece.
+The branch runtime matches main `ee1be4bf7f991443a531f49180a6b27f900ba746`; screenshot filenames and
 browser build are in [browser.json](implementation/browser.json).
 The latest checked-out implementation is recorded by the enclosing commit
 rather than self-embedding its eventual hash. Independent Core Agent/Infra
