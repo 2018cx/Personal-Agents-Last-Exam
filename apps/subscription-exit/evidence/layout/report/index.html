@@ -68,7 +68,7 @@ summary{cursor:pointer;color:var(--ink2);font-size:12.5px;font-weight:600}
 </style></head><body><div class="wrap">
 <div class="head"><div><div class="micro">Layout comparison · pale-env:gui-layout-compare</div>
 <h1>Echo Arbor / Spotify: review evidence</h1></div>
-<div class="meta">2 page pair(s) · built 2026-12-12 07:47 UTC</div></div>
+<div class="meta">2 page pair(s) · built 2026-12-14 09:32 UTC</div></div>
 <div class="hero"><section class="card"><div class="micro">Verdict</div><div class="big warn">Incomplete</div>
 <p class="lede">The average score of the 2 pages is 0.79; the pass mark is 0.50.</p><p class="note">2 of 3 requested pairs could be scored. Missing, failed or unscored pages prevent a passing run; see their reasons below.</p></section>
 <section class="card"><div class="kpis"><div class="kpi"><div class="micro">Average score</div><div class="num">0.79</div><div class="sub">pass mark 0.50</div></div><div class="kpi"><div class="micro">Pages</div><div class="num">2/3</div><div class="sub">scored pairs</div></div><div class="kpi"><div class="micro">Pages at 0.50 or more</div><div class="num">2/2</div><div class="sub">for orientation</div></div><div class="kpi"><div class="micro">Pairs to check</div><div class="num">1</div><div class="sub">unscored or possible mismatches</div></div></div></section></div>
@@ -111,7 +111,7 @@ A page marked ! is more alike another reference page than its own: check that th
 <section class="card workflow"><div class="page-head"><h3>Persisted subscription history and receipt</h3><span class="chip warn">N/A · not scored</span></div>
 <div class="pair"><div class="pane"><div class="cap"><b>Reference requirements (App-only evidence)</b></div><p style="padding:0 12px">Same-state private records after scheduling cancellation; requires applicable paid history. Echo Arbor activity is the receipt readback. No authorized same-state capture is in this report.</p></div>
 <div class="pane"><div class="cap"><b>Echo Arbor · actual Chromium 1280×900</b></div><div class="scroll"><a href="../../implementation/08-activity-after-reload.png"><img loading="lazy" src="../../implementation/08-activity-after-reload.png" alt="Persisted subscription history and receipt"></a></div></div></div>
-<p class="note">After reload, the confirmation persists. Latest change is merged into chronological history and shown in the confirmation table without an internal ID.</p></section>
+<p class="note">One chronological timeline includes the persisted decision and its effective date exactly once after reload.</p></section>
 <section class="card workflow"><div class="page-head"><h3>Review withdrawal</h3><span class="chip warn">N/A · not scored</span></div>
 <div class="pair"><div class="pane"><div class="cap"><b>Reference requirements (App-only evidence)</b></div><p style="padding:0 12px">Review prior to withdrawing an existing cancellation on a Spotify-direct billed Premium account. No authorized same-state capture is in this report.</p></div>
 <div class="pane"><div class="cap"><b>Echo Arbor · actual Chromium 1280×900</b></div><div class="scroll"><a href="../../implementation/09-withdraw-review.png"><img loading="lazy" src="../../implementation/09-withdraw-review.png" alt="Review withdrawal"></a></div></div></div>
@@ -139,7 +139,7 @@ A page marked ! is more alike another reference page than its own: check that th
 <section class="card workflow"><div class="page-head"><h3>Stale withdrawal rejected</h3><span class="chip warn">N/A · not scored</span></div>
 <div class="pair"><div class="pane"><div class="cap"><b>Reference requirements (App-only evidence)</b></div><p style="padding:0 12px">Requires an expired private cancellation/withdrawal session; Spotify does not publicly expose this exact in-progress error state.</p></div>
 <div class="pane"><div class="cap"><b>Echo Arbor · actual Chromium 1280×900</b></div><div class="scroll"><a href="../../implementation/14-stale-denied.png"><img loading="lazy" src="../../implementation/14-stale-denied.png" alt="Stale withdrawal rejected"></a></div></div></div>
-<p class="note">A stale confirmation at the exact end is rejected, with readable guidance and no extra receipt, business mutation or revision.</p></section>
+<p class="note">Stale withdrawal at the exact end returns to the current Free plan automatically without any additional mutation or receipt.</p></section>
 <section class="card workflow"><div class="page-head"><h3>Empty favourites</h3><span class="chip warn">N/A · not scored</span></div>
 <div class="pair"><div class="pane"><div class="cap"><b>Reference requirements (App-only evidence)</b></div><p style="padding:0 12px">Requires a signed-in account with an empty saved library; the anonymous or sign-in page is not a match.</p></div>
 <div class="pane"><div class="cap"><b>Echo Arbor · actual Chromium 1280×900</b></div><div class="scroll"><a href="../../implementation/15-empty-favourites.png"><img loading="lazy" src="../../implementation/15-empty-favourites.png" alt="Empty favourites"></a></div></div></div>
