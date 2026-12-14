@@ -87,7 +87,8 @@ const collectionReasons={
  attempts:'Private checkout and return requests and desk outcomes are simulated.'
 };
 const publicFacts=require('./indy-public-facts.json');
-const photoCredits=require('../gui/photos/credits.json');
+const photoCredits=require('../gui/credits.json');
+assert.deepEqual(photoCredits,[],'This catalog has no licensed image assets');
 const anchors=Object.keys(publicFacts.rows);
 assert.deepEqual(d.items.map(i=>i.id),anchors);
 const dated={holds:'created_at',loans:'checked_out_at',attempts:'requested_at',queue:'joined_at',queue_history:'joined_at'};
