@@ -17,6 +17,20 @@ let csrf='', tools=new Set(), selected=null, section='library', serial=0;
 const exportKey=library=>'research-library:last-export:'+library;
 const selectedByCollection=new Map();
 const filter={library:{query:'',tag:'',reading_status:''},catalog:{query:''}};
+const filterLabels={query:'Search by title or author',tag:'Tag',reading_status:'Reading status'};
+const readingLabels={unread:'Unread',reading:'Reading',read:'Read'};
+const workspaceKey='research-library:workspace';
+function rememberWorkspace(){
+  try{sessionStorage.setItem(workspaceKey,JSON.stringify({library:lib.value,collection:currentCollection}));}catch{}
+}
+function restoreWorkspace(){
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(workspaceKey)||'null');
+    if(saved&&/^[a-z][a-z0-9-]{0,79}$/.test(saved.library)){
+      lib.value=saved.library;currentCollection=typeof saved.collection==='string'?saved.collection:null;
+    }
+  }catch{}
+}
 async function request(url,method='GET',data){
   const r=await fetch(url,{method,headers:method==='POST'?{'Content-Type':'application/json','X-Pale-CSRF':csrf}:{},...(data===undefined?{}:{body:JSON.stringify(data)})});
   const out=await r.json();if(!r.ok)throw Error(out.error||'Connection failed');return out;
@@ -26,9 +40,12 @@ async function call(action,args){
   if(!['ok','committed'].includes(out.status))throw Object.assign(Error(out.message||out.status),{code:out.status});return out;
 }
 function collectionsNavigation(collections){
-  const links=[[null,'All records'],...collections.map(c=>[c.id,c.name])];
-  collectionRail.replaceChildren(el('h2',{},'Browse collections'),...links.map(([key,name])=>{
-    const b=button(name,async()=>{currentCollection=key;section='library';selected=null;await show();});
+  const links=[[null,'All records',null],...collections.map(c=>[c.id,c.name,c.member_ids.length])];
+  collectionRail.replaceChildren(el('h2',{},'Browse collections'),...links.map(([key,name,count])=>{
+    const b=button(name,async()=>{currentCollection=key;section='library';selected=null;rememberWorkspace();await show();});
+    b.replaceChildren(el('span',{class:key?'collection-folder':'collection-stack','aria-hidden':'true'}),
+      el('span',{class:'collection-name'},name));
+    if(count!==null)b.append(el('span',{class:'collection-count','aria-hidden':'true'},String(count)));
     b.setAttribute('aria-pressed',String(section==='library'&&currentCollection===key));return b;
   }));
 }
@@ -55,7 +72,14 @@ function action(title,fields,values){
       const written=await call(values.operation,{...payload,request_id:last.id});
       if(written.export)try{sessionStorage.setItem(exportKey(payload.library_id),written.export.id);}catch{}
       dialog.close();
-      if(written.record){selected=written.record.id;section=values.after||'library';}
+      if(written.record){
+        selected=written.record.id;section=values.after||'library';
+        if(values.operation==='import'){
+          currentCollection=null;
+          Object.assign(filter.library,{query:'',tag:'',reading_status:''});
+          rememberWorkspace();
+        }
+      }
       // A committed receipt already exists; a read-back outage must never reopen the write.
       try {await show();status.textContent='Committed: '+(written.record?.title||written.collection?.name||(written.export?'selected citations saved':'operation complete'));}
       catch(err){status.textContent='Committed, but read-back failed: '+err.message;}
@@ -96,18 +120,31 @@ async function show(){
   panel.replaceChildren();status.textContent='Reading…';
   const form=el('form',{role:'search',class:'library-search'}), fields={};
   const row=el('div',{class:'actions'});
-  const more=el('details',{class:'more-actions'},el('summary',{},'Filters'));
-  if(f.tag||f.reading_status)more.open=true;
-  const filterFields=el('div',{class:'actions'});more.append(filterFields);
+  const more=el('details',{class:'library-filter-menu'},el('summary',{},'Filters'));
+  const filterFields=el('div',{class:'filter-fields'});
+  more.append(filterFields);
   for(const key of Object.keys(f)){
     const v=fields[key]=key==='reading_status'?el('select',{'aria-label':'Reading status'},['','unread','reading','read'].map(option)):el('input',{value:f[key],maxlength:200});
     if(key==='reading_status')v.value=f[key];
-    (key==='query'?row:filterFields).append(label({query:'Search by title or author',tag:'Tag',reading_status:'Reading status'}[key],v));
+    if(key==='query'){
+      v.placeholder='Search by title or author';v.setAttribute('aria-label',filterLabels[key]);
+      row.append(v);
+    } else filterFields.append(label(filterLabels[key],v));
   }
   row.append(el('button',{type:'submit',class:'primary'},'Search'));form.append(row);
-  if(current==='library')form.append(more);
+  if(current==='library'){
+    const clear=button('Clear filters',async()=>{f.tag='';f.reading_status='';selected=null;await show();});
+    row.append(more);
+    if(f.tag||f.reading_status){
+      const chips=el('div',{class:'active-filters','aria-label':'Active filters'},el('span',{class:'filter-label'},'Active filters'));
+      if(f.tag)chips.append(el('span',{class:'filter-chip'},'Tag: '+f.tag));
+      if(f.reading_status)chips.append(el('span',{class:'filter-chip'},'Reading status: '+readingLabels[f.reading_status]));
+      chips.append(clear);
+      form.append(chips);
+    }
+  }
   form.addEventListener('submit',e=>{e.preventDefault();for(const [key,value] of Object.entries(fields))f[key]=value.value.trim();selected=null;show().catch(err=>status.textContent=err.message);});
-  panel.append(el('h2',{},current==='library'?'Library records':'Synthetic catalog'));
+  panel.append(el('h2',{class:current==='library'?'workspace-title':''},current==='library'?'Library records':'Synthetic catalog'));
   searchSlot.replaceChildren();
   if(current==='library')searchSlot.append(form);else panel.append(form);
   const args={library_id:library,...Object.fromEntries(Object.entries(f).filter(([,v])=>v))};
@@ -117,20 +154,30 @@ async function show(){
   const collections=groups?.collections||[];
   const picked=collections.find(c=>c.id===currentCollection);
   if(current==='library'){
-    if(!picked)currentCollection=null;
+    if(currentCollection&&!picked){currentCollection=null;rememberWorkspace();}
     collectionsNavigation(collections);
   }
   const rows=picked?r.records.filter(rec=>picked.member_ids.includes(rec.id)):(r.records||r.items);
   const results=el('div',{role:'list','aria-label':'Search results',class:'result-rows'});
-  const resultHeader=el('header',{class:'result-head'},el('h3',{},picked?.name||'Search results'),el('span',{},rows.length+(rows.length===1?' item':' items')));
+  const resultHeader=el('header',{class:'result-head'},
+    el('div',{class:'result-context'},el('span',{class:'result-kicker'},picked?'Collection':current==='library'?'Library':'Catalog'),
+      el('h3',{},picked?.name||'Search results')),
+    el('span',{class:'result-count'},rows.length+(rows.length===1?' item':' items')));
   const output=el('section',{'aria-label':'Selected record'});
   for(const row of rows){
     const item=el('div',{role:'listitem',class:'result-row'});
     if(current==='library'){
-      const title=button(row.title,async()=>{selected=row.id;await show();});
-      title.className='record';title.setAttribute('aria-pressed',String(row.id===selected));item.append(title,el('p',{class:'result-authors'},row.authors.join(', ')||'No author'),el('span',{class:'result-year'},String(row.year)));
+      const title=button(row.title,async()=>{
+        selected=row.id;
+        for(const b of results.querySelectorAll('.record'))b.setAttribute('aria-pressed',String(b===title));
+        await detail(library,row.id,output,++serial);
+      });
+      title.className='record';title.setAttribute('aria-pressed',String(row.id===selected));
+      item.append(title,el('p',{class:'result-authors'},row.authors.join(', ')||'No author'),el('span',{class:'result-year'},String(row.year)));
     }else item.append(el('strong',{},row.title),facts(row));
-    if(current==='catalog'&&can('import'))item.append(button('Import '+row.title,async()=>action('Import record',[el('p',{},row.title)],{operation:'import',args:()=>({library_id:library,catalog_id:row.id,expected_version:r.version})})));
+    if(current==='catalog'&&can('import'))item.append(button('Import '+row.title,async()=>action('Import record',
+      [el('p',{class:'import-title'},row.title),facts(row)],
+      {operation:'import',args:()=>({library_id:library,catalog_id:row.id,expected_version:r.version})})));
     results.append(item);
   }
   const columns=current==='library'&&rows.length?[el('div',{class:'result-columns','aria-hidden':'true'},el('span',{},'Title'),el('span',{},'Author'),el('span',{},'Year'))]:[];
@@ -217,7 +264,8 @@ async function init(){
   addNav('library','Library');addNav('catalog','Catalog');
   for(const [key,name,tool] of [['collections','Collections','list_collections'],['citations','Citations','preview_citations'],['trash','Trash','list_trash']])if(can(tool))addNav(key,name);
   nav.append(button('Refresh',show));
-  lib.addEventListener('change',()=>{selected=null;currentCollection=null;show().catch(e=>status.textContent=e.message);});
+  lib.addEventListener('change',()=>{selected=null;currentCollection=null;rememberWorkspace();show().catch(e=>status.textContent=e.message);});
+  restoreWorkspace();
   await show();
 }
 init().catch(e=>status.textContent=e.message);
