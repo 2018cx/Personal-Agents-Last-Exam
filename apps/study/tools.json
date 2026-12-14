@@ -1261,7 +1261,7 @@
   },
   {
     "name": "study.reveal",
-    "description": "Reveal the answer for a currently eligible card.",
+    "description": "Reveal the answer and next-review intervals for a currently eligible card.",
     "read_only": true,
     "scope": "study.reveal",
     "resource_target": "current account",
@@ -1325,6 +1325,24 @@
           "type": "integer",
           "minimum": -100000,
           "maximum": 100000
+        },
+        "rating_intervals": {
+          "type": "object",
+          "properties": {
+            "Again": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "Good": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "Again",
+            "Good"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -1334,7 +1352,8 @@
         "card_id",
         "card_version",
         "answer",
-        "review_day"
+        "review_day",
+        "rating_intervals"
       ],
       "additionalProperties": false
     }

@@ -56,3 +56,16 @@ No real accounts, live notification, media, external runtime service, or third-p
 ### December 2 GUI iteration
 
 [Verified live comparison and #319 status](evidence/gui-dec2/README.md).
+
+### December 14 revealed-card review follow-up
+
+The revealed view centers the card's prompt and answer and keeps the two rating actions together at the bottom. The displayed next-review intervals are returned by Core on reveal, using the same scheduling rule as the committed rating. The dates are PALE study days, not Anki's scheduler output. No new ratings or scheduling behavior were added.
+
+Run the full real-browser replay below against a disposable Web Host run. It opens the same Spanish pencil card as the reference, checks both intervals and compact action placement, selects **Good**, reloads, and verifies **Good** and **Jan 9, 2027** in History and independently over Core/MCP. It separately verifies **Again** on a card with different offered intervals.
+
+```sh
+EVIDENCE_DIR=/tmp/study-browser-evidence
+mkdir -p "$EVIDENCE_DIR"
+PALE_WIDTH=1363 PALE_HEIGHT=936 EVIDENCE_DIR="$EVIDENCE_DIR" \
+  node tests/dec2-replay.cjs
+```
