@@ -159,7 +159,7 @@
    },
    "urls": {
     "reference": null,
-    "candidate": "Local Web Host #/activity?request=C17&borough=QUEENS"
+    "candidate": "Local Web Host #/activity?borough=QUEENS"
    }
   },
   "lookup": {

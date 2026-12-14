@@ -63,7 +63,7 @@
   },
   "local-activity": {
     "facts_version": 9,
-    "url": "Local Web Host #/activity?request=C17&borough=QUEENS",
+    "url": "Local Web Host #/activity?borough=QUEENS",
     "viewport": 1280,
     "scroll_h": 995,
     "top": {
@@ -75,9 +75,12 @@
     },
     "columns": {
       "n": 1,
-      "w": 0
+      "w": 299
     },
-    "content": null,
+    "content": {
+      "x": 190,
+      "w": 299
+    },
     "cards": null,
     "rows": null,
     "pictures": 0,
