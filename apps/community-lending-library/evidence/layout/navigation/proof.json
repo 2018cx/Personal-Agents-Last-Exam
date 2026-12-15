@@ -1,5 +1,5 @@
 {
-  "browser": "156.0.8078.79",
+  "browser": "158.0.8127.0",
   "node": "v24.24.0",
   "total": 44,
   "virtual_now": "2026-12-31T07:51:00.000Z",
@@ -10,7 +10,6 @@
         "height": 850
       },
       "displayed_page_2": [
-        "Gardening Tool Set",
         "Giant Tic Tac Toe Game",
         "Handheld Microscope",
         "Kneeling Pad",
@@ -22,10 +21,11 @@
         "Metal Wire Puzzle Set",
         "Multi Surface Laser Level",
         "Newspaper Pot Maker",
-        "Number Puzzle Flash Cards",
         "Paper Punch and Decorative Edge Scissors Set",
         "Rotary Cutter & Cutting Mat Set",
+        "Sewing Machine",
         "Socket and Ratchet Set",
+        "Stencil Set",
         "Stud Finder",
         "United States Floor Puzzle",
         "Viking Chess Set",
@@ -42,8 +42,10 @@
         "reload keeps page 2",
         "Core item/copy match",
         "back restores page 2",
-        "20/20 page 2 summaries and detail show text in place of photos",
+        "20/20 page 2 summaries and detail show decoded local photos",
         "forward restores item",
+        "unknown item recovery",
+        "44 credits visible",
         "no horizontal overflow",
         "no browser errors"
       ]
@@ -54,7 +56,6 @@
         "height": 820
       },
       "displayed_page_2": [
-        "Gardening Tool Set",
         "Giant Tic Tac Toe Game",
         "Handheld Microscope",
         "Kneeling Pad",
@@ -66,10 +67,11 @@
         "Metal Wire Puzzle Set",
         "Multi Surface Laser Level",
         "Newspaper Pot Maker",
-        "Number Puzzle Flash Cards",
         "Paper Punch and Decorative Edge Scissors Set",
         "Rotary Cutter & Cutting Mat Set",
+        "Sewing Machine",
         "Socket and Ratchet Set",
+        "Stencil Set",
         "Stud Finder",
         "United States Floor Puzzle",
         "Viking Chess Set",
@@ -86,8 +88,10 @@
         "reload keeps page 2",
         "Core item/copy match",
         "back restores page 2",
-        "20/20 page 2 summaries and detail show text in place of photos",
+        "20/20 page 2 summaries and detail show decoded local photos",
         "forward restores item",
+        "unknown item recovery",
+        "44 credits visible",
         "no horizontal overflow",
         "no browser errors"
       ]
