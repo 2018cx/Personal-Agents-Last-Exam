@@ -1,5 +1,21 @@
 # Page-by-page evidence
 
+## December 15: agency feedback and shared links
+
+[Re-review of fc9ed0f](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/268#issuecomment-7726964653).
+Run `node tests/browser.cjs` from the App directory. In each viewport's
+output directory, see `browser.json` and these `supplement-*.png` files:
+
+| Check | Reproduction and corresponding capture |
+|---|---|
+| Agency names | Change R202611-15 from DOT to DOHMH, then to an unknown code. Compare `review.agencies` with `agency-DOHMH` and `agency-ZZZ999`. |
+| Agency Feedback | On that request, compare the independent Core read with the sentences in `record_corrected` and `inspection_logged` under `review.feedback`. |
+| Unknown route | Open `#/nonsense`; the heading receives focus and Back to lookup restores the search field. See `unknown-page`. |
+| Reversed range | Open `#/lookup?from=2026-11-20&to=2026-11-01`: `reversed-dates` shows the notice and 429 results. Repeat with a borough and offset: the borough stays selected and results start at 1. |
+
+The test also checks all eight footer destinations and verifies that navigation
+and filter recovery leave the independent Core snapshot unchanged.
+
 ## Interaction regressions
 
 [December 14 review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/268#issuecomment-7693737142)
@@ -60,8 +76,9 @@ Mobile: [request](implementation/mobile-supplement-request-number.png) ·
   request-number help link. See [borough selection](implementation/supplement-map-borough-filter.png)
   and [retired number rejection](implementation/supplement-legacy-lookup.png). The detail
   page groups unboxed values into two columns, places Subscribe before them
-  and presents the [Core-backed agency update](implementation/supplement-agency-feedback.png)
-  in Agency Feedback.
+  and presents the latest update in Agency Feedback. The [December 14
+  capture](implementation/supplement-agency-feedback.png) predates the
+  sentence formatting; see the December 15 captures above for current wording.
 - The candidate follows real action boundaries: the browser tests check date,
   problem and borough filters; expected Core reads; save/edit/remove/acknowledge
   with access rules; clean-context deep links; and no client-side JS errors
