@@ -590,9 +590,28 @@
     },
     "public_catalog_snapshot": {
       "observed_on": "2026-12-12",
+      "additional_checks": [
+        {
+          "id": "I25",
+          "observed_on": "2026-12-15"
+        },
+        {
+          "id": "I27",
+          "observed_on": "2026-12-15"
+        },
+        {
+          "id": "I39",
+          "observed_on": "2026-12-15"
+        },
+        {
+          "id": "I42",
+          "observed_on": "2026-12-15"
+        }
+      ],
       "owner": "Indianapolis Public Library Library of Things (myTurn)",
       "items_with_verified_public_facts": 44,
       "items_with_original_photos": 0,
+      "items_with_licensed_representative_photos": 44,
       "date_assignment": "undated; never counted as monthly account activity"
     },
     "public_listing_anchored_item_ids": [
@@ -647,7 +666,7 @@
   "real_records": 44,
   "real_record_definition": "44 local item definitions contain individually linked public catalog facts. All circulation and membership events are synthetic.",
   "timezone": "Asia/Shanghai",
-  "sha256": "1a1c6722ea9821f52d10e09e993ecf8d248d886f69803050b7a3143ee3f612b3",
+  "sha256": "36f606999a4a7275e1cc810f601d047dc2966097c24337dbebe0a0123591c3fc",
   "first_date": "2025-01-01",
   "last_date": "2026-12-31",
   "distinct_dates": 301,

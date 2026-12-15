@@ -349,14 +349,14 @@
     },
     {
       "id": "I25",
-      "name": "Bead Spinner",
-      "description": "A spinning bowl that helps thread small beads for craft projects.",
+      "name": "Sewing Machine",
+      "description": "A tabletop sewing machine for seams, hems and basic fabric repairs.",
       "category": "Arts & Crafts",
       "tags": [
         "Arts & Crafts"
       ],
       "storage_location": "Lending desk",
-      "brand": "Shop LC"
+      "brand": "Brother"
     },
     {
       "id": "I26",
@@ -371,14 +371,14 @@
     },
     {
       "id": "I27",
-      "name": "Number Puzzle Flash Cards",
-      "description": "Cards for hands-on practice recognizing and matching numbers.",
+      "name": "Beginner’s Peg Puzzle Set",
+      "description": "Match the pieces to their slots across four puzzle boards. The 36 pieces have pegs to lift and place them.",
       "category": "STEAM Kits",
       "tags": [
         "STEAM Kits"
       ],
       "storage_location": "Lending desk",
-      "brand": "Dingliu Rubber & Plastic Technology (Huizhou) Co., Ltd."
+      "brand": "Lakeshore"
     },
     {
       "id": "I28",
@@ -503,14 +503,14 @@
     },
     {
       "id": "I39",
-      "name": "Electric Mason Jar Vacuum Sealer",
-      "description": "Removes air from a compatible jar before sealing it.",
+      "name": "Bungee Cords",
+      "description": "Stretch cords with hooks for securing light items during storage or transport.",
       "category": "Household Tools",
       "tags": [
         "Household Tools"
       ],
       "storage_location": "Lending desk",
-      "brand": "Shen Zhen Yousheng Electrical Appliance Co., Ltd"
+      "brand": "FORTEM"
     },
     {
       "id": "I40",
@@ -536,14 +536,14 @@
     },
     {
       "id": "I42",
-      "name": "Alphabet Rubbing Plates",
-      "description": "Place paper over the raised letters and rub to reveal their shapes.",
+      "name": "Stencil Set",
+      "description": "Trace shapes through the templates onto paper for drawing and craft projects.",
       "category": "Arts & Crafts",
       "tags": [
         "Arts & Crafts"
       ],
       "storage_location": "Lending desk",
-      "brand": "Lakeshore"
+      "brand": "yazhij"
     },
     {
       "id": "I43",

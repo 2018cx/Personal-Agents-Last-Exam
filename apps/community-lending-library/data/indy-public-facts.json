@@ -1,7 +1,7 @@
 {
   "catalogue": "Indianapolis Public Library Library of Things (myTurn)",
   "observed_on": "2026-12-12",
-  "scope": "44 verified public item facts. Descriptions are authored locally; live accounts, stock and circulation are not imported.",
+  "scope": "44 verified public item facts. Original observation date applies except for records with a later verification note. Descriptions are authored locally; live accounts, stock and circulation are not imported.",
   "rows": {
     "I1": {
       "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1400083",
@@ -220,13 +220,13 @@
       "verification_notes": null
     },
     "I25": {
-      "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1396204",
-      "name": "Bead Spinner",
+      "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1410273",
+      "name": "Sewing Machine",
       "source_category": "Arts & Crafts",
-      "manufacturer": "Shop LC",
+      "manufacturer": "Brother",
       "model": null,
-      "description": "A spinning bowl that helps thread small beads for craft projects.",
-      "verification_notes": null
+      "description": "A tabletop sewing machine for seams, hems and basic fabric repairs.",
+      "verification_notes": "Public listing checked 2026-12-15; same subject category as the prior entry."
     },
     "I26": {
       "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1406778",
@@ -238,13 +238,13 @@
       "verification_notes": null
     },
     "I27": {
-      "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1424006",
-      "name": "Number Puzzle Flash Cards",
+      "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1444119",
+      "name": "Beginner’s Peg Puzzle Set",
       "source_category": "STEAM Kits",
-      "manufacturer": "Dingliu Rubber & Plastic Technology (Huizhou) Co., Ltd.",
+      "manufacturer": "Lakeshore",
       "model": null,
-      "description": "Cards for hands-on practice recognizing and matching numbers.",
-      "verification_notes": null
+      "description": "Match the pieces to their slots across four puzzle boards. The 36 pieces have pegs to lift and place them.",
+      "verification_notes": "Public detail and STEAM Kits catalog listing checked 2026-12-15; same subject category as the prior entry."
     },
     "I28": {
       "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1410741",
@@ -346,13 +346,13 @@
       "verification_notes": null
     },
     "I39": {
-      "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1410680",
-      "name": "Electric Mason Jar Vacuum Sealer",
+      "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1424146",
+      "name": "Bungee Cords",
       "source_category": "Household Tools",
-      "manufacturer": "Shen Zhen Yousheng Electrical Appliance Co., Ltd",
+      "manufacturer": "FORTEM",
       "model": null,
-      "description": "Removes air from a compatible jar before sealing it.",
-      "verification_notes": null
+      "description": "Stretch cords with hooks for securing light items during storage or transport.",
+      "verification_notes": "Public listing checked 2026-12-15; same subject category as the prior entry."
     },
     "I40": {
       "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1400097",
@@ -373,13 +373,13 @@
       "verification_notes": null
     },
     "I42": {
-      "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1427959",
-      "name": "Alphabet Rubbing Plates",
+      "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1348504",
+      "name": "Stencil Set",
       "source_category": "Arts & Crafts",
-      "manufacturer": "Lakeshore",
+      "manufacturer": "yazhij",
       "model": null,
-      "description": "Place paper over the raised letters and rub to reveal their shapes.",
-      "verification_notes": null
+      "description": "Trace shapes through the templates onto paper for drawing and craft projects.",
+      "verification_notes": "Public listing checked 2026-12-15; same subject category as the prior entry."
     },
     "I43": {
       "record_url": "https://indypl-lot.myturn.com/library/inventory/show/1403455",

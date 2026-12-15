@@ -87,15 +87,15 @@ const collectionReasons={
  attempts:'Private checkout and return requests and desk outcomes are simulated.'
 };
 const publicFacts=require('./indy-public-facts.json');
-const photoCredits=require('../gui/credits.json');
-assert.deepEqual(photoCredits,[],'This catalog has no licensed image assets');
+const photoCredits=require('../gui/photos/credits.json');
+assert.deepEqual(photoCredits.map(p=>p.id).sort(),Object.keys(publicFacts.rows).sort());
 const anchors=Object.keys(publicFacts.rows);
 assert.deepEqual(d.items.map(i=>i.id),anchors);
 const dated={holds:'created_at',loans:'checked_out_at',attempts:'requested_at',queue:'joined_at',queue_history:'joined_at'};
 const record_sources={
  by_record_kind:Object.fromEntries(Object.entries(collectionReasons).map(([k,reason])=>[k,{total:d[k].length,wholly_imported_real:0,mixed_real_and_authored:k==='items'?anchors.length:0,real_or_mixed_share:k==='items'?1:0,reason}])),
  monthly_dated_record_sources:Object.fromEntries(Object.keys(months).sort().map(month=>[month,Object.fromEntries(Object.entries(dated).map(([k,field])=>[k,{authored:d[k].filter(row=>date(row[field]).slice(0,7)===month).length,real:0}]))])),
- public_catalog_snapshot:{observed_on:publicFacts.observed_on,owner:publicFacts.catalogue,items_with_verified_public_facts:anchors.length,items_with_original_photos:photoCredits.length,date_assignment:'undated; never counted as monthly account activity'},
+ public_catalog_snapshot:{observed_on:publicFacts.observed_on,additional_checks:anchors.filter(id=>publicFacts.rows[id].verification_notes?.includes('2026-12-15')).map(id=>({id,observed_on:'2026-12-15'})),owner:publicFacts.catalogue,items_with_verified_public_facts:anchors.length,items_with_original_photos:0,items_with_licensed_representative_photos:photoCredits.length,date_assignment:'undated; never counted as monthly account activity'},
  public_listing_anchored_item_ids:anchors,
  scope:'Undated catalog definitions are kept distinct from the 24 months of synthetic account activity.'
 };
