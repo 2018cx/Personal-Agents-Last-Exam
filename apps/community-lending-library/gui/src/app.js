@@ -241,7 +241,13 @@ async function show(next=page,message){
    const cols=['Item','Request','Requested','Status','Actions'];
    mount(panel('Pending requests',table(cols,attempts(true),'No pending requests.')),panel('Past requests and receipts',table(cols,attempts(false),'No past requests or receipts.')));
   }
- }catch(e){if(t===serial)say(e.message);}
+ }catch(e){
+  if(t!==serial)return;
+  if(page==='Item'&&e.code==='not_found'){
+   title.textContent='Item not found';
+   mount(p('This item is not in the catalog.'),button('Back to catalog',()=>navigate('Catalog'),t));
+  }else say(e.message);
+ }
 }
 async function init(){
  // Web Host serves a fixed asset allowlist. Keep application styling scoped
