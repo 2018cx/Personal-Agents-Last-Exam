@@ -30,7 +30,7 @@ async function main(){
    const page=await browser.newPage({viewport,deviceScaleFactor:1});
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   page.on('request',r=>{if(r.resourceType()==='image'||new URL(r.url()).origin!==host.url)errors.push('Unexpected asset or external request');});
+   page.on('request',r=>{if((r.resourceType()==='image'&&new URL(r.url()).pathname!=='/favicon.svg')||new URL(r.url()).origin!==host.url)errors.push('Unexpected asset or external request');});
    page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
    const button=name=>page.getByRole('button',{name,exact:true});
    const result=txt=>page.locator('.result-bar').getByText(txt,{exact:true}).waitFor();
@@ -69,8 +69,15 @@ async function main(){
    await page.screenshot({path:path.join(out,viewport.width+'-catalog.png'),fullPage:true});
    await page.goForward();await page.getByRole('heading',{name:last,exact:true}).waitFor();
    await page.getByRole('table',{name:'Monthly availability'}).waitFor();
+   await page.goto(host.url+'/#view=item&item=ZZZ');
+   await page.getByRole('heading',{name:'Item not found'}).waitFor();
+   await page.getByText('This item is not in the catalog.',{exact:true}).waitFor();
+   assert.doesNotMatch(await page.locator('body').innerText(),/not available to the current member/);
+   await fit();
+   await page.screenshot({path:path.join(out,viewport.width+'-unknown.png'),fullPage:true});
+   await button('Back to catalog').click();await result('1–12 of 44 results');
    assert.deepEqual(errors,[]);
-   proof.viewports.push({viewport,displayed_page_2:all.slice(24),item:{name:detail.item.name,id:detail.item.id,copies:detail.copies.length},observations:['Core catalog match','page size 24', 'reload keeps page 2', 'Core item/copy match','back restores page 2','20/20 page 2 summaries and detail show text in place of photos','forward restores item','no horizontal overflow','no browser errors']});
+   proof.viewports.push({viewport,displayed_page_2:all.slice(24),item:{name:detail.item.name,id:detail.item.id,copies:detail.copies.length},observations:['Core catalog match','page size 24', 'reload keeps page 2', 'Core item/copy match','back restores page 2','20/20 page 2 summaries and detail show text in place of photos','forward restores item','unknown item and back to catalog','no horizontal overflow','no browser errors']});
    await page.close();
   }
   const after=await infra.call('env.snapshot');

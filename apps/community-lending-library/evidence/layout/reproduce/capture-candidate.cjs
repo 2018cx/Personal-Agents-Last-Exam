@@ -23,7 +23,7 @@ async function main(){
   await agent.initialize();
   const page=await browser.newPage({viewport:{width:1280,height:850},deviceScaleFactor:1});
   const fail=[]; page.on('pageerror',e=>fail.push(e.message));page.on('console',m=>{if(m.type()==='error')fail.push(m.text())});
-  page.on('request',r=>{if(r.resourceType()==='image'||new URL(r.url()).origin!==host.url)fail.push('Unexpected asset or external request');});
+  page.on('request',r=>{if((r.resourceType()==='image'&&new URL(r.url()).pathname!=='/favicon.svg')||new URL(r.url()).origin!==host.url)fail.push('Unexpected asset or external request');});
   const {execFileSync}=require('node:child_process');
   const js=execFileSync(process.env.PYTHON||'python3',['-c','from layout_facts import FACTS; print(FACTS)'],{encoding:'utf8',cwd:process.env.PALE_LAYOUT_DIR});
   const measure=async name=>{
