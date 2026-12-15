@@ -32,7 +32,7 @@
       "license": "Public factual metadata; no general license or redistribution grant claimed.",
       "usage": "permitted",
       "collection": {
-        "method": "Review of 44 public item detail pages; record URLs and stable IDs are listed in data/indy-public-facts.json. The normalized midnight timestamp represents the observed UTC date; no exact visit hour is claimed.",
+        "method": "Review of 44 public item detail pages; record URLs and stable IDs are listed in data/indy-public-facts.json. The normalized midnight date identifies the initial collection. Later replacements are individually dated in the facts file.",
         "collected_at": "2026-12-12T00:00:00Z"
       },
       "generation": null
@@ -55,6 +55,6 @@
   "review": {
     "status": "pending",
     "reviewer": null,
-    "notes": "Contributor source check: 44 individually linked, undated item facts; authored descriptions and synthetic circulation are under MIT. No catalog photographs are packaged."
+    "notes": "Contributor source check: 44 individually linked, undated item facts; authored descriptions and synthetic circulation are under MIT. The GUI credits separately licensed representative photos in gui/photos/credits.json. These are not IndyPL stock records."
   }
 }
