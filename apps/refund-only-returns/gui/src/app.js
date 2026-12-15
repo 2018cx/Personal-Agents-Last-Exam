@@ -202,7 +202,8 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
   const form=el('form',{class:'fields'},el('div',{class:'field'},el('label',{for:'order-id'},'Order number'),input,el('small',{id:'order-help'},'Use the number from your order confirmation. A leading # is optional.'),error),el('div',{class:'actions'},el('button',{type:'submit',class:'primary'},'Find order')));
   form.addEventListener('submit',async e=>{
    e.preventDefault();const id=input.value.trim().replace(/^#\s*/,'');
-   if(!/^(?:[0-9]{5,12}|[A-Za-z][A-Za-z0-9_-]{0,79})$/.test(id)){invalid('Enter a valid order number without internal spaces.');return;}
+   if(!id){invalid('Enter your order number.');return;}
+   if(!/^(?:[0-9]{5,12}|[A-Za-z][A-Za-z0-9_-]{0,79})$/.test(id)){invalid('That order number has the wrong format. Try a number like #10421.');return;}
    input.removeAttribute('aria-invalid');error.textContent='';
    const op=++generation,button=form.querySelector('button');button.disabled=true;
    try{const r=await call('lookup_order',{order_id:id});if(op!==generation)return;orderId=r.order.id;orderNumberValue=orderNumber(r.order);requestId=null;await render('Order detail');}
