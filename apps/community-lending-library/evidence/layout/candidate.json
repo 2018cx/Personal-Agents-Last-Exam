@@ -3,7 +3,7 @@
     "facts_version": 9,
     "url": "http://127.0.0.1/#view=catalog",
     "viewport": 1280,
-    "scroll_h": 1591,
+    "scroll_h": 2270,
     "top": {
       "h": 148,
       "bg": "rgb(238, 239, 243)"
@@ -17,15 +17,15 @@
     },
     "content": {
       "x": 85,
-      "w": 1076
+      "w": 1092
     },
     "cards": {
       "cols": 3,
       "w": 274,
-      "h": 308
+      "h": 462
     },
     "rows": null,
-    "pictures": 0,
+    "pictures": 0.163,
     "type": {
       "body_px": 14,
       "heading_px": 21
@@ -40,7 +40,7 @@
     "facts_version": 9,
     "url": "http://127.0.0.1/#view=item&item=I1&q=2-in-1+Laser+Tape+Measure",
     "viewport": 1280,
-    "scroll_h": 1190,
+    "scroll_h": 1221,
     "top": {
       "h": 148,
       "bg": "rgb(238, 239, 243)"
@@ -62,7 +62,7 @@
       "h": 62,
       "cells": 7
     },
-    "pictures": 0,
+    "pictures": 0.036,
     "type": {
       "body_px": 14,
       "heading_px": 21
