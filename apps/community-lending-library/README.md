@@ -108,8 +108,9 @@ outcomes rather than live reservations or handovers.
 ## Catalog sources
 
 The App displays item summaries, category and brand information from Core.
-It includes no product photographs and makes no image requests. See the
-[catalog credits](gui/credits.html), [empty photo manifest](gui/credits.json)
+Each card and detail page uses a locally stored photograph of the same kind of item.
+These illustrations retain their own licenses and do not depict specific inventory copies.
+See the [catalog credits](gui/credits.html), [photo manifest](gui/photos/credits.json)
 and [44 sources](data/indy-public-facts.json). The source records describe
-items, not the library’s stock or members. The metadata, text-only GUI and
+items, not the library’s stock or members. The metadata, local images and
 photo manifest are checked by `npm test`.
