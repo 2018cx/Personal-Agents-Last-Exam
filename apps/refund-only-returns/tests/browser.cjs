@@ -75,7 +75,20 @@ async function main(){
  await page.goto(h.accessUrl);await field.waitFor();
  await accessibleView('Order lookup',false);a.equal(await page.locator('p[role=status]').isVisible(),false);
  await frame('lookup','Open Web Host access link','Order lookup has a labeled order-number field and start action',noWrite);
- await open('bad?input');await visible('Enter a valid order number without internal spaces.');a.equal(await field.getAttribute('aria-invalid'),'true');
+ const icon=page.locator('link[rel="icon"]');
+ a.equal(await icon.getAttribute('href'),'/favicon.svg');
+ const favicon=await page.request.get(new URL('/favicon.svg',page.url()).href);
+ a.equal(favicon.status(),200);a.match(favicon.headers()['content-type'],/^image\/svg\+xml/);
+ a.ok(await icon.evaluate(async link=>{const image=new Image();image.src=link.href;await image.decode();return image.naturalWidth>0;}));
+ for(const text of ['', '   ', '#']){
+  await open(text);await visible('Enter your order number.');a.equal(await field.getAttribute('aria-invalid'),'true');
+ }
+ await readable();noWrite((await snap()).snapshot);
+ if(out)await page.screenshot({path:path.join(out,'lookup-empty.png'),fullPage:true});
+ await field.fill('1');a.equal(await field.getAttribute('aria-invalid'),null);a.equal(await page.locator('#order-error').textContent(),'');
+ for(const text of ['bad?input','10 421','abc!!']){
+  await open(text);await visible('That order number has the wrong format. Try a number like #10421.');a.equal(await field.getAttribute('aria-invalid'),'true');
+ }
  await frame('malformed-number','Submit malformed order number','Inline message; no raw validator text and no state mutation',noWrite);
  await open('99999');await visible('No order matched that number in this account. Check it and try again.');
  await frame('not-found','Search for missing #99999','Field-level not-found message; no state mutation',noWrite);
