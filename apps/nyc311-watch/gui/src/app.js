@@ -27,15 +27,24 @@ const ordered=types=>choices.filter(x=>types.includes(x));
 const watchLabel=types=>ordered(types).map(x=>label[x]).join(', ');
 const agencyNames=new Map([['DOT','Department of Transportation'],['DEP','Department of Environmental Protection'],
  ['DSNY','Department of Sanitation'],['DPR','Department of Parks and Recreation'],['DOB','Department of Buildings'],
- ['NYPD','Police Department'],['HPD','Department of Housing Preservation and Development']]);
+ ['NYPD','New York City Police Department'],['HPD','Department of Housing Preservation and Development'],
+ ['DOHMH','Department of Health and Mental Hygiene'],['DHS','Department of Homeless Services'],
+ ['TLC','Taxi and Limousine Commission'],['DCWP','Department of Consumer and Worker Protection'],
+ ['OOS','Office of the Sheriff'],['EDC','Economic Development Corporation'],['OTI','Office of Technology and Innovation'],
+ ['DCA','Department of Consumer Affairs'],['DOE','Department of Education'],['DOF','Department of Finance'],
+ ['NYCHA','New York City Housing Authority'],['FDNY','Fire Department of the City of New York'],
+ ['HRA','Human Resources Administration'],['DFTA','Department for the Aging'],['ACS',"Administration for Children's Services"]]);
+const agencyLabel=code=>code?(agencyNames.get(code)??'Agency name unavailable'):'Not observed';
+const feedback=new Map([['inspection_logged','The agency logged an inspection.'],
+ ['record_corrected','The agency corrected this record.']]);
 const boroughs=['BRONX','BROOKLYN','MANHATTAN','QUEENS','STATEN ISLAND'];
 const when=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'});
 const boroughName=b=>b.toLowerCase().replace(/(^| )\p{L}/gu,m=>m.toUpperCase());
 const date=at=>at?when.format(new Date(at))+' (New York time)':'—';
 let csrf,allowed=new Set(),page='Lookup',id=null,step=0,busy=false,offset=0,filters={},draft=[];
-const routeNames={Lookup:'lookup',Case:'request','Not found':'not-found','Watches and activity':'activity','Watch settings':'watch','Watch preview':'preview','Remove watch':'remove',Help:'help'};
-const titles={Lookup:'Look Up Service Requests',Case:'Service Request Status','Not found':'Service Request Not Found','Watches and activity':'Watches and activity','Watch settings':'Watch Request Changes','Watch preview':'Review Watch','Remove watch':'Remove Watch',Help:'Help with Service Requests'};
-const summaries={Lookup:'Check the status of a service request or browse requests on a map.',Case:'Review the request details and the latest agency status.','Not found':'','Watches and activity':'See the street-condition requests you are watching and recent updates.','Watch settings':'Choose the changes you want to follow.','Watch preview':'Review your selections before saving.','Remove watch':'Review the change before removing this watch.',Help:''};
+const routeNames={'Page not found':'page-not-found',Lookup:'lookup',Case:'request','Not found':'not-found','Watches and activity':'activity','Watch settings':'watch','Watch preview':'preview','Remove watch':'remove',Help:'help'};
+const titles={'Page not found':'Page not found',Lookup:'Look Up Service Requests',Case:'Service Request Status','Not found':'Service Request Not Found','Watches and activity':'Watches and activity','Watch settings':'Watch Request Changes','Watch preview':'Review Watch','Remove watch':'Remove Watch',Help:'Help with Service Requests'};
+const summaries={'Page not found':'',Lookup:'Check the status of a service request or browse requests on a map.',Case:'Review the request details and the latest agency status.','Not found':'','Watches and activity':'See the street-condition requests you are watching and recent updates.','Watch settings':'Choose the changes you want to follow.','Watch preview':'Review your selections before saving.','Remove watch':'Review the change before removing this watch.',Help:''};
 function href(next=page){
  const q=new URLSearchParams();
  if(id&&['Case','Watch settings','Watch preview','Remove watch'].includes(next))q.set('request',id);
@@ -47,15 +56,24 @@ function href(next=page){
 }
 function restoreRoute(){
  const [path,query]=location.hash.replace(/^#\/?/,'').split('?',2),q=new URLSearchParams(query);
- page=Object.keys(routeNames).find(k=>routeNames[k]===path)||'Lookup';id=q.get('request')?parseNumber(q.get('request')):null;
+ page=Object.keys(routeNames).find(k=>routeNames[k]===(path||'lookup'))||'Page not found';
+ if(page==='Page not found'){
+  id=null;offset=0;filters={};draft=[];
+  if(location.hash!==href())history.replaceState(null,'',href());
+  return;
+ }
+ id=q.get('request')?parseNumber(q.get('request')):null;
  const status=q.get('status'),borough=q.get('borough'),caseId=q.get('case_id'),rawOffset=q.get('offset'),from=q.get('from'),to=q.get('to'),kind=q.get('kind'),problem=q.get('problem');
  offset=/^\d+$/.test(rawOffset??'')?Math.min(Number(rawOffset),Number.MAX_SAFE_INTEGER):0;
  filters={...(caseId?{case_id:parseNumber(caseId)}:{}),...(boroughs.includes(borough)?{borough}:{}),
   ...(['open','in_progress','closed'].includes(status)?{status}:{}),
   ...(validDay(from)?{from}:{}),...(validDay(to)?{to}:{}),...(kind?{kind:kind.slice(0,120)}:{}),...(problem?{problem:problem.slice(0,160)}:{})};
+ const reversed=filters.from&&filters.to&&filters.from>filters.to;
+ if(reversed){delete filters.from;delete filters.to;offset=0;}
  draft=ordered((q.get('changes')||'').split(','));
  // Canonicalize visible filters and IDs in place; never create a second Back entry.
  if(location.hash!==href())history.replaceState(history.state,'',href());
+ if(reversed)return 'The date range was removed. Choose an end date on or after the start date.';
 }
 function navigation(next,replace=false,viewState=null){
  page=next;const target=href(next);
@@ -258,11 +276,11 @@ async function caseView(token){
   el('dl',{class:'request-detail','aria-label':'Service request detail'},
    el('div',{class:'fact-row'},fact('Service request number',c.case_id),fact('Request status',label[c.status])),
    el('div',{class:'fact-row'},fact('Date reported',date(c.created_at)),fact('Date Closed',date(c.closed_at))),
-   el('div',{class:'fact-row'},fact('Problem',c.category),fact('Agency',agencyNames.get(c.agency)??c.agency??'Not observed')),
+   el('div',{class:'fact-row'},fact('Problem',c.category),fact('Agency',agencyLabel(c.agency))),
    el('div',{class:'fact-row'},fact('Problem details',c.descriptor??'Not recorded'),fact('Last updated',date(c.last_updated_at))),
    el('div',{class:'fact-row'},fact('Borough',boroughName(c.borough)))),
   el('section',{class:'agency-feedback','aria-labelledby':'agency-feedback'},el('h3',{id:'agency-feedback'},'Agency Feedback'),
-   el('p',{},c.admin_update_code?c.admin_update_code.replaceAll('_',' '):'No agency feedback available.')));
+   el('p',{},feedback.get(c.admin_update_code)??'No agency feedback available.')));
 
  if(current)out.append(el('p',{class:'notice'},'Watching: '+watchLabel(current.change_types)));
 }
@@ -367,6 +385,10 @@ async function dashboard(token){
  await read();
  if(current())refreshFeed=read;
 }
+function missingPage(){
+ out.append(el('section',{class:'not-found'},el('p',{class:'notice'},'This link does not lead to a service request page.'),
+  btn('Back to lookup',()=>toLookup('lookup-number'))));
+}
 function notFound(){
  const number=filters.case_id;
  out.append(el('section',{class:'not-found'},el('p',{class:'notice'},number?'Service request '+number+' was not found.':'Enter a service request number to look up its status.'),
@@ -384,7 +406,7 @@ async function show(next=page,message){
  if(next!=='Lookup')crumb.append(' / '+titles[next]);
  out.replaceChildren();root.dataset.ready='false';say('Loading…');
  heading.focus({preventScroll:true});window.scrollTo(0,0);
- try{await (next==='Lookup'?lookup(token):next==='Case'?caseView(token):next==='Not found'?notFound():next==='Help'?helpView():next==='Watches and activity'?dashboard(token):watchView(token));if(token===step){root.dataset.ready='true';say(message??'');}}
+ try{await (next==='Lookup'?lookup(token):next==='Case'?caseView(token):next==='Not found'?notFound():next==='Page not found'?missingPage():next==='Help'?helpView():next==='Watches and activity'?dashboard(token):watchView(token));if(token===step){root.dataset.ready='true';say(message??'');}}
  catch(e){
   if(token!==step)return;
   if(e.code==='not_found'&&['Case','Watch settings','Watch preview','Remove watch'].includes(next))return missing(id);
@@ -398,16 +420,16 @@ async function init(){
  if(access){const destination=new URLSearchParams(location.hash.slice(1)).get('route');history.replaceState(null,'',location.pathname+(destination?.startsWith('/')?'#'+destination:'#/lookup'));({csrf}=await req('/session',{token:access}));}
  else ({csrf}=await req('/session'));
  allowed=new Set((await req('/api/tools')).tools.map(x=>x.name));
- restoreRoute();
+ const initialMessage=restoreRoute();
  const mainLink=btn('Look Up Service Requests',()=>toLookup('lookup-number'));mainLink.dataset.page='Lookup';
  const updates=btn('Watches and activity',()=>navTo('Watches and activity'));updates.dataset.page='Watches and activity';
  const helpLink=btn('Help',()=>{id=null;filters={};offset=0;return navTo('Help')});helpLink.dataset.page='Help';
  nav.replaceChildren(mainLink,updates,helpLink);
- addEventListener('popstate',()=>{restoreRoute();void show()});
+ addEventListener('popstate',()=>{const message=restoreRoute();void show(page,message)});
  addEventListener('focus',checkFeed);
  addEventListener('pageshow',checkFeed);
  document.addEventListener('visibilitychange',checkFeed);
  setInterval(checkFeed,5000);
- await show();
+ await show(page,initialMessage);
 }
 init().catch(()=>say('Could not connect. Reopen the service link to try again.'));
