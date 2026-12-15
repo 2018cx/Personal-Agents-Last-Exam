@@ -234,7 +234,7 @@ async function urlFrom(child){
 
   accept(await apply(i,{event_id:'candidate-admin-feedback',at:since(matched.recorded_closed_at,10),operation:'civic311.case_admin_updated',
    payload:{case_id:matched.case_id,update_code:'record_corrected'}}),'committed');
-  await reload();await page.getByRole('region',{name:'Agency Feedback',exact:true}).getByText('record corrected',{exact:true}).waitFor();
+  await reload();await page.getByRole('region',{name:'Agency Feedback',exact:true}).getByText('The agency corrected this record.',{exact:true}).waitFor();
   assert.equal(accept(await business(a,'read_case',{id:matched.case_id})).item.admin_update_code,'record_corrected');
   assert.equal((await activity()).length,0);assert.equal((await watches()).length,0);
   supplemental.push(await extra('agency-feedback'));
@@ -281,6 +281,32 @@ async function urlFrom(child){
   const mainTitle='.title-band h2';
   assert.equal(review.visible,429);
   const untouched=stable(await snap(i));
+  await directRoute('nonsense','page-not-found');await focused(page,mainTitle);
+  assert.equal(await page.locator(mainTitle).innerText(),'Page not found');
+  await measureWidth('unknown-page');supplemental.push(await extra('unknown-page'));
+  await reload();await see('Page not found');
+  await click('Back to lookup');await focused(page,'#lookup-number');
+  await page.goBack();await see('Page not found');
+  await page.goForward();await see('Showing 1–15 of 429');
+  const reversed='from=2026-11-20&to=2026-11-01';
+  for(const suffix of ['', '&borough=BRONX&offset=30']){
+   await directRoute('lookup?'+reversed+suffix,'lookup');
+   await see('The date range was removed. Choose an end date on or after the start date.');
+   assert.equal(new URL(page.url()).hash,suffix?'#/lookup?borough=BRONX':'#/lookup');
+   assert.equal(await page.getByLabel('Date from',{exact:true}).inputValue(),'');
+   assert.equal(await page.getByLabel('Date to',{exact:true}).inputValue(),'');
+   await see('Showing 1–15 of '+(suffix?totals[0]:review.visible));
+   await measureWidth('reversed-date'+(suffix?'-filtered':''));
+   if(!suffix)supplemental.push(await extra('reversed-dates'));
+  }
+  await click('Clear filters');await see('Showing 1–15 of 429');
+  assert.equal(await page.getByRole('combobox',{name:'Borough'}).inputValue(),'');
+  for(const [name,selector] of [['Check request status','#lookup-number'],['Browse matching requests','#matches'],
+   ['Service request map','#service-map'],['Filter requests','#borough-filter'],['Your watches','#subscriptions'],
+   ['Activity','#activity'],['Finding your request number','#number-help'],['How to follow a request','#subscription-help']]){
+   await page.locator('footer').getByRole('button',{name,exact:true}).click();await focused(page,selector);
+  }
+
   for(const bad of ['request?request=%E0%A4%A','request?request=R209912-99','request','request?request=','watch?request=%3Cscript%3E','preview?request=R209912-99','remove?request=R209912-99']){
    await directRoute(bad,'not-found');await focused(page,mainTitle);
    assert.equal(await page.locator(mainTitle).innerText(),'Service Request Not Found');
@@ -531,6 +557,38 @@ async function urlFrom(child){
   assert.equal(await otherTab.getByRole('button',{name:'Confirm watch'}).count(),0);
   assert.deepEqual(stable(await snap(i)),newer);
   await otherTab.close();
+
+  // Render scenario updates without rewriting the underlying Core codes.
+  const checkCase=async()=>accept(await business(a,'read_case',{id:secondCase})).item;
+  const agencyField=page.locator('.fact').filter({has:page.getByText('Agency',{exact:true})}).locator('dd');
+  review.agencies=[];
+  review.feedback=[];
+  assert.equal((await checkCase()).agency,'DOT');
+  for(const [previous_agency,new_agency,display] of [
+   ['DOT','DOHMH','Department of Health and Mental Hygiene'],['DOHMH','ZZZ999','Agency name unavailable']]){
+   accept(await apply(i,{event_id:'agency-'+new_agency,at:'2026-11-28T17:0'+(4+review.agencies.length)+':00Z',
+    operation:'civic311.case_agency_changed',payload:{case_id:secondCase,previous_agency,new_agency}}),'committed');
+   if(!review.agencies.length)await directRoute('request?request='+secondCase,'request');else await reload();
+   await see('Service Request '+secondCase);
+   const core=await checkCase();
+   assert.equal(core.agency,new_agency);
+   assert.equal(await agencyField.innerText(),display);
+   assert.ok(!(await page.locator('body').innerText()).includes(new_agency));
+   review.agencies.push({case_id:secondCase,code:core.agency,display:await agencyField.innerText()});
+   await measureWidth('agency-'+new_agency);supplemental.push(await extra('agency-'+new_agency));
+   if(new_agency==='DOHMH'){
+    for(const [update_code,sentence] of [['record_corrected','The agency corrected this record.'],['inspection_logged','The agency logged an inspection.']]){
+     accept(await apply(i,{event_id:'feedback-'+update_code,at:'2026-11-28T17:04:'+ (review.feedback.length?'30':'15')+'Z',
+      operation:'civic311.case_admin_updated',payload:{case_id:secondCase,update_code}}),'committed');
+     await reload();const feedbackText=await page.locator('.agency-feedback p').innerText();
+     assert.equal(feedbackText,sentence);assert.equal((await checkCase()).admin_update_code,update_code);
+     review.feedback.push({case_id:secondCase,code:update_code,display:feedbackText});
+     await measureWidth(update_code);supplemental.push(await extra(update_code));
+    }
+   }
+  }
+  assert.equal((await activity()).length,1);assert.deepEqual((await watches()).map(w=>w.case_id),[secondCase]);
+
 
   // A separate, genuine read-only Web Host must refuse bookmarked write pages.
   const ro=await f.make('infra','readonly','scenario');
