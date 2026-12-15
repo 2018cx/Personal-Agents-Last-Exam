@@ -17,22 +17,21 @@ for(const {id,...item} of evaluation){
 }
 a.equal(smoke.length,8);
 a.ok(smoke.every(i=>ids.includes(i.id)));
-a.deepEqual(require('../gui/credits.json'),[]);
+const photos=require('../gui/photos/credits.json');
+a.deepEqual(photos,require('../gui/credits.json'));
+a.deepEqual(photos.map(p=>p.id).sort(),ids.sort());
 const credits=fs.readFileSync(path.join(gui,'credits.html'),'utf8');
-a.match(credits,/No product photographs are included/);
-a.doesNotMatch(credits,/SHA-?256|[0-9a-f]{64}|PALE|Original photo|<img\b/i);
-function inspect(dir){
- for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
-  const file=path.join(dir,entry.name);
-  if(entry.isDirectory()){inspect(file);continue;}
-  a.ok(entry.isFile(),file);
-  if(file===path.join(gui,"favicon.svg")){a.match(fs.readFileSync(file,"utf8"),/^<svg /);continue;}
-  a.doesNotMatch(file,/\.(?:jpe?g|png|gif|webp|avif|svg)$/i);
-  a.doesNotMatch(fs.readFileSync(file,'utf8'),/data:image\/|\/photos\/|<img\b|background-image\s*:\s*url/i,file);
- }
+a.equal(credits,require('../data/render-credits.cjs'));
+a.doesNotMatch(credits,/SHA-?256|[0-9a-f]{64}/i);
+for(const pic of photos){
+ const {id,title,source,author,license,license_url,sha256}=pic;
+ for(const value of [title,source,author,license,license_url,sha256])a.ok(typeof value==='string'&&value.trim(),id);
+ const bytes=fs.readFileSync(path.join(gui,'photos',id.toLowerCase()+'.jpg'));
+ a.equal(bytes.readUInt16BE(0),0xffd8,id);
+ a.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),sha256,id);
 }
-inspect(gui);
 const report=require('../data/coverage-v1.json').record_sources;
 a.equal(report.public_catalog_snapshot.items_with_original_photos,0);
+a.equal(report.public_catalog_snapshot.items_with_licensed_representative_photos,44);
 a.equal(report.by_record_kind.items.mixed_real_and_authored,44);
-console.log('PASS: 44 distinct IndyPL records match the catalog, eight smoke items match, zero packaged product photos; local favicon present.');
+console.log('PASS: 44 IndyPL records, eight smoke items, 44 SHA-256 matched representative photos and item credits.');

@@ -19,10 +19,15 @@ async function main(){
    const r=await get(url);assert.equal(r.status,200);assert.ok((await r.text()).includes(marker));
   }
   const icon=await get('/favicon.svg');assert.equal(icon.status,200);assert.match(icon.headers.get('content-type'),/image\/svg/);
-  for(let n=1;n<=44;n++)assert.equal((await get('/photos/i'+n+'.jpg')).status,404);
-  assert.deepEqual(await (await get('/credits.json')).json(),[]);
-  assert.match(await (await get('/credits.html')).text(),/No product photographs are included/);
-  console.log('Verified Web Host: all 44 former image URLs return 404; empty photo manifest and text credits served.');
+  const credits=await (await get('/photos/credits.json')).json();assert.equal(credits.length,44);
+  const page=await (await get('/credits.html')).text();
+  for(const {id,sha256} of credits){
+   const response=await get('/photos/'+id.toLowerCase()+'.jpg');
+   assert.equal(response.status,200);assert.equal(response.headers.get('content-type'),'image/jpeg');
+   assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex'),sha256);
+   assert.ok(page.includes('id="'+id+'"'));
+  }
+  console.log('Verified Web Host: favicon, 44 HTTP 200 JPEGs matching SHA-256 and all credits served.');
   const t=(await (await get('/api/tools')).json()).tools;
   assert.equal(t.length,14);assert.ok(t.every(x=>x.name.startsWith(APP+'.')));
   assert.equal((await post('/api/call',{name:'env.snapshot',arguments:{}},headers)).status,403);
