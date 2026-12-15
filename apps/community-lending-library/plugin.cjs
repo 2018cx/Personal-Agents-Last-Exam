@@ -57,7 +57,7 @@ const borrowed=(d,id,m)=>d.loans.some(l=>current(l)&&own(l,m)&&itemCopies(d,id).
 const hasCirculation=(d,id)=>itemCopies(d,id).some(c=>!c.maintenance);
 const available=(d,id)=>itemCopies(d,id).filter(c=>copyStatus(d,c)==='available').sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
 function summary(d,id,m){
- const x=need(lookup(d.items,id)), queue=forItem(d,id),pos=queue.findIndex(q=>own(q,m));
+ const x=need(lookup(d.items,id),'not_found','This item is not in the catalog.'), queue=forItem(d,id),pos=queue.findIndex(q=>own(q,m));
  const copyIds=new Set(itemCopies(d,id).map(c=>c.id)), dates=d.loans.filter(l=>current(l)&&copyIds.has(l.copy_id)).map(l=>l.due_at).sort((a,b)=>epoch(a)-epoch(b));
  return {...x,next_due_at:dates[0]??null,available:available(d,id).length,queue_length:queue.length,your_position:pos<0?null:pos+1, your_active_loan:borrowed(d,id,m), has_circulating_copy:hasCirculation(d,id)};
 }
