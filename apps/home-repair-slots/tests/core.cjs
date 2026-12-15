@@ -86,6 +86,7 @@ async function main(){
  const ispMoved=expect(await use(ispA,'reschedule_booking',{booking_id:'B1',slot_id:'S4',expected_version:ispLoaded.version,request_id:'isp-move'}),'committed');
  assert.equal(ispMoved.booking.slot_id,'S4');
  assert.equal((await use(ispA,'get_booking',{booking_id:'B1'})).booking.slot_id,'S4');
+ assert.equal((await snap(ispI)).snapshot.data.history.at(-1).prior_slot_id,'S5');
  expect(await ispI.call('env.reset',{expected_version:ispMoved.version}),'ready');
  assert.equal((await use(ispA,'get_booking',{booking_id:'B1'})).booking.slot_id,'S5');
  const ctrlI=make('infra','no-alts'),ctrlA=make('agent','no-alts');
