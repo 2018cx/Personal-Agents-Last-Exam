@@ -60,8 +60,10 @@ are removed and out-of-range links open the last available page.
 The Subscribe control creates the
 existing Core-backed watch and displays updates under Watches and activity;
 it does not request NYC subscriptions, collect credentials or send messages.
-The Agency Feedback section does not invent city notes; it shows the visible
-administrative update code when present. Public city correspondence and
+Agency Feedback describes the latest visible inspection or correction in a
+sentence. Agency names use the [NYC311 agency and agency_name fields](https://data.nyc.gov/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9).
+An unknown code is shown as “Agency name unavailable”, distinct from an
+unobserved agency. Core keeps the original values. Public city correspondence and
 specific request addresses are not part of this package.
 
 ### Current history, authority, and evidence details
