@@ -24,6 +24,13 @@ The independent App test script uses separate Agent and Infra MCP stdio
 connections. Keep Infra inaccessible to the Agent. The scenario profile is a
 read-only comparison policy; use sandbox for local business actions.
 
+The seed and `list_slots` schemas also accept the synthetic `Home network
+repair` service with `America/Los_Angeles` and `USD`. This extends the shared
+App contract for a dependent Task without changing the cabinet/Shanghai/CNY
+smoke fixture or booking operations. `tests/core.cjs` loads that second
+contract through Core, reads it as an Agent, reschedules a confirmed booking,
+and resets it. The dependent Task supplies its own seed and provenance bundle.
+
 For interactive UI verification, put this App in a disposable copy of the
 public upstream checkout as `apps/home-repair-slots`. From that runtime checkout:
 

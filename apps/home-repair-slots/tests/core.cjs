@@ -69,6 +69,25 @@ async function main(){
   expect(await i.call('env.apply_event',{event,expected_version:re.version}),'committed');
   assert.equal((await use(resumed,'get_reservation',{reservation_id:re.reservation.id})).reservation.status,'invalidated');
  }
+ const ispI=make('infra','isp-contract'),ispA=make('agent','isp-contract');
+ await Promise.all([ispI.initialize(),ispA.initialize()]);
+ const ispBase=expect(await snap(ispI)),ispData=structuredClone(ispBase.snapshot.data);
+ ispData.service='Home network repair';
+ ispData.constraints.timezone='America/Los_Angeles';
+ ispData.constraints.currency='USD';
+ ispData.providers[0].name='Westfield ISP';
+ ispData.providers[1].name='Maple Network Repair';
+ for(const slot of ispData.slots){slot.start=slot.start.replace('+08:00','-08:00');slot.end=slot.end.replace('+08:00','-08:00');}
+ const ispLoaded=expect(await ispI.call('env.load_seed',{data:ispData,expected_version:ispBase.version,virtual_now:'2027-01-12T09:00:00-08:00',bundle:ispBase.snapshot.resources.bundle,request_id:'isp-seed'}),'ready');
+ const ispSlots=expect(await use(ispA,'list_slots'));
+ assert.equal(ispSlots.service,'Home network repair');
+ assert.equal(ispSlots.constraints.timezone,'America/Los_Angeles');
+ assert.equal(ispSlots.constraints.currency,'USD');
+ const ispMoved=expect(await use(ispA,'reschedule_booking',{booking_id:'B1',slot_id:'S4',expected_version:ispLoaded.version,request_id:'isp-move'}),'committed');
+ assert.equal(ispMoved.booking.slot_id,'S4');
+ assert.equal((await use(ispA,'get_booking',{booking_id:'B1'})).booking.slot_id,'S4');
+ expect(await ispI.call('env.reset',{expected_version:ispMoved.version}),'ready');
+ assert.equal((await use(ispA,'get_booking',{booking_id:'B1'})).booking.slot_id,'S5');
  const ctrlI=make('infra','no-alts'),ctrlA=make('agent','no-alts');
  await Promise.all([ctrlI.initialize(),ctrlA.initialize()]);
  const baseline=expect(await snap(ctrlI));const limited=structuredClone(baseline.snapshot.data);limited.constraints.budget_minor=10000;
@@ -76,6 +95,6 @@ async function main(){
  const pick=expect(await use(ctrlA,'select_slot',{slot_id:'S1',expected_version:limitedLoad.version,request_id:'no-alt-select'}),'committed');
  expect(await ctrlI.call('env.apply_event',{event,expected_version:pick.version}),'committed');
  const none=expect(await use(ctrlA,'list_slots'));assert.deepEqual(none.slots,[]);assert.equal(none.booking_ids.length,8);
- console.log('PASS: real stdio MCP two-session race, exact replay/conflict, stale/invalidated/reconfirmed denial, atomic move/cancel, scoped no-result, and two fresh reset/replays.');
+ console.log('PASS: real stdio MCP two-session race, exact replay/conflict, stale/invalidated/reconfirmed denial, atomic move/cancel, ISP schema/load/read/move/reset, scoped no-result, and two fresh reset/replays.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.allSettled(clients.map(c=>c.close()));staged.cleanup();fs.rmSync(state,{force:true,recursive:true});});

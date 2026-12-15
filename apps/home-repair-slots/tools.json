@@ -128,12 +128,14 @@
             },
             "timezone": {
               "enum": [
-                "Asia/Shanghai"
+                "Asia/Shanghai",
+                "America/Los_Angeles"
               ]
             },
             "currency": {
               "enum": [
-                "CNY"
+                "CNY",
+                "USD"
               ]
             },
             "budget_minor": {
@@ -153,7 +155,8 @@
         },
         "service": {
           "enum": [
-            "Cabinet-hinge adjustment"
+            "Cabinet-hinge adjustment",
+            "Home network repair"
           ]
         },
         "reservation_id": {
