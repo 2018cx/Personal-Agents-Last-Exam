@@ -7,7 +7,9 @@ does not own the clock, database, authorization or a second session state.
 Use either request-number form to look up a case. The immediately visible
 map groups all matches by borough and filters on click or keyboard. The inclusive
 New York date range, Problem Area and Problem narrow Core-visible requests
-before pagination.
+before pagination. A reversed linked date range is removed with a notice;
+other valid filters remain. An unknown page opens a dedicated Page not
+found view with a way back to lookup.
 On the detail page, Subscribe opens the Core-backed watch settings. Reporting
 dates, status, problem and agency are readable in two unboxed columns;
 administrative updates are presented in Agency Feedback. Review, discard,
