@@ -299,7 +299,7 @@
   {
     "shot": "30-evaluation-catalog.png",
     "run": "lending-review-evaluation",
-    "expected": "44 item summaries checked against Core, with text in place of photos; category sidebar, result count, paging and sorting.",
+    "expected": "44 item summaries checked against Core, with representative photos; category sidebar, result count, paging and sorting.",
     "observed": "Catalog | Availability, 10PC Pliers and Wrench Set, 2-in-1 Laser Tape Measure | Core: 1 open holds, 2 active loans, 0 pending desk requests and 1 queue entries",
     "version": {
       "epoch": 2,
