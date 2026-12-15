@@ -83,9 +83,14 @@ const field=(name,value)=>el('tr',{},el('th',{scope:'row'},name),el('td',{},Arra
 const table=(headers,lines,empty)=>lines.length?el('div',{class:'scroll-table'},el('table',{},el('thead',{},el('tr',{},...headers.map(h=>el('th',{scope:'col'},h)))),el('tbody',{},...lines))):p(empty);
 const cell=(...x)=>el('td',{},...x);
 const short=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',day:'numeric',month:'short',year:'numeric'}).format(new Date(t));
-// Text-only catalog: product descriptions come from the same Core records as availability.
+// Representative images are local assets; names, descriptions and availability stay in Core.
 function itemSummary(i){
- return el('div',{class:'item-summary'},p(i.description),el('small',{class:'no-photo'},'No photo available'));
+ const media=el('div',{class:'item-summary'});
+ if(/^I(?:[1-9]|[123][0-9]|4[0-4])$/.test(i.id)){
+  media.append(el('img',{src:'/photos/'+i.id.toLowerCase()+'.jpg',alt:i.name}),
+    el('a',{class:'photo-credit',href:'/credits.html#'+i.id,'aria-label':'Photo credit for '+i.name},'Photo credit'));
+ }
+ media.append(p(i.description));return media;
 }
 function calendar(item,copies,clock){
  const base=new Date(clock), cal=el('section',{class:'availability-calendar'},el('h3',{},'Availability'),p('Due dates are expected, not guaranteed. Reservable copies are verified on confirmation.'));
@@ -302,9 +307,11 @@ async function init(){
   '#app .item-grid.attachment-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;}',
   '#app .item-grid.is-list {grid-template-columns:1fr;}',
   '#app .item-grid .row-top {display:block;}',
-  '#app .item-summary {display:flex;flex-direction:column;justify-content:space-between;gap:.8rem;padding:.9rem 1rem;background:#f4f7fa;border-left:3px solid #c8d7e4;border-radius:3px;color:#33445c;}',
+  '#app .item-summary {display:flex;flex-direction:column;justify-content:flex-start;gap:.4rem;min-width:0;padding:.9rem 1rem;background:#f4f7fa;border-left:3px solid #c8d7e4;border-radius:3px;color:#33445c;}',
   '#app .item-summary p {margin:0;font-size:14px;line-height:1.5;}',
-  '#app .no-photo {display:block;font-size:12px;color:#536579;}',
+  '#app .item-summary img {width:100%;height:154px;object-fit:contain;display:block;background:white;border-radius:3px;}',
+  '#app .item-media img {height:210px;}',
+  '#app .photo-credit {font-size:12px;align-self:flex-end;color:#195080;}',
   '#app .item-grid .record {display:grid;grid-template-rows:auto 1fr auto auto;align-items:stretch;}',
   '#app .item-grid .record > button {align-self:end;}',
   '#app .item-media {display:flex;flex-direction:column;gap:1rem;}',
