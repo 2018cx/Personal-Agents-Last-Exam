@@ -33,7 +33,7 @@ async function main(){
    const host=await start({app:APP,registry:p.registry,run,stateDir,profile:'sandbox'});hosts.push(host);
    const page=await browser.newPage({viewport:{width:1280,height:850}}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   page.on('request',r=>{if(r.resourceType()==='image'||new URL(r.url()).origin!==host.url)errors.push('Unexpected asset or external request');});
+   page.on('request',r=>{if((r.resourceType()==='image'&&new URL(r.url()).pathname!=='/favicon.svg')||new URL(r.url()).origin!==host.url)errors.push('Unexpected asset or external request');});
    page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text());});
    const press=label=>page.getByRole('button',{name:label,exact:true}).click();
    const text=str=>page.getByText(str,{exact:false}).first().waitFor({state:'visible'});

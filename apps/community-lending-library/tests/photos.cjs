@@ -26,6 +26,7 @@ function inspect(dir){
   const file=path.join(dir,entry.name);
   if(entry.isDirectory()){inspect(file);continue;}
   a.ok(entry.isFile(),file);
+  if(file===path.join(gui,"favicon.svg")){a.match(fs.readFileSync(file,"utf8"),/^<svg /);continue;}
   a.doesNotMatch(file,/\.(?:jpe?g|png|gif|webp|avif|svg)$/i);
   a.doesNotMatch(fs.readFileSync(file,'utf8'),/data:image\/|\/photos\/|<img\b|background-image\s*:\s*url/i,file);
  }
@@ -34,4 +35,4 @@ inspect(gui);
 const report=require('../data/coverage-v1.json').record_sources;
 a.equal(report.public_catalog_snapshot.items_with_original_photos,0);
 a.equal(report.by_record_kind.items.mixed_real_and_authored,44);
-console.log('PASS: 44 distinct IndyPL records match the catalog, eight smoke items match, zero packaged photos or image references.');
+console.log('PASS: 44 distinct IndyPL records match the catalog, eight smoke items match, zero packaged product photos; local favicon present.');

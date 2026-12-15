@@ -18,6 +18,7 @@ async function main(){
   for(const [url,marker] of [['/','Community Lending Library'],['/app.js','Activity and receipts']]){
    const r=await get(url);assert.equal(r.status,200);assert.ok((await r.text()).includes(marker));
   }
+  const icon=await get('/favicon.svg');assert.equal(icon.status,200);assert.match(icon.headers.get('content-type'),/image\/svg/);
   for(let n=1;n<=44;n++)assert.equal((await get('/photos/i'+n+'.jpg')).status,404);
   assert.deepEqual(await (await get('/credits.json')).json(),[]);
   assert.match(await (await get('/credits.html')).text(),/No product photographs are included/);
