@@ -109,7 +109,7 @@ function write(bar,label,op,args,version,token,done,cls='se-primary'){
    if(e.confirmedError){
     // Never replay a rejected version or silently confirm against a newer one.
     pending=null;
-    await display('manage',friendly(e),'replace');
+    await display('manage',{error:friendly(e)},'replace');
    }else{
     b.disabled=false;b.textContent='Retry '+label;
     say('We did not get a response. Retry this request or check your subscription activity.',true);
@@ -148,7 +148,7 @@ function activityDetail(plan,event){
  if(event.amount_minor!==undefined)return price(plan,event.amount_minor);
  if(event.kind==='paid_access_ended')return 'Free plan started';
  if(!event.effective_at)return '—';
- return (event.kind==='cancellation_revoked'?'Renewal kept for ':'Paid access until ')+date(event.effective_at);
+ return (event.kind==='cancellation_revoked'?'Renews on ':'Paid access until ')+date(event.effective_at);
 }
 function startChange(x,bar,token,action){
  const cancel=action==='cancel';
@@ -306,7 +306,7 @@ async function display(target=view,notice='',mode='push',route=null){
   }else if(target==='activity'){
    const events=stateHistory(x);
    area.append(backToAccount(),card('Subscription history',events.length?
-    table(['Date (UTC)','Activity','Details (UTC)'],events.map(r=>[date(r.at),historyLabel[r.kind],activityDetail(x.plan,r)])):
+    table(['Date (UTC)','Activity','Details'],events.map(r=>[date(r.at),historyLabel[r.kind],activityDetail(x.plan,r)])):
     el('p',{},'No subscription activity yet.')));
   }else if(target==='result'){
    if(!result){
@@ -316,6 +316,18 @@ async function display(target=view,notice='',mode='push',route=null){
     return;
    }
    const cancel=result.action==='cancel';
+   // Core appends receipts in decision order; several can share a timestamp.
+   // A historic receipt must never predict the current plan from an old decision.
+   const superseded=result!==x.receipts.at(-1);
+   if(superseded||Date.parse(result.effective_at)<=Date.parse(x.virtual_now)){
+    const detail=superseded
+     ?(cancel?'This cancellation was later withdrawn.':'A new cancellation was scheduled after this withdrawal.')
+     :(cancel?'Paid access ended on ':'The cancellation was withdrawn before ')+date(result.effective_at)+' (UTC).';
+    area.replaceChildren(heading('Subscription confirmation'),
+     card(decisions[result.action],muted('Confirmed '+date(result.confirmed_at)+' (UTC).'),el('p',{},detail)),
+     planCard(x),actions(button('View subscription activity',()=>display('activity'),'se-primary'),backToAccount()),message);
+    return;
+   }
    area.replaceChildren(heading(decisions[result.action]),card(cancel?'Your plan will change to Free':'Your plan stays active',
      el('p',{},cancel?'Your paid access continues until '+date(result.effective_at)+' (UTC). Then your plan changes to Free.':'Your scheduled cancellation was withdrawn. Your plan continues after '+date(result.effective_at)+' (UTC).'),
      changeDetails(x,cancel,result.effective_at),muted('Confirmed '+date(result.confirmed_at)+' (UTC).'),
@@ -356,7 +368,7 @@ async function display(target=view,notice='',mode='push',route=null){
       actions(yes,cancel?button('Back',()=>backStep('reason')):'',back)),message);
    }
   }
-  if(notice)say(notice);
+  if(notice)say(notice.error||notice,Boolean(notice.error));
  }catch(e){
   if(token===generation){
    say(friendly(e),true);
