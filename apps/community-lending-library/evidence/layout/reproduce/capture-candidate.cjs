@@ -23,14 +23,14 @@ async function main(){
   await agent.initialize();
   const page=await browser.newPage({viewport:{width:1280,height:850},deviceScaleFactor:1});
   const fail=[]; page.on('pageerror',e=>fail.push(e.message));page.on('console',m=>{if(m.type()==='error')fail.push(m.text())});
-  page.on('request',r=>{if((r.resourceType()==='image'&&new URL(r.url()).pathname!=='/favicon.svg')||new URL(r.url()).origin!==host.url)fail.push('Unexpected asset or external request');});
+  page.on('request',r=>{if(new URL(r.url()).origin!==host.url)fail.push('Unexpected asset or external request');});
   const {execFileSync}=require('node:child_process');
   const js=execFileSync(process.env.PYTHON||'python3',['-c','from layout_facts import FACTS; print(FACTS)'],{encoding:'utf8',cwd:process.env.PALE_LAYOUT_DIR});
   const measure=async name=>{
    await page.evaluate('document.fonts.ready');
    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
-   assert.equal(await page.locator('article img, article .photo-credit').count(),0);
-   assert.equal(await page.locator('.no-photo').count(),name==='catalog-browse'?12:1);
+   await page.locator('article img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+   assert.equal(await page.locator('.photo-credit').count(),name==='catalog-browse'?12:1);
    const f=await page.evaluate('('+js+')()'), shot='candidate-'+name+'.jpg';
    assert.equal(f.viewport,1280);
    await page.screenshot({path:path.join(out,shot),type:'jpeg',quality:70,fullPage:true,clip:{x:0,y:0,width:f.viewport,height:Math.min(2400,f.scroll_h)}});
@@ -63,9 +63,9 @@ async function main(){
    const expected=n===1?'1 copy currently available.':n+' copies currently available.';
    const actual=await page.locator('.availability-calendar p').last().innerText();
    assert.equal(actual,expected,id);
-   assert.equal(await page.locator('.item-media .no-photo').innerText(),'No photo available');
+   assert.equal(await page.locator('.item-media img').getAttribute('src'),'/photos/'+id.toLowerCase()+'.jpg');
    assert.equal(await page.locator('.item-summary p').innerText(),item.description);
-   assert.equal(await page.locator('article img, article .photo-credit').count(),0);
+   await page.locator('article img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
    assert.doesNotMatch(await page.locator('body').innerText(),/Not listed|\b(?:fictional|simulated|demonstration)\b/i);
    counts.set(n,(counts.get(n)||0)+1);
    if(['I6','I26','I29','I37'].includes(id)){

@@ -30,7 +30,7 @@ async function main(){
    const page=await browser.newPage({viewport,deviceScaleFactor:1});
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   page.on('request',r=>{if((r.resourceType()==='image'&&new URL(r.url()).pathname!=='/favicon.svg')||new URL(r.url()).origin!==host.url)errors.push('Unexpected asset or external request');});
+   page.on('request',r=>{if(new URL(r.url()).origin!==host.url)errors.push('Unexpected asset or external request');});
    page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
    const button=name=>page.getByRole('button',{name,exact:true});
    const result=txt=>page.locator('.result-bar').getByText(txt,{exact:true}).waitFor();
@@ -38,9 +38,9 @@ async function main(){
    const readyForCapture=async expected=>{
     await page.evaluate('document.fonts.ready');
     await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
-    assert.equal(await page.locator('article img, article .photo-credit').count(),0);
+    await page.locator('article img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
     const names=await page.locator('.item-grid h3, article h2:not(:text-is("Catalog"))').allTextContents();
-    assert.deepEqual(await page.locator('.item-summary .no-photo').allTextContents(),expected.map(()=>'No photo available'));
+    assert.deepEqual(await page.locator('.item-summary img').evaluateAll(images=>images.map(img=>img.alt)),expected);
     assert.deepEqual(names,expected);
    };
    const fit=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
@@ -76,8 +76,11 @@ async function main(){
    await fit();
    await page.screenshot({path:path.join(out,viewport.width+'-unknown.png'),fullPage:true});
    await button('Back to catalog').click();await result('1–12 of 44 results');
+   await page.locator('.photo-credit').first().click();
+   assert.equal(await page.locator('main article').count(),44);
+   await fit();
    assert.deepEqual(errors,[]);
-   proof.viewports.push({viewport,displayed_page_2:all.slice(24),item:{name:detail.item.name,id:detail.item.id,copies:detail.copies.length},observations:['Core catalog match','page size 24', 'reload keeps page 2', 'Core item/copy match','back restores page 2','20/20 page 2 summaries and detail show text in place of photos','forward restores item','unknown item and back to catalog','no horizontal overflow','no browser errors']});
+   proof.viewports.push({viewport,displayed_page_2:all.slice(24),item:{name:detail.item.name,id:detail.item.id,copies:detail.copies.length},observations:['Core catalog match','page size 24', 'reload keeps page 2', 'Core item/copy match','back restores page 2','20/20 page 2 summaries and detail show decoded local photos','forward restores item','unknown item recovery','44 credits visible','no horizontal overflow','no browser errors']});
    await page.close();
   }
   const after=await infra.call('env.snapshot');
