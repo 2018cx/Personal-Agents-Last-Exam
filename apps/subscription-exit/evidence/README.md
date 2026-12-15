@@ -12,6 +12,14 @@ Scope: [approved plan](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/b
 
 See the [integrated report](layout/report/index.html) and [raw #319 score](layout/layout-compare.txt). All three matching pairs are captured. Official v9 scores two: its 12-text-box threshold leaves the original empty payment page unscored. The [supplemental empty-state comparison](layout/sparse-payment/report/index.html) applies a lower text-box threshold to both pages separately. Remaining steps are App-only evidence with the relevant original-account requirements listed in the report. Official Spotify Help is linked only as a source for workflow behavior.
 
+## December 15 receipt and notice regression
+
+[Review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/20#issuecomment-7726891855) · [Browser steps](../tests/review-browser.cjs) · [Core readbacks](review-trace.json)
+
+1. Save the cancellation result link, withdraw in the other tab and reopen the link. It identifies the withdrawn cancellation and shows the current plan. The regression repeats this after two cycles at one clock time, checks the old links after another cancellation, and reopens the last result at the exact Free boundary. Reads leave the version, data and receipts unchanged.
+2. Competing writes in two tabs now show the [error notice](implementation/14-stale-denied.png). The browser checks the error class and computed background for both cancellation and withdrawal, at preparation and confirmation.
+3. [Activity](implementation/08-activity-after-reload.png) uses Date (UTC), Activity and Details. The fixed-clock test checks “Renews on 1 February 2026” after withdrawal at both desktop and mobile widths.
+
 ## December 14 interaction regression
 
 [Review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/20#issuecomment-7693091839) · [Test](../tests/review-browser.cjs) · [Desktop and mobile Core observations](review-trace.json)

@@ -96,6 +96,27 @@
       "width": 1280,
       "height": 900
     },
+    "check": "withdrawn-receipt",
+    "title": "Subscription confirmation",
+    "version": {
+      "epoch": 8,
+      "revision": 8
+    },
+    "now": "2026-01-15T10:00:00.000Z",
+    "status": "paid_active",
+    "open": 0,
+    "decisions": [
+      "cancel",
+      "revoke",
+      "cancel",
+      "revoke"
+    ]
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
     "check": "expiry",
     "title": "Subscription activity",
     "version": {
@@ -113,6 +134,28 @@
       "cancel"
     ],
     "freshConfirmation": true
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "check": "expired-receipt",
+    "title": "Subscription confirmation",
+    "version": {
+      "epoch": 8,
+      "revision": 12
+    },
+    "now": "2026-02-01T00:00:00.000Z",
+    "status": "free",
+    "open": 0,
+    "decisions": [
+      "cancel",
+      "revoke",
+      "cancel",
+      "revoke",
+      "cancel"
+    ]
   },
   {
     "viewport": {
@@ -254,6 +297,27 @@
       "width": 390,
       "height": 640
     },
+    "check": "withdrawn-receipt",
+    "title": "Subscription confirmation",
+    "version": {
+      "epoch": 20,
+      "revision": 8
+    },
+    "now": "2026-01-15T10:00:00.000Z",
+    "status": "paid_active",
+    "open": 0,
+    "decisions": [
+      "cancel",
+      "revoke",
+      "cancel",
+      "revoke"
+    ]
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 640
+    },
     "check": "expiry",
     "title": "Subscription activity",
     "version": {
@@ -271,6 +335,28 @@
       "cancel"
     ],
     "freshConfirmation": true
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 640
+    },
+    "check": "expired-receipt",
+    "title": "Subscription confirmation",
+    "version": {
+      "epoch": 20,
+      "revision": 12
+    },
+    "now": "2026-02-01T00:00:00.000Z",
+    "status": "free",
+    "open": 0,
+    "decisions": [
+      "cancel",
+      "revoke",
+      "cancel",
+      "revoke",
+      "cancel"
+    ]
   },
   {
     "viewport": {
