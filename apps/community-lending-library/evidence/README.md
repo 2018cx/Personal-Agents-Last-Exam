@@ -1,14 +1,14 @@
 # IndyPL catalog and circulation validation
 
-All [44 item records](../data/indy-public-facts.json) are retained. The catalog and detail pages use Core text descriptions in place of photographs. The [catalog checks](catalog-photo-review.md) cover all 44 item pages, the old image routes and the zero, singular and plural availability labels. The [photo manifest](../gui/credits.json) is empty.
+All [44 item IDs](../data/indy-public-facts.json) retain their categories. I25, I27, I39 and I42 now use the same library’s Sewing Machine, Beginner’s Peg Puzzle Set, Bungee Cords and Stencil Set listings. The catalog and detail pages use Core text descriptions alongside licensed photographs. The [catalog checks](catalog-photo-review.md) cover all 44 item pages, all local image routes and the zero, singular and plural availability labels. The [photo manifest](../gui/photos/credits.json) links authors, source pages, licenses and file hashes.
 
 The two public layout comparisons pair the existing KDLA myTurn references with freshly captured IndyPL candidate states. KDLA is a workflow reference, not the inventory source. No real stock, borrower information or circulation actions were imported. All 34 implementation screens below were recaptured through the shared Web Host.
 
-[Approved plan](https://github.com/2018cx/Personal-Agents-Last-Exam/blob/8dc6998b3520e093e17f73aa4263dedd36be8b98/proposals/environment/community-lending-library.md) · [Re-review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50#issuecomment-7693083527) · [Capture manifest](revision.json) · [Layout report](layout/report/index.html) · [Official comparator output](layout/layout-compare.txt)
+[Approved plan](https://github.com/2018cx/Personal-Agents-Last-Exam/blob/8dc6998b3520e093e17f73aa4263dedd36be8b98/proposals/environment/community-lending-library.md) · [Re-review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50#issuecomment-7727481642) · [Capture manifest](revision.json) · [Layout report](layout/report/index.html) · [Official comparator output](layout/layout-compare.txt)
 
 ## Same-state desktop layout comparison
 
-The current IndyPL catalog and detail views were captured on December 14 and scored against two photo-loaded myTurn reference states from December 3 using the official v9 comparator. [Report, raw metrics, capture scripts, and limits](layout/README.md).
+The current IndyPL catalog and detail views were captured on December 15 and scored against two photo-loaded myTurn reference states from December 3 using the official v9 comparator. [Report, raw metrics, capture scripts, and limits](layout/README.md).
 
 ## Side-by-side comparisons
 
