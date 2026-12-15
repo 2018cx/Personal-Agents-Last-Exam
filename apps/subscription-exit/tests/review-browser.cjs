@@ -1,5 +1,5 @@
 'use strict';
-// Regression cases for the December 14 interaction review. Driven by browser.cjs
+// Regression cases for the December 14–15 interaction reviews. Driven by browser.cjs
 // on the real Web Host; only the reply to a committed write is fault-injected.
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const {at,withBundle}=require('../evaluation/build.cjs');
@@ -99,8 +99,14 @@ module.exports=async function review({browser,host,infra,agent,snap,initial,obse
   });
   const conflict=async name=>{
    const before=await snap(),count=writes.length;
-   await button(name).click();await text(stale);await heading('Subscription options');
+   // Successive conflicts can render the same notice. Wait for this click's
+   // Manage render, not a matching message still visible from the last race.
+   const previous=await button(name).elementHandle();
+   await button(name).click();await p.waitForFunction(old=>!old.isConnected,previous);
+   await text(stale);await heading('Subscription options');
    assert.equal(writes.length,count+1);assert.equal(writes.at(-1).status,'stale_version');
+   assert.equal(await p.locator('.se-notice.se-error').textContent(),stale);
+   assert.equal(await p.locator('.se-notice').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(73, 46, 53)');
    await unchanged(before);await focused();
    return writes.at(-1).args;
   };
@@ -141,6 +147,7 @@ module.exports=async function review({browser,host,infra,agent,snap,initial,obse
   await p.goBack();await heading('Subscription options');await click(resume,'Compare your benefits');
   await continueToReview();
   await continueToReview(other);await click('Confirm cancellation','Your plan will change to Free',other);
+  const originalCancellation=other.url();
   await conflict('Confirm cancellation');assert.equal((await status()).receipts.length,1);
   await capture('stale-confirm',{observed:writes.at(-1).status});
   await go('manage','Subscription options',other);
@@ -150,6 +157,13 @@ module.exports=async function review({browser,host,infra,agent,snap,initial,obse
   await click(resume,'Keep your subscription');
   await click('Confirm withdrawal','Your plan stays active',other);
   await conflict('Confirm withdrawal');assert.equal((await status()).receipts.length,2);
+  const originalWithdrawal=other.url();
+  const afterWithdrawal=await snap();
+  await other.goto(originalCancellation);await heading('Your plan',other);
+  await other.reload();await text('This cancellation was later withdrawn.',other);
+  await text('Active',other);await heading('Individual',other);
+  assert.doesNotMatch(await other.locator('main').innerText(),/will change to Free|Plan after the change/);
+  await unchanged(afterWithdrawal);
   // No page reload after conflicts. A new write has a new id/version;
   // each uncertain reply, in contrast, retries the exact same payload.
   await lost('prepare_cancellation','Cancel subscription','Compare your benefits');
@@ -166,11 +180,20 @@ module.exports=async function review({browser,host,infra,agent,snap,initial,obse
   assert.equal(new Set(active.receipts.map(r=>r.confirmed_at)).size,1);
   await click('View subscription activity','Subscription history');
   assert.equal(await p.getByRole('table').count(),1);
+  assert.deepEqual(await p.locator('thead th').allTextContents(),['Date (UTC)','Activity','Details']);
+  assert.equal(await p.locator('tbody tr').first().locator('td').last().textContent(),'Renews on 1 February 2026');
   const order=await p.locator('tbody tr td:nth-child(2)').allTextContents();
   assert.equal(order.length,17);
   assert.deepEqual(order.slice(0,4),['Cancellation withdrawn','Cancellation scheduled','Cancellation withdrawn','Cancellation scheduled']);
   await capture('same-time',{order:order.slice(0,4),staleWrites:writes.filter(w=>w.status==='stale_version').map(w=>w.op),
    identicalPayloadReplays:writes.filter(w=>w.duplicate).map(w=>w.op)});
+
+  // View a cancelled receipt after two cycles at one clock time. No read may write.
+  const beforeReopen=await snap();
+  await p.goto(originalCancellation);await heading('Your plan');
+  await p.reload();await text('This cancellation was later withdrawn.');await text('Active');
+  await capture('withdrawn-receipt');await unchanged(beforeReopen);
+  await click('View subscription activity','Subscription history');
 
   // Change the revision without closing the draft: no auto-confirm, an
   // explicit click after Resume commits on the fresh version with a new ID.
@@ -186,6 +209,12 @@ module.exports=async function review({browser,host,infra,agent,snap,initial,obse
   assert.deepEqual(writes.at(-1).args.expected_version,live.version);
   assert.notEqual(writes.at(-1).args.request_id,oldConfirm.request_id);
   assert.equal((await status()).receipts.length,5);
+  const currentCancellation=p.url(),afterReschedule=await snap();
+  await other.goto(originalWithdrawal);await text('A new cancellation was scheduled after this withdrawal.',other);
+  await text('Ending at the next billing date',other);
+  await other.goto(originalCancellation);await text('This cancellation was later withdrawn.',other);
+  await text('Ending at the next billing date',other);
+  await unchanged(afterReschedule);
   await click('View subscription activity','Subscription history');
   assert.equal(await p.getByText('Paid access ended',{exact:true}).count(),0);
   await advance('2026-02-01T00:00:00Z',id('expiry'));
@@ -194,6 +223,10 @@ module.exports=async function review({browser,host,infra,agent,snap,initial,obse
   assert.equal(await p.locator('tbody tr').first().locator('td').first().textContent(),'1 February 2026');
   assert.equal((await status()).entitlement.access,'free');
   await capture('expiry',{freshConfirmation:true});await unchanged(ended);
+  await p.goto(currentCancellation);await heading('Echo Arbor Free');
+  await text('Paid access ended on 1 February 2026 (UTC).');
+  assert.doesNotMatch(await p.locator('main').innerText(),/will change to Free|Plan after the change/);
+  await capture('expired-receipt');await unchanged(ended);
 
   const empty={seed:{...initial.data,status:'free',history:[],saved:[]},binding:initial.binding,virtual_now:initial.virtual_now};
   await load(empty,id('empty'));
