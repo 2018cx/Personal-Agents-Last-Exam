@@ -1,5 +1,26 @@
 # Page-by-page evidence
 
+## December 16: request links, favicon and refreshed captures
+
+[Re-review of c5ce914](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/268#issuecomment-7760159766).
+Opening `#/request?request=%E0%A4%A` now lands on `#/not-found` with
+“Enter a valid service request number.” Reload preserves that message;
+Try again focuses the lookup field. A valid but absent number is still shown.
+Each viewport trace records the normalized links in `review.invalidLinks` and
+the HTTP 200 response and decoded dimensions for the local [311 icon](../gui/public/favicon.ico)
+in `review.favicon`.
+
+| Retaken on the Web Host | Desktop | Mobile |
+|---|---|---|
+| Updated record | [1280 px](implementation/supplement-agency-feedback.png) | [390 px](implementation/mobile-supplement-agency-feedback.png) |
+| Department of Health and Mental Hygiene | [1280 px](implementation/supplement-agency-DOHMH.png) | [390 px](implementation/mobile-supplement-agency-DOHMH.png) |
+| Unknown agency | [1280 px](implementation/supplement-agency-ZZZ999.png) | [390 px](implementation/mobile-supplement-agency-ZZZ999.png) |
+| Correction | [1280 px](implementation/supplement-record_corrected.png) | [390 px](implementation/mobile-supplement-record_corrected.png) |
+| Inspection | [1280 px](implementation/supplement-inspection_logged.png) | [390 px](implementation/mobile-supplement-inspection_logged.png) |
+| Page not found | [1280 px](implementation/supplement-unknown-page.png) | [390 px](implementation/mobile-supplement-unknown-page.png) |
+| Reversed range | [1280 px](implementation/supplement-reversed-dates.png) | [390 px](implementation/mobile-supplement-reversed-dates.png) |
+| Invalid request | [1280 px](implementation/supplement-malformed-request.png) | [390 px](implementation/mobile-supplement-malformed-request.png) |
+
 ## December 15: agency feedback and shared links
 
 [Re-review of fc9ed0f](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/268#issuecomment-7726964653).
@@ -76,9 +97,8 @@ Mobile: [request](implementation/mobile-supplement-request-number.png) ·
   request-number help link. See [borough selection](implementation/supplement-map-borough-filter.png)
   and [retired number rejection](implementation/supplement-legacy-lookup.png). The detail
   page groups unboxed values into two columns, places Subscribe before them
-  and presents the latest update in Agency Feedback. The [December 14
-  capture](implementation/supplement-agency-feedback.png) predates the
-  sentence formatting; see the December 15 captures above for current wording.
+  and presents the latest update in Agency Feedback. The [updated record](implementation/supplement-agency-feedback.png)
+  reads “The agency corrected this record.”
 - The candidate follows real action boundaries: the browser tests check date,
   problem and borough filters; expected Core reads; save/edit/remove/acknowledge
   with access rules; clean-context deep links; and no client-side JS errors
@@ -114,8 +134,8 @@ The original Subscribe setup capture was taken on December 1 UTC in the same Chr
 
 Actual Chromium, viewport 1280×850 (separate mobile run at 390×844), shared PALE Web Host runtime 1.6.0 /
 Core API 1.2.0; run `browser`, local account `resident-demo`. Desktop and
-[mobile interaction traces](implementation/mobile-browser.json) have 19 numbered and 14 supplementary views apiece.
-The branch runtime matches main `ee1be4bf7f991443a531f49180a6b27f900ba746`; screenshot filenames and
+[mobile interaction traces](implementation/mobile-browser.json) have 19 numbered and 21 supplementary views apiece.
+The branch runtime matches main `02a6c570be386b9b0fb52437439313efafc66eb5`; screenshot filenames and
 browser build are in [browser.json](implementation/browser.json).
 The latest checked-out implementation is recorded by the enclosing commit
 rather than self-embedding its eventual hash. Independent Core Agent/Infra
