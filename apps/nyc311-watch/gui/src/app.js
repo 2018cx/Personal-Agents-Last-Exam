@@ -68,6 +68,9 @@ function restoreRoute(){
  filters={...(caseId?{case_id:parseNumber(caseId)}:{}),...(boroughs.includes(borough)?{borough}:{}),
   ...(['open','in_progress','closed'].includes(status)?{status}:{}),
   ...(validDay(from)?{from}:{}),...(validDay(to)?{to}:{}),...(kind?{kind:kind.slice(0,120)}:{}),...(problem?{problem:problem.slice(0,160)}:{})};
+ // A malformed byte sequence can decode to U+FFFD. Keep only valid IDs
+ // in the not-found link, including when an old link is opened directly.
+ if(page==='Not found'&&!validID(filters.case_id))delete filters.case_id;
  const reversed=filters.from&&filters.to&&filters.from>filters.to;
  if(reversed){delete filters.from;delete filters.to;offset=0;}
  draft=ordered((q.get('changes')||'').split(','));
@@ -152,7 +155,7 @@ function parseNumber(text){
 }
 const validID=value=>typeof value==='string'&&/^[A-Za-z0-9][-A-Za-z0-9_]{0,79}$/.test(value);
 function missing(value){
- id=null;offset=0;filters=value?{case_id:value.slice(0,80)}:{};
+ id=null;offset=0;filters=validID(value)?{case_id:value}:{};
  return navTo('Not found',undefined,{replace:true});
 }
 const mapBoroughs=['BRONX','MANHATTAN','QUEENS','BROOKLYN','STATEN ISLAND'];
@@ -391,7 +394,7 @@ function missingPage(){
 }
 function notFound(){
  const number=filters.case_id;
- out.append(el('section',{class:'not-found'},el('p',{class:'notice'},number?'Service request '+number+' was not found.':'Enter a service request number to look up its status.'),
+ out.append(el('section',{class:'not-found'},el('p',{class:'notice'},number?'Service request '+number+' was not found.':'Enter a valid service request number.'),
   btn('Try again',()=>toLookup('lookup-number'))));
 }
 async function show(next=page,message){
