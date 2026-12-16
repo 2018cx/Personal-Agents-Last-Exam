@@ -37,6 +37,7 @@
       "required": false,
       "data": {
         "page": "gui/index.html",
+        "icon": "gui/favicon.svg",
         "controller": "gui/src/app.js",
         "audience": [
           "agent",
