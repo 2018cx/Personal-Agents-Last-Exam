@@ -64,7 +64,7 @@ layout.replaceSync(`
 @media (max-width:620px) { #app .portal-grid { grid-template-columns:minmax(0,1fr); } #app .toolbar { padding:16px 0; } }
 `);
 document.adoptedStyleSheets=[...document.adoptedStyleSheets,layout];
-const root=document.querySelector('#app'),stage=el('section',{'aria-label':'Refund request workspace'}),status=el('p',{role:'status','aria-live':'polite',class:'result'}),nav=el('nav',{class:'actions','aria-label':'Navigation'});
+const root=document.querySelector('#app'),stage=el('section',{'aria-label':'Refund request details'}),status=el('p',{role:'status','aria-live':'polite',class:'result'}),nav=el('nav',{class:'actions','aria-label':'Navigation'});
 status.hidden=true;
 root.replaceChildren(
  el('header',{class:'toolbar'},el('div',{class:'brand'},el('span',{class:'brand-mark','aria-hidden':'true'},'↶'),el('div',{},el('h1',{},'Paperfield Goods'),el('small',{},'Returns portal')))),
@@ -85,11 +85,12 @@ async function call(op,args){
  return r;
 }
 const eligibility=(o,requests)=>requests.some(q=>q.status==='dispatched')?'Request already dispatched':({eligible:'Eligible for refund request',expired:'Return deadline passed',ineligible:'Not eligible',already_requested:'An active request already exists'})[o.eligibility];
-const fmtDate=new Intl.DateTimeFormat(navigator.languages,{year:'numeric',month:'short',day:'numeric'});
-const fmtTime=new Intl.DateTimeFormat(navigator.languages,{hour:'numeric',minute:'2-digit'});
-const fmtZone=new Intl.DateTimeFormat(navigator.languages,{timeZoneName:'short'});
+const pageLanguage=document.documentElement.lang||'en';
+const fmtDate=new Intl.DateTimeFormat(pageLanguage,{year:'numeric',month:'short',day:'numeric'});
+const fmtTime=new Intl.DateTimeFormat(pageLanguage,{hour:'numeric',minute:'2-digit'});
+const fmtZone=new Intl.DateTimeFormat(pageLanguage,{timeZoneName:'short'});
 const date=x=>{const d=new Date(x);return fmtDate.format(d)+' · '+fmtTime.format(d)+' '+(fmtZone.formatToParts(d).find(p=>p.type==='timeZoneName')?.value??'');};
-const money=(o,n=o.refund_minor)=>new Intl.NumberFormat(navigator.languages,{style:'currency',currency:o.currency,currencyDisplay:'narrowSymbol'}).format(n/100);
+const money=(o,n=o.refund_minor)=>new Intl.NumberFormat(pageLanguage,{style:'currency',currency:o.currency,currencyDisplay:'narrowSymbol'}).format(n/100);
 const orderNumber=o=>o.order_number?'#'+o.order_number:o.id;
 const requestName=q=>q.attempt?'Request '+q.attempt:'Refund request';
 const statusName=s=>({draft:'Preview',confirmed:'Confirmed',cancelled:'Cancelled',discarded:'Discarded preview',dispatched:'Dispatched',rejected:'Rejected'})[s];
@@ -169,7 +170,7 @@ function returnsHistory(requests){
    btn(opened(x),()=>{requestId=x.id;return render('Request status');})))):el('p',{class:'quiet'},'No previous return requests for this order.'));
 }
 const permittedErrors=new Set(['preview_exists','return_expired','ineligible','already_requested','already_dispatched','not_draft','not_confirmed','capacity_reached','not_found','permission_denied']);
-const explain=e=>e.code==='stale_version'?'The workspace changed. Refresh and review before retrying.':permittedErrors.has(e.code)?e.message:'Could not complete that action. Refresh and check the current request.';
+const explain=e=>e.code==='stale_version'?'This request has changed. Refresh to see the latest status.':permittedErrors.has(e.code)?e.message:'Could not complete that action. Refresh and check the current request.';
 
 function write(area,label,n,args,version,token,done){
  if(!can(n))return;
