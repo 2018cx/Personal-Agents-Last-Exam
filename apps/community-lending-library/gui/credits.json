@@ -34,14 +34,14 @@
   },
   {
     "id": "I4",
-    "title": "3D Tic Tac Toe made of wood 07.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:3D_Tic_Tac_Toe_made_of_wood_07.jpg",
-    "source_file": "https://upload.wikimedia.org/wikipedia/commons/8/85/3D_Tic_Tac_Toe_made_of_wood_07.jpg",
-    "author": "Chenspec",
+    "title": "Tic-tac-toe on the grass at Lonjsko Polje.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tic-tac-toe_on_the_grass_at_Lonjsko_Polje.jpg",
+    "source_file": "https://upload.wikimedia.org/wikipedia/commons/6/63/Tic-tac-toe_on_the_grass_at_Lonjsko_Polje.jpg",
+    "author": "Mnalis",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "modifications": "Resized and re-encoded as JPEG; original composition retained.",
-    "sha256": "082af39cbed8a936b360ce5e1d2b166b2c167604e6e2534fd434610f581d9821"
+    "sha256": "a6c50c156f737d9c59111516eda4b647e5af5a70de9a91d9987fd6e1bbfc1a72"
   },
   {
     "id": "I5",
@@ -300,14 +300,14 @@
   },
   {
     "id": "I28",
-    "title": "Pocket microscope mp3h0289.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Pocket_microscope_mp3h0289.jpg",
-    "source_file": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Pocket_microscope_mp3h0289.jpg",
-    "author": "Rama",
-    "license": "CC BY-SA 2.0 fr",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
-    "sha256": "7ce2162f50c13638c9f3c66d2a3c3f0c0b6064c3fa79cff6f97ee2a2cc4ace76",
-    "modifications": "Resized and re-encoded to JPEG for offline display; original composition retained."
+    "title": "Digital USB microscope.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Digital_USB_microscope.jpg",
+    "source_file": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Digital_USB_microscope.jpg",
+    "author": "Ravi312",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "442f17cf4690778cc0d5939e1488c2495c1d3b3e892e85ebf89b52bc88bf1089",
+    "modifications": "Resized and re-encoded as JPEG; original composition retained."
   },
   {
     "id": "I29",
