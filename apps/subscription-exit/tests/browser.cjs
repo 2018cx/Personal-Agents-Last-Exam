@@ -70,6 +70,12 @@ async function main(){
  };
  const initial=(await snap()).snapshot;
  await page.goto(h.accessUrl);await heading('Your plan');
+ const icon=page.locator('link[rel="icon"]');
+ a.equal(await icon.getAttribute('href'),'/favicon.svg');
+ const favicon=await page.request.get(new URL('/favicon.svg',page.url()).href);
+ a.equal(favicon.status(),200);a.match(favicon.headers()['content-type'],/^image\/svg\+xml/);
+ a.ok(await icon.evaluate(async link=>{const image=new Image();image.src=link.href;await image.decode();return image.naturalWidth>0;}));
+ console.log('Web Host: /favicon.svg returned 200 image/svg+xml and decoded in Chromium.');
  a.equal(await page.getByLabel('Account ID').count(),0);
  a.equal(await page.locator('.se-primary-card').evaluate(el=>getComputedStyle(el).borderTopWidth),'6px');
  await text('USD 12.99 on 1 February 2026');
