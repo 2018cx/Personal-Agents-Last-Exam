@@ -119,7 +119,7 @@ async function main(){
   await open('#10422');await btn('Review preview').click();await btn('Confirm refund request').waitFor();
   if(!pass)await frame('cutoff-before','Review seeded draft for #10422','Eligible before advancing to the deadline',noWrite);
   await forward('browser-cutoff');
-  await btn('Confirm refund request').click();await visible('The workspace changed. Refresh and review before retrying.');
+  await btn('Confirm refund request').click();await visible('This request has changed. Refresh to see the latest status.');
   if(!pass)await frame('cutoff-stale','After Infra advances clock, click old confirmation','Inline stale rejection; draft remains unchanged',noWrite);
   await btn('Refresh status').click();await visible('Return deadline passed');a.equal(await btn('Confirm refund request').count(),0);
   if(!pass)await frame('cutoff-refreshed','Refresh after stale denial','Expired and no confirm control; business records unchanged',noWrite);
@@ -162,7 +162,7 @@ async function main(){
   await other.initialize();
   const prior=await snap(),confirmed=await other.call(p.app+'.confirm_request',{refund_request_id:'request-1',expected_version:prior.version,request_id:'second-tab-confirm'});
   a.equal(confirmed.status,'committed');a.equal(confirmed.request.submitted_at,prior.snapshot.virtual_now);
-  await btn('Confirm refund request').click();await visible('The workspace changed. Refresh and review before retrying.');
+  await btn('Confirm refund request').click();await visible('This request has changed. Refresh to see the latest status.');
   await btn('Refresh status').click();await page.getByRole('heading',{name:'Request status',exact:true}).waitFor();
   await visible('Submitted');a.equal(await btn('Confirm refund request').count(),0);a.equal(await btn('Cancel request…').count(),1);
   await frame('stale-confirmed-refresh','Second session confirms; stale first session refreshes','Heading changes to Request status, submitted time and cancellation are shown',s=>{a.equal(s.data.requests.find(x=>x.id==='request-1').status,'confirmed');return 'request-1 confirmed once; first session is on Request status';});
@@ -175,7 +175,7 @@ async function main(){
   await localized.goto(new URL(h.accessUrl).origin);
   const f=localized.getByLabel('Order number');await f.fill('# 10421');await f.press('Enter');
   await localized.getByRole('heading',{name:'Items in your order'}).waitFor();
-  a.equal(await localized.locator('.amount').innerText(),new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',currencyDisplay:'narrowSymbol'}).format(22));
+  a.equal(await localized.locator('.amount').innerText(),new Intl.NumberFormat('en',{style:'currency',currency:'EUR',currencyDisplay:'narrowSymbol'}).format(22));
  } finally {await localized.close();}
  const chinese=await b.newPage({viewport,locale:'zh-CN',timezoneId:'America/Los_Angeles'});
  try {
@@ -183,7 +183,7 @@ async function main(){
   await chinese.goto(new URL(h.accessUrl).origin);
   const f=chinese.getByLabel('Order number');await f.fill('#10421');await f.press('Enter');
   const row=chinese.locator('.metadata-line').filter({hasText:'Ordered'});await row.waitFor();
-  const t=await row.locator('strong').innerText();a.match(t,/ · .*?[0-9]:[0-9]{2} GMT/);
+  const t=await row.locator('strong').innerText();a.match(t,/^Dec 14, 2025 · 1:00 AM (PST|GMT-8)$/);
  } finally {await chinese.close();}
  await frame('reset','Reset through independent Infra, then look up again','Baseline and clock restored',noWrite);
  const full=require('../evaluation/seed.json'),dataset=require('../evaluation/dataset.json'),old=await snap();
@@ -215,6 +215,24 @@ async function main(){
  const before=await snap();
  a.equal((await i.call('env.load_seed',{expected_version:before.version,request_id:'cross-channel',data,virtual_now,
   bundle:{...before.snapshot.resources.bundle,dataset:projected}})).status,'ready');
+ // A browser preference must not translate just the dates and prices of the English storefront.
+ for(const locale of ['zh-CN','de-DE']){
+  const tab=await b.newPage({viewport,locale,timezoneId:'Asia/Shanghai'});
+  try{
+   await tab.context().addCookies(await page.context().cookies());
+   await tab.goto(h.url);
+   const input=tab.getByLabel('Order number');await input.fill('#20053');await input.press('Enter');
+   await tab.getByRole('button',{name:'Prepare refund preview'}).waitFor();
+   a.equal(await tab.locator('html').getAttribute('lang'),'en');
+   a.equal(await tab.getByRole('region',{name:'Refund request details',exact:true}).count(),1);
+   const ordered=await tab.locator('.metadata-line').filter({hasText:'Ordered'}).locator('strong').innerText();
+   a.match(ordered,/^Nov 29, 2026 · 2:24 PM (GMT\+8|CST)$/);
+   a.equal(await tab.locator('.amount').innerText(),'€30.50');
+   a.doesNotMatch(await tab.locator('#app').innerText(),/workspace|[年月日]/i);
+   if(out)await tab.screenshot({path:path.join(out,'order-20053-'+locale+'.png'),fullPage:true});
+   console.log(locale+' #20053: '+ordered+'; €30.50; Refund request details');
+  }finally{await tab.close();}
+ }
  await open('#20053');await btn('Prepare refund preview').click();await btn('Confirm refund request').waitFor();
  const agent=new Client(p.app,'agent',h.run,h.stateDir,'status-check',{registry:p.registry});
  try{
@@ -239,6 +257,6 @@ async function main(){
  }finally{await agent.close();}
  a.deepEqual(errors,[]);
  if(out)fs.writeFileSync(path.join(out,'sequence.json'),JSON.stringify({chromium:b.version(),viewport,timezone:'Asia/Shanghai',run,steps},null,2)+'\n');
- console.log('PASS: actual Chromium and independent Infra checks for lookup, malformed/missing order, two same-clock discards and cancellations, stale expiry, confirmed-after-deadline, dispatch cutoff and reset/replay at '+viewport.width+'×'+viewport.height+'; responsive geometry, text/contrast, focus, page state and localized currency asserted.');
+ console.log('PASS: actual Chromium and independent Infra checks for lookup, malformed/missing order, two same-clock discards and cancellations, stale expiry, confirmed-after-deadline, dispatch cutoff and reset/replay at '+viewport.width+'×'+viewport.height+'; responsive geometry, text/contrast, focus, page state and page-language currency asserted.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.allSettled([b?.close(),i?.close()]);await h?.close();p?.cleanup();});

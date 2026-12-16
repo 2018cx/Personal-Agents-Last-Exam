@@ -104,7 +104,7 @@ let p,h,i,b;
   a.equal(authoritative.snapshot.data.requests.find(r=>r.id==='RR-1').status,'cancelled');
   if(out)await other.screenshot({type:'jpeg',quality:80,fullPage:true,path:path.join(out,'cancellation-other-tab.jpg'),animations:'disabled'});
   await btn('Confirm cancellation').click();
-  await page.getByText('The workspace changed. Refresh and review before retrying.',{exact:true}).waitFor();
+  await page.getByText('This request has changed. Refresh to see the latest status.',{exact:true}).waitFor();
   a.ok(await btn('Confirm cancellation').isDisabled());
   const afterOldClick=await snap();
   a.deepEqual(afterOldClick.version,authoritative.version);
