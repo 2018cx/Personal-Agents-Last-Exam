@@ -53,6 +53,15 @@ async function urlFrom(child){
   const activity=async()=>accept(await business(a,'list_activity')).items;
   const read=async()=>accept(await business(a,'read_case',{id:'C17'})).item;
   await page.goto(url);await ready();
+  const icon=await page.locator('link[rel=icon]').getAttribute('href');
+  assert.equal(icon,'/favicon.ico');
+  const favicon=await page.evaluate(async src=>{
+   const response=await fetch(src);
+   const image=new Image();image.src=src;await image.decode();
+   return {path:src,status:response.status,type:response.headers.get('content-type'),width:image.naturalWidth,height:image.naturalHeight};
+  },icon);
+  assert.equal(favicon.status,200);assert.equal(favicon.type,'image/x-icon');
+  assert.ok(favicon.width>0&&favicon.height>0);
   assert.equal(await page.getByRole('button',{name:'Case',exact:true}).count(),0);
   assert.doesNotMatch(await page.locator('body').innerText(),/demonstration|sandbox|simulated only|workspac[e] state/i);
   assert.equal(await page.locator('.title-band').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 235, 23)');
@@ -265,7 +274,7 @@ async function urlFrom(child){
   await click('Clear filters');await ready();
 
   // Reproduce malformed/absent IDs and public navigation against the review clock.
-  const review={visible:totals.reduce((x,y)=>x+y,0),invalidLinks:[],retries:[],conflicts:[],focus:[],widths:{}};
+  const review={favicon,visible:totals.reduce((x,y)=>x+y,0),invalidLinks:[],retries:[],conflicts:[],focus:[],widths:{}};
   const directRoute=async(route,expectedRoute,p=page)=>{
    await p.goto(new URL('/#/'+route,url).href);
    await p.locator('#app[data-route="'+expectedRoute+'"][data-ready=true]').waitFor();
@@ -307,10 +316,20 @@ async function urlFrom(child){
    await page.locator('footer').getByRole('button',{name,exact:true}).click();await focused(page,selector);
   }
 
-  for(const bad of ['request?request=%E0%A4%A','request?request=R209912-99','request','request?request=','watch?request=%3Cscript%3E','preview?request=R209912-99','remove?request=R209912-99']){
+  for(const bad of ['request?request=%E0%A4%A','lookup?case_id=%E0%A4%A','not-found?case_id=%EF%BF%BD%25A','watch?request=%00abc','preview?request=%FF','remove?request=%25ZZ','request?request=R209912-99','request','request?request=','watch?request=%3Cscript%3E','preview?request=R209912-99','remove?request=R209912-99']){
    await directRoute(bad,'not-found');await focused(page,mainTitle);
    assert.equal(await page.locator(mainTitle).innerText(),'Service Request Not Found');
    assert.doesNotMatch(await page.locator('body').innerText(),/schema|No visible case|No matching case|invalid_arguments|not_found/i);
+   const prompt=bad.endsWith('R209912-99')?'Service request R209912-99 was not found.':'Enter a valid service request number.';
+   const canonical=bad.endsWith('R209912-99')?'#/not-found?case_id=R209912-99':'#/not-found';
+   assert.equal(await page.locator('.not-found .notice').innerText(),prompt);
+   assert.equal(new URL(page.url()).hash,canonical);
+   if(bad==='request?request=%E0%A4%A'){
+    await reload();await focused(page,mainTitle);
+    assert.equal(await page.locator('.not-found .notice').innerText(),prompt);
+    assert.equal(new URL(page.url()).hash,canonical);
+    supplemental.push(await extra('malformed-request'));
+   }
    await measureWidth(bad);
    review.invalidLinks.push([bad,new URL(page.url()).hash]);
    if(bad==='request?request=R209912-99')supplemental.push(await extra('unknown-request'));
@@ -611,7 +630,7 @@ async function urlFrom(child){
   await requestCrumb.click();await see('Service Request C17');
   assert.equal(await page.getByRole('button',{name:'Subscribe',exact:true}).count(),0);
   assert.deepEqual(stable(await snap(ro)),unchanged);
-  assert.deepEqual(errors,[]);
+  assert.deepEqual(errors,[]);review.errors=errors;
   fs.writeFileSync(path.join(output,'browser.json'),JSON.stringify({status:'passed',chromium:browser.version(),viewport,captures,supplemental,handoff,review,
    verified:['invalid requests and retired aliases; 80-character strings; no hidden URL filters; last page bounds and range; active keyboard focus','cross-tab removal during watch preview, reload and explicit re-confirmation; stale removal and stale preview on reload','truncated reply after commit for save, acknowledge and remove; identical retry with one mutation per operation','open dashboard reflects an external watch and an Infra reopen without navigation; a draft retains focus and makes no idle reads','shared request ID in evaluation lookup, detail, watch, removal and activity; retired numeric lookup rejected in URL, both input forms and MCP','no Case header item; preview and removal breadcrumbs leave the watch unchanged','read-only scenario Web Host deep link shows plain wording and no write controls; no state change','borough map click and keyboard filter with matching Core results, number help and a request ID copied verbatim from the GUI into Agent MCP, date and problem filters, and not found','unknown and time rollback','discard no-op','persisted save','stale preview','nonmatching agency event','closure with exact replay','acknowledgement and persistence','edit and removal','reset','evaluation pagination and derived/recorded status','read-only matched closed Cave-in detail and reload, independent Core category/detail/state and zero changes to watch/activity','Agency Feedback code confirmed with Admin event via Infra and independent Agent readback','no JS errors, console errors or failed requests','lookup filter, pagination, request, watch, preview, removal and activity links survive reload; browser back/forward restores filters and read-only preview']},null,2));
   if(measure)fs.writeFileSync(path.join(output,'candidate-facts.json'),JSON.stringify(facts,null,2)+'\n');
