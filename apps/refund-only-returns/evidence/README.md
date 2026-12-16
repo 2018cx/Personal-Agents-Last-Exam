@@ -1,5 +1,7 @@
 # Paperfield Goods | PALE #7 shopper portal evidence
 
+**December 16 replay.** Chromium 158.0.8127.0 on Web Host main `02a6c57` recaptured the [cutoff warning](implementation/12-cutoff-stale.png) at 1280 × 900 and the [desktop](layout/cross-tab/desktop/cancellation-stale.jpg) and [mobile](layout/cross-tab/mobile/cancellation-stale.jpg) two-tab warnings at the original viewports. These three frames supersede the corresponding Chromium 156 captures; the Core readbacks are unchanged. The PR attachment includes both new runs plus order #20053 under Chinese and German browser preferences.
+
 - [Unified official #319 report](layout/report/index.html) and [raw comparator output](layout/layout-compare.txt): signed-out live merchant lookup, plus refund review and submitted from Loop’s official interactive Playground. The adjacent visual section pairs item selection after both reference photos load, and shows the App-only cancellation state.
 - [Capture provenance and report reproduction](layout/README.md) show reference source, example vs production, correct state, paired viewport and adapter.
 - [Desktop browser/Core](layout/navigated-states/lookup-live-dec3-browser-core.json), [Playground-sized browser/Core](layout/demo/browser-core.json) and [mobile browser/Core](layout/navigated-states/mobile-core-navigation.json): direct links, reload, browser history, draft/confirmed/cancelled state, stale cross-tab handling, and photo decoding/hashes.
