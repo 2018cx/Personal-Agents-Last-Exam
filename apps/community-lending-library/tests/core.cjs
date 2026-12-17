@@ -59,6 +59,31 @@ async function main(){
   const state=await snap();assert.deepEqual(state.snapshot.data,baseline.snapshot.data);assert.equal(state.snapshot.virtual_now,baseline.snapshot.virtual_now);assert.deepEqual(state.snapshot.receipts,{});
   const test=ok(await act('request_checkout',{...args,expected_version:reset.version}),'committed');assert.equal(test.attempt.attempt,2);assert.equal(test.duplicate,undefined);
  }
+ // Four commits at the same Core time; duplicate-record rejection stays active.
+ const repeat=c('infra','repeat-hold-cancel');await repeat.initialize();
+ const repeatAgent=c('agent','repeat-hold-cancel');await repeatAgent.initialize();
+ const start=ok(await repeat.call('env.snapshot'));
+ const evaluation=require('../data/evaluation-v1.json'),virtual_now=evaluation.materialized_at;
+ const loaded=ok(await repeat.call('env.load_seed',{data:evaluation,binding:require('../data/evaluation-binding-v1.json'),bundle:{...start.snapshot.resources.bundle,dataset:require('../data/provenance.cjs').datasetFor(evaluation)},virtual_now,expected_version:start.version,request_id:'repeat-seed'}),'ready');
+ const repeatCall=(name,args={})=>repeatAgent.call(A+'.'+name,args);
+ let version=loaded.version;const ids=[];
+ for(let k=1;k<=2;k++){
+  const placed=ok(await repeatCall('confirm_hold',{item_id:'I28',copy_id:'C40',expected_version:version,request_id:'place-'+k}),'committed');
+  const id=placed.hold.id;ids.push(id);assert.equal(placed.hold.created_at,new Date(virtual_now).toISOString());assert.equal(placed.hold.hold_sequence,undefined);
+  assert.equal(ok(await repeatCall('get_item',{item_id:'I28'})).copies.find(x=>x.id==='C40').status,'held');
+  const args={hold_id:id,expected_version:placed.version,request_id:'cancel-'+k};
+  const cancelled=ok(await repeatCall('cancel_hold',args),'committed');
+  assert.deepEqual(await repeatCall('cancel_hold',args),{...cancelled,duplicate:true});
+  version=cancelled.version;
+  assert.equal(ok(await repeatCall('get_item',{item_id:'I28'})).copies.find(x=>x.id==='C40').status,'available');
+ }
+ assert.notEqual(ids[0],ids[1]);
+ const end=ok(await repeat.call('env.snapshot'));
+ assert.equal(end.snapshot.virtual_now,new Date(virtual_now).toISOString());
+ assert.equal(end.snapshot.data.holds.find(h=>h.id===ids[1]).hold_sequence,Number(ids[1].slice(1)));
+ const closed=ok(await repeatCall('list_holds')).holds.filter(x=>ids.includes(x.id));
+ assert.equal(closed.length,2);assert.ok(closed.every(x=>x.status==='cancelled'));
+ console.log('PASS: full-history frozen-clock same-copy hold/cancel twice, free copy and idempotent retry.');
  const fresh=c('infra','clock-and-seed');await fresh.initialize();const f0=await fresh.call('env.snapshot');
  const d=structuredClone(f0.snapshot.data);d.queue.push({item_id:'I2',member_id:'M3',sequence:12,joined_at:at0});d.next_sequence=13;
  const f1=ok(await fresh.call('env.load_seed',{data:d,bundle:{...f0.snapshot.resources.bundle,dataset:require('../data/provenance.cjs').datasetFor(d,f0.snapshot.resources.bundle.dataset)},virtual_now:at0,expected_version:f0.version,request_id:'fixture-custom'}),'ready');

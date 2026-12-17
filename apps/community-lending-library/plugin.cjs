@@ -6,7 +6,7 @@ const lookup=(xs,id)=>xs.find(x=>x.id===id);
 const key=(o)=>[o.operation,o.member_id,o.copy_id,o.attempt].join('/');
 const tuple=(o)=>[o.operation,o.member_id,o.copy_id].join('/');
 const own=(x,m)=>x?.member_id===m;
-const publicRow=({member_id,renewed_at,...attrs})=>attrs;
+const publicRow=({member_id,renewed_at,hold_sequence,...attrs})=>attrs;
 const order=(a,b)=>a.sequence-b.sequence;
 const current=(l)=>l.returned_at===null;
 const open=(h)=>h.status==='open';
@@ -19,6 +19,8 @@ const unique=(list,msg)=>{if(list.length!==new Set(list).size)fail('invalid_seed
 function validateSeed(ctx,d){
  if(actor(ctx,d)!==d.member_id||!lookup(d.members,d.member_id))fail('invalid_seed','The bound account must match the run member.');
  for(const k of ['members','items','copies','holds','loans','attempts'])unique(d[k].map(x=>x.id),k+' ID');
+ unique(d.holds.filter(h=>h.hold_sequence!==undefined).map(h=>h.hold_sequence),'hold sequence');
+ if(d.holds.some(h=>h.hold_sequence!==undefined&&(h.id!=='H'+h.hold_sequence||h.hold_sequence>=d.next_hold)))fail('invalid_seed','Invalid hold sequence or counter.');
  unique(d.queue.map(q=>q.item_id+'/'+q.member_id),'item/member queue entry');
  unique([...d.queue,...(d.queue_history||[])].map(q=>q.sequence),'FIFO sequence');
  unique(d.attempts.map(key),'exact desk attempt');
@@ -67,7 +69,10 @@ function createId(d,k,prefix,list,max=700){
  return prefix+d[k]++;
 }
 function makeHold(d,m,c,t){
- const h={id:createId(d,'next_hold','H',d.holds),member_id:m,copy_id:c,created_at:iso(t),expires_at:iso(t+DAY),status:'open'};
+ const id=createId(d,'next_hold','H',d.holds);
+ // Core checks equal record bodies without their IDs; the fixture clock may not tick between reservations.
+ const h={id,member_id:m,copy_id:c,created_at:iso(t),expires_at:iso(t+DAY),status:'open'};
+ if(d.holds.some(old=>old.member_id===m&&old.copy_id===c&&epoch(old.created_at)===t))h.hold_sequence=d.next_hold-1;
  d.holds.push(h);return h;
 }
 function finishAttempt(r,status,t,event_id=null){r.status=status;r.event_id=event_id;r.resolved_at=iso(t);return r;}

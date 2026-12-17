@@ -284,6 +284,43 @@ async function main(){
   assert.ok(fontSizes.length>0&&fontSizes.every(f=>f>=12),JSON.stringify(fontSizes));
   await evaluation.screen('26-evaluation-loans','Separate active and returned sections, newest first, with checkout date and readable labels; actual generated seed matches separate Agent MCP.');
   assert.deepEqual(evaluation.errors,[]);
+  // Reproduce the exact reported path on the full seed without advancing the clock.
+  const repeat=await boot('lending-repeat-hold-cancel','evaluation');
+  const initialRepeat=await repeat.data(), repeatedIds=[];
+  for(let round=0;round<2;round++){
+   await repeat.press('Catalog');
+   await repeat.page.getByRole('searchbox',{name:'Search catalog'}).fill('Handheld Microscope');
+   await repeat.press('Search');await repeat.press('Open Handheld Microscope');
+   await repeat.press('Preview hold for Copy 2');await repeat.press('Confirm hold');await repeat.text('Hold confirmed');
+   const holds=()=>repeat.agent.call(APP+'.list_holds');
+   const openCopy=(await holds()).holds.find(h=>h.copy_id==='C40'&&h.status==='open');assert.ok(openCopy);repeatedIds.push(openCopy.id);
+   await repeat.press('Holds and queue');await repeat.press('Cancel hold for Handheld Microscope · Copy 2');
+   await repeat.press('Confirm cancellation');await repeat.text('Hold cancelled.');
+   assert.equal((await holds()).holds.find(h=>h.id===openCopy.id).status,'cancelled');
+   const item=await repeat.agent.call(APP+'.get_item',{item_id:'I28'});
+   assert.equal(item.copies.find(c=>c.id==='C40').status,'available');
+  }
+  assert.notEqual(...repeatedIds);
+  const repeatedEnd=await repeat.data();assert.equal(repeatedEnd.snapshot.virtual_now,initialRepeat.snapshot.virtual_now);
+  assert.equal(repeatedEnd.version.revision,initialRepeat.version.revision+4);
+  assert.equal((await repeat.page.getByRole('alert').allTextContents()).some(Boolean),false);
+  await repeat.screen('32-repeat-hold-cancel','Two same-copy holds cancelled at identical Core time, four writes and both records retained.');
+  assert.deepEqual(repeat.errors,[]);
+  console.log('PASS: repeated Handheld Microscope Copy 2 hold/cancel in Chromium with independent Core readback.');
+  // An unrecognized server error must never reveal its raw diagnostic to the member.
+  await repeat.press('Catalog');await repeat.press('Open Handheld Microscope');
+  await repeat.press('Preview hold for Copy 2');
+  const beforeInjected=await repeat.data();
+  await repeat.page.route('**/api/call',route=>{
+   const body=route.request().postDataJSON();
+   return body.name===APP+'.confirm_hold'?route.fulfill({status:200,json:{status:'invalid_bundle',message:'Asset bundle validation failed: duplicate_records'}}):route.continue();
+  });
+  await repeat.press('Confirm hold');
+  await repeat.page.getByRole('alert').filter({hasText:'We could not complete your request. Refresh and try again.'}).waitFor();
+  assert.doesNotMatch(await repeat.page.locator('body').innerText(),/duplicate_records|Asset bundle validation failed/);
+  assert.deepEqual((await repeat.data()).version,beforeInjected.version);
+
+
   const floor=await boot('lending-evaluation-2025','prefix:2025-09-10');
   assert.ok((await floor.agent.call(APP+'.search_items',{})).items.length>=30);
   await floor.screen('27-early-as-of-catalog','2025-09-10 as-of prefix opens the full catalog and a separate Agent reads expanded catalog.');

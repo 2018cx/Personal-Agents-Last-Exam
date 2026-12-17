@@ -9,7 +9,32 @@ let csrf, tools=new Set(), page='Catalog', selection=null, serial=0;
 const say=text=>{status.textContent=text;};
 const supported=n=>tools.has(app+n);
 const p=text=>el('p',{},text);
-const button=(label,fn,t)=>el('button',{type:'button',onclick:()=>Promise.resolve().then(fn).catch(e=>{if(t==null||t===serial)say(e.message);})},label);
+const messages=new Map(Object.entries({
+ stale_version:'State changed since this preview. Refresh and make a new selection.',
+ limit_reached:'At most two copies may be held or borrowed.',
+ copy_unavailable:'The selected copy is no longer available.',
+ hold_not_open:'This hold is no longer open.',
+ copy_available:'An eligible copy is already available.',
+ not_queued:'You are not on that waitlist.',
+ already_queued:'You are already on that waitlist.',
+ already_held:'You already hold a copy of this item.',
+ already_borrowed:'You already have a copy of this item on loan.',
+ not_circulating:'This item has no lending copies.',
+ request_pending:'A desk request is already pending.',
+ request_not_pending:'This desk request is no longer pending.',
+ loan_closed:'This loan is already closed.',
+ returned:'This loan has already been returned.',
+ member_waiting:'Another member is waiting for this item.',
+ already_renewed:'This loan has already been renewed.',
+ return_pending:'A return request is already pending.',
+ overdue:'Return overdue copies first.',
+ not_found:'This record is not available to the current member.',
+ permission_denied:'You do not have permission for this action.',
+ unavailable:'This action is not available for your account.',
+ sign_in:'Open the access link printed by the Host'
+}));
+const displayError=e=>messages.get(e?.code)||'We could not complete your request. Refresh and try again.';
+const button=(label,fn,t)=>el('button',{type:'button',onclick:()=>Promise.resolve().then(fn).catch(e=>{if(t==null||t===serial)say(displayError(e));})},label);
 const panel=(heading,...children)=>el('section',{},el('h3',{},heading),...children);
 const rows=(items,empty)=>items.length?el('div',{class:'fields'},...items):el('p',{class:'empty'},empty);
 const badge=text=>el('strong',{},text);
@@ -33,7 +58,7 @@ async function request(path,body){
  const post=body!==undefined;
  const response=await fetch(path,{method:post?'POST':'GET',headers:post?{'Content-Type':'application/json','X-Pale-CSRF':csrf}:{},...(post?{body:JSON.stringify(body)}:{})});
  const data=await response.json();
- if(!response.ok)throw Object.assign(Error(data.error||'Request failed'),{code:'http_error'});
+ if(!response.ok)throw Object.assign(Error('Request failed'),{code:path==='/session'&&[401,403].includes(response.status)?'sign_in':'http_error'});
  return data;
 }
 async function call(name,args={}){
@@ -57,7 +82,7 @@ function action(target,label,name,args,version,t,message){
    await call(name,attempt);done=true;
    if(t===serial&&target.isConnected)await show(page,message);
   }catch(e){
-   if(e.code){done=true;if(t===serial){error.textContent=e.code==='stale_version'?'State changed since this preview. Refresh and make a new selection.':e.message;say('Action not completed.');}}
+   if(e.code){done=true;if(t===serial){error.textContent=displayError(e);say('Action not completed.');}}
    else if(t===serial){uncertain=true;go.textContent='Retry '+label;say('No receipt received. Retry the same request or refresh and verify before sending a new one.');}
   }finally{
    sending=false;
@@ -251,7 +276,7 @@ async function show(next=page,message){
   if(page==='Item'&&e.code==='not_found'){
    title.textContent='Item not found';
    mount(p('This item is not in the catalog.'),button('Back to catalog',()=>navigate('Catalog'),t));
-  }else say(e.message);
+  }else say(displayError(e));
  }
 }
 async function init(){
@@ -341,7 +366,7 @@ async function init(){
  const first=readRoute();saveRoute(first,true);await show(first);
 }
 init().catch(e=>{
- say(e.message);
+ say(displayError(e));
  if(!csrf)window.addEventListener('hashchange',()=>{
   if(new URLSearchParams(location.hash.slice(1)).has('access'))location.reload();
  });
