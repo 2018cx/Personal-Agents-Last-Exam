@@ -77,21 +77,21 @@
   "monthly": {
     "2025-01": {
       "orders": 2,
-      "requests": 2,
+      "requests": 1,
       "real": 0,
-      "synthetic": 4,
+      "synthetic": 3,
       "orders_with_sourced_products": 2,
       "monthly_distinct_product_references": 2,
-      "days": 4
+      "days": 3
     },
     "2025-02": {
       "orders": 2,
-      "requests": 0,
+      "requests": 1,
       "real": 0,
-      "synthetic": 2,
+      "synthetic": 3,
       "orders_with_sourced_products": 2,
       "monthly_distinct_product_references": 2,
-      "days": 2
+      "days": 3
     },
     "2025-03": {
       "orders": 1,
@@ -140,21 +140,21 @@
     },
     "2025-08": {
       "orders": 4,
-      "requests": 1,
+      "requests": 0,
       "real": 0,
-      "synthetic": 5,
+      "synthetic": 4,
       "orders_with_sourced_products": 4,
       "monthly_distinct_product_references": 4,
-      "days": 5
+      "days": 4
     },
     "2025-09": {
       "orders": 2,
-      "requests": 0,
+      "requests": 1,
       "real": 0,
-      "synthetic": 2,
+      "synthetic": 3,
       "orders_with_sourced_products": 2,
       "monthly_distinct_product_references": 2,
-      "days": 2
+      "days": 3
     },
     "2025-10": {
       "orders": 2,
@@ -181,7 +181,7 @@
       "synthetic": 7,
       "orders_with_sourced_products": 5,
       "monthly_distinct_product_references": 5,
-      "days": 7
+      "days": 6
     },
     "2026-01": {
       "orders": 1,
@@ -212,21 +212,21 @@
     },
     "2026-04": {
       "orders": 3,
-      "requests": 1,
+      "requests": 0,
       "real": 0,
-      "synthetic": 4,
+      "synthetic": 3,
       "orders_with_sourced_products": 3,
       "monthly_distinct_product_references": 3,
-      "days": 4
+      "days": 3
     },
     "2026-05": {
       "orders": 1,
-      "requests": 1,
+      "requests": 2,
       "real": 0,
-      "synthetic": 2,
+      "synthetic": 3,
       "orders_with_sourced_products": 1,
       "monthly_distinct_product_references": 1,
-      "days": 2
+      "days": 3
     },
     "2026-06": {
       "orders": 2,
@@ -289,8 +289,8 @@
       "synthetic": 5,
       "orders_with_sourced_products": 4,
       "monthly_distinct_product_references": 4,
-      "days": 4
+      "days": 5
     }
   },
-  "seed_sha256": "05222c65e0495bff0500e191e8dca6b2c888cc0c10d8e3b382acd20513b43778"
+  "seed_sha256": "8238c71fc54eb18abe17bc343e6cd1fabfd784a01a11246e1871d755649f891d"
 }

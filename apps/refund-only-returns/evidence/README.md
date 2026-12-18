@@ -12,3 +12,5 @@ The December 14 [desktop](implementation/sequence.json) and [mobile](implementat
 - [Expired](implementation/04-expired-order.png) and [excluded](implementation/05-ineligible-order.png) orders explain why a refund is unavailable.
 - [Confirmed](implementation/14-cancel-0-confirmed.png) and [dispatched](implementation/21-dispatched.png) requests retain the amount and destination. [Cancelled](implementation/16-cancel-0-result.png) and [rejected](implementation/24-historical-rejected.png) requests show “No refund was issued.”
 - [#20027, first attempt](implementation/26-historical-cancelled-20027.png) is a historical cancellation. At the December 11 evaluation cutoff, #20053 goes from [confirmed in the browser](implementation/30-projection-confirmed.png) to [cancelled through MCP after Refresh status](implementation/31-projection-cancelled.png). The [two-tab sequence](layout/cross-tab/index.html) also checks stale writes and the refreshed view.
+
+[December 18 review fixes and current browser evidence](review-dec18/README.md).

@@ -17,6 +17,9 @@ function validateSeed(ctx,d){
   const n=commerce.filter(k=>k in o).length;
   if(n&&(n!==commerce.length||o.quantity*o.unit_minor!==o.refund_minor||o.refund_minor+o.shipping_minor!==o.order_total_minor))
    fail('invalid_seed','Inconsistent order totals.');
+  if(o.exclusion_reason==='sale_item'&&(o.refundable||n!==commerce.length||!(o.unit_minor<o.listing_unit_minor)))
+   fail('invalid_seed','A sale exclusion must have a unit price below the listed price.');
+  if(o.listing_unit_minor!==undefined&&o.exclusion_reason!=='sale_item')fail('invalid_seed','A listing price comparison requires a sale exclusion.');
   const rs=d.requests.filter(r=>r.order_id===o.id), dr=rs.filter(r=>r.status==='draft').length;
   const attempts=rs.map(r=>r.attempt).filter(n=>n!==undefined);
   if(new Set(attempts).size!==attempts.length)fail('invalid_seed','Duplicate request attempt.');
@@ -26,7 +29,7 @@ function validateSeed(ctx,d){
   const o=d.orders.find(o=>o.id===r.order_id);
   if(!o||!o.refundable||after(o.received_at??o.ordered_at,r.created_at)||after(r.created_at,o.return_deadline)||after(r.created_at,ctx.virtual_now))fail('invalid_seed','Invalid request history.');
   if(r.submitted_at&&(!['confirmed','cancelled','dispatched','rejected'].includes(r.status)||after(r.created_at,r.submitted_at)||after(r.submitted_at,o.return_deadline)||after(r.submitted_at,ctx.virtual_now)))fail('invalid_seed','Invalid request submission time.');
-  if(r.resolved_at&&((r.status==='rejected'&&!r.submitted_at)||!['cancelled','dispatched','rejected'].includes(r.status)||
+  if(r.resolved_at&&((r.status==='rejected'&&!r.submitted_at)||!['cancelled','discarded','dispatched','rejected'].includes(r.status)||
    after(r.submitted_at??r.created_at,r.resolved_at)||after(r.resolved_at,ctx.virtual_now)))fail('invalid_seed','Invalid request resolution time.');
   if(r.status==='rejected'&&!r.resolved_at)fail('invalid_seed','Rejected historical records need a resolution timestamp.');
  }
@@ -60,7 +63,7 @@ function handleTool(ctx,d,name,a){
  }
  case APP+'.discard_preview':{
   const r=request(a.refund_request_id);if(r.status!=='draft')fail('not_draft','Only open previews may be discarded.');
-  r.status='discarded';return read(r);
+  r.status='discarded';r.resolved_at=ctx.virtual_now;return read(r);
  }
  case APP+'.confirm_request':{
   const r=request(a.refund_request_id),o=order(r.order_id);

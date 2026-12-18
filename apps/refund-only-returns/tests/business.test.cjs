@@ -58,3 +58,43 @@ test('each product photo links to the Arduino picture guide, independently of sa
   a.ok(!fact.license.includes(guide));
  }
 });
+
+test('discard time is authoritative and read back separately from creation',()=>{
+ const d=data(),row=call(d,'prepare_preview',o(1)).request;
+ const result=call(d,'discard_preview',q(row.id),late).request;
+ a.equal(result.created_at,t);a.equal(result.resolved_at,late);
+ a.equal(call(d,'read_order',o(1),late).requests.find(x=>x.id===row.id).resolved_at,late);
+ p.validateSeed({binding,virtual_now:late},d);
+ result.resolved_at='2026-01-09T01:00:00Z';
+ a.throws(()=>p.validateSeed({binding,virtual_now:late},d),{code:'invalid_seed'});
+});
+
+test('checkout and delivery fixtures distinguish paid shipping speed and sale exclusions',()=>{
+ const {profileAt,fullClock}=require('../evaluation/recount.cjs');
+ const {data:d}=profileAt(fullClock),list=require('../evaluation/catalogue.json').products;
+ a.equal(d.orders.length,57);a.equal(d.requests.length,13);
+ const sales=d.orders.filter(x=>x.exclusion_reason==='sale_item');
+ a.deepEqual(sales.map(x=>x.order_number),['20003','20013','20017','20042','20044','20048']);
+ a.equal(d.orders.filter(o=>!o.refundable).length,sales.length);
+ for(const row of d.orders){
+  const purchased=new Date(row.ordered_at),received=new Date(row.received_at);
+  a.ok(received.getUTCHours()>=9&&received.getUTCHours()<17);
+  a.ok(received.getUTCDay()>=1&&received.getUTCDay()<=5);
+  let transit=0;
+  purchased.setUTCHours(0,0,0,0);
+  while(purchased.toISOString().slice(0,10)!==received.toISOString().slice(0,10)){
+   purchased.setUTCDate(purchased.getUTCDate()+1);
+   if(purchased.getUTCDay()>=1&&purchased.getUTCDay()<=5)transit++;
+  }
+  a.ok(row.shipping_method==='expedited'?transit===1:transit>=2&&transit<=4);
+  if(!row.refundable){
+   a.equal(row.listing_unit_minor,list.find(x=>x.name===row.item_name).unit_minor);
+   a.ok(row.unit_minor<row.listing_unit_minor);
+   a.throws(()=>call(d,'prepare_preview',{order_id:row.id},fullClock),{code:'ineligible'});
+  }
+ }
+ p.validateSeed({binding,virtual_now:fullClock},d);
+ const wrong=structuredClone(d),sale=wrong.orders.find(x=>x.exclusion_reason==='sale_item');
+ sale.listing_unit_minor=sale.unit_minor;
+ a.throws(()=>p.validateSeed({binding,virtual_now:fullClock},wrong),{code:'invalid_seed'});
+});

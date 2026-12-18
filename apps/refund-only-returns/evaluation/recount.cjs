@@ -12,7 +12,7 @@ function generatedTimeline(){
  const dates=[
   [1,20],[8,26],[10],[2,28],[16],[3,18,27],[8],[12,13,23,30],[9,20],[12,29],
   [1,17,19,27],[3,4,10,21,27],[8],[2,11,24],[9,22],[10,21,25],[18],[11,29],
-  [4,8,22,29],[10],[4,7,18],[29],[3,15,29],[2,8,23,31]
+  [4,8,22,29],[10],[4,7,18],[29],[3,15,29],[2,8,23,24]
  ];
  const catalog=require('./catalogue.json').products;
  const scenarios=new Map([
@@ -20,7 +20,7 @@ function generatedTimeline(){
   ['7:23',[[134,79,'dispatched']]], ['11:10',[[62,8,'cancelled'],[143,37,'rejected']]],
   ['13:11',[[220,46,'dispatched']]], ['15:25',[[87,32,'cancelled'],[249,72,'dispatched']]],
   ['18:8',[[112,52,'dispatched']]], ['21:29',[[77,90,'rejected']]],
-  ['22:15',[[147,40,'dispatched']]], ['23:23',[[165,null,'confirmed']]]
+  ['22:15',[[147,40,'dispatched']]], ['23:23',[[70,null,'confirmed']]]
  ]);
  // Independent keyed draws: full minute/second ranges, bounded day/evening
  // preference, per-attempt duration variation, no shared fixed price delta.
@@ -35,15 +35,26 @@ function generatedTimeline(){
   const entry=catalog.filter(e=>!e.available_from||Date.parse(e.available_from)<=when).sort((a,b)=>prior(a)-prior(b)
     ||number(key+a.name,1000003)-number(key+b.name,1000003))[0];
   productCounts.set(entry.name,prior(entry)+1);
-  const item_name=entry.name,unit_minor=entry.unit_minor;
+  const sale=[3,13,17,42,44,48].includes(idx);
+  const item_name=entry.name,unit_minor=sale?Math.floor(entry.unit_minor*(75+number(key+'sale',15))/100):entry.unit_minor;
   const quantity=[9,17,22,35,44,57].includes(idx)?2:1;
-  const shipping_method=idx%11===0?'expedited':'standard';
+  const shipping_method=[7,19,31,44,55].includes(idx)?'expedited':'standard';
   const shipping_minor=shipping_method==='expedited'?899:499;
   const payment_method=number(key+'p',5)===0?'digital_wallet':'original_card';
-  const arrival=when+(16+number(key+'delivery',5))*hour+number(key+'delivery-minute',59)*minute;
+  // Carrier schedules dispatch from the next weekday; standard takes 2–4
+  // weekdays, expedited 1. Receipts are 09:00–16:59 UTC, with no weekends.
+  let transit=shipping_method==='expedited'?1:2+number(key+'delivery-days',3);
+  const delivery=new Date(when);
+  delivery.setUTCHours(9+number(key+'delivery-hour',8),number(key+'delivery-minute',60),0,0);
+  while(transit){
+   delivery.setUTCDate(delivery.getUTCDate()+1);
+   if(delivery.getUTCDay()!==0&&delivery.getUTCDay()!==6)transit--;
+  }
+  const arrival=delivery.getTime();
   const ord={id:'history-'+idx,item_id:'history-item-'+idx,item_name,policy_id:smoke.policy.id,
    ordered_at:new Date(when).toISOString(),received_at:new Date(arrival).toISOString(),return_deadline:new Date(arrival+30*day).toISOString(),
-   refund_minor:unit_minor*quantity,currency:entry.currency,refundable:!!scenario||number(key+'policy',9)!==0,order_number:String(20000+idx),
+   refund_minor:unit_minor*quantity,currency:entry.currency,refundable:!sale,order_number:String(20000+idx),
+   ...(sale?{exclusion_reason:'sale_item',listing_unit_minor:entry.unit_minor}:{}),
    quantity,unit_minor,shipping_minor,order_total_minor:unit_minor*quantity+shipping_minor,payment_method,shipping_method};
   orders.push(ord);
   let cursor=arrival;
@@ -73,12 +84,12 @@ function profileAt(until=fullClock,timeline=generatedTimeline()){
  const data={...smoke,orders,requests};
  const publicSources=require('./public-sources.cjs');
  const dataset={
-  schema_version:'pale.dataset.v1',dataset_id:'refund-only-returns-evaluation-v3',version:'3.0.0',
+  schema_version:'pale.dataset.v1',dataset_id:'refund-only-returns-evaluation-v3',version:'3.1.0',
   description:'Synthetic shopper orders and return requests grounded in published products and a receipt-based policy, as of '+virtual_now+'.',
   record_source_ids:['synthetic-evaluation',...publicSources.map(s=>s.source_id)],sources:[{
    source_id:'synthetic-evaluation',kind:'synthetic',description:'Original shopper orders and request episodes. Private shopper and return events are synthetic; product facts and policy are separately sourced in catalogue.json.',
    uri:null,license:'MIT',usage:'permitted',collection:null,generation:{
-    method:'deterministic_rule_based',tool:'evaluation/recount.cjs',tool_version:'3.0.0',
+    method:'deterministic_rule_based',tool:'evaluation/recount.cjs',tool_version:'3.1.0',
     seed:'paperfield-v3',parameters:{counting_zone:'UTC',return_window_days_from_receipt:30,as_of:virtual_now}
    }},...publicSources],
   transformations:['Cutoff filters orders not yet received and requests not yet submitted, then selects each submitted request’s latest observed status.'],
@@ -91,9 +102,9 @@ function profileAt(until=fullClock,timeline=generatedTimeline()){
 function report(data,raw){
  const catalogue=require('./catalogue.json'), c=new Map(catalogue.products.map(row=>[row.name,row]));
  const credits=require('../gui/photos/credits.json');
- const covered=data.orders.filter(o=>{const x=c.get(o.item_name);return x&&x.currency===o.currency&&x.unit_minor===o.unit_minor
+ const covered=data.orders.filter(o=>{const x=c.get(o.item_name);return x&&x.currency===o.currency&&(o.exclusion_reason==='sale_item'?!o.refundable&&x.unit_minor===o.listing_unit_minor&&o.unit_minor<x.unit_minor:x.unit_minor===o.unit_minor)
   &&credits.some(y=>y.asset===x.photo&&y.sha256===digest(fs.readFileSync(path.join(__dirname,'../gui/photos',x.photo))));});
- a.equal(covered.length,data.orders.length,'Every shipped order must join through its real listed name, currency, unit price and exact photo.');
+ a.equal(covered.length,data.orders.length,'Every shipped order must join through its real listed name, currency, reference unit price and exact photo.');
  const days=new Set(),months=Object.fromEntries(Array.from({length:24},(_,i)=>[
   new Date(Date.UTC(2025,i,1)).toISOString().slice(0,7),{orders:0,requests:0,real:0,synthetic:0,orders_with_sourced_products:0,monthly_distinct_product_references:new Set(),days:new Set()}]));
  for(const [field,kind] of [['ordered_at','orders'],['created_at','requests']]){

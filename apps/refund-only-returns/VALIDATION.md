@@ -31,3 +31,7 @@ npm test
 ## December 12 review follow-up
 
 The shared runtime used for this validation is upstream main `40393ae0b3678ed39435542f184b6b4c48c08ea4`. The prior pinned release remains Core API 1.2.0 / runtime 1.6.0. [The regenerated #319 report](evidence/layout/report/index.html) keeps the three scored same-stage pairs and adds the image-complete Loop selection visual alongside the current App. Desktop and mobile Chromium runs exercise all 57 evaluation order photos and independent Core state. Navigation checks exercise reload/back/forward, confirmed/cancelled readback, stale cross-tab cancellation, scoped route rejection, six smoke order photos and 21 photo hashes, with zero console or HTTP errors. Reference widths were 1363 × 936 and 740 × 600; mobile was 390 × 844.
+
+## December 18 review follow-up
+
+See the [eight-item evidence map](evidence/review-dec18/README.md) for the regenerated evaluation data, exact reproduction commands, and refreshed browser captures.

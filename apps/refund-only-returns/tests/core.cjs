@@ -56,6 +56,9 @@ async function main(){
   const prev=exp(await write(g,'prepare_preview',o('order-1'),cancel.version,'new-preview'),'committed');
   const drop=exp(await write(g,'discard_preview',q(prev.request.id),prev.version,'discard'),'committed');
   a.equal(drop.request.status,'discarded');
+  a.equal(drop.request.resolved_at,drop.virtual_now);
+  const discardedOrder=exp(await call(g,'read_order',o('order-1')));
+  a.equal(discardedOrder.requests.find(r=>r.id===drop.request.id).resolved_at,drop.virtual_now);
   a.equal(exp(await call(g2,'read_order',o('order-1'))).requests.filter(x=>x.status==='confirmed').length,0);
  }
  // Identical virtual time, distinct attempt records. Core must retain duplicate_records: reject.
@@ -99,13 +102,18 @@ async function main(){
   }
   if(run==='full-window'){
    a.deepEqual(data,require('../evaluation/seed.json'));a.deepEqual(dataset,require('../evaluation/dataset.json'));
-   a.equal(data.orders[0].ordered_at.slice(0,10),'2025-01-01');a.equal(data.orders.at(-1).ordered_at.slice(0,10),'2026-12-31');
+   a.equal(data.orders[0].ordered_at.slice(0,10),'2025-01-01');a.equal(data.orders.at(-1).ordered_at.slice(0,10),'2026-12-24');
    a.deepEqual([...new Set(data.requests.map(q=>q.status))].sort(),['cancelled','confirmed','dispatched','rejected']);
    a.ok(data.orders.every(x=>Date.parse(x.return_deadline)-Date.parse(x.received_at)===30*86400000));
    const repeat=data.requests.filter(q=>q.attempt===2);a.equal(repeat.length,3);
    for(const row of repeat){
     const previous=data.requests.find(q=>q.order_id===row.order_id&&q.attempt===1);
     a.equal(previous.status,'cancelled');a.ok(Date.parse(previous.submitted_at)<Date.parse(row.submitted_at));
+   }
+   for(const item of data.orders.filter(x=>x.exclusion_reason==='sale_item')){
+    const stored=exp(await call(ea,'read_order',o('#'+item.order_number))).order;
+    a.equal(stored.exclusion_reason,'sale_item');a.equal(stored.listing_unit_minor,item.listing_unit_minor);
+    a.equal(stored.eligibility,'ineligible');
    }
    for(const qv of data.requests){
     a.deepEqual(exp(await call(ea,'read_request',q(qv.id))).request,qv);

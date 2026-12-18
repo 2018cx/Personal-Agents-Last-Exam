@@ -95,7 +95,7 @@ const orderNumber=o=>o.order_number?'#'+o.order_number:o.id;
 const requestName=q=>q.attempt?'Request '+q.attempt:'Refund request';
 const statusName=s=>({draft:'Preview',confirmed:'Confirmed',cancelled:'Cancelled',discarded:'Discarded preview',dispatched:'Dispatched',rejected:'Rejected'})[s];
 const field=(k,v)=>el('div',{class:'metadata-line'},el('span',{},k),el('strong',{},v));
-const guidance=o=>!o.refundable?'This item is excluded by the store’s return policy. Check your order confirmation or look up a different order.':o.deadline_passed?'The refund request window for this item has closed. Check your order confirmation or look up another order.':'';
+const guidance=o=>o.exclusion_reason==='sale_item'?'Sale items are excluded from refunds.':!o.refundable?'This item is excluded by the store’s return policy. Check your order confirmation or look up a different order.':o.deadline_passed?'The refund request window for this item has closed. Check your order confirmation or look up another order.':'';
 // Every shipped fixture product points to its exact, locally licensed marketplace photograph.
 const productPhotos=new Map([["Arduino Mega 2560 Rev3","arduino-arduino-mega-2560-rev3.jpg"],["Arduino Nano 33 IoT","arduino-arduino-nano-33-iot.jpg"],["Arduino Nano RP2040 Connect","arduino-arduino-nano-rp2040-connect.jpg"],["Arduino Nano","arduino-arduino-nano.jpg"],["Arduino Starter Kit Multi-Language","arduino-arduino-starter-kit-multi-language.jpg"],["Arduino Student Kit","arduino-arduino-student-kit.jpg"],["Arduino Uno Rev3","arduino-arduino-uno-rev3.jpg"],["Arduino Due","arduino-due.jpg"],["Arduino Ethernet Shield 2","arduino-ethernet-shield-rev2.jpg"],["Arduino GIGA R1 WiFi","arduino-giga-r1-wifi.jpg"],["Arduino Micro","arduino-micro.jpg"],["Arduino MKR WiFi 1010","arduino-mkr-wifi-1010.jpg"],["Modulino™ Buttons","arduino-modulino-buttons.jpg"],["Modulino™ Distance","arduino-modulino-distance.jpg"],["Modulino™ Knob","arduino-modulino-knob.jpg"],["Arduino Motor Shield Rev3","arduino-motor-shield-rev3.jpg"],["Arduino® Nano ESP32","arduino-nano-esp32.jpg"],["Arduino Nano Every","arduino-nano-every.jpg"],["Arduino Plug and Make Kit","arduino-plug-and-make-kit.jpg"],["Arduino® UNO R4 Minima","arduino-uno-r4-minima.jpg"],["Arduino® UNO R4 WiFi","arduino-uno-r4-wifi.jpg"]]);
 function productArt(name){
@@ -113,7 +113,9 @@ const details=(o,requests=[])=>el('section',{class:'portal-card','aria-label':'O
  item(o),field('Order number',orderNumber(o)),field('Ordered',date(o.ordered_at)),o.received_at?field('Received',date(o.received_at)):null,field('Return deadline',date(o.return_deadline)),
  field('Order total',money(o,o.order_total_minor??o.refund_minor)),
  o.shipping_method?field('Fulfillment',({standard:'Standard delivery',expedited:'Expedited delivery',pickup:'Store pickup'})[o.shipping_method]):null,
- guidance(o)&&el('p',{class:'quiet'},guidance(o))||null);
+ o.exclusion_reason==='sale_item'?field('Return exclusion','Sale item'):null,
+ o.exclusion_reason==='sale_item'?field('Listed unit price',money(o,o.listing_unit_minor)):null,
+ !requests.some(q=>q.status==='dispatched')&&guidance(o)?el('p',{class:'quiet'},guidance(o)):null);
 const noRefund=()=>el('p',{class:'quiet'},'No refund is available for this order.');
 const available=o=>o.refundable&&!o.deadline_passed;
 const amount=o=>[field('Item subtotal',money(o)),field('Shipping in order',money(o,o.shipping_minor??0)),
@@ -154,7 +156,7 @@ function progress(q){
  const terminal=['dispatched','cancelled','rejected'].includes(q.status);
  const step=(label,time,current)=>el('li',{'aria-current':current?'step':null},el('strong',{},label),
   el('small',{},time?date(time):'—'));
- if(q.status==='discarded')return el('ol',{class:'progress','aria-label':'Return progress'},step('Preview opened',q.created_at,false),step('Preview discarded',null,true));
+ if(q.status==='discarded')return el('ol',{class:'progress','aria-label':'Return progress'},step('Preview opened',q.created_at,false),step('Preview discarded',q.resolved_at,true));
  return el('ol',{class:'progress','aria-label':'Return progress'},step('Submitted',q.submitted_at??q.created_at,!terminal),
   terminal?step(statusName(q.status),q.resolved_at,true):el('li',{},el('strong',{},'Awaiting dispatch'),el('small',{},'Dispatch has not been recorded.')));
 }
@@ -170,7 +172,7 @@ function returnsHistory(requests){
    btn(opened(x),()=>{requestId=x.id;return render('Request status');})))):el('p',{class:'quiet'},'No previous return requests for this order.'));
 }
 const permittedErrors=new Set(['preview_exists','return_expired','ineligible','already_requested','already_dispatched','not_draft','not_confirmed','capacity_reached','not_found','permission_denied']);
-const explain=e=>e.code==='stale_version'?'This request has changed. Refresh to see the latest status.':permittedErrors.has(e.code)?e.message:'Could not complete that action. Refresh and check the current request.';
+const explain=(e,operation)=>e.code==='stale_version'?(operation==='prepare_preview'?'This order has changed. Refresh to see the latest details.':'This request has changed. Refresh to see the latest status.'):permittedErrors.has(e.code)?e.message:'Could not complete that action. Refresh and check the current request.';
 
 function write(area,label,n,args,version,token,done){
  if(!can(n))return;
@@ -184,7 +186,7 @@ function write(area,label,n,args,version,token,done){
   try{const r=await call(n,pending);finished=true;if(token===generation)await done(r);}
   catch(e){
    if(token!==generation)return;
-   if(e.known){finished=true;error.textContent=explain(e);}
+   if(e.known){finished=true;error.textContent=explain(e,n);}
    else{b.textContent='Retry '+label;error.textContent='No acknowledgement. Retry the same action or refresh to verify the current request.';}
   }finally{busy=false;b.disabled=finished;for(const x of neighbors)x.disabled=false;}
  },/^(Confirm|Prepare)/.test(label)?'primary':'');
@@ -221,7 +223,9 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
    const draft=r.requests.find(x=>x.status==='draft');
    if(draft)bar.append(btn('Review preview',()=>{requestId=draft.id;return render('Request review');}));
    else if(r.order.eligibility==='eligible')write(bar,'Prepare refund preview','prepare_preview',{order_id:orderId},r.version,token,async x=>{requestId=x.request.id;await render('Request review');});
-   stage.append(el('div',{class:'portal-grid'},details(r.order,r.requests),el('section',{class:'portal-card portal-summary','aria-label':'Refund summary'},el('h3',{},'Refund summary'),available(r.order)?amount(r.order):noRefund(),el('p',{class:'quiet'},r.policy.summary),bar)),returnsHistory(r.requests));
+   const dispatched=r.requests.find(x=>x.status==='dispatched');
+   const refund=dispatched?[dispatched.resolved_at?field('Refund dispatched',date(dispatched.resolved_at)):el('p',{},'Refund dispatched'),...amount(r.order)]:available(r.order)?amount(r.order):noRefund();
+   stage.append(el('div',{class:'portal-grid'},details(r.order,r.requests),el('section',{class:'portal-card portal-summary','aria-label':'Refund summary'},el('h3',{},'Refund summary'),refund,el('p',{class:'quiet'},r.policy.summary),bar)),returnsHistory(r.requests));
   }else{
    if(!requestId)return render('Order detail','Open a preview or request first.');
    const r=await call('read_request',{refund_request_id:requestId});if(token!==generation)return;
@@ -231,7 +235,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
    const requestView=q.status==='draft'?'Request review':'Request status';
    if(target!==requestView){target=requestView;changeRoute(target,'replace');h=enterView(target);}
    if(q.status==='draft'&&target==='Request review'){
-    if(r.order.eligibility==='eligible')write(bar,'Confirm refund request','confirm_request',args,r.version,token,()=>render('Request status','Refund request submitted.'));
+    if(r.order.eligibility==='eligible')write(bar,'Confirm refund request','confirm_request',args,r.version,token,()=>render('Request status','Refund request submitted.',true,'replace'));
     write(bar,'Discard preview','discard_preview',args,r.version,token,()=>render('Order detail','Preview discarded. No refund request was submitted.'));
    }
    if(q.status==='confirmed'&&target==='Request status'&&can('cancel_request'))bar.append(btn('Cancel request…',()=>{
@@ -281,4 +285,4 @@ async function start(){
  addEventListener('popstate',()=>{void openRoute().catch(()=>say('Could not open this view. Please refresh.'));});
  await openRoute();
 }
-start().catch(()=>say('Could not open this session. Use the access link from the Web Host.'));
+start().catch(()=>say('Your session has ended. Open the returns portal link again.'));

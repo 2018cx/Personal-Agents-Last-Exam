@@ -193,6 +193,20 @@ async function main(){
   await open('#'+ord.order_number);
   const photo=page.getByRole('img',{name:ord.item_name,exact:true});await photo.waitFor();
   a.ok(await photo.evaluate(async n=>{await n.decode();return n.naturalWidth>=100;}));
+  if(ord.exclusion_reason==='sale_item'){
+   await visible('Sale item');await visible('Listed unit price');await visible('Sale items are excluded from refunds.');
+   a.equal(await btn('Prepare refund preview').count(),0);
+   if(ord.order_number==='20003')await frame('historical-sale-exclusion','Open #20003','Sale note and listed versus paid unit price',()=>ord.unit_minor+' paid; list '+ord.listing_unit_minor);
+  }
+  const dispatched=full.requests.find(q=>q.order_id===ord.id&&q.status==='dispatched');
+  if(dispatched){
+   const region=page.getByRole('region',{name:'Refund summary'});
+   await region.getByText('Refund dispatched',{exact:true}).waitFor();
+   await region.getByText('Refund goes to',{exact:true}).waitFor();
+   a.doesNotMatch(await region.innerText(),/No refund is available/);
+   a.doesNotMatch(await page.getByRole('region',{name:'Order summary'}).innerText(),/look up another order|window for this item has closed/);
+   if(ord.order_number==='20002')await frame('historical-dispatched-order','Open #20002','Order summary shows dispatched refund instead of expiry guidance',business=>business.data.requests.find(q=>q.id===dispatched.id).resolved_at);
+  }
  }
  const unpaid=full.requests.filter(x=>['rejected','cancelled'].includes(x.status));
  a.ok(unpaid.some(q=>q.order_id==='history-50'&&q.attempt===1&&q.status==='rejected'));

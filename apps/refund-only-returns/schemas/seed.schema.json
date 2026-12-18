@@ -103,6 +103,13 @@
             "minimum": 1,
             "maximum": 12
           },
+          "exclusion_reason": {
+            "enum": ["sale_item"]
+          },
+          "listing_unit_minor": {
+            "type": "integer",
+            "minimum": 1
+          },
           "unit_minor": {
             "type": "integer",
             "minimum": 0,
