@@ -6,7 +6,7 @@ const lookup=(xs,id)=>xs.find(x=>x.id===id);
 const key=(o)=>[o.operation,o.member_id,o.copy_id,o.attempt].join('/');
 const tuple=(o)=>[o.operation,o.member_id,o.copy_id].join('/');
 const own=(x,m)=>x?.member_id===m;
-const publicRow=({member_id,renewed_at,hold_sequence,...attrs})=>attrs;
+const publicRow=({member_id,renewed_at,hold_sequence,loan_sequence,...attrs})=>attrs;
 const order=(a,b)=>a.sequence-b.sequence;
 const current=(l)=>l.returned_at===null;
 const open=(h)=>h.status==='open';
@@ -21,6 +21,8 @@ function validateSeed(ctx,d){
  for(const k of ['members','items','copies','holds','loans','attempts'])unique(d[k].map(x=>x.id),k+' ID');
  unique(d.holds.filter(h=>h.hold_sequence!==undefined).map(h=>h.hold_sequence),'hold sequence');
  if(d.holds.some(h=>h.hold_sequence!==undefined&&(h.id!=='H'+h.hold_sequence||h.hold_sequence>=d.next_hold)))fail('invalid_seed','Invalid hold sequence or counter.');
+ unique(d.loans.filter(l=>l.loan_sequence!==undefined).map(l=>l.loan_sequence),'loan sequence');
+ if(d.loans.some(l=>l.loan_sequence!==undefined&&(l.id!=='L'+l.loan_sequence||l.loan_sequence>=d.next_loan)))fail('invalid_seed','Invalid loan sequence or counter.');
  unique(d.queue.map(q=>q.item_id+'/'+q.member_id),'item/member queue entry');
  unique([...d.queue,...(d.queue_history||[])].map(q=>q.sequence),'FIFO sequence');
  unique(d.attempts.map(key),'exact desk attempt');
@@ -55,6 +57,14 @@ function copyStatus(d,c){
 }
 const forItem=(d,id)=>d.queue.filter(q=>q.item_id===id).sort(order);
 const itemCopies=(d,id)=>d.copies.filter(c=>c.item_id===id);
+function copyLabels(d){
+ const ordinals=new Map(),names=new Map(d.items.map(i=>[i.id,i.name]));
+ return new Map(d.copies.map(c=>{
+  const n=(ordinals.get(c.item_id)||0)+1;
+  ordinals.set(c.item_id,n);
+  return [c.id,{item_name:names.get(c.item_id),copy_label:'Copy '+n}];
+ }));
+}
 const borrowed=(d,id,m)=>d.loans.some(l=>current(l)&&own(l,m)&&itemCopies(d,id).some(c=>c.id===l.copy_id));
 const hasCirculation=(d,id)=>itemCopies(d,id).some(c=>!c.maintenance);
 const available=(d,id)=>itemCopies(d,id).filter(c=>copyStatus(d,c)==='available').sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
@@ -147,7 +157,10 @@ function applyEvent(ctx,d,e){
   if(!h||!open(h)||!c||c.maintenance||hasOverdue(d,r.member_id,t)||uses(d,r.member_id)>2||d.loans.some(x=>current(x)&&x.copy_id===r.copy_id))fail('invalid_event','Checkout is no longer eligible; custody unchanged.');
   if(e.payload.outcome==='accepted'){
    h.status='checked_out';
-   d.loans.push({id:createId(d,'next_loan','L',d.loans),member_id:r.member_id,copy_id:r.copy_id,checked_out_at:iso(t),due_at:iso(t+7*DAY),renewed:false,returned_at:null});
+   const l={id:createId(d,'next_loan','L',d.loans),member_id:r.member_id,copy_id:r.copy_id,checked_out_at:iso(t),due_at:iso(t+7*DAY),renewed:false,returned_at:null};
+   // As with holds, Core compares record bodies without their IDs.
+   if(d.loans.some(old=>old.member_id===l.member_id&&old.copy_id===l.copy_id&&epoch(old.checked_out_at)===t))l.loan_sequence=d.next_loan-1;
+   d.loans.push(l);
   }
  }else{
   const l=lookup(d.loans,r.reference_id);
@@ -170,9 +183,9 @@ function handleTool(ctx,orig,name,a){
    return read({now,items:d.items.filter(i=>i.name.toLowerCase().includes(q)).map(i=>summary(d,i.id,m))});
   }
   case 'get_item':return read({now,item:summary(d,a.item_id,m),copies:itemCopies(d,a.item_id).map(c=>{const loan=d.loans.find(l=>l.copy_id===c.id&&current(l));return {id:c.id,accession:c.accession,status:copyStatus(d,c),...(loan?{due_at:loan.due_at}:{}),...(own(loan,m)?{your_due_at:loan.due_at}:{})};})});
-  case 'list_holds':return read({now,member_name:lookup(d.members,m).name,holds:d.holds.filter(h=>own(h,m)).map(h=>({...publicRow(h),checkout_pending:d.attempts.some(r=>pending(r)&&r.operation==='checkout'&&r.reference_id===h.id)})),queue:d.queue.filter(q=>own(q,m)).map(q=>({item_id:q.item_id,position:summary(d,q.item_id,m).your_position,length:forItem(d,q.item_id).length}))});
-  case 'list_loans':return read({now,loans:d.loans.filter(x=>own(x,m)).map(x=>({...publicRow(x),overdue:due(x,t),return_pending:returnPending(d,x)}))});
-  case 'list_activity':return read({now,attempts:d.attempts.filter(x=>own(x,m)).map(publicRow)});
+  case 'list_holds':{const labels=copyLabels(d);return read({now,member_name:lookup(d.members,m).name,holds:d.holds.filter(h=>own(h,m)).map(h=>({...publicRow(h),...labels.get(h.copy_id),checkout_pending:d.attempts.some(r=>pending(r)&&r.operation==='checkout'&&r.reference_id===h.id)})),queue:d.queue.filter(q=>own(q,m)).map(q=>({item_id:q.item_id,item_name:lookup(d.items,q.item_id).name,position:summary(d,q.item_id,m).your_position,length:forItem(d,q.item_id).length}))});}
+  case 'list_loans':{const labels=copyLabels(d);return read({now,loans:d.loans.filter(x=>own(x,m)).map(x=>({...publicRow(x),...labels.get(x.copy_id),overdue:due(x,t),return_pending:returnPending(d,x)}))});}
+  case 'list_activity':{const labels=copyLabels(d);return read({now,attempts:d.attempts.filter(x=>own(x,m)).map(x=>({...publicRow(x),...labels.get(x.copy_id)}))});}
   case 'preview_renewal':return read(renewal(d,mine(d.loans,a.loan_id),t));
   case 'confirm_hold':{
    const c=need(d.copies.find(c=>c.id===a.copy_id&&c.item_id===a.item_id));

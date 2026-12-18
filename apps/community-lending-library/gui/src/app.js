@@ -45,15 +45,6 @@ const when=t=>dateFmt.format(new Date(t))+' (Shanghai time)';
 const newest=key=>(a,b)=>Date.parse(b[key])-Date.parse(a[key])||b.id.localeCompare(a.id,undefined,{numeric:true});
 const nice=s=>({on_loan:'On loan',available:'Available',held:'Held',maintenance:'Maintenance',checked_out:'Checked out',cancelled:'Cancelled',expired:'Expired',open:'Open',pending:'Pending',accepted:'Accepted',rejected:'Desk rejected',member_waiting:'another member is waiting',overdue:'a loan is overdue',return_pending:'a return is pending',already_renewed:'already renewed',loan_closed:'this loan is closed'})[s]||s;
 const titleRow=(name,label)=>el('div',{class:'row-top'},el('h3',{},name),badge(label));
-let labelCache=null;
-async function catalog(epoch){
- if(labelCache?.epoch===epoch)return labelCache.value;
- const {items}=await call('search_items');
- const details=await Promise.all(items.map(x=>call('get_item',{item_id:x.id})));
- const value={byItem:new Map(items.map(i=>[i.id,i.name])),byCopy:new Map(details.flatMap(d=>d.copies.map((c,i)=>[c.id,{name:d.item.name,label:'Copy '+(i+1)}])))};
- labelCache={epoch,value};return value;
-}
-const identity=(catalog,id)=>catalog.byCopy.get(id)||{name:'Catalog copy',label:'Copy'};
 async function request(path,body){
  const post=body!==undefined;
  const response=await fetch(path,{method:post?'POST':'GET',headers:post?{'Content-Type':'application/json','X-Pale-CSRF':csrf}:{},...(post?{body:JSON.stringify(body)}:{})});
@@ -220,9 +211,9 @@ async function show(next=page,message){
     el('div',{class:'item-layout'},el('section',{class:'item-body'},details,el('h3',{},'Copies and reservations'),rows(copies,'There are no copies of this item.'),operations),locationCard));
 
   } else if(page==='Holds and queue'){
-   const d=await call('list_holds');const names=await catalog(d.version.epoch);if(t!==serial)return;
+   const d=await call('list_holds');if(t!==serial)return;
    const showHold=h=>{
-    const {name,label}=identity(names,h.copy_id);
+    const {name,label}={name:h.item_name,label:h.copy_label};
     const view=card(titleRow(name,nice(h.status)),p(label+' · Created '+when(h.created_at)));
     if(h.status==='open'){
       view.append(p('Expires '+when(h.expires_at)));
@@ -233,12 +224,12 @@ async function show(next=page,message){
     return view;
    };
    const holds=(open)=>d.holds.filter(h=>(h.status==='open')===open).sort(newest('created_at')).map(showHold);
-   const queues=d.queue.map(q=>{const name=names.byItem.get(q.item_id)||'Catalog item';const view=card(titleRow(name,'Waiting'),p('Position '+q.position+' of '+q.length));action(view,'Leave waitlist for '+name,'leave_queue',{item_id:q.item_id},d.version,t,'You left this item’s waitlist.');return view;});
+   const queues=d.queue.map(q=>{const name=q.item_name;const view=card(titleRow(name,'Waiting'),p('Position '+q.position+' of '+q.length));action(view,'Leave waitlist for '+name,'leave_queue',{item_id:q.item_id},d.version,t,'You left this item’s waitlist.');return view;});
    mount(panel('Open holds',rows(holds(true),'No open holds.')),panel('Your queue positions',rows(queues,'You are not waiting for any item.')),panel('Past holds',rows(holds(false),'No past holds.')));
   } else if(page==='Current loans'){
-   const d=await call('list_loans');const names=await catalog(d.version.epoch);if(t!==serial)return;
+   const d=await call('list_loans');if(t!==serial)return;
    const showLoan=l=>{
-    const {name,label}=identity(names,l.copy_id);
+    const {name,label}={name:l.item_name,label:l.copy_label};
     const state=l.returned_at?'Returned '+when(l.returned_at):l.return_pending?'Return request pending':l.overdue?'Overdue':'On loan';
     const ops=el('div',{class:'loan-actions'}),view=el('tr',{},cell(el('strong',{},name),desc(label)),cell(when(l.checked_out_at)),cell(when(l.due_at)),cell(state),cell(ops));
     if(!l.returned_at&&!l.return_pending){
@@ -260,9 +251,9 @@ async function show(next=page,message){
    const cols=['Item','Loan date','Due date','Status','Actions'];
    mount(panel('On loan now',table(cols,d.loans.filter(l=>!l.returned_at).sort(newest).map(showLoan),'No current loans.')),panel('Returned loans',table(cols,d.loans.filter(l=>l.returned_at).sort(newest).map(showLoan),'No returned loans.')));
   } else {
-   const d=await call('list_activity');const names=await catalog(d.version.epoch);if(t!==serial)return;
+   const d=await call('list_activity');if(t!==serial)return;
    const showAttempt=r=>{
-    const {name,label}=identity(names,r.copy_id);
+    const {name,label}={name:r.item_name,label:r.copy_label};
     const actions=el('div',{});const view=el('tr',{},cell(el('strong',{},name),desc(label)),cell(r.operation==='checkout'?'Checkout':'Return'),cell(when(r.requested_at)),cell(nice(r.status)),cell(actions));
     if(r.status==='pending')planned(actions,'Cancel '+(r.operation==='checkout'?'checkout':'return')+' request for '+name+' · '+label,'Confirm cancellation','Do you want to cancel this request?','cancel_request',{attempt_id:r.id},d.version,t,'Request cancelled.','Keep request');
     return view;

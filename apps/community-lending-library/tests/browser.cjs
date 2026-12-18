@@ -234,7 +234,7 @@ async function main(){
   await queue.screen('23-unavailable-search','Filtered catalog locates an unavailable named item and offers waitlist.');
   await queue.press('Join waitlist');await queue.text('Your queue entry was recorded.');
   await queue.press('Holds and queue');await queue.text('Position 1 of 1');
-  const q0=await queue.agent.call(APP+'.list_holds');assert.deepEqual(q0.queue,[{item_id:'I2',position:1,length:1}]);
+  const q0=await queue.agent.call(APP+'.list_holds');assert.deepEqual(q0.queue,[{item_id:'I2',item_name:'Magnifying Glass with Light & Stand',position:1,length:1}]);
   await queue.screen('24-join-queue','Agent and GUI agree member’s private position 1 of 1; no other member names.');
   await queue.press('Leave waitlist for Magnifying Glass with Light & Stand');await queue.text('You left this item’s waitlist.');
   assert.deepEqual((await queue.agent.call(APP+'.list_holds')).queue,[]);
@@ -287,6 +287,15 @@ async function main(){
   // Reproduce the exact reported path on the full seed without advancing the clock.
   const repeat=await boot('lending-repeat-hold-cancel','evaluation');
   const initialRepeat=await repeat.data(), repeatedIds=[];
+  const calls=[];
+  repeat.page.on('request',r=>{if(r.url().endsWith('/api/call'))calls.push(r.postDataJSON()?.name);});
+  for(const [view,ready] of [['Holds and queue','Open holds'],['Current loans','On loan now'],['Activity and receipts','Pending requests']]){
+   const from=calls.length,started=performance.now();
+   await repeat.press(view);await repeat.text(ready);
+   const used=calls.slice(from), elapsed=Math.round(performance.now()-started);
+   assert.equal(used.length,1,JSON.stringify(used));assert.ok(!used[0].endsWith('.get_item'));
+   console.log('Cold view '+view+': '+elapsed+' ms, '+used[0]);
+  }
   for(let round=0;round<2;round++){
    await repeat.press('Catalog');
    await repeat.page.getByRole('searchbox',{name:'Search catalog'}).fill('Handheld Microscope');

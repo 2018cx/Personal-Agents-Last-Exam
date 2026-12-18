@@ -430,6 +430,12 @@
           "items": {
             "type": "object",
             "properties": {
+              "item_name": {
+                "type": "string"
+              },
+              "copy_label": {
+                "type": "string"
+              },
               "id": {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,149}$"
@@ -475,6 +481,9 @@
           "items": {
             "type": "object",
             "properties": {
+              "item_name": {
+                "type": "string"
+              },
               "item_id": {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,149}$"
@@ -567,6 +576,12 @@
           "items": {
             "type": "object",
             "properties": {
+              "item_name": {
+                "type": "string"
+              },
+              "copy_label": {
+                "type": "string"
+              },
               "id": {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,149}$"
@@ -679,6 +694,12 @@
           "items": {
             "type": "object",
             "properties": {
+              "item_name": {
+                "type": "string"
+              },
+              "copy_label": {
+                "type": "string"
+              },
               "id": {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9][-A-Za-z0-9_]{0,149}$"

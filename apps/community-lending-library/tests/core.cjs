@@ -84,6 +84,26 @@ async function main(){
  const closed=ok(await repeatCall('list_holds')).holds.filter(x=>ids.includes(x.id));
  assert.equal(closed.length,2);assert.ok(closed.every(x=>x.status==='cancelled'));
  console.log('PASS: full-history frozen-clock same-copy hold/cancel twice, free copy and idempotent retry.');
+ const loanIds=[];
+ for(let k=1;k<=2;k++){
+  let res=ok(await repeatCall('confirm_hold',{item_id:'I28',copy_id:'C40',expected_version:version,request_id:'cycle-hold-'+k}),'committed');
+  for(const op of ['checkout','return']){
+   const args=op==='checkout'?{hold_id:res.hold.id}:{loan_id:loanIds.at(-1)};
+   const req=ok(await repeatCall('request_'+op,{...args,expected_version:res.version,request_id:'cycle-'+op+'-'+k}),'committed');
+   res=ok(await repeat.call('env.apply_event',{expected_version:req.version,event:{at:virtual_now,event_id:'cycle-desk-'+op+'-'+k,operation:A+'.desk_outcome',payload:{operation:op,member_id:evaluation.member_id,copy_id:'C40',attempt:req.attempt.attempt,outcome:'accepted'}}}),'committed');
+   if(op==='checkout'){
+    const l=ok(await repeatCall('list_loans')).loans.find(l=>l.copy_id==='C40'&&!l.returned_at);
+    assert.equal(l.item_name,'Handheld Microscope');assert.equal(l.copy_label,'Copy 2');
+    assert.equal(l.loan_sequence,undefined);loanIds.push(l.id);
+   }
+  }
+  version=res.version;
+ }
+ const cycles=ok(await repeatCall('list_loans')).loans.filter(l=>loanIds.includes(l.id));
+ assert.equal(cycles.length,2);
+ assert.ok(cycles.every(l=>l.returned_at===new Date(virtual_now).toISOString()));
+ assert.equal(ok(await repeatCall('get_item',{item_id:'I28'})).copies.find(x=>x.id==='C40').status,'available');
+ console.log('PASS: two fixed-clock checkout and return cycles preserved both loans and freed Copy 2.');
  const fresh=c('infra','clock-and-seed');await fresh.initialize();const f0=await fresh.call('env.snapshot');
  const d=structuredClone(f0.snapshot.data);d.queue.push({item_id:'I2',member_id:'M3',sequence:12,joined_at:at0});d.next_sequence=13;
  const f1=ok(await fresh.call('env.load_seed',{data:d,bundle:{...f0.snapshot.resources.bundle,dataset:require('../data/provenance.cjs').datasetFor(d,f0.snapshot.resources.bundle.dataset)},virtual_now:at0,expected_version:f0.version,request_id:'fixture-custom'}),'ready');
