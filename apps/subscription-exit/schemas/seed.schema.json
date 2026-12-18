@@ -68,6 +68,33 @@
             "type": "string",
             "format": "date-time",
             "pattern": "Z$"
+          },
+          "media_type": {
+            "type": "string",
+            "enum": [
+              "track",
+              "podcast"
+            ]
+          },
+          "artist": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "album": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "show": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
           }
         },
         "required": [

@@ -85,6 +85,39 @@ module.exports=async function review({browser,host,infra,agent,snap,initial,obse
   assert.equal(new URL(other.url()).hash,'#page=account');
   await unchanged(pristine);
 
+  // Latest review: inspect the actual renewal, subsequent status and late
+  // January sign-up in both viewports, with independent public Core reads.
+  await advance('2026-02-10T12:00:00Z',id('feb-clock'));
+  await p.reload();await heading('Your plan');await text('USD 12.99 on 1 March 2026');
+  await capture('next-bill');
+  await go('billing','Order history');
+  const firstBill=p.locator('tbody tr').first();
+  assert.match(await firstBill.innerText(),/1 February 2026[\s\S]*Subscription renewed[\s\S]*12\.99/);
+  await capture('renewal-payment');
+  await go('activity','Subscription history');
+  assert.match(await p.locator('tbody tr').first().innerText(),/1 February 2026[\s\S]*Subscription renewed[\s\S]*12\.99/);
+  assert.equal((await status()).history.filter(r=>r.kind==='period_started'&&r.at.startsWith('2026-02-01')&&r.amount_minor===1299).length,1);
+  await capture('renewal-activity');
+  await advance('2026-03-05T00:00:00Z',id('march-clock'));
+  await go('manage','Subscription options');await text('Active · billing details unavailable');await text('Billing date unavailable');
+  await text('No subscription change is available.');
+  assert.equal(await button('Cancel subscription').count(),0);
+  assert.doesNotMatch(await p.locator('main').innerText(),/billing period shown|review or change your subscription/i);
+  await capture('billing-unavailable');
+  await load(at('listener-cohort-4','2026-02-10T12:00:00Z'),id('late-jan-start'));
+  await go('billing','Order history');
+  assert.match(await p.locator('tbody tr').first().innerText(),/26 January 2026[\s\S]*Subscription started[\s\S]*12\.99/);
+  assert.doesNotMatch(await p.locator('main').innerText(),/your monthly rate changes/i);
+  await capture('january-signup');
+  await load(at('listener-cohort-4','2026-12-31T12:00:00Z'),id('media-credits'));
+  await go('library','Your favourites');
+  await p.getByText('Brian Eno · Ambient 1: Music for Airports',{exact:true}).first().waitFor();
+  assert.match(await p.locator('tbody tr').filter({hasText:'Song Exploder'}).innerText(),/Podcast · /);
+  assert.equal((await status()).entitlement.saved.find(r=>r.title==='2/1').artist,'Brian Eno');
+  await capture('saved-credits');
+  await load(null,id('restore-after-new-review'));
+  await go('account','Your plan');
+
   // Record actual Core decisions. For one chosen request at a time, consume
   // the genuine committed reply but deliver an empty response body to the UI.
   const writes=[];let interrupt=null;

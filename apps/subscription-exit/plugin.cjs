@@ -35,22 +35,32 @@ function projection(d,now){
  if(d.phase)return d;
  return {...d,phase:1,period_start:d.period_end,period_end:d.next_period_end};
 }
-function view(d){
+function periodExpired(d,now){return Boolean(d.phase)&&millis(now)>=millis(d.period_end);}
+function historyAt(d){
+ // One scheduled renewal is projected into read results, not appended on
+ // reads. After a write materializes the period, its endpoints still identify
+ // the same renewal. Never create charges for unmodelled later periods.
+ if(!d.phase||millis(d.period_end)!==millis(d.next_period_end)||
+    d.history.some(r=>['period_started','subscription_started'].includes(r.kind)&&millis(r.at)===millis(d.period_start)))return d.history;
+ const ids=new Set(objects(d));let i=1;while(ids.has('SE-renewal-'+i))i++;
+ return [...d.history,{id:'SE-renewal-'+i,kind:'period_started',at:d.period_start,amount_minor:rate(d.plan_code,d.period_start)}];
+}
+function view(d,now){
  return {access:d.status==='free'?'free':'paid',entitlement:d.status,period_start:d.period_start,period_end:d.period_end,
  next_period_end:d.phase?null:d.next_period_end,effective_end:d.status==='free'?d.ended_at:d.status==='cancellation_scheduled'?d.period_end:null,
- renewal:d.status!=='paid_active'?'off':d.phase?'outside_scenario':'scheduled',
+ renewal:d.status!=='paid_active'?'off':periodExpired(d,now)?'outside_scenario':'scheduled',
  transition_consumed:Boolean(d.phase),saved:d.saved};
 }
 function handleTool(ctx,stored,name,a){
  if(!bound(ctx,stored))fail('permission_denied','Unbound account.');
  if(a.account_id!==undefined&&a.account_id!==stored.account_id)fail('not_found','Account not found.');
- const clock=utc(ctx.virtual_now), d=projection(stored,clock), entitlement=()=>view(d), op=name.slice(APP.length+1);
+ const clock=utc(ctx.virtual_now), d=projection(stored,clock), entitlement=()=>view(d,clock), op=name.slice(APP.length+1);
  // Runtime copies inputs. Return original stored data for every read, including a projected status.
  const account_name=ctx.binding.people.find(p=>p.person_id===ctx.binding.accounts.find(a=>a.app_id===APP&&a.account_id===d.account_id).owner_person_id).name;
  const output=(x,data=stored)=>({data,result:{virtual_now:clock,...x}});
  const allowed=action=>{
   if(d.status==='free')fail('free_account','Paid access has ended. Re-subscription is not part of this scenario.');
-  if(d.phase&&millis(clock)>=millis(d.period_end))fail('period_outside_scenario','The last modeled billing period has ended. No later renewal is simulated.');
+  if(periodExpired(d,clock))fail('period_outside_scenario','Billing details and subscription changes are currently unavailable.');
   if(action==='cancel'&&d.status!=='paid_active')fail('cancellation_already_scheduled','A cancellation is already scheduled.');
   if(action==='revoke'&&d.status!=='cancellation_scheduled')fail('no_pending_cancellation','There is no scheduled cancellation to revoke.');
  };
@@ -59,7 +69,7 @@ function handleTool(ctx,stored,name,a){
  const pricedPlan=()=>({...PLANS[stored.plan_code||'individual'],renewal_minor:rate(stored.plan_code,d.period_end)});
  switch(op){
   case 'read_plan':return output({plan:pricedPlan(),account_name,entitlement:entitlement()});
-  case 'read_status':return output({plan:pricedPlan(),account_name,entitlement:entitlement(),history:stored.history,open_previews:stored.previews.filter(p=>p.status==='open'&&current(p)),receipts:stored.action_receipts});
+  case 'read_status':return output({plan:pricedPlan(),account_name,entitlement:entitlement(),history:historyAt(d),open_previews:stored.previews.filter(p=>p.status==='open'&&current(p)),receipts:stored.action_receipts});
   case 'read_receipt':{
    const receipt=stored.action_receipts.find(r=>r.id===a.receipt_id)||fail('not_found','Receipt not found.');
    return output({receipt,entitlement:entitlement()});

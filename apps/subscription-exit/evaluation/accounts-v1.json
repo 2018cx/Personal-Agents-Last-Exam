@@ -68,76 +68,121 @@
           {
             "id": "media-1",
             "title": "Remember",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-01-08T20:14:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Song Exploder",
+            "media_type": "podcast",
+            "show": "Song Exploder",
+            "publisher": "Hrishikesh Hirway",
             "saved_at": "2025-03-02T06:51:00.000Z"
           },
           {
             "id": "media-3",
             "title": "Man Next Door",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2025-12-23T14:07:00.000Z"
           },
           {
             "id": "media-4",
             "title": "Aerodynamic",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-02-16T06:23:00.000Z"
           },
           {
             "id": "media-5",
             "title": "La Femme d’argent",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-06-09T07:32:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Something About Us",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-01-21T07:50:00.000Z"
           },
           {
             "id": "media-10",
             "title": "99% Invisible",
+            "media_type": "podcast",
+            "show": "99% Invisible",
+            "publisher": "99% Invisible",
             "saved_at": "2025-02-27T22:47:00.000Z"
           },
           {
             "id": "media-11",
             "title": "Lazy Bird",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-03-13T12:08:00.000Z"
           },
           {
             "id": "media-12",
             "title": "Nightvision",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-04-02T06:24:00.000Z"
           },
           {
             "id": "media-13",
             "title": "Le Voyage de Pénélope",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-05-28T19:35:00.000Z"
           },
           {
             "id": "media-14",
             "title": "Group Four",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2025-07-06T20:59:00.000Z"
           },
           {
             "id": "media-15",
             "title": "Superheroes",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-08-17T18:17:00.000Z"
           },
           {
             "id": "media-16",
             "title": "Digital Love",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-09-29T07:53:00.000Z"
           },
           {
             "id": "media-17",
             "title": "Voyager",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-10-23T16:26:00.000Z"
           },
           {
             "id": "media-18",
             "title": "Blue Train",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-11-04T05:18:00.000Z"
           }
         ],
@@ -292,56 +337,89 @@
           {
             "id": "media-1",
             "title": "1/2",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2025-04-12T08:30:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Over There, It’s Raining",
+            "media_type": "track",
+            "artist": "Nils Frahm",
+            "album": "Spaces",
             "saved_at": "2025-05-25T21:05:00.000Z"
           },
           {
             "id": "media-3",
             "title": "Blue Bucket of Gold",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-11-11T18:17:00.000Z"
           },
           {
             "id": "media-4",
             "title": "Radiolab",
+            "media_type": "podcast",
+            "show": "Radiolab",
+            "publisher": "WNYC Studios",
             "saved_at": "2025-07-10T10:21:00.000Z"
           },
           {
             "id": "media-5",
             "title": "Should Have Known Better",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-05-02T07:43:00.000Z"
           },
           {
             "id": "media-6",
             "title": "Carrie & Lowell",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-06-19T21:55:00.000Z"
           },
           {
             "id": "media-7",
             "title": "This American Life",
+            "media_type": "podcast",
+            "show": "This American Life",
+            "publisher": "This American Life",
             "saved_at": "2025-07-22T11:15:00.000Z"
           },
           {
             "id": "media-8",
             "title": "Lazy Bird",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-08-07T06:39:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Drawn to the Blood",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-09-19T08:14:00.000Z"
           },
           {
             "id": "media-10",
             "title": "John My Beloved",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-10-15T20:46:00.000Z"
           },
           {
             "id": "media-11",
             "title": "No Shade in the Shadow of the Cross",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-12-12T13:17:00.000Z"
           }
         ],
@@ -523,26 +601,41 @@
           {
             "id": "media-1",
             "title": "Moment’s Notice",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-11-19T21:55:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Group Four",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2025-12-04T11:28:00.000Z"
           },
           {
             "id": "media-3",
             "title": "99% Invisible",
+            "media_type": "podcast",
+            "show": "99% Invisible",
+            "publisher": "99% Invisible",
             "saved_at": "2026-01-22T08:13:00.000Z"
           },
           {
             "id": "media-4",
             "title": "(Exchange)",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2025-12-20T19:32:00.000Z"
           },
           {
             "id": "media-6",
             "title": "Black Milk",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-01-03T20:28:00.000Z"
           }
         ],
@@ -649,41 +742,65 @@
           {
             "id": "media-1",
             "title": "2/1",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2026-01-28T05:44:00.000Z"
           },
           {
             "id": "media-2",
             "title": "The Allusionist",
+            "media_type": "podcast",
+            "show": "The Allusionist",
+            "publisher": "Helen Zaltzman",
             "saved_at": "2026-02-18T19:02:00.000Z"
           },
           {
             "id": "media-3",
             "title": "1/1",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2026-05-27T08:59:00.000Z"
           },
           {
             "id": "media-4",
             "title": "2/2",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2026-04-06T19:11:00.000Z"
           },
           {
             "id": "media-7",
             "title": "Song Exploder",
+            "media_type": "podcast",
+            "show": "Song Exploder",
+            "publisher": "Hrishikesh Hirway",
             "saved_at": "2026-01-31T12:41:00.000Z"
           },
           {
             "id": "media-8",
             "title": "(Exchange)",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-03-25T13:17:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Risingson",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-04-08T08:22:00.000Z"
           },
           {
             "id": "media-10",
             "title": "Eugene",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-05-29T11:09:00.000Z"
           }
         ],
@@ -692,7 +809,7 @@
             "id": "history-1",
             "kind": "subscription_started",
             "at": "2026-01-26T05:53:00.000Z",
-            "amount_minor": 1199
+            "amount_minor": 1299
           },
           {
             "id": "history-2",
@@ -826,56 +943,89 @@
           {
             "id": "media-1",
             "title": "John My Beloved",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-04-07T08:31:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Carrie & Lowell",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-06-12T20:44:00.000Z"
           },
           {
             "id": "media-3",
             "title": "This American Life",
+            "media_type": "podcast",
+            "show": "This American Life",
+            "publisher": "This American Life",
             "saved_at": "2026-09-14T16:06:00.000Z"
           },
           {
             "id": "media-4",
             "title": "Blue Bucket of Gold",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-04-23T18:46:00.000Z"
           },
           {
             "id": "media-5",
             "title": "Something About Us",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2026-05-17T07:06:00.000Z"
           },
           {
             "id": "media-6",
             "title": "Eugene",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-06-03T20:29:00.000Z"
           },
           {
             "id": "media-7",
             "title": "Too Long",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2026-07-23T11:49:00.000Z"
           },
           {
             "id": "media-8",
             "title": "Drawn to the Blood",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-08-20T14:55:00.000Z"
           },
           {
             "id": "media-9",
             "title": "99% Invisible",
+            "media_type": "podcast",
+            "show": "99% Invisible",
+            "publisher": "99% Invisible",
             "saved_at": "2026-09-07T09:20:00.000Z"
           },
           {
             "id": "media-10",
             "title": "Le Voyage de Pénélope",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2026-10-08T08:39:00.000Z"
           },
           {
             "id": "media-11",
             "title": "The Only Thing",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-11-02T17:38:00.000Z"
           }
         ],
@@ -1013,51 +1163,81 @@
           {
             "id": "media-1",
             "title": "Over There, It’s Raining",
+            "media_type": "track",
+            "artist": "Nils Frahm",
+            "album": "Spaces",
             "saved_at": "2026-08-13T07:15:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Radiolab",
+            "media_type": "podcast",
+            "show": "Radiolab",
+            "publisher": "WNYC Studios",
             "saved_at": "2026-10-23T21:52:00.000Z"
           },
           {
             "id": "media-3",
             "title": "1/2",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2026-12-31T12:06:00.000Z"
           },
           {
             "id": "media-4",
             "title": "Hammers",
+            "media_type": "track",
+            "artist": "Nils Frahm",
+            "album": "Spaces",
             "saved_at": "2026-09-05T11:00:00.000Z"
           },
           {
             "id": "media-5",
             "title": "Mezzanine",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-12-12T22:21:00.000Z"
           },
           {
             "id": "media-6",
             "title": "The Allusionist",
+            "media_type": "podcast",
+            "show": "The Allusionist",
+            "publisher": "Helen Zaltzman",
             "saved_at": "2026-08-22T13:41:00.000Z"
           },
           {
             "id": "media-7",
             "title": "Man Next Door",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-09-17T06:33:00.000Z"
           },
           {
             "id": "media-8",
             "title": "Teardrop",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-10-11T19:21:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Risingson",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-11-22T15:04:00.000Z"
           },
           {
             "id": "media-10",
             "title": "I’m Old Fashioned",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2026-12-08T20:28:00.000Z"
           }
         ],
@@ -1210,71 +1390,113 @@
           {
             "id": "media-1",
             "title": "Inertia Creeps",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2025-01-19T18:14:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Fourth of July",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-03-26T07:36:00.000Z"
           },
           {
             "id": "media-3",
             "title": "Digital Love",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-06-21T16:43:00.000Z"
           },
           {
             "id": "media-4",
             "title": "Song Exploder",
+            "media_type": "podcast",
+            "show": "Song Exploder",
+            "publisher": "Hrishikesh Hirway",
             "saved_at": "2025-01-24T09:05:00.000Z"
           },
           {
             "id": "media-5",
             "title": "No Shade in the Shadow of the Cross",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-02-11T19:42:00.000Z"
           },
           {
             "id": "media-6",
             "title": "Ce Matin‐Là",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-03-03T13:04:00.000Z"
           },
           {
             "id": "media-7",
             "title": "Too Long",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-03-19T22:36:00.000Z"
           },
           {
             "id": "media-8",
             "title": "One More Time",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-04-28T07:51:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Aerodynamic",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-05-20T18:16:00.000Z"
           },
           {
             "id": "media-10",
             "title": "This American Life",
+            "media_type": "podcast",
+            "show": "This American Life",
+            "publisher": "This American Life",
             "saved_at": "2025-06-05T15:11:00.000Z"
           },
           {
             "id": "media-11",
             "title": "Drawn to the Blood",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-07-26T19:44:00.000Z"
           },
           {
             "id": "media-12",
             "title": "Le Voyage de Pénélope",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-08-13T10:56:00.000Z"
           },
           {
             "id": "media-13",
             "title": "Risingson",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2025-09-02T20:55:00.000Z"
           },
           {
             "id": "media-14",
             "title": "Crescendolls",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-12-23T21:03:00.000Z"
           }
         ],
@@ -1473,66 +1695,105 @@
           {
             "id": "media-1",
             "title": "Le Voyage de Pénélope",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-02-18T20:45:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Lazy Bird",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-03-11T15:22:00.000Z"
           },
           {
             "id": "media-3",
             "title": "The Allusionist",
+            "media_type": "podcast",
+            "show": "The Allusionist",
+            "publisher": "Helen Zaltzman",
             "saved_at": "2025-07-24T12:01:00.000Z"
           },
           {
             "id": "media-4",
             "title": "Blue Train",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-02-15T12:12:00.000Z"
           },
           {
             "id": "media-5",
             "title": "No Shade in the Shadow of the Cross",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-02-28T05:47:00.000Z"
           },
           {
             "id": "media-6",
             "title": "Death With Dignity",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-03-28T08:39:00.000Z"
           },
           {
             "id": "media-7",
             "title": "John My Beloved",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-04-21T20:20:00.000Z"
           },
           {
             "id": "media-8",
             "title": "Radiolab",
+            "media_type": "podcast",
+            "show": "Radiolab",
+            "publisher": "WNYC Studios",
             "saved_at": "2025-05-07T09:27:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Moment’s Notice",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-06-17T14:22:00.000Z"
           },
           {
             "id": "media-10",
             "title": "2/2",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2025-08-23T21:23:00.000Z"
           },
           {
             "id": "media-11",
             "title": "Talisman",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-09-18T18:43:00.000Z"
           },
           {
             "id": "media-12",
             "title": "Locomotion",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-11-02T09:57:00.000Z"
           },
           {
             "id": "media-13",
             "title": "Fourth of July",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-02-21T22:55:00.000Z"
           }
         ],
@@ -1771,91 +2032,145 @@
           {
             "id": "media-1",
             "title": "Remember",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-01-08T20:14:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Song Exploder",
+            "media_type": "podcast",
+            "show": "Song Exploder",
+            "publisher": "Hrishikesh Hirway",
             "saved_at": "2025-03-02T06:51:00.000Z"
           },
           {
             "id": "media-3",
             "title": "Man Next Door",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2025-12-23T14:07:00.000Z"
           },
           {
             "id": "media-4",
             "title": "Aerodynamic",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-02-16T06:23:00.000Z"
           },
           {
             "id": "media-5",
             "title": "La Femme d’argent",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-06-09T07:32:00.000Z"
           },
           {
             "id": "media-6",
             "title": "Ce Matin‐Là",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2026-03-07T21:01:00.000Z"
           },
           {
             "id": "media-7",
             "title": "Angel",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-08-03T08:29:00.000Z"
           },
           {
             "id": "media-8",
             "title": "Face to Face",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2026-11-16T08:12:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Something About Us",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-01-21T07:50:00.000Z"
           },
           {
             "id": "media-10",
             "title": "99% Invisible",
+            "media_type": "podcast",
+            "show": "99% Invisible",
+            "publisher": "99% Invisible",
             "saved_at": "2025-02-27T22:47:00.000Z"
           },
           {
             "id": "media-11",
             "title": "Lazy Bird",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-03-13T12:08:00.000Z"
           },
           {
             "id": "media-12",
             "title": "Nightvision",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-04-02T06:24:00.000Z"
           },
           {
             "id": "media-13",
             "title": "Le Voyage de Pénélope",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-05-28T19:35:00.000Z"
           },
           {
             "id": "media-14",
             "title": "Group Four",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2025-07-06T20:59:00.000Z"
           },
           {
             "id": "media-15",
             "title": "Superheroes",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-08-17T18:17:00.000Z"
           },
           {
             "id": "media-16",
             "title": "Digital Love",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-09-29T07:53:00.000Z"
           },
           {
             "id": "media-17",
             "title": "Voyager",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-10-23T16:26:00.000Z"
           },
           {
             "id": "media-18",
             "title": "Blue Train",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-11-04T05:18:00.000Z"
           }
         ],
@@ -2076,56 +2391,89 @@
           {
             "id": "media-1",
             "title": "1/2",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2025-04-12T08:30:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Over There, It’s Raining",
+            "media_type": "track",
+            "artist": "Nils Frahm",
+            "album": "Spaces",
             "saved_at": "2025-05-25T21:05:00.000Z"
           },
           {
             "id": "media-3",
             "title": "Blue Bucket of Gold",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-11-11T18:17:00.000Z"
           },
           {
             "id": "media-4",
             "title": "Radiolab",
+            "media_type": "podcast",
+            "show": "Radiolab",
+            "publisher": "WNYC Studios",
             "saved_at": "2025-07-10T10:21:00.000Z"
           },
           {
             "id": "media-5",
             "title": "Should Have Known Better",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-05-02T07:43:00.000Z"
           },
           {
             "id": "media-6",
             "title": "Carrie & Lowell",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-06-19T21:55:00.000Z"
           },
           {
             "id": "media-7",
             "title": "This American Life",
+            "media_type": "podcast",
+            "show": "This American Life",
+            "publisher": "This American Life",
             "saved_at": "2025-07-22T11:15:00.000Z"
           },
           {
             "id": "media-8",
             "title": "Lazy Bird",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-08-07T06:39:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Drawn to the Blood",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-09-19T08:14:00.000Z"
           },
           {
             "id": "media-10",
             "title": "John My Beloved",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-10-15T20:46:00.000Z"
           },
           {
             "id": "media-11",
             "title": "No Shade in the Shadow of the Cross",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-12-12T13:17:00.000Z"
           }
         ],
@@ -2313,51 +2661,81 @@
           {
             "id": "media-1",
             "title": "Moment’s Notice",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-11-19T21:55:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Group Four",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2025-12-04T11:28:00.000Z"
           },
           {
             "id": "media-3",
             "title": "99% Invisible",
+            "media_type": "podcast",
+            "show": "99% Invisible",
+            "publisher": "99% Invisible",
             "saved_at": "2026-01-22T08:13:00.000Z"
           },
           {
             "id": "media-4",
             "title": "(Exchange)",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2025-12-20T19:32:00.000Z"
           },
           {
             "id": "media-5",
             "title": "2/2",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2026-02-07T20:41:00.000Z"
           },
           {
             "id": "media-6",
             "title": "Black Milk",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-01-03T20:28:00.000Z"
           },
           {
             "id": "media-7",
             "title": "1/2",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2026-02-22T21:17:00.000Z"
           },
           {
             "id": "media-8",
             "title": "Le Voyage de Pénélope",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2026-04-11T17:10:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Man Next Door",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-07-14T08:54:00.000Z"
           },
           {
             "id": "media-10",
             "title": "Angel",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-10-20T23:21:00.000Z"
           }
         ],
@@ -2481,66 +2859,105 @@
           {
             "id": "media-1",
             "title": "2/1",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2026-01-28T05:44:00.000Z"
           },
           {
             "id": "media-2",
             "title": "The Allusionist",
+            "media_type": "podcast",
+            "show": "The Allusionist",
+            "publisher": "Helen Zaltzman",
             "saved_at": "2026-02-18T19:02:00.000Z"
           },
           {
             "id": "media-3",
             "title": "1/1",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2026-05-27T08:59:00.000Z"
           },
           {
             "id": "media-4",
             "title": "2/2",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2026-04-06T19:11:00.000Z"
           },
           {
             "id": "media-5",
             "title": "No Shade in the Shadow of the Cross",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-07-05T10:45:00.000Z"
           },
           {
             "id": "media-6",
             "title": "All of Me Wants All of You",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-11-21T21:43:00.000Z"
           },
           {
             "id": "media-7",
             "title": "Song Exploder",
+            "media_type": "podcast",
+            "show": "Song Exploder",
+            "publisher": "Hrishikesh Hirway",
             "saved_at": "2026-01-31T12:41:00.000Z"
           },
           {
             "id": "media-8",
             "title": "(Exchange)",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-03-25T13:17:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Risingson",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-04-08T08:22:00.000Z"
           },
           {
             "id": "media-10",
             "title": "Eugene",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-05-29T11:09:00.000Z"
           },
           {
             "id": "media-11",
             "title": "Exchange",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-07-02T10:23:00.000Z"
           },
           {
             "id": "media-12",
             "title": "Blue Bucket of Gold",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-09-09T19:48:00.000Z"
           },
           {
             "id": "media-13",
             "title": "Hammers",
+            "media_type": "track",
+            "artist": "Nils Frahm",
+            "album": "Spaces",
             "saved_at": "2026-12-10T17:05:00.000Z"
           }
         ],
@@ -2549,7 +2966,7 @@
             "id": "history-1",
             "kind": "subscription_started",
             "at": "2026-01-26T05:53:00.000Z",
-            "amount_minor": 1199
+            "amount_minor": 1299
           },
           {
             "id": "history-2",
@@ -2725,56 +3142,89 @@
           {
             "id": "media-1",
             "title": "John My Beloved",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-04-07T08:31:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Carrie & Lowell",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-06-12T20:44:00.000Z"
           },
           {
             "id": "media-3",
             "title": "This American Life",
+            "media_type": "podcast",
+            "show": "This American Life",
+            "publisher": "This American Life",
             "saved_at": "2026-09-14T16:06:00.000Z"
           },
           {
             "id": "media-4",
             "title": "Blue Bucket of Gold",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-04-23T18:46:00.000Z"
           },
           {
             "id": "media-5",
             "title": "Something About Us",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2026-05-17T07:06:00.000Z"
           },
           {
             "id": "media-6",
             "title": "Eugene",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-06-03T20:29:00.000Z"
           },
           {
             "id": "media-7",
             "title": "Too Long",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2026-07-23T11:49:00.000Z"
           },
           {
             "id": "media-8",
             "title": "Drawn to the Blood",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-08-20T14:55:00.000Z"
           },
           {
             "id": "media-9",
             "title": "99% Invisible",
+            "media_type": "podcast",
+            "show": "99% Invisible",
+            "publisher": "99% Invisible",
             "saved_at": "2026-09-07T09:20:00.000Z"
           },
           {
             "id": "media-10",
             "title": "Le Voyage de Pénélope",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2026-10-08T08:39:00.000Z"
           },
           {
             "id": "media-11",
             "title": "The Only Thing",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-11-02T17:38:00.000Z"
           }
         ],
@@ -2912,51 +3362,81 @@
           {
             "id": "media-1",
             "title": "Over There, It’s Raining",
+            "media_type": "track",
+            "artist": "Nils Frahm",
+            "album": "Spaces",
             "saved_at": "2026-08-13T07:15:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Radiolab",
+            "media_type": "podcast",
+            "show": "Radiolab",
+            "publisher": "WNYC Studios",
             "saved_at": "2026-10-23T21:52:00.000Z"
           },
           {
             "id": "media-3",
             "title": "1/2",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2026-12-31T12:06:00.000Z"
           },
           {
             "id": "media-4",
             "title": "Hammers",
+            "media_type": "track",
+            "artist": "Nils Frahm",
+            "album": "Spaces",
             "saved_at": "2026-09-05T11:00:00.000Z"
           },
           {
             "id": "media-5",
             "title": "Mezzanine",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-12-12T22:21:00.000Z"
           },
           {
             "id": "media-6",
             "title": "The Allusionist",
+            "media_type": "podcast",
+            "show": "The Allusionist",
+            "publisher": "Helen Zaltzman",
             "saved_at": "2026-08-22T13:41:00.000Z"
           },
           {
             "id": "media-7",
             "title": "Man Next Door",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-09-17T06:33:00.000Z"
           },
           {
             "id": "media-8",
             "title": "Teardrop",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-10-11T19:21:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Risingson",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2026-11-22T15:04:00.000Z"
           },
           {
             "id": "media-10",
             "title": "I’m Old Fashioned",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2026-12-08T20:28:00.000Z"
           }
         ],
@@ -3121,71 +3601,113 @@
           {
             "id": "media-1",
             "title": "Inertia Creeps",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2025-01-19T18:14:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Fourth of July",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-03-26T07:36:00.000Z"
           },
           {
             "id": "media-3",
             "title": "Digital Love",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-06-21T16:43:00.000Z"
           },
           {
             "id": "media-4",
             "title": "Song Exploder",
+            "media_type": "podcast",
+            "show": "Song Exploder",
+            "publisher": "Hrishikesh Hirway",
             "saved_at": "2025-01-24T09:05:00.000Z"
           },
           {
             "id": "media-5",
             "title": "No Shade in the Shadow of the Cross",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-02-11T19:42:00.000Z"
           },
           {
             "id": "media-6",
             "title": "Ce Matin‐Là",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-03-03T13:04:00.000Z"
           },
           {
             "id": "media-7",
             "title": "Too Long",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-03-19T22:36:00.000Z"
           },
           {
             "id": "media-8",
             "title": "One More Time",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-04-28T07:51:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Aerodynamic",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-05-20T18:16:00.000Z"
           },
           {
             "id": "media-10",
             "title": "This American Life",
+            "media_type": "podcast",
+            "show": "This American Life",
+            "publisher": "This American Life",
             "saved_at": "2025-06-05T15:11:00.000Z"
           },
           {
             "id": "media-11",
             "title": "Drawn to the Blood",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-07-26T19:44:00.000Z"
           },
           {
             "id": "media-12",
             "title": "Le Voyage de Pénélope",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-08-13T10:56:00.000Z"
           },
           {
             "id": "media-13",
             "title": "Risingson",
+            "media_type": "track",
+            "artist": "Massive Attack",
+            "album": "Mezzanine",
             "saved_at": "2025-09-02T20:55:00.000Z"
           },
           {
             "id": "media-14",
             "title": "Crescendolls",
+            "media_type": "track",
+            "artist": "Daft Punk",
+            "album": "Discovery",
             "saved_at": "2025-12-23T21:03:00.000Z"
           }
         ],
@@ -3456,66 +3978,105 @@
           {
             "id": "media-1",
             "title": "Le Voyage de Pénélope",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-02-18T20:45:00.000Z"
           },
           {
             "id": "media-2",
             "title": "Lazy Bird",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-03-11T15:22:00.000Z"
           },
           {
             "id": "media-3",
             "title": "The Allusionist",
+            "media_type": "podcast",
+            "show": "The Allusionist",
+            "publisher": "Helen Zaltzman",
             "saved_at": "2025-07-24T12:01:00.000Z"
           },
           {
             "id": "media-4",
             "title": "Blue Train",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-02-15T12:12:00.000Z"
           },
           {
             "id": "media-5",
             "title": "No Shade in the Shadow of the Cross",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-02-28T05:47:00.000Z"
           },
           {
             "id": "media-6",
             "title": "Death With Dignity",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-03-28T08:39:00.000Z"
           },
           {
             "id": "media-7",
             "title": "John My Beloved",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2025-04-21T20:20:00.000Z"
           },
           {
             "id": "media-8",
             "title": "Radiolab",
+            "media_type": "podcast",
+            "show": "Radiolab",
+            "publisher": "WNYC Studios",
             "saved_at": "2025-05-07T09:27:00.000Z"
           },
           {
             "id": "media-9",
             "title": "Moment’s Notice",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-06-17T14:22:00.000Z"
           },
           {
             "id": "media-10",
             "title": "2/2",
+            "media_type": "track",
+            "artist": "Brian Eno",
+            "album": "Ambient 1: Music for Airports",
             "saved_at": "2025-08-23T21:23:00.000Z"
           },
           {
             "id": "media-11",
             "title": "Talisman",
+            "media_type": "track",
+            "artist": "Air",
+            "album": "Moon Safari",
             "saved_at": "2025-09-18T18:43:00.000Z"
           },
           {
             "id": "media-12",
             "title": "Locomotion",
+            "media_type": "track",
+            "artist": "John Coltrane",
+            "album": "Blue Train",
             "saved_at": "2025-11-02T09:57:00.000Z"
           },
           {
             "id": "media-13",
             "title": "Fourth of July",
+            "media_type": "track",
+            "artist": "Sufjan Stevens",
+            "album": "Carrie & Lowell",
             "saved_at": "2026-02-21T22:55:00.000Z"
           }
         ],

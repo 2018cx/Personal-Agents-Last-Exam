@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const corpus=path.join(__dirname,'accounts-v1.json'),report=path.join(__dirname,'COVERAGE.md'),provenance=path.join(__dirname,'dataset.json');
 const {rate}=require('../prices.cjs');
 const publicCatalogue=require('./catalogue.json');
-const publicMedia=publicCatalogue.releases.flatMap(r=>r.tracks.map((title,i)=>({key:r.id+'-'+(i+1),title,collection:r.id,label:r.artist}))).concat(publicCatalogue.podcasts.map(p=>({key:p.id,title:p.title,collection:p.id,label:p.publisher})));
+const publicMedia=publicCatalogue.releases.flatMap(r=>r.tracks.map((title,i)=>({key:r.id+'-'+(i+1),title,collection:r.id,media_type:'track',artist:r.artist,album:r.album}))).concat(publicCatalogue.podcasts.map(p=>({key:p.id,title:p.title,collection:p.id,media_type:'podcast',show:p.title,publisher:p.publisher})));
 const people=['Theo Maren','Ada Solberg','Ivo Calder','Noor Vale','Mina Hartwell','Eli Sato','Celia Anwar','Soren Dahl'];
 const profiles=[
  {first:0,last:12,day:1,hour:0,min:0,saves:[[0,8,20,14],[2,2,6,51],[11,23,14,7]],clock:[12,14,7,18],status:'paid_active',actions:[]},
@@ -58,7 +58,8 @@ function listenerSaves(index,account_id){
  return dates.map((when,i)=>{
   const m=shows.has(i)?publicMedia.find(p=>p.key===shows.get(i)):ranks[cursor++]?.m;
   if(!m)throw Error('Insufficient catalogue for '+account_id);
-  return {id:'media-'+(i+1),title:m.title,saved_at:t(...when)};
+  const {key,collection,...credits}=m;
+  return {id:'media-'+(i+1),...credits,saved_at:t(...when)};
  });
 }
 // Complete authored histories, projected at the requested clock. Future renewals
@@ -77,7 +78,7 @@ const partition=(person,index,until)=>{
   phase:ended?1:0,decision_revision:0,ended_at:ended?permanentEnd:null,
   saved:listenerSaves(index,account_id).filter(r=>r.saved_at<=clock),
   history:[],previews:[],action_receipts:[]};
- const timeline=joined?[{kind:'subscription_started',at:boundary(p.first),amount_minor:rate(p.plan,boundary(p.first))}]:[];
+ const timeline=joined?[{kind:'subscription_started',at:boundary(p.first),amount_minor:rate(p.plan,boundary(p.first),'subscription_started')}]:[];
  if(joined)for(let j=p.first+1;j<=month;j++)timeline.push({kind:'period_started',at:boundary(j),amount_minor:rate(p.plan,boundary(j))});
  if(ended)timeline.push({kind:'paid_access_ended',at:permanentEnd});
  let decision='paid_active';
@@ -134,8 +135,8 @@ function summarize(bytes){
  for(const {seed} of x.inventory)for(const [kind,field] of Object.entries(parts))for(const item of seed[kind]){
   const when=new Date(item[field]).toISOString(),day=when.slice(0,10),month=day.slice(0,7);
   if(day<'2025-01-01'||day>'2026-12-31')throw Error('Unexpected out-of-window date: '+day);
-  if(kind==='saved'&&!publicMedia.some(m=>m.title===item.title))throw Error('Unsourced title: '+item.title);
-  if(kind==='history'&&item.amount_minor!==undefined&&item.amount_minor!==rate(seed.plan_code,item.at))throw Error('Incorrect rate: '+item.id);
+  if(kind==='saved'&&!publicMedia.some(({key,collection,...m})=>Object.entries(m).every(([k,v])=>item[k]===v)))throw Error('Unsourced title: '+item.title);
+  if(kind==='history'&&item.amount_minor!==undefined&&item.amount_minor!==rate(seed.plan_code,item.at,item.kind))throw Error('Incorrect rate: '+item.id);
   const c=counts.get(month)||{history:0,saved:0,action_receipts:0,previews:0,priced:0,dates:new Set()};
   if(kind==='history'&&item.amount_minor!==undefined)c.priced++;
   c[kind]++;c.dates.add(day);counts.set(month,c);records++;interactionKeys.add([seed.account_id,when,kind==='action_receipts'||['cancellation_scheduled','cancellation_revoked'].includes(item.kind)?'decision':item.kind||item.id].join('|'));totals[kind].add(day);all.add(day);
@@ -156,8 +157,8 @@ function summarize(bytes){
  const rows=[...counts].sort(([a],[b])=>a.localeCompare(b)).map(([k,c])=>'| '+[k,k==='2026-01'?'5/5 (two schedules)':'5/5',c.priced+'/'+c.history,c.saved+'/'+c.saved,c.previews,c.action_receipts,c.dates.size].join(' | ')+' |').join('\n');
  return '# Subscription Exit evaluation history (v6)\n\n'+
   'Public reference facts and fictional private activity are counted separately. [catalogue.json](catalogue.json) contains the source URLs, collection date, two public price schedules, and verified titles and credits. MusicBrainz core metadata is CC0; for Blue Note, podcasts and prices only short factual identifiers/figures are included, not page copy, audio, art or accounts. No public-source licence is changed to MIT.\n\n'+
-  '- Public records: 5 plan tiers × 2 observed price schedules (10 rate observations); '+publicCatalogue.releases.length+' album records, '+publicCatalogue.releases.flatMap(r=>r.tracks).length+' track records and '+publicCatalogue.podcasts.length+' podcast records. Each class is 100% public-source facts; carried-forward monthly regime coverage does not create new source observations. January 2026 spans the pricing announcement. The February migration in the private replay is a documented scenario rule, not an observed account charge.\n'+
-  '- Private records: all subscriber identities, selection events, renewals, cancellations, withdrawals, previews and receipts are authored for fictional customers. Saved links are mixed (real title, fictional account/date), as are priced billing rows (public rate, fictional charge/date); other private rows are synthetic. No private records were collected. The public and private layers have different record kinds; a raw-count majority is not claimed.\n'+
+  '- Public records: 5 plan tiers × 2 observed price schedules (10 rate observations); '+publicCatalogue.releases.length+' album records, '+publicCatalogue.releases.flatMap(r=>r.tracks).length+' track records and '+publicCatalogue.podcasts.length+' podcast records. Each class is 100% public-source facts; carried-forward monthly regime coverage does not create new source observations. New subscriptions use the updated public rate from 15 January 2026; existing fictional subscribers move to that rate at their February renewal. The February migration in the private replay is a documented scenario rule, not an observed account charge.\n'+
+  '- Private records: all subscriber identities, selection events, renewals, cancellations, withdrawals, previews and receipts are authored for fictional customers. Saved links are mixed (real title and artist/album or show/publisher, fictional account/date), as are priced billing rows (public rate, fictional charge/date); other private rows are synthetic. No private records were collected. The public and private layers have different record kinds; a raw-count majority is not claimed.\n'+
   '- Source: the shipped `accounts-v1.json` (SHA-256 `'+digest+'`) and the pinned catalogue (SHA-256 `'+crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'catalogue.json'))).digest('hex')+'`). Eight overlapping accounts, UTC clocks and bill anniversaries; the small default smoke data is excluded.\n'+
   '- Occurrence fields: `history.at`, `saved.saved_at`, `action_receipts.confirmed_at`, `previews.created_at` (UTC); '+records+' dated records; '+interactionKeys.size+' distinct recorded occurrences after coalescing a confirmation receipt with its paired history entry; '+all.size+' global distinct days; '+dates[0]+'–'+dates.at(-1)+'. Distinct dates by record source: '+Object.entries(totals).map(([k,v])=>k+' '+v.size).join(', ')+'.\n'+
   '- '+counts.size+'/24 months. No missing months, malformed or out-of-window counted dates. Monthly real/mixed coverage below: public plan rates are source-backed calendar coverage, saved titles and billed amounts are mixed links/values, and all monthly private events themselves are 0% observed. No prospective monthly source capture is claimed; the unelapsed part of December 2026 consists only of scenario activity.\n'+

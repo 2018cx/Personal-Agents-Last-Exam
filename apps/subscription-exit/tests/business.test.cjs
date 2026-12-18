@@ -78,3 +78,41 @@ test('Smoke bills are monthly at the applicable rate; the next rate is not retro
  a.equal(plugin.records(d).length,require('../contribution/dataset.json').expected_counts.records);
  a.deepEqual(binding.objects['subscription-exit'],plugin.objects(d).filter(id=>id!==d.account_id));
 });
+
+test('Roll-over exposes exactly one payment and the next bill without writing on reads',()=>{
+ const d=seed(), before=structuredClone(d), feb10='2026-02-10T12:00:00Z', mar05='2026-03-05T00:00:00Z';
+ const read=(data,t)=>run(data,'read_status',{},t).result;
+ a.equal(read(d,'2026-01-31T23:59:59Z').history.length,before.history.length);
+ const feb=read(d,feb10), charge=feb.history.at(-1);
+ a.deepEqual(charge,{id:'SE-renewal-1',kind:'period_started',at:end,amount_minor:1299});
+ a.equal(feb.entitlement.renewal,'scheduled');
+ a.equal(feb.entitlement.period_end,'2026-03-01T00:00:00Z');
+ a.equal(feb.plan.renewal_minor,1299);
+ a.deepEqual(read(d,mar05).history,feb.history);
+ a.equal(read(d,mar05).entitlement.renewal,'outside_scenario');
+ a.deepEqual(d,before);
+ const prepared=run(d,'prepare_cancellation',{},feb10);
+ const cancelled=run(prepared.data,'confirm',{preview_id:prepared.result.preview.id},feb10);
+ a.deepEqual(read(cancelled.data,mar05).history,feb.history);
+ a.equal(read(cancelled.data,mar05).entitlement.access,'free');
+ const preCancelled=seed();confirm(preCancelled,prepare(preCancelled));
+ a.deepEqual(read(preCancelled,feb10).history,before.history);
+});
+
+test('New sign-ups start at the public rate and saved items retain sourced type and credits',()=>{
+ const {rate}=require('../prices.cjs'),{at}=require('../evaluation/build.cjs');
+ for(const [plan,old,next] of [['individual',1199,1299],['student',599,699]]){
+  a.equal(rate(plan,'2026-01-14T23:59:59Z','subscription_started'),old);
+  a.equal(rate(plan,'2026-01-15T00:00:00Z','subscription_started'),next);
+  a.equal(rate(plan,'2026-01-31T23:59:59Z'),old);
+  a.equal(rate(plan,'2026-02-01T00:00:00Z'),next);
+ }
+ const row=at('listener-cohort-4','2026-02-10T12:00:00Z');
+ const r=plugin.handleTool({binding:row.binding,virtual_now:row.virtual_now},row.seed,'subscription-exit.read_status',{}).result;
+ a.equal(r.history.find(x=>x.kind==='subscription_started').amount_minor,1299);
+ a.equal(r.plan.renewal_minor,1299);
+ const eno=r.entitlement.saved.find(x=>x.title==='2/1');
+ a.equal(eno.artist,'Brian Eno');a.equal(eno.album,'Ambient 1: Music for Airports');
+ const pod=at('listener-cohort-4','2026-12-31T12:00:00Z').seed.saved.find(x=>x.title==='Song Exploder');
+ a.equal(pod.media_type,'podcast');a.equal(pod.show,'Song Exploder');a.ok(pod.publisher);
+});

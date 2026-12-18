@@ -196,7 +196,7 @@ async function main(){
  expect(await i.call('env.load_seed',withBundle(row,await snap(),'student-history')),'ready');
  await nav('Payment and order history');await heading('Order history');a.ok(await page.getByText('USD 5.99',{exact:true}).count()>1);
  await cap('16-student-billing','Student account shows different plan price and its prior dated billing amounts in order history.');
- await nav('Saved favourites');await heading('Your favourites');const rows=await page.locator('tbody tr td:first-child').allTextContents();
+ await nav('Saved favourites');await heading('Your favourites');const rows=await page.locator('tbody tr td:first-child strong').allTextContents();
  const sorted=[...row.seed.saved].sort((a,b)=>Date.parse(b.saved_at)-Date.parse(a.saved_at));
  a.deepEqual(rows.map(r=>r.trim()),sorted.map(r=>r.title));
  a.equal(await page.locator('canvas,.se-cover').count(),0);

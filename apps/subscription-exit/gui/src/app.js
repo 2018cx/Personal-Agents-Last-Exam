@@ -13,7 +13,7 @@ css.replaceSync(`
 .se-pill{background:#385147;color:#d4ffdf;width:max-content;max-width:100%;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}.se-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.se-data{display:grid;gap:4px;background:var(--soft);padding:11px 13px;border-radius:9px}.se-data strong{font-size:15px;overflow-wrap:anywhere}
 .se-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.se-main button{border-radius:999px;padding:9px 17px;background:#242424;color:white;border:1px solid #858585;font-weight:700;min-height:44px}.se-main button:hover,.se-head-note:hover{background:#3b3b3b}.se-main button:focus-visible,.se-head-note:focus-visible{outline:2px solid #77f1a2;outline-offset:3px}
 .se-main .se-primary{background:#1ed760;color:#000;border-color:transparent}.se-main .se-primary:hover{background:#5bef8d}.se-main .se-danger{background:#f7f7f7;color:#111;border-color:transparent}.se-main .se-danger:hover{background:white}
-.se-free-payment .se-main{gap:0}.se-free-payment .se-main h1{font-size:clamp(32px,6vw,48px);margin:54px 0 34px}.se-main .se-payment-back{width:48px;height:48px;padding:0;justify-self:start;border:0;font-size:29px;line-height:1}.se-payment-plan{width:min(100%,400px);box-sizing:border-box;padding:15px 16px 0;border-radius:6px;background:#242424}.se-payment-plan p{margin:0 0 14px}.se-main .se-payment-plan button{background:transparent;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;padding:10px 0}.se-main .se-payment-plan button:hover{background:var(--soft)}.se-payment-empty{text-align:center;margin:46px 0 0}.se-payment-empty p{margin:12px 0 0;font-size:14px}.se-empty{padding:42px 12px;text-align:center;color:var(--muted)}.se-group-actions button span:first-child{margin-left:0}.se-back-row{justify-self:start}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
+.se-free-payment .se-main{gap:0}.se-free-payment .se-main h1{font-size:clamp(32px,6vw,48px);margin:54px 0 34px}.se-main .se-payment-back{width:48px;height:48px;padding:0;justify-self:start;border:0;font-size:29px;line-height:1}.se-payment-plan{width:min(100%,400px);box-sizing:border-box;padding:15px 16px 0;border-radius:6px;background:#242424}.se-payment-plan p{margin:0 0 14px}.se-main .se-payment-plan button{background:transparent;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;padding:10px 0}.se-main .se-payment-plan button:hover{background:var(--soft)}.se-payment-empty{text-align:center;margin:46px 0 0}.se-payment-empty p{margin:12px 0 0;font-size:14px}.se-empty{padding:42px 12px;text-align:center;color:var(--muted)}.se-group-actions button span:first-child{margin-left:0}.se-back-row{justify-self:start}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table td .se-muted{margin:4px 0 0}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
 .se-steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}.se-steps li{padding:7px 0;border-bottom:2px solid var(--line)}.se-steps [aria-current=step]{font-weight:700;color:var(--ink);border-color:#1ed760}
 .se-options{display:grid;gap:8px}.se-choice{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px}.se-choice:has(input:checked){border-color:#78d5a5;background:#233d31}
 .se-faq{padding:8px 0;border-top:1px solid var(--line)}.se-faq summary{cursor:pointer;font-weight:700}.se-faq p{margin:8px 0 0}.se-choice input{width:auto;min-width:0;accent-color:#1ed760}.se-notice:not(:empty){background:#233d31;border-left:4px solid #70e6a0;border-radius:6px;padding:11px 13px;font-weight:620}.se-error:not(:empty){background:#492e35;border-color:#fa91a7}
@@ -41,7 +41,7 @@ const button=(label,fn,cls='')=>el('button',{type:'button',class:cls,onclick:()=
 const friendly=e=>({
  stale_version:'Your account changed while you were reviewing. Check the current plan below before continuing.',
  stale_preview:'This change is no longer available. Check your current plan below.',
- period_outside_scenario:'The last billing period shown has ended. No further change is available.',
+ period_outside_scenario:'Billing details and subscription changes are currently unavailable.',
  cancellation_already_scheduled:'Your plan is already scheduled to end.',
  no_pending_cancellation:'There is no cancellation to withdraw.',
  free_account:'You are on Free. There is no paid subscription to cancel.',
@@ -76,10 +76,10 @@ function table(cols,rows){
 function planCard(x){
  const e=x.entitlement, active=e.entitlement==='paid_active', paid=e.access==='paid', can=available(x), amount=price(x.plan);
  const dateNote=e.effective_end?'Your access will change to Free on '+date(e.effective_end)+'.':'';
- const detail=paid?(e.entitlement==='cancellation_scheduled'?dateNote:can?'Your current billing period ends '+date(e.period_end)+'.':'The last billing period shown has ended.'):(e.effective_end?'Paid access ended on '+date(e.effective_end)+'.':'Listen with ads on Echo Arbor Free.');
- const n=card('Your plan',el('h3',{},paid?x.plan.name:'Echo Arbor Free'),el('p',{class:'se-pill'},activeStatus[e.entitlement]),
+ const detail=paid?(e.entitlement==='cancellation_scheduled'?dateNote:can?'Your current billing period ends '+date(e.period_end)+'.':'Paid access is active, but your next billing date is unavailable.'):(e.effective_end?'Paid access ended on '+date(e.effective_end)+'.':'Listen with ads on Echo Arbor Free.');
+ const n=card('Your plan',el('h3',{},paid?x.plan.name:'Echo Arbor Free'),el('p',{class:'se-pill'},active&&!can?'Active · billing details unavailable':activeStatus[e.entitlement]),
    el('p',{},detail),el('div',{class:'se-grid'},
-    data('Next bill',active&&can&&e.renewal==='scheduled'?amount+' on '+date(e.period_end):'No upcoming bill'),
+    data('Next bill',active&&can&&e.renewal==='scheduled'?amount+' on '+date(e.period_end):active?'Billing date unavailable':'No upcoming bill'),
     data('Payment method',paid?'Managed by Echo Arbor':'No payment method needed')));
  n.classList.add('se-primary-card');
  return n;
@@ -273,7 +273,7 @@ async function display(target=view,notice='',mode='push',route=null){
     }else startChange(x,bar,token,e.entitlement==='cancellation_scheduled'?'revoke':'cancel');
    }else bar.append(muted(e.access==='free'?'There is no paid plan to cancel.':'No subscription change is available.'));
    area.append(card('Subscription options',
-      muted(e.entitlement==='cancellation_scheduled'?'Keep your plan if you have changed your mind.':e.access==='paid'?'Review or change your subscription.':''),
+      available(x)&&!readOnly?muted(e.entitlement==='cancellation_scheduled'?'Keep your plan if you have changed your mind.':'Review or change your subscription.'):null,
       bar,actions(backToAccount())));
   }else if(target==='plans'){
    area.append(backToAccount(),card('Monthly plans',
@@ -302,7 +302,7 @@ async function display(target=view,notice='',mode='push',route=null){
    area.append(backToAccount(),card('Sign-in and security',data('Account name',x.account_name)));
   }else if(target==='library'){
    const saved=[...e.saved].sort((a,b)=>Date.parse(b.saved_at)-Date.parse(a.saved_at));
-   area.append(backToAccount(),card('Your favourites',saved.length?table(['Title','Date saved (UTC)'],saved.map(s=>[s.title,date(s.saved_at)])):el('p',{},'No favourites saved yet.')));
+   area.append(backToAccount(),card('Your favourites',saved.length?table(['Title','Date saved (UTC)'],saved.map(s=>[el('div',{},el('strong',{},s.title),s.media_type==='track'?muted(s.artist+' · '+s.album):s.media_type==='podcast'?muted('Podcast · '+(s.show!==s.title?s.show+' · ':'')+s.publisher):null),date(s.saved_at)])):el('p',{},'No favourites saved yet.')));
   }else if(target==='activity'){
    const events=stateHistory(x);
    area.append(backToAccount(),card('Subscription history',events.length?
