@@ -115,6 +115,18 @@ module.exports=async function review({browser,host,infra,agent,snap,initial,obse
   assert.match(await p.locator('tbody tr').filter({hasText:'Song Exploder'}).innerText(),/Podcast · /);
   assert.equal((await status()).entitlement.saved.find(r=>r.title==='2/1').artist,'Brian Eno');
   await capture('saved-credits');
+  const incomplete=at('listener-cohort-4','2026-12-31T12:00:00Z');
+  for(const [i,fields] of [{title:'Track With No Credits',media_type:'track'},{title:'Album Missing',media_type:'track',artist:'Only Artist'},{title:'Show With No Credits',media_type:'podcast'}].entries()){
+   const {id,saved_at}=incomplete.seed.saved[i];incomplete.seed.saved[i]={id,saved_at,...fields};
+  }
+  await load(incomplete,id('optional-media-credits'));
+  await p.reload();await go('library','Your favourites');
+  const fav=title=>p.locator('tbody tr').filter({hasText:title});
+  await fav('Track With No Credits').waitFor();
+  assert.doesNotMatch(await fav('Track With No Credits').locator('td').first().innerText(),/undefined| · /);
+  await fav('Album Missing').getByText('Only Artist',{exact:true}).waitFor();
+  await fav('Show With No Credits').getByText('Podcast',{exact:true}).waitFor();
+  await capture('optional-media-credits');
   await load(null,id('restore-after-new-review'));
   await go('account','Your plan');
 

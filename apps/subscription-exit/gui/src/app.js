@@ -302,7 +302,8 @@ async function display(target=view,notice='',mode='push',route=null){
    area.append(backToAccount(),card('Sign-in and security',data('Account name',x.account_name)));
   }else if(target==='library'){
    const saved=[...e.saved].sort((a,b)=>Date.parse(b.saved_at)-Date.parse(a.saved_at));
-   area.append(backToAccount(),card('Your favourites',saved.length?table(['Title','Date saved (UTC)'],saved.map(s=>[el('div',{},el('strong',{},s.title),s.media_type==='track'?muted(s.artist+' · '+s.album):s.media_type==='podcast'?muted('Podcast · '+(s.show!==s.title?s.show+' · ':'')+s.publisher):null),date(s.saved_at)])):el('p',{},'No favourites saved yet.')));
+   const credits=s=>{const parts=(s.media_type==='track'?[s.artist,s.album]:s.media_type==='podcast'?['Podcast',s.show!==s.title?s.show:null,s.publisher]:[]).filter(x=>typeof x==='string'&&x.trim());return parts.length?muted(parts.join(' · ')):null;};
+   area.append(backToAccount(),card('Your favourites',saved.length?table(['Title','Date saved (UTC)'],saved.map(s=>[el('div',{},el('strong',{},s.title),credits(s)),date(s.saved_at)])):el('p',{},'No favourites saved yet.')));
   }else if(target==='activity'){
    const events=stateHistory(x);
    area.append(backToAccount(),card('Subscription history',events.length?
