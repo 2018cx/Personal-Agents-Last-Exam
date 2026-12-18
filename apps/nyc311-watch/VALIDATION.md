@@ -6,6 +6,45 @@ The App is standalone on PALE runtime 1.6.0 / Core API 1.2.0. The public verifie
 
 V1.1.1 evaluation comprises 444 Street Condition rows: 429 NYC Open Data and 15 labeled synthetic December rows over 24 months. City-provided closure dates, source capture and derived initial status have distinct semantics. [Data and event samples](data/README.md). No real city filing or notifications are included.
 
+## December 18 review follow-up
+
+[Reviewer’s exact repro and requirements](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/268#issuecomment-7814557421).
+
+1. **Last updated reflects case changes.** The source snapshot can update
+   observation provenance without advancing the case’s timestamp. After advancing
+   the full evaluation seed to December 5, both public Core calls
+   (`read_case` and `search_cases`) report January 3, 2025, 9:30 a.m.
+   New York time for `R202501-01`. The browser independently checks the
+   rendered value. A genuine change in status, agency, or agency feedback
+   still advances the timestamp.
+2. **Watch navigation is scoped to the selected request.** Subscribe, Edit
+   and Remove compare the target watch’s presence, identity, version and
+   selected changes. Saving a separate watch via MCP or advancing the clock
+   does not interrupt navigation. A genuine change to the target still sends
+   a stale preview back to settings with its selections intact. The separate
+   atomic account-version guard on writes remains in Core. A rejected write
+   gets a fresh confirmation, not an automatic retry; an unconfirmed
+   response still retries the same request ID and payload.
+
+Reproduce from the repository root:
+
+```bash
+node runtime/cli.cjs verify --app apps/nyc311-watch
+node --test apps/nyc311-watch/tests/business.test.cjs
+node apps/nyc311-watch/tests/core.cjs
+node apps/nyc311-watch/tests/browser.cjs
+PALE_WIDTH=390 PALE_HEIGHT=844 node apps/nyc311-watch/tests/browser.cjs
+```
+
+Browser replay uses Playwright with Chromium (set `CHROMIUM_PATH` if needed).
+Node 24.24.0: **38/38** official checks, both App stages passed, **7/7**
+standalone business tests, and independent Core/MCP replay passed.
+Chromium 158.0.8127.0 passed at 1280×850 and 390×844 with no browser or
+request errors. See `review.latest` in the [desktop report](evidence/review-dec18/desktop.json)
+and [mobile report](evidence/review-dec18/mobile.json); the same January
+timestamp appears in both [desktop](evidence/review-dec18/desktop-january-closure.png)
+and [mobile](evidence/review-dec18/mobile-january-closure.png) captures.
+
 ## Local validation results (December 14, 2026)
 
 - Tested with the branch runtime and upstream main

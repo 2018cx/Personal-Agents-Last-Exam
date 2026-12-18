@@ -94,6 +94,13 @@ async function evaluation(f){
  await advance(infra,anchor.recorded_closed_at,'source-closure');
  const h=accept(await current()).item;assert.equal(h.status,'closed');assert.equal(h.recorded_closed_at,anchor.recorded_closed_at);assert.equal(h.closed_at,anchor.recorded_closed_at);
  assert.equal(accept(await business(a,'list_activity')).items.length,0);
+ await advance(infra,'2026-12-05T12:00:00Z','past-city-capture');
+ const potholeId='R202501-01';
+ const pothole=accept(await business(a,'read_case',{id:potholeId})).item;
+ assert.equal(pothole.closed_at,'2025-01-03T09:30:00.000-05:00');
+ assert.equal(pothole.last_updated_at,pothole.closed_at);
+ assert.deepEqual(accept(await business(a,'search_cases',{case_id:potholeId})).items,[pothole]);
+ console.log('Reviewer anchor:',potholeId,'Last updated',pothole.last_updated_at,'in both public reads after Dec 5 advance.');
  await advance(infra,'2026-12-31T23:59:59-05:00','end-of-window');
  assert.equal(accept(await business(a,'search_cases')).total,d.cases.length);
  console.log('Evaluation records:',d.cases.length,'24 months; real June closure/reopen anchor',anchor.case_id,'as-of load/query/reset passed.');

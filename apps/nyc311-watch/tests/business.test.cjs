@@ -22,7 +22,7 @@ test('invalid first status and unrelated agency change cannot trigger a resolved
  const d=seed();watch(d);
  a.throws(()=>event(d,{...closure,at:'2026-11-21T13:59:00Z'}),{code:'invalid_event'});
  const agency={event_id:'a1',at:'2026-11-21T14:01:00Z',operation:'civic311.case_agency_changed',payload:{case_id:'C17',previous_agency:'DOT',new_agency:'DEP'}};
- event(d,agency);a.equal(d.activity.length,0);a.equal(status(d,ctx(agency.at)).agency,'DEP');
+ event(d,agency);a.equal(d.activity.length,0);a.equal(status(d,ctx(agency.at)).agency,'DEP');a.equal(status(d,ctx(agency.at)).last_updated_at,agency.at);
  event(d,closure);a.equal(d.activity.length,1);a.equal(d.activity[0].change_type,'resolved');a.equal(status(d,ctx(closure.at)).agency,'DEP');
  a.throws(()=>event(d,{...closure,event_id:'mismatch'}),{code:'invalid_event'});
  p.validateSeed(ctx(closure.at),d);
@@ -33,6 +33,8 @@ test('reopening and admin updates preserve other fields; acknowledgements surviv
  const admin={event_id:'a2',at:'2026-11-21T14:04:00Z',operation:'civic311.case_admin_updated',payload:{case_id:'C17',update_code:'record_corrected'}};
  event(d,reopen);event(d,admin);a.deepEqual(d.activity.map(x=>x.change_type),['resolved','reopened','admin_update']);
  const now=ctx(admin.at);
+ a.equal(status(d,ctx(reopen.at)).last_updated_at,reopen.at);
+ a.equal(status(d,now).last_updated_at,admin.at);
  a.deepEqual([status(d,now).status,status(d,now).agency,status(d,now).admin_update_code],['in_progress','DOT','record_corrected']);
  const ack=call(now,d,'ack_activity',{id:d.activity[0].activity_id});
  a.equal(ack.activity.acknowledged_at,admin.at);
@@ -64,4 +66,18 @@ test('reject preloaded future events, future acknowledgement, and invisible or p
   const bad=seed();watch(bad);bad.watches[0].updated_at=updated_at;
   a.throws(()=>p.validateSeed(observed,bad),{code:'invalid_seed'});
  }
+});
+
+test('an identical source capture preserves the latest real case change',()=>{
+ const d=structuredClone(require('../data/evaluation-v1.json'));
+ const id='R202501-01',c=d.cases.find(x=>x.case_id===id);
+ const before=ctx(c.recorded_closed_at),after=ctx('2026-12-05T12:00:00Z');
+ const get=t=>call(t,d,'read_case',{id}).item;
+ a.equal(get(before).last_updated_at,c.recorded_closed_at);
+ a.equal(get(after).last_updated_at,c.recorded_closed_at);
+ a.equal(get(after).observation_basis,'capture-snapshot');
+ a.deepEqual(call(after,d,'search_cases',{case_id:id}).items,[get(after)]);
+ // A capture with new agency evidence must still update the clock.
+ c.observations.at(-1).agency='DEP';
+ a.equal(get(after).last_updated_at,c.observations.at(-1).at);
 });

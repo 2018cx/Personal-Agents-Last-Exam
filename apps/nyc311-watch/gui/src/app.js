@@ -112,7 +112,12 @@ async function pairedRead(token,left,right){
  throw Error('The request changed. Try again.');
 }
 const changedWatch='This watch changed in another window. Review it again.';
-function confirmation(panel,caption,operation,params,version,done,token){
+const watchSnapshot=w=>w?{id:w.watch_id,version:w.version,choices:ordered(w.change_types)}:null;
+const sameWatch=(a,b)=>a===b||!!(a&&b&&a.id===b.id&&a.version===b.version&&
+ a.choices.length===b.choices.length&&a.choices.every((x,i)=>x===b.choices[i]));
+const watchState=(target,watch,expected)=>({target,watch,expected});
+const retryConfirmation='The account was updated. Review this confirmation and try again.';
+function confirmation(panel,caption,operation,params,version,done,token,watch){
  let args,finished=false;
  const error=el('p',{role:'alert',class:'form-error'});
  const action=btn(caption,async()=>{
@@ -133,7 +138,13 @@ function confirmation(panel,caption,operation,params,version,done,token){
    if(['stale_version','not_found','already_watched','already_acknowledged'].includes(e.code)){
     // Rebuild from fresh public reads, never replay a rejected change automatically.
     if(operation==='ack_activity')return show('Watches and activity','Activity changed in another window. Review it again.');
-    return navTo(operation==='save_watch'?'Watch settings':'Remove watch',changedWatch,{replace:true});
+    const target=id;
+    const fresh=await call('list_watches');
+    if(token!==step||!panel.isConnected)return;
+    const current=watchSnapshot(fresh.items.find(x=>x.case_id===target));
+    const changed=!sameWatch(watch,current);
+    return navTo(changed&&operation==='save_watch'?'Watch settings':page,changed?changedWatch:retryConfirmation,
+     {replace:true,state:watchState(target,current,fresh.version)});
    }
    error.textContent='This change is unavailable. Return to the request and try again.';
    return;
@@ -272,9 +283,10 @@ async function loadCase(token){
 async function caseView(token){
  const info=await loadCase(token);if(!info)return;
  const [c,current,version]=info;
+ const state=watchState(c.case_id,watchSnapshot(current),version);
  const row=el('div',{class:'request-actions'});
- if(has('save_watch'))row.append(btn(current?'Edit watch':'Subscribe',()=>{draft=current?[...current.change_types]:[];return navTo('Watch settings',undefined,{state:{expected:version}})}));
- if(current&&has('remove_watch'))row.append(btn('Remove watch',()=>navTo('Remove watch',undefined,{state:{expected:version}})));
+ if(has('save_watch'))row.append(btn(current?'Edit watch':'Subscribe',()=>{draft=current?[...current.change_types]:[];return navTo('Watch settings',undefined,{state})}));
+ if(current&&has('remove_watch'))row.append(btn('Remove watch',()=>navTo('Remove watch',undefined,{state})));
  out.append(el('div',{class:'request-head'},el('h3',{},'Service Request '+c.case_id),row),
   el('dl',{class:'request-detail','aria-label':'Service request detail'},
    el('div',{class:'fact-row'},fact('Service request number',c.case_id),fact('Request status',label[c.status])),
@@ -293,26 +305,28 @@ async function watchView(token){
   out.append(el('p',{class:'empty'},"You can't change this watch right now."),btn('Back to request',()=>navTo('Case')));return;
  }
  const [c,w,expected]=info;
- // Older history entries can outlive a watch. Never authorize an old preview
- // against a newer version by simply substituting the version on Confirm.
- if(history.state?.expected!=null&&!sameVersion(history.state.expected,expected)){
-  return navTo(page==='Remove watch'?'Remove watch':'Watch settings',changedWatch,{replace:true});
+ const snapshot=watchSnapshot(w);
+ const state=watchState(c.case_id,snapshot,expected);
+ const prior=history.state;
+ // Core's account version still guards each write; navigation tracks only this watch.
+ if(prior?.target===c.case_id&&!sameWatch(prior.watch,snapshot)){
+  return navTo(page==='Remove watch'?'Remove watch':'Watch settings',changedWatch,{replace:true,state});
  }
- if(page==='Watch settings'&&!history.state&&!draft.length&&w)draft=ordered(w.change_types);
- history.replaceState({expected},'',href());
+ if(page==='Watch settings'&&!prior&&!draft.length&&w)draft=ordered(w.change_types);
+ history.replaceState(state,'',href());
  if(page==='Remove watch'){
   if(!w){out.append(el('p',{class:'empty'},'No active watch to remove.'),btn('Back to request',()=>navTo('Case')));return;}
   const panel=el('section',{class:'form-panel'},el('h3',{},'Remove watch for '+id+'?'),el('p',{},'Your previous updates will stay in Activity.'),btn('Keep watch',()=>navTo('Case')));
   out.append(panel);
-  confirmation(panel,'Confirm removal','remove_watch',{id:w.watch_id},expected,()=>navTo('Case','Watch removed.',{replace:true}),token);return;
+  confirmation(panel,'Confirm removal','remove_watch',{id:w.watch_id},expected,()=>navTo('Case','Watch removed.',{replace:true}),token,snapshot);return;
  }
  if(page==='Watch preview'){
-  if(!draft.length){out.append(el('p',{class:'empty'},'No changes selected. Choose changes before previewing.'),btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state:{expected}})));return;}
+  if(!draft.length){out.append(el('p',{class:'empty'},'No changes selected. Choose changes before previewing.'),btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state})));return;}
   const preview=el('section',{class:'form-panel'},el('h3',{},'Review watch for '+c.case_id),
     el('ul',{},draft.map(x=>el('li',{},label[x]))),el('p',{},'Updates will appear under Watches and activity.'),
-    section(btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state:{expected}})),btn('Discard preview',()=>navTo('Case','Nothing saved.'))));
+    section(btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state})),btn('Discard preview',()=>navTo('Case','Nothing saved.'))));
   out.append(preview);
-  confirmation(preview,'Confirm watch','save_watch',{id:c.case_id,change_types:draft,...(w?{watch_id:w.watch_id}:{})},expected,()=>navTo('Case','Watch saved.',{replace:true}),token);return;
+  confirmation(preview,'Confirm watch','save_watch',{id:c.case_id,change_types:draft,...(w?{watch_id:w.watch_id}:{})},expected,()=>navTo('Case','Watch saved.',{replace:true}),token,snapshot);return;
  }
  const checks=choices.map(x=>el('input',{type:'checkbox',value:x,'aria-label':label[x],...(draft.includes(x)?{checked:true}:{})}));
  const err=el('p',{role:'alert',class:'form-error'});
@@ -320,12 +334,12 @@ async function watchView(token){
   el('fieldset',{},el('legend',{},'Changes to watch'),...checks.map(x=>el('label',{class:'choice'},x,label[x.value]))),
   err);
  function readDraft(){return checks.filter(x=>x.checked).map(x=>x.value)}
- for(const check of checks)check.addEventListener('change',()=>{draft=readDraft();history.replaceState({expected},'',href());err.textContent=''});
+ for(const check of checks)check.addEventListener('change',()=>{draft=readDraft();history.replaceState(state,'',href());err.textContent=''});
  const preview=btn('Preview watch',()=>{
   draft=readDraft();
   if(!draft.length){err.textContent='Select at least one change.';return;}
   if(w&&w.change_types.length===draft.length&&w.change_types.every(x=>draft.includes(x))){err.textContent='Choose a different set of changes to update this watch.';return;}
-  return navTo('Watch preview',undefined,{state:{expected}});
+  return navTo('Watch preview',undefined,{state});
  });
  preview.className='primary';card.append(section(btn('Cancel',()=>navTo('Case','Nothing saved.')),preview));out.append(card);
 }

@@ -17,6 +17,7 @@ function visible(data,c,now) {
  const steps=[...c.observations.filter(o=>atOrBefore(o.at,sourceUntil)),...events];
  steps.sort((a,b)=>stamp(a.at)-stamp(b.at));
  for(const e of steps){
+  const {status,agency,admin_update_code}=view;
   if(!e.operation){
    view.status=e.status;view.agency=e.agency;view.observation_basis=e.basis??null;
    if(e.status!=='closed')view.closed_at=null;
@@ -25,7 +26,9 @@ function visible(data,c,now) {
   else if(e.operation===OP+'case_status_changed'){view.status=e.payload.new_status;view.closed_at=view.status==='closed'?e.at:null;view.observation_basis='scenario-event';}
   else if(e.operation===OP+'case_agency_changed')view.agency=e.payload.new_agency;
   else view.admin_update_code=e.payload.update_code;
-  view.last_updated_at=e.at;
+  // A later capture can improve the provenance without changing the case.
+  if(view.status!==status||view.agency!==agency||view.admin_update_code!==admin_update_code)
+   view.last_updated_at=e.at;
  }
  return view;
 }

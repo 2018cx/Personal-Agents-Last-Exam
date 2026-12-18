@@ -160,7 +160,7 @@ async function urlFrom(child){
   await page.getByRole('checkbox',{name:'Reopened'}).check();
   await click('Preview watch');
   await advance(i,'2026-11-21T14:00:30Z','invalidate-preview');
-  await click('Confirm watch');await see('This watch changed in another window. Review it again.');await ready();
+  await click('Confirm watch');await see('The account was updated. Review this confirmation and try again.');await ready();
   assert.deepEqual((await watches())[0].change_types,['resolved']);await shot('stale-preview');
   await requestCrumb.click();await see('Watching: Agency closure');
   accept(await apply(i,agency),'committed');
@@ -550,7 +550,7 @@ async function urlFrom(child){
   const originalRemoval=await otherExpected();
   await advance(i,'2026-11-28T17:02:00Z','other-client-clock');
   const afterAdvance=stable(await snap(i));
-  await otherClick('Confirm removal');await otherSee(staleNotice);
+  await otherClick('Confirm removal');await otherSee('The account was updated. Review this confirmation and try again.');
   assert.deepEqual(stable(await snap(i)),afterAdvance);
   assert.deepEqual(await otherExpected(),afterAdvance[0]);
   review.conflicts.push({operation:'remove_watch',before:originalRemoval,after:afterAdvance[0],unmodified:true});
@@ -570,11 +570,15 @@ async function urlFrom(child){
   await focused(otherTab,'input[value=reopened]');
   await otherClick('Preview watch');await otherSee('Review watch for '+copied);
   await advance(i,'2026-11-28T17:03:00Z','newer-version-before-reload');
+  await otherTab.reload();await otherSee('Review watch for '+copied);
+  assert.equal(await otherTab.getByText(staleNotice,{exact:true}).count(),0);
+  const added=accept(await business(a,'save_watch',{id:copied,change_types:['resolved'],request_id:'target-watch-before-reload',expected_version:(await snap(i)).version}),'committed').watch;
   const newer=stable(await snap(i));
   await otherTab.reload();await otherSee(staleNotice);
   assert.match(otherTab.url(),/#\/watch\?/);assert.deepEqual(await otherExpected(),newer[0]);
   assert.equal(await otherTab.getByRole('button',{name:'Confirm watch'}).count(),0);
   assert.deepEqual(stable(await snap(i)),newer);
+  accept(await business(a,'remove_watch',{id:added.watch_id,request_id:'target-watch-after-reload',expected_version:(await snap(i)).version}),'committed');
   await otherTab.close();
 
   // Render scenario updates without rewriting the underlying Core codes.
@@ -608,6 +612,32 @@ async function urlFrom(child){
   }
   assert.equal((await activity()).length,1);assert.deepEqual((await watches()).map(w=>w.case_id),[secondCase]);
 
+
+  // Exact reviewer repro: the real January case is still closed at its
+  // January timestamp after the capture and unrelated writes do not block navigation.
+  await advance(i,'2026-12-05T12:00:00Z','review-last-updated');
+  const historic='R202501-01';
+  await directRoute('request?request='+historic,'request');
+  const stamp=await page.locator('.fact').filter({has:page.getByText('Last updated',{exact:true})}).locator('dd').innerText();
+  assert.match(stamp,/Jan 3, 2025, 9:30 AM/);
+  const coreRead=accept(await business(a,'read_case',{id:historic})).item;
+  assert.equal(coreRead.last_updated_at,'2025-01-03T09:30:00.000-05:00');
+  assert.deepEqual(accept(await business(a,'search_cases',{case_id:historic})).items,[coreRead]);
+  const historicShot=await extra('january-closure-after-capture');
+  supplemental.push(historicShot);
+  const exactOther='R202611-12';
+  accept(await business(a,'save_watch',{id:exactOther,change_types:['resolved'],request_id:'review-unrelated-watch',expected_version:(await snap(i)).version}),'committed');
+  const noWarning=async()=>assert.equal(await page.getByText(staleNotice,{exact:true}).count(),0);
+  await click('Subscribe');await see('Watch settings for '+historic);await noWarning();
+  await page.getByRole('checkbox',{name:'Agency closure'}).check();
+  await click('Preview watch');await click('Confirm watch');await see('Watch saved.');
+  await advance(i,'2026-12-05T12:01:00Z','review-clock-before-edit');
+  await click('Edit watch');await see('Watch settings for '+historic);await noWarning();
+  await click('Cancel');
+  await advance(i,'2026-12-05T12:02:00Z','review-clock-before-remove');
+  await click('Remove watch');await see('Remove watch for '+historic+'?');await noWarning();
+  await click('Keep watch');await see('Service Request '+historic);
+  review.latest={case_id:historic,last_updated_at:coreRead.last_updated_at,display:stamp,search_matches_read:true,subscribe_after_unrelated_save:true,edit_after_clock:true,remove_after_clock:true};
 
   // A separate, genuine read-only Web Host must refuse bookmarked write pages.
   const ro=await f.make('infra','readonly','scenario');

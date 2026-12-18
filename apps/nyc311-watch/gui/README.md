@@ -39,9 +39,11 @@ App view within a fresh browser context, append `&route=` plus the
 URL-encoded route (without its leading `#`) to your Host access link. That token is
 removed immediately upon initialization. Browser navigation preserves lookup,
 selection and draft fields; it never writes a watch or acknowledgement on load.
-The saved preview version is compared with fresh reads on entry. A stale
-preview returns to settings with the selections intact; the user must preview
-and confirm again. Removal and acknowledgement refresh their own views.
+Fresh reads compare the selected request’s watch identity, version and choices.
+A genuinely stale preview returns to settings with the selections intact; the
+user must preview and confirm again. Unrelated account writes do not interrupt
+navigation. Core still atomically checks the account version on every write; a
+rejected confirmation must be reviewed and explicitly retried.
 A missing confirmation is different: retry reuses the same request ID,
 version and payload. Only explicit confirmation calls a write tool.
 
