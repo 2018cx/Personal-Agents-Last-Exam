@@ -260,7 +260,15 @@ async function main(){
   await frame('projection-confirmed','Submit #20053 from the browser','Confirmed request with refund total and destination',s=>{
    a.deepEqual(s.data.requests.find(x=>x.id===ref.refund_request_id),confirmed.request);return 'RR-1 confirmed; €30.50 shown';
   });
-  const cancelled=await agent.call(p.app+'.cancel_request',{...ref,expected_version:confirmed.version,request_id:'mcp-cancel-20053'});
+  a.equal((await i.call('env.advance_time',{expected_version:(await snap()).version,request_id:'post-deadline-20053',virtual_now:'2027-01-04T12:00:00Z'})).status,'committed');
+  await page.goto(h.url+'/#page=order&order=history-53');
+  await visible('Refund requested');await assertAmount();
+  a.equal(await page.locator('.amount').innerText(),'€30.50');
+  a.doesNotMatch(await page.locator('#app').innerText(),/No refund is available|window for this item has closed/);
+  await btn('View request 1 · confirmed').click();
+  const pending=await read();
+  a.equal(pending.request.status,'confirmed');
+  const cancelled=await agent.call(p.app+'.cancel_request',{...ref,expected_version:pending.version,request_id:'mcp-cancel-20053'});
   a.equal(cancelled.status,'committed');a.equal(cancelled.request.status,'cancelled');
   await btn('Refresh status').click();await assertNoPayout();
   await page.locator('.progress [aria-current=step]').getByText('Cancelled',{exact:true}).waitFor();

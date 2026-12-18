@@ -171,7 +171,10 @@ let p,h,i,b;
  const unbound=await b.newPage({viewport});
  try{
   await unbound.goto(h.url+'/'+order);
-  await unbound.getByText('Your session has ended. Open the returns portal link again.',{exact:true}).waitFor();
+  const error=unbound.getByRole('alert',{name:''}).filter({hasText:'Your session has ended. Open the returns portal link again.'});
+  await error.waitFor();
+  a.equal(await error.evaluate(e=>getComputedStyle(e).color),'rgb(154, 38, 56)');
+  a.equal(await unbound.locator('.result:visible').count(),0);
   a.equal(await unbound.title(),'Order lookup · Paperfield Goods');
   a.doesNotMatch(await unbound.locator('#app').innerText(),/Web Host/);
   if(out)await unbound.screenshot({type:'jpeg',quality:80,fullPage:true,path:path.join(out,'session-ended.jpg'),animations:'disabled'});
