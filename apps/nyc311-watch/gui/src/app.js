@@ -117,7 +117,7 @@ const sameWatch=(a,b)=>a===b||!!(a&&b&&a.id===b.id&&a.version===b.version&&
  a.choices.length===b.choices.length&&a.choices.every((x,i)=>x===b.choices[i]));
 const watchState=(target,watch,expected)=>({target,watch,expected});
 const retryConfirmation='The account was updated. Review this confirmation and try again.';
-function confirmation(panel,caption,operation,params,version,done,token,watch){
+function confirmation(panel,caption,operation,params,version,done,token,watch,actions=panel){
  let args,finished=false;
  const error=el('p',{role:'alert',class:'form-error'});
  const action=btn(caption,async()=>{
@@ -154,7 +154,7 @@ function confirmation(panel,caption,operation,params,version,done,token,watch){
   }
   if(token===step&&panel.isConnected)await done();
  });
- action.className='primary';panel.append(action,error);
+ action.className='primary';actions.append(action);panel.append(error);
  return action;
 }
 const open=caseId=>{id=caseId;return navTo('Case')};
@@ -316,9 +316,10 @@ async function watchView(token){
  history.replaceState(state,'',href());
  if(page==='Remove watch'){
   if(!w){out.append(el('p',{class:'empty'},'No active watch to remove.'),btn('Back to request',()=>navTo('Case')));return;}
-  const panel=el('section',{class:'form-panel'},el('h3',{},'Remove watch for '+id+'?'),el('p',{},'Your previous updates will stay in Activity.'),btn('Keep watch',()=>navTo('Case')));
+  const actions=section(btn('Keep watch',()=>navTo('Case')));
+  const panel=el('section',{class:'form-panel'},el('h3',{},'Remove watch for '+id+'?'),el('p',{},'Your previous updates will stay in Activity.'),actions);
   out.append(panel);
-  confirmation(panel,'Confirm removal','remove_watch',{id:w.watch_id},expected,()=>navTo('Case','Watch removed.',{replace:true}),token,snapshot);return;
+  confirmation(panel,'Confirm removal','remove_watch',{id:w.watch_id},expected,()=>navTo('Case','Watch removed.',{replace:true}),token,snapshot,actions);return;
  }
  if(page==='Watch preview'){
   if(!draft.length){out.append(el('p',{class:'empty'},'No changes selected. Choose changes before previewing.'),btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state})));return;}

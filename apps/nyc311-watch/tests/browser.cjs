@@ -178,6 +178,10 @@ async function urlFrom(child){
   await click('Remove watch');await ready();assert.match(page.url(),/#\/remove\?/);
   await page.reload();await see('Remove watch for C17?');
   await noCaseTab();assert.equal(await requestCrumb.count(),1);
+  const keep=page.getByRole('button',{name:'Keep watch',exact:true}), confirm=page.getByRole('button',{name:'Confirm removal',exact:true});
+  const k=await keep.boundingBox(),r=await confirm.boundingBox();
+  assert.ok(Math.max(r.x-k.x-k.width,r.y-k.y-k.height)>=8,JSON.stringify({k,r}));
+  await shot('remove-gap');
   await click('Keep watch');await see('Watching: Agency closure, Reopened');assert.equal((await watches()).length,1);
   await click('Remove watch');await click('Confirm removal');await see('Watch removed.');
   assert.deepEqual(await watches(),[]);assert.equal((await activity()).length,1);await shot('removed-watch');
