@@ -1,5 +1,5 @@
 'use strict';
-const APP='refund-only-returns', after=(a,b)=>Date.parse(a)>Date.parse(b);
+const APP='refund-only-returns', MAX_REQUESTS=256, after=(a,b)=>Date.parse(a)>Date.parse(b);
 const fail=(code,message)=>{throw Object.assign(new Error(message),{code});};
 const owner=(ctx,d)=>ctx.binding?.accounts?.find(a=>a.app_id===APP&&a.account_id===d.account_id)?.owner_person_id;
 const active=(d,id)=>d.requests.find(r=>r.order_id===id&&['confirmed','dispatched'].includes(r.status));
@@ -54,12 +54,20 @@ function handleTool(ctx,d,name,a){
  case APP+'.prepare_preview':{
   const o=order(a.order_id);eligible(o);
   if(d.requests.some(r=>r.order_id===o.id&&r.status==='draft'))fail('preview_exists','This order already has a preview.');
-  if(d.requests.length>=256)fail('capacity_reached','Local capacity reached.');
-  const used=new Set(objects(d));let n=1;while(used.has('RR-'+n))n++;
+  // Keep the newest preview history within the package's record budget. Never evict a submitted request.
+  const evict=d.requests.length>=MAX_REQUESTS
+    ? d.requests.reduce((old,r,i)=>r.status==='discarded'&&(old<0||after(d.requests[old].resolved_at??d.requests[old].created_at,r.resolved_at??r.created_at))?i:old,-1)
+    : -1;
+  if(d.requests.length>=MAX_REQUESTS&&evict<0)fail('capacity_reached','We could not start a new refund request. Please contact the store.');
+  // Allocate before eviction and above all retained generated IDs, so an expired link never points to a new request.
+  let n=1n;
+  for(const id of objects(d))if(/^RR-[1-9][0-9]*$/.test(id))n=n>BigInt(id.slice(3))?n:BigInt(id.slice(3))+1n;
   const prior=d.requests.filter(r=>r.order_id===o.id);
   const attempt=Math.max(prior.length,...prior.map(r=>r.attempt??0))+1;
-  if(attempt>256)fail('capacity_reached','Order attempt capacity reached.');
-  const r={id:'RR-'+n,order_id:o.id,status:'draft',created_at:ctx.virtual_now,attempt};d.requests.push(r);return read(r);
+  if(!Number.isSafeInteger(attempt)||('RR-'+n).length>80)fail('capacity_reached','We could not start a new refund request. Please contact the store.');
+  const r={id:'RR-'+n,order_id:o.id,status:'draft',created_at:ctx.virtual_now,attempt};
+  if(evict>=0)d.requests.splice(evict,1);
+  d.requests.push(r);return read(r);
  }
  case APP+'.discard_preview':{
   const r=request(a.refund_request_id);if(r.status!=='draft')fail('not_draft','Only open previews may be discarded.');
