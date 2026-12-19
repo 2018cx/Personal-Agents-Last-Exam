@@ -1,6 +1,6 @@
 'use strict';
 const APP='subscription-exit';
-const {rate}=require('./prices.cjs');
+const {rate,publicRate,publicRateChanged}=require('./prices.cjs');
 const PLAN=Object.freeze({id:'plan-1',service:'Echo Arbor',name:'Individual',currency:'USD',renewal_minor:1199,charge_simulated:false});
 const PLANS={individual:PLAN,student:Object.freeze({...PLAN,name:'Student',renewal_minor:599})};
 const FLOOR=Date.parse('2025-01-01T00:00:00Z'), millis=Date.parse, utc=t=>new Date(t).toISOString();
@@ -66,7 +66,14 @@ function handleTool(ctx,stored,name,a){
  };
  const current=p=>p.phase===d.phase&&p.decision_revision===d.decision_revision&&d.status!=='free'&&(!d.phase||millis(clock)<millis(d.period_end));
  const getPreview=()=>stored.previews.find(p=>p.id===a.preview_id)||fail('not_found','Preview not found.');
- const pricedPlan=()=>({...PLANS[stored.plan_code||'individual'],renewal_minor:rate(stored.plan_code,d.period_end)});
+ const pricedPlan=()=>{
+  const code=d.plan_code||'individual', public_minor=publicRate(code,clock);
+  const price_notice_active=publicRateChanged(clock);
+  // The catalogue changes on announcement; an existing subscription only
+  // moves to the new bill at its modeled February-and-later renewal.
+  const renewal_minor=d.status==='free'?public_minor:rate(code,price_notice_active?d.period_end:clock);
+  return {...PLANS[code],public_minor,renewal_minor,price_notice_active};
+ };
  switch(op){
   case 'read_plan':return output({plan:pricedPlan(),account_name,entitlement:entitlement()});
   case 'read_status':return output({plan:pricedPlan(),account_name,entitlement:entitlement(),history:historyAt(d),open_previews:stored.previews.filter(p=>p.status==='open'&&current(p)),receipts:stored.action_receipts});

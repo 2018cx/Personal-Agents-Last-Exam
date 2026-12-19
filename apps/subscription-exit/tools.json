@@ -80,6 +80,16 @@
               "minimum": 0,
               "maximum": 999999
             },
+            "public_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999999,
+              "description": "Current public monthly price in minor currency units."
+            },
+            "price_notice_active": {
+              "type": "boolean",
+              "description": "Whether the public price change has been announced at the current clock."
+            },
             "charge_simulated": {
               "const": false
             }
@@ -90,6 +100,8 @@
             "name",
             "currency",
             "renewal_minor",
+            "public_minor",
+            "price_notice_active",
             "charge_simulated"
           ],
           "additionalProperties": false
@@ -612,6 +624,16 @@
               "minimum": 0,
               "maximum": 999999
             },
+            "public_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999999,
+              "description": "Current public monthly price in minor currency units."
+            },
+            "price_notice_active": {
+              "type": "boolean",
+              "description": "Whether the public price change has been announced at the current clock."
+            },
             "charge_simulated": {
               "const": false
             }
@@ -622,6 +644,8 @@
             "name",
             "currency",
             "renewal_minor",
+            "public_minor",
+            "price_notice_active",
             "charge_simulated"
           ],
           "additionalProperties": false

@@ -11,7 +11,7 @@ For verification, see [VALIDATION.md](VALIDATION.md) and the [workflow/evidence 
 
 ### Timeline and confirmations
 
-The default, pending and post-cancellation smoke fixtures contain 13 consecutive monthly orders from January 2025 through January 2026. Individual renewals move from USD 11.99 to USD 12.99 on February 1, 2026 in this scenario; Payment history explains the next rate change. New accounts use the new public price starting January 15. The never-subscribed Free profile instead has an empty payment history and a read-only plan comparison.
+The default, pending and post-cancellation smoke fixtures contain 13 consecutive monthly orders from January 2025 through January 2026. Individual renewals move from USD 11.99 to USD 12.99 on February 1, 2026 in this scenario; Payment history explains the next rate change once it has been announced. Compare plans and the MCP public rate use the price in force at the current clock, starting January 15 for the new price. Next bill uses the existing subscriber’s modeled renewal rate. The never-subscribed Free profile instead has an empty payment history and a read-only plan comparison.
 
 Activity combines seeded history, the projected renewal, and live receipts in one newest-first table. Each receipt matches at most one historical event of the same kind and instant. Simultaneous decisions follow reverse Core append order; the Free transition appears once at the effective end, projected from the virtual clock without a background write.
 
