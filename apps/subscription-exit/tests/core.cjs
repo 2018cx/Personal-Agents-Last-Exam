@@ -82,7 +82,11 @@ async function main(){
   a.equal(found.plan.name,row.seed.plan_code==='student'?'Student':'Individual');
   a.equal(found.plan.currency,'USD');
   a.equal(found.plan.service,'Echo Arbor');
-  a.equal(found.plan.renewal_minor,row.seed.plan_code==='student'?(row.seed.period_end<'2026-02-01'?599:699):(row.seed.period_end<'2026-02-01'?1199:1299));
+  const student=row.seed.plan_code==='student',oldRate=student?599:1199,newRate=student?699:1299;
+  const announced=row.virtual_now>='2026-01-15';
+  a.equal(found.plan.public_minor,announced?newRate:oldRate);
+  a.equal(found.plan.price_notice_active,announced);
+  a.equal(found.plan.renewal_minor,announced&&(free||row.seed.period_end>='2026-02-01')?newRate:oldRate);
   a.deepEqual(found.history,row.seed.history);
   a.deepEqual(found.entitlement.saved,row.seed.saved);
   a.deepEqual(found.receipts,row.seed.action_receipts);

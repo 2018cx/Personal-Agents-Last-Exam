@@ -85,6 +85,31 @@ module.exports=async function review({browser,host,infra,agent,snap,initial,obse
   assert.equal(new URL(other.url()).hash,'#page=account');
   await unchanged(pristine);
 
+  // Public catalogue dates and next-bill dates are independent.
+  for(const [cohort,clock,plan,publicPrice,nextPrice,cents,renewal,notice] of [
+   [1,'2026-01-14T07:18:00Z','Individual','11.99','11.99',1199,1199,false],
+   [8,'2026-01-10T12:00:00Z','Student','5.99','5.99',599,599,false],
+   [1,'2026-01-15T00:00:00Z','Individual','12.99','12.99',1299,1299,true],
+   [4,'2026-01-20T12:00:00Z','Individual','12.99',null,1299,1299,true],
+   [2,'2026-06-01T12:00:00Z','Individual','12.99',null,1299,1299,true]
+  ]){
+   await load(at('listener-cohort-'+cohort,clock),id('pricing-'+cohort+'-'+clock));
+   const core=expect(await agent.call('subscription-exit.read_plan',{}));
+   assert.equal(core.plan.name,plan);assert.equal(core.plan.public_minor,cents);
+   assert.equal(core.plan.renewal_minor,renewal);assert.equal(core.plan.price_notice_active,notice);
+   await p.reload();
+   await go('account','Your plan');
+   if(nextPrice)assert.equal(await p.locator('.se-data').filter({hasText:'Next bill'}).locator('strong').textContent(),'USD '+nextPrice+' on '+(cohort===8?'6':'1')+' February 2026');
+   const fresh=core.entitlement.access==='free'&&!core.entitlement.effective_end;
+   await go('billing',fresh?'No payments found':'Order history');
+   if(!notice)assert.doesNotMatch(await p.locator('main').innerText(),/your monthly rate changes/i);
+   if(fresh)await click('View plans','Monthly plans');else await go('plans','Monthly plans');
+   await text('USD '+publicPrice+' per month');
+   await capture('pricing-'+cohort+'-'+clock.slice(0,10),{public_minor:cents,renewal_minor:renewal});
+  }
+  await load(null,id('restore-after-pricing'));
+  await go('account','Your plan');
+
   // Latest review: inspect the actual renewal, subsequent status and late
   // January sign-up in both viewports, with independent public Core reads.
   await advance('2026-02-10T12:00:00Z',id('feb-clock'));

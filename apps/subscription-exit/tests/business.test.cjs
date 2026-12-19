@@ -116,3 +116,25 @@ test('New sign-ups start at the public rate and saved items retain sourced type 
  const pod=at('listener-cohort-4','2026-12-31T12:00:00Z').seed.saved.find(x=>x.title==='Song Exploder');
  a.equal(pod.media_type,'podcast');a.equal(pod.show,'Song Exploder');a.ok(pod.publisher);
 });
+
+test('Public plan price and an existing account’s renewal quote are separate at announcement',()=>{
+ const {at}=require('../evaluation/build.cjs');
+ const read=(n,clock)=>{
+  const row=at('listener-cohort-'+n,clock);
+  const c={binding:row.binding,virtual_now:row.virtual_now};
+  const r=plugin.handleTool(c,row.seed,'subscription-exit.read_plan',{}).result;
+  const s=plugin.handleTool(c,row.seed,'subscription-exit.read_status',{}).result;
+  a.deepEqual(r.plan,s.plan);
+  return [r.plan.public_minor,r.plan.renewal_minor,r.plan.price_notice_active];
+ };
+ a.deepEqual(read(1,'2026-01-14T23:59:59.999Z'),[1199,1199,false]);
+ a.deepEqual(read(1,'2026-01-15T00:00:00Z'),[1299,1299,true]);
+ a.deepEqual(read(8,'2026-01-10T12:00:00Z'),[599,599,false]);
+ a.deepEqual(read(4,'2026-01-20T12:00:00Z'),[1299,1299,true]);
+ a.deepEqual(read(2,'2026-06-01T12:00:00Z'),[1299,1299,true]);
+ // A paid renewal that still falls in January keeps the pre-transition charge.
+ const d=seed();
+ d.period_end='2026-01-26T00:00:00Z';
+ const x=run(d,'read_plan').result.plan;
+ a.deepEqual([x.public_minor,x.renewal_minor,x.price_notice_active],[1299,1199,true]);
+});
