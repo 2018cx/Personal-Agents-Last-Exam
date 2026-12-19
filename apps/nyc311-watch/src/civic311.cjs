@@ -6,6 +6,8 @@ const fail=(code,message)=>{throw Object.assign(new Error(message),{code});};
 const uniq=xs=>new Set(xs).size===xs.length;
 const id=(...parts)=>createHash('sha256').update(JSON.stringify(parts)).digest('hex').slice(0,32);
 const OP='civic311.';
+const messages={resolved:'The agency closed this case. This is not proof of repair.',reopened:'The case was reopened.',agency_changed:'The case agency changed.',admin_update:'The agency updated the request.'};
+const publicActivity=a=>({...a,message:messages[a.change_type]??a.message});
 const sourceCase=(data,caseId)=>data.cases.find(r=>r.case_id===caseId);
 function visible(data,c,now) {
  if(!c||!atOrBefore(c.created_at,now))return null;
@@ -84,7 +86,7 @@ function handleTool(ctx,data,name,args){
   }
   case OP+'read_case': result={item:getCase(ctx,data,args.id)}; break;
   case OP+'list_watches': result={items:data.watches.filter(w=>w.account_id===data.account_id&&atOrBefore(w.updated_at,ctx.virtual_now))};break;
-  case OP+'list_activity': result={items:data.activity.filter(a=>a.account_id===data.account_id&&(!args.unread_only||a.acknowledged_at===null||!atOrBefore(a.acknowledged_at,ctx.virtual_now))&&atOrBefore(a.at,ctx.virtual_now)).map(a=>({...a,acknowledged_at:atOrBefore(a.acknowledged_at,ctx.virtual_now)?a.acknowledged_at:null})).reverse()};break;
+  case OP+'list_activity': result={items:data.activity.filter(a=>a.account_id===data.account_id&&(!args.unread_only||a.acknowledged_at===null||!atOrBefore(a.acknowledged_at,ctx.virtual_now))&&atOrBefore(a.at,ctx.virtual_now)).map(a=>({...publicActivity(a),acknowledged_at:atOrBefore(a.acknowledged_at,ctx.virtual_now)?a.acknowledged_at:null})).reverse()};break;
   case OP+'save_watch':{
    getCase(ctx,data,args.id);
    const existing=args.watch_id?data.watches.find(w=>w.watch_id===args.watch_id&&w.account_id===data.account_id&&atOrBefore(w.updated_at,ctx.virtual_now)):null;
@@ -106,7 +108,7 @@ function handleTool(ctx,data,name,args){
    const a=data.activity.find(x=>x.activity_id===args.id&&x.account_id===data.account_id&&atOrBefore(x.at,ctx.virtual_now));
    if(!a)fail('not_found','Activity does not exist in this account.');
    if(a.acknowledged_at!==null) fail('already_acknowledged','This reminder has already been acknowledged.');
-   a.acknowledged_at=ctx.virtual_now;result={activity:a};break;
+   a.acknowledged_at=ctx.virtual_now;result={activity:publicActivity(a)};break;
   }
   default:fail('unknown_tool','Unknown 311 operation.');
  }
@@ -129,7 +131,6 @@ function transition(data,e){
    fail('invalid_event','Agency event requires a matching prior agency and a real change.');
  }else if(c.admin_update_code===p.update_code) fail('invalid_event','Administrative update is unchanged.');
 }
-const messages={resolved:'The agency closed this case. This is not proof of repair.',reopened:'The case was reopened.',agency_changed:'The case agency changed.',admin_update:'A sandbox administrative update was recorded.'};
 function applyEvent(ctx,data,e){
  if(ctx.role!=='infra')fail('permission_denied','Only Infra can apply scenario events.');
  transition(data,e);
