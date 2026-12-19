@@ -45,14 +45,14 @@
   },
   {
     "id": "I5",
-    "title": "Easel MET 198936.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Easel_MET_198936.jpg",
-    "source_file": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Easel_MET_198936.jpg",
-    "author": "The Metropolitan Museum of Art (Open Access collection image; individual photographer unlisted)",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Foldable table easel in Tuntorp 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Foldable_table_easel_in_Tuntorp_1.jpg",
+    "source_file": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Foldable_table_easel_in_Tuntorp_1.jpg",
+    "author": "W.carter",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "modifications": "Resized and re-encoded as JPEG; original composition retained.",
-    "sha256": "a539793a623c790f445181ccf1f6361d6d741329c30d93deb4e8c44ad77889b0"
+    "sha256": "573cf7f72031a2d1b822297288b74da0cc6dca76e637a9f5499e1e068a3a8f30"
   },
   {
     "id": "I6",
@@ -355,14 +355,14 @@
   },
   {
     "id": "I33",
-    "title": "ZHNEFA.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:ZHNEFA.jpg",
-    "source_file": "https://upload.wikimedia.org/wikipedia/commons/7/7c/ZHNEFA.jpg",
-    "author": "Andreas Zautner",
-    "license": "Public domain",
-    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "title": "Kubb.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kubb.jpg",
+    "source_file": "https://upload.wikimedia.org/wikipedia/commons/2/24/Kubb.jpg",
+    "author": "Kiker99 (German Wikipedia)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "modifications": "Resized and re-encoded as JPEG; original composition retained.",
-    "sha256": "4e3c849797cad6af7a45653ca8f83fb7fa56ccd5a1272aa800952a1a9f0c8f8f"
+    "sha256": "33d093662dff0e762b354f662dd76e717f26ff405b010f82c83da737d31ccc84"
   },
   {
     "id": "I34",
