@@ -120,6 +120,8 @@ async function main(){
   await screen('04-discard','No extra hold after discard; Core data/version unchanged.');
   await press('Preview hold for Copy 1');await press('Confirm hold');await text('Hold confirmed');
   assert.equal((await data()).snapshot.data.holds.length,2);
+  await text('Your hold · expires');
+  assert.equal(await page.getByText('Your hold · expires',{exact:false}).count(),1);
   await screen('05-hold-confirmed','Second live hold committed after confirmation; C1 held.');
   const cap=await data();
   await press('Preview hold for Copy 2');await press('Confirm hold');
@@ -130,10 +132,13 @@ async function main(){
   assert.ok((await read('list_holds')).holds.some(h=>h.copy_id==='C4'&&h.status==='open'));
   await screen('06b-already-held','Member already holds C4; same unavailable item has no join waitlist control.');
   await press('Holds and queue');await text('Open holds');await text('Magnifying Glass with Light & Stand');
+  await press('Cancel hold for Magnifying Glass with Light & Stand · Copy 2');
+  await page.getByText('Cancel this hold.',{exact:true}).waitFor();
+  await press('Discard preview');
   await screen('07-holds','Private rows show item names, friendly copy labels and library dates.');
   await page.reload();await text('Open holds');await text('2-in-1 Laser Tape Measure');assert.ok(page.url().includes('#view=holds'));
   await screen('08-reload','Confirmed hold survives page reload on the same Core run.');
-  await press('Request checkout for Magnifying Glass with Light & Stand · Copy 2');await text('Checkout requested');await text('Checkout request pending.');assert.equal(await page.getByRole('button',{name:'Request checkout for Magnifying Glass with Light & Stand · Copy 2',exact:true}).count(),0);await press('Activity and receipts');await text('Magnifying Glass with Light & Stand');await text('Checkout');
+  await press('Request checkout for Magnifying Glass with Light & Stand · Copy 2');await text('Checkout requested');await text('Checkout request pending.');await press('Cancel hold for Magnifying Glass with Light & Stand · Copy 2');await page.getByText('Cancel this hold and its pending checkout.',{exact:true}).waitFor();await press('Discard preview');assert.equal(await page.getByRole('button',{name:'Request checkout for Magnifying Glass with Light & Stand · Copy 2',exact:true}).count(),0);await press('Activity and receipts');await text('Magnifying Glass with Light & Stand');await text('Checkout');
   assert.equal((await read('list_loans')).loans.length,0);
   await screen('09-pending-checkout','Notification pending with no Agent-visible loan before desk response.');
   const rejection=await data();
@@ -209,7 +214,10 @@ async function main(){
   await late.press('Current loans');await late.text('Overdue');
   await late.press('Preview renewal for Magnifying Glass with Light & Stand · Copy 1');await late.text('a loan is overdue');
   await late.screen('20-overdue-renewal','Overdue loan cannot renew; existing loan remains open.');
-  await late.press('Catalog');await late.press('Open Magnifying Glass with Light & Stand');await late.text('You borrowed this copy · due');
+  await late.press('Catalog');
+  const lateItem=late.page.locator('.item-grid .record').filter({hasText:'Magnifying Glass with Light & Stand'});
+  await lateItem.getByText('Overdue since',{exact:false}).waitFor();
+  await late.press('Open Magnifying Glass with Light & Stand');await late.text('You borrowed this copy · Overdue since');
   assert.equal(await late.page.getByRole('button',{name:'Join waitlist',exact:true}).count(),0);
   const scoped=await late.agent.call(APP+'.get_item',{item_id:'I2'});
   assert.ok(scoped.copies.find(c=>c.id==='C3').your_due_at);
@@ -283,6 +291,21 @@ async function main(){
   const fontSizes=await evaluation.page.locator('article button,article small[data-supporting-text]').evaluateAll(nodes=>nodes.map(n=>parseFloat(getComputedStyle(n).fontSize)));
   assert.ok(fontSizes.length>0&&fontSizes.every(f=>f>=12),JSON.stringify(fontSizes));
   await evaluation.screen('26-evaluation-loans','Separate active and returned sections, newest first, with checkout date and readable labels; actual generated seed matches separate Agent MCP.');
+  await evaluation.page.setViewportSize({width:390,height:844});
+  for(const [view,heading] of [['Current loans','On loan now'],['Activity and receipts','Past requests and receipts']]){
+   await evaluation.press(view);await evaluation.text(heading);
+   const measures=await evaluation.page.locator('.scroll-table').evaluateAll(nodes=>nodes.map(box=>{
+    const table=box.querySelector('table'),cells=[...table.querySelectorAll('th,td,td *')];
+    return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,
+     width:box.clientWidth,scrollWidth:box.scrollWidth,
+     overflow:getComputedStyle(box).overflowX,
+     normal:cells.every(n=>getComputedStyle(n).overflowWrap==='normal'&&getComputedStyle(n).wordBreak==='normal')};
+   }));
+   assert.ok(measures.length>0&&measures.every(m=>m.viewport===390&&m.documentWidth===390&&m.scrollWidth>m.width&&m.scrollWidth>=620&&m.overflow==='auto'&&m.normal),
+    view+' '+JSON.stringify(measures));
+   await evaluation.screen(view==='Current loans'?'36-mobile-loans':'37-mobile-activity','390px: intact words and a horizontally scrollable table; no document overflow.');
+  }
+  await evaluation.page.setViewportSize({width:1280,height:850});
   assert.deepEqual(evaluation.errors,[]);
   // Reproduce the exact reported path on the full seed without advancing the clock.
   const repeat=await boot('lending-repeat-hold-cancel','evaluation');

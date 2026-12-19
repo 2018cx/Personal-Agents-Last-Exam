@@ -18,12 +18,19 @@ async function main(){
  let counter=0;const w=(n,fields,version)=>act(n,{...fields,expected_version:version,request_id:'write-'+(++counter)});
  const apply=async(event,expect='committed')=>ok(await i.call('env.apply_event',{event,expected_version:(await snap()).version}),expect);
  const ev=(operation,attempt,outcome,id)=>({event_id:id,at:at0,operation:A+'.desk_outcome',payload:{operation,attempt,outcome,member_id:'M1',copy_id:'C4'}});
+ const checkReceipt=async ({attempt})=>{
+  assert.equal(attempt.item_name,'Magnifying Glass with Light & Stand');
+  assert.equal(attempt.copy_label,'Copy 2');
+  assert.deepEqual(ok(await read2('list_activity')).attempts.find(r=>r.id===attempt.id),attempt);
+ };
  const args={hold_id:'H1',expected_version:load.version,request_id:'first-attempt'};
  const attempt=ok(await act('request_checkout',args),'committed');
+ await checkReceipt(attempt);
  assert.equal(attempt.attempt.attempt,2);
  assert.deepEqual(await act('request_checkout',args),{...attempt,duplicate:true});
  assert.equal(ok(await read2('list_loans')).loans.length,0);
  const cancelled=ok(await w('cancel_request',{attempt_id:attempt.attempt.id},attempt.version),'committed');
+ await checkReceipt(cancelled);
  const replacement=ok(await w('request_checkout',{hold_id:'H1'},cancelled.version),'committed');
  assert.equal(replacement.attempt.attempt,3);
  const before=await snap(); await apply(ev('checkout',2,'accepted','late-cancelled'),'invalid_event');
@@ -44,6 +51,7 @@ async function main(){
  ok(await w('confirm_renewal',{loan_id:l.id},afterJoin.version),'member_waiting');
  assert.equal(ok(await act('list_loans')).loans[0].due_at,l.due_at);
  const returnReq=ok(await w('request_return',{loan_id:l.id},afterJoin.version),'committed');
+ await checkReceipt(returnReq);
  assert.equal(ok(await read2('list_loans')).loans[0].returned_at,null);
  const retRejected=await apply(ev('return',1,'rejected','return-rejected'));
  assert.equal(ok(await read2('list_loans')).loans[0].returned_at,null);
