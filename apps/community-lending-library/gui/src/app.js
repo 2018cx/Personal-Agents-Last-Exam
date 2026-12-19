@@ -96,9 +96,15 @@ function itemLine(i){return i.name+' · '+i.available+' available · '+i.queue_l
 const pick=id=>{selection=id;monthOffset=0;return navigate('Item');};
 const category=i=>i.category||'General';
 const field=(name,value)=>el('tr',{},el('th',{scope:'row'},name),el('td',{},Array.isArray(value)?value.join(', '):value||'Not listed'));
-const table=(headers,lines,empty)=>lines.length?el('div',{class:'scroll-table'},el('table',{},el('thead',{},el('tr',{},...headers.map(h=>el('th',{scope:'col'},h)))),el('tbody',{},...lines))):p(empty);
+const table=(headers,lines,empty)=>lines.length?el('div',{class:'scroll-table',tabindex:'0','aria-label':headers[0]+' table, scroll for more columns'},el('table',{},el('thead',{},el('tr',{},...headers.map(h=>el('th',{scope:'col'},h)))),el('tbody',{},...lines))):p(empty);
 const cell=(...x)=>el('td',{},...x);
+const overdueAt=(due,now)=>Date.parse(due)<=Date.parse(now);
 const short=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',day:'numeric',month:'short',year:'numeric'}).format(new Date(t));
+function catalogBadge(i,now){
+ if(i.your_due_at&&overdueAt(i.your_due_at,now))return 'Overdue since '+short(i.your_due_at);
+ if(i.next_due_at&&!i.available)return (overdueAt(i.next_due_at,now)?'Overdue since ':'Due ')+short(i.next_due_at);
+ return 'Check availability';
+}
 // Representative images are local assets; names, descriptions and availability stay in Core.
 function itemSummary(i){
  const media=el('div',{class:'item-summary'});
@@ -182,7 +188,7 @@ async function show(next=page,message){
    const select=(label,v,options,change)=>{const n=el('select',{'aria-label':label},...options.map(([id,text])=>el('option',{value:id},text)));n.value=v;n.addEventListener('change',()=>{change(n.value);part=0;navigate('Catalog');});return n;};
    const pages=Math.max(1,Math.ceil(items.length/per));if(part>=pages){part=pages-1;saveRoute('Catalog',true);}
    const active=items.slice(part*per,(part+1)*per);
-   const grid=el('div',{class:'attachment-grid item-grid '+(mode==='list'?'is-list':'')},...active.map(i=>card(titleRow(i.name,i.next_due_at&&!i.available?'Due '+short(i.next_due_at):'Check availability'),itemSummary(i),desc(category(i)+(i.subcategory?' / '+i.subcategory:'')+' · '+i.available+' available'),button('Open '+i.name,()=>pick(i.id),t))));
+   const grid=el('div',{class:'attachment-grid item-grid '+(mode==='list'?'is-list':'')},...active.map(i=>card(titleRow(i.name,catalogBadge(i,data.now)),itemSummary(i),desc(category(i)+(i.subcategory?' / '+i.subcategory:'')+' · '+i.available+' available'),button('Open '+i.name,()=>pick(i.id),t))));
    const sidebar=el('aside',{class:'filter-panel','aria-label':'Catalog filters'},form,el('h3',{},'Availability'),el('label',{for:'available-only',class:'checkbox'},check,'Available now only'),el('h4',{},'Category'),...groupNodes,el('h4',{},'Status'),filter);
    const label=items.length?String(part*per+1)+'–'+String(part*per+active.length)+' of '+items.length+' results':'0 results';
    const board=el('div',{},el('div',{class:'catalog-toolbar result-bar'},el('strong',{},label),select('Results per page',per,[[12,'12 per page'],[24,'24 per page'],[48,'48 per page']],value=>{per=Number(value);}),select('Sort results',sort,[['name','Name A–Z'],['reverse','Name Z–A'],['availability','Available first']],value=>{sort=value;}),button(mode==='list'?'Grid view':'List view',()=>{mode=mode==='list'?'grid':'list';navigate('Catalog');},t)),active.length?grid:p('No matching items.'));
@@ -192,12 +198,15 @@ async function show(next=page,message){
    if(!selection){mount(p('Open an item from Catalog.'));return;}
    const [d,member]=await Promise.all([call('get_item',{item_id:selection}),call('list_holds')]);if(t!==serial)return;
    const i=d.item;title.textContent=i.name;const operations=el('div',{class:'actions'});
-   const hasHold=member.holds.some(h=>h.status==='open'&&d.copies.some(c=>c.id===h.copy_id));
+   const holdsByCopy=new Map(member.holds.filter(h=>h.status==='open').map(h=>[h.copy_id,h]));
+   const hasHold=d.copies.some(c=>holdsByCopy.has(c.id));
    if(!i.available&&i.your_position==null&&!hasHold&&!i.your_active_loan&&i.has_circulating_copy)action(operations,'Join waitlist','join_queue',{item_id:i.id},d.version,t,'Your queue entry was recorded.');
    if(i.your_position!==null)action(operations,'Leave waitlist','leave_queue',{item_id:i.id},d.version,t,'You left this item’s waitlist.');
    const copies=d.copies.map((c,idx)=>{
     const view=card(titleRow('Copy '+(idx+1),nice(c.status)),desc(c.accession||''));
-    if(c.your_due_at)view.append(p('You borrowed this copy · due '+when(c.your_due_at)));
+    const yourHold=holdsByCopy.get(c.id);
+    if(c.status==='held'&&yourHold)view.append(p('Your hold · expires '+when(yourHold.expires_at)));
+    if(c.your_due_at)view.append(p(overdueAt(c.your_due_at,d.now)?'You borrowed this copy · Overdue since '+when(c.your_due_at):'You borrowed this copy · due '+when(c.your_due_at)));
     if(c.status==='available')planned(view,'Preview hold for Copy '+(idx+1),'Confirm hold','Hold only '+i.name+' · Copy '+(idx+1)+' for one day.','confirm_hold',{item_id:i.id,copy_id:c.id},d.version,t,'Hold confirmed. Show your reservation at the lending desk to check out.');
     return view;
    });
@@ -219,7 +228,7 @@ async function show(next=page,message){
       view.append(p('Expires '+when(h.expires_at)));
       if(h.checkout_pending)view.append(p('Checkout request pending.'));
       else action(view,'Request checkout for '+name+' · '+label,'request_checkout',{hold_id:h.id},d.version,t,'Checkout requested.');
-      planned(view,'Cancel hold for '+name+' · '+label,'Confirm cancellation','Cancel this hold and its pending checkout.','cancel_hold',{hold_id:h.id},d.version,t,'Hold cancelled.');
+      planned(view,'Cancel hold for '+name+' · '+label,'Confirm cancellation',h.checkout_pending?'Cancel this hold and its pending checkout.':'Cancel this hold.','cancel_hold',{hold_id:h.id},d.version,t,'Hold cancelled.');
     }
     return view;
    };
@@ -287,7 +296,7 @@ async function init(){
    '#app .app-main {width:calc(100% - 2rem);padding:0 0 1rem;}',
    '#app .app-main .detail {padding:0;background:transparent;}',
    '#app .app-main article {padding:0;max-width:none;}',
-   '#app .app-main article>div.fields {gap:.65rem;}',
+   '#app .app-main article>div.fields {gap:.65rem;grid-template-columns:minmax(0,1fr);}',
    '#app .app-main h2 {margin:0;font-size:23px;font-weight:550;}',
    '#app .result-bar {padding:.5rem .7rem;background:white;border:1px solid #dce1e8;border-radius:4px;margin-bottom:18px;min-height:44px;}',
    '#app .result-bar strong {margin-right:auto;font-weight:500;}',
@@ -334,7 +343,9 @@ async function init(){
   '#app .loan-terms ul {margin:.5rem 0 0;padding-left:1.2rem;line-height:1.55;color:#33445c;}',
   '#app .item-media h3,#app .item-media .catalog-tags {margin:0;}',
   '#app .item-intro {display:grid;grid-template-columns:minmax(160px,1fr) minmax(230px,2fr);gap:1.1rem;align-items:start;}',
-  '#app .scroll-table {overflow-x:auto;}',
+  '#app .scroll-table {width:100%;min-width:0;max-width:100%;overflow-x:auto;}',
+  '#app .scroll-table table {min-width:620px;}',
+  '#app .scroll-table :is(th,td), #app .scroll-table :is(th,td) * {overflow-wrap:normal;word-break:normal;}',
   '#app table {border-collapse:collapse;width:100%;} ',
   '#app table th, #app table td {padding:.55rem;text-align:left;border-bottom:1px solid #d3dae1;vertical-align:top;}',
   '#app table th {background:#f0f4f8;}',
