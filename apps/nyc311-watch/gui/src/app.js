@@ -196,7 +196,6 @@ function localDayKey(value){
 }
 const uniqueSorted=v=>[...new Set(v)].sort((a,b)=>a.localeCompare(b));
 const detail=c=>c.descriptor||c.category;
-const activityText={resolved:'The agency closed this case.',reopened:'The case was reopened.',agency_changed:'The case agency changed.',admin_update:'The agency updated the request.'};
 async function browseCases(token,case_id){
  // Read all currently visible matches; pagination below is a view, not the map denominator.
  const all=[];
@@ -377,7 +376,7 @@ async function dashboard(token){
     const activity=el('section',{class:'activity-block'},el('h3',{id:'activity',tabindex:'-1'},'Activity'));
     if(!a.items.length)activity.append(el('p',{class:'empty'},'No activity yet.'));
     else for(const x of a.items){
-     const card=el('section',{class:'reminder'},el('h4',{},x.case_id+' · '+label[x.change_type]),el('p',{},activityText[x.change_type]??'The request was updated.'),el('p',{},date(x.at)));
+     const card=el('section',{class:'reminder'},el('h4',{},x.case_id+' · '+label[x.change_type]),el('p',{},x.message),el('p',{},date(x.at)));
      if(x.acknowledged_at)card.append(el('p',{},'Acknowledged'));
      else if(has('ack_activity')){
       const ack=confirmation(card,'Acknowledge '+x.case_id,'ack_activity',{id:x.activity_id},a.version,()=>show('Watches and activity','Activity acknowledged.'),token);
