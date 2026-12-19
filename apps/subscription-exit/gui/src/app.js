@@ -277,7 +277,7 @@ async function display(target=view,notice='',mode='push',route=null){
       bar,actions(backToAccount())));
   }else if(target==='plans'){
    area.append(backToAccount(),card('Monthly plans',
-    el('div',{class:'se-grid'},data('Echo Arbor Free','Free with ads'),data(x.plan.name,price(x.plan)+' per month')),
+    el('div',{class:'se-grid'},data('Echo Arbor Free','Free with ads'),data(x.plan.name,price(x.plan,x.plan.public_minor)+' per month')),
     muted('Your current plan: '+(e.access==='free'?'Echo Arbor Free':x.plan.name)+'.')),
     benefitCard(x.plan));
   }else if(target==='billing'){
@@ -292,7 +292,7 @@ async function display(target=view,notice='',mode='push',route=null){
    }else{
     area.append(backToAccount());
     const previous=billing[0]?.amount_minor;
-    const rateChange=previous!==undefined&&previous!==x.plan.renewal_minor&&e.renewal==='scheduled';
+    const rateChange=x.plan.price_notice_active&&previous!==undefined&&previous!==x.plan.renewal_minor&&e.renewal==='scheduled';
     area.append(card('Order history',rateChange?muted('Your monthly rate changes from '+price(x.plan,previous)+' to '+price(x.plan)+' on '+date(e.period_end)+' (UTC).'):null,
      billing.length?
      table(['Date (UTC)','Description','Amount'],billing.map(r=>[date(r.at),historyLabel[r.kind],price(x.plan,r.amount_minor)])):
