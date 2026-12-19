@@ -220,7 +220,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
  try{
   const bar=el('div',{class:'portal-actions'});
   if(target==='Order detail'){
-   const r=await call('read_order',{order_id:orderId});if(token!==generation)return;orderNumberValue=orderNumber(r.order);
+   const r=await call('read_order',{order_id:orderId});if(token!==generation)return;orderId=r.order.id;changeRoute(target,'replace');orderNumberValue=orderNumber(r.order);
    const draft=r.requests.find(x=>x.status==='draft');
    if(draft)bar.append(btn('Review preview',()=>{requestId=draft.id;return render('Request review');}));
    else if(r.order.eligibility==='eligible')write(bar,'Prepare refund preview','prepare_preview',{order_id:orderId},r.version,token,async x=>{requestId=x.request.id;await render('Request review');});
@@ -231,8 +231,8 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
   }else{
    if(!requestId)return render('Order detail','Open a preview or request first.');
    const r=await call('read_request',{refund_request_id:requestId});if(token!==generation)return;
-   if(r.order.id!==orderId)throw Object.assign(Error('No matching refund request was found for this order.'),{code:'not_found'});
-   orderNumberValue=orderNumber(r.order);
+   if(r.order.id!==orderId&&r.order.order_number!==orderId)throw Object.assign(Error('No matching refund request was found for this order.'),{code:'not_found'});
+   orderId=r.order.id;changeRoute(target,'replace');orderNumberValue=orderNumber(r.order);
    const q=r.request,args={refund_request_id:q.id};
    const requestView=q.status==='draft'?'Request review':'Request status';
    if(target!==requestView){target=requestView;changeRoute(target,'replace');h=enterView(target);}
