@@ -62,9 +62,13 @@ let p,h,i,b;
  await capture('order','Lookup eligible order');
  await page.reload();await verifyRoute('Order detail',order,'Arduino® UNO R4 Minima');
  await direct('Order detail',order,'Arduino® UNO R4 Minima');
+ const aliasOrder=watch(await ctx.newPage());
+ try{await aliasOrder.goto(h.url+'/#page=order&order=10421');await verifyRoute('Order detail',order,'Arduino® UNO R4 Minima',aliasOrder);}
+ finally{await aliasOrder.close();}
  await page.goBack();await verifyRoute('Order lookup',lookup,'Find order');
  await page.goForward();await verifyRoute('Order detail',order,'Arduino® UNO R4 Minima');
  a.deepEqual((await snap()).snapshot.data,initial.snapshot.data);
+ await page.goto(h.url+'/#page=order&order=10421');await verifyRoute('Order detail',order,'Prepare refund preview');
  await btn('Prepare refund preview').click();await verifyRoute('Request review',review,'Confirm refund request');
  a.equal(await page.getByRole('list',{name:'Return steps'}).count(),0);
  a.equal(await status.isVisible(),false);
@@ -73,6 +77,12 @@ let p,h,i,b;
  a.equal(held.requests.find(r=>r.id==='RR-1').status,'draft');
  await page.reload();await verifyRoute('Request review',review,'Discard preview');
  await direct('Request review',review,'Confirm refund request');
+ const aliasPreview=watch(await ctx.newPage());
+ try{
+  await aliasPreview.goto(h.url+'/#page=order&order=10421');await verifyRoute('Order detail',order,'Review preview',aliasPreview);
+  await btn('Review preview',aliasPreview).click();await verifyRoute('Request review',review,'Confirm refund request',aliasPreview);
+  await aliasPreview.goto(h.url+'/#page=review&order=10421&request=RR-1');await verifyRoute('Request review',review,'Confirm refund request',aliasPreview);
+ }finally{await aliasPreview.close();}
  await page.goBack();await verifyRoute('Order detail',order,'Review preview');
  await page.goForward();await verifyRoute('Request review',review,'Confirm refund request');
  a.deepEqual((await snap()).snapshot.data,held);
@@ -120,6 +130,13 @@ let p,h,i,b;
  const cancelled=(await snap()).snapshot.data;a.equal(cancelled.requests.find(r=>r.id==='RR-1').status,'cancelled');
  await page.reload();await verifyRoute('Request status',result,'Cancelled');a.equal(await btn('Cancel request…').count(),0);
  await direct('Request status',result,'Cancelled');a.deepEqual((await snap()).snapshot.data,cancelled);
+ const aliasRequest=watch(await ctx.newPage());
+ try{
+  await aliasRequest.goto(h.url+'/#page=order&order=10421');await verifyRoute('Order detail',order,'My returns',aliasRequest);
+  await aliasRequest.getByRole('button',{name:/^View request 2 · cancelled/}).click();
+  await verifyRoute('Request status',result,'Cancelled',aliasRequest);
+  await aliasRequest.goto(h.url+'/#page=status&order=10421&request=RR-1');await verifyRoute('Request status',result,'Cancelled',aliasRequest);
+ }finally{await aliasRequest.close();}
  await btn('Back').click();await verifyRoute('Order detail',order,'My returns');
  const cancelledButtons=page.getByRole('button',{name:/^View request [12] · cancelled/});
  a.equal(await cancelledButtons.count(),2);

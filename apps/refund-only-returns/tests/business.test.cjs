@@ -31,6 +31,40 @@ test('same-clock terminal attempts have distinct business bodies',()=>{
  a.throws(()=>p.validateSeed({binding,virtual_now:t},d),{code:'invalid_seed'});
 });
 
+test('discarded previews fill only their bounded history, not future refund capacity',()=>{
+ const d=data(),submitted=d.requests.filter(r=>r.status!=='discarded').map(r=>structuredClone(r));
+ const ids=new Set();
+ for(let k=0;k<300;k++){
+  const x=call(d,'prepare_preview',o(1)).request;
+  a.equal(ids.has(x.id),false);ids.add(x.id);
+  a.equal(call(d,'discard_preview',q(x.id)).request.status,'discarded');
+ }
+ const oldest=[...ids][0];
+ a.throws(()=>call(d,'read_request',q(oldest)),{code:'not_found'});
+ a.ok(d.requests.length<=256);
+ a.deepEqual(d.requests.filter(r=>!ids.has(r.id)),submitted);
+ p.validateSeed({binding,virtual_now:t},d);
+ const x=call(d,'prepare_preview',o(1)).request;
+ a.ok(x.attempt>256);
+ call(d,'discard_preview',q(x.id));
+ const other=data();other.requests=[];
+ for(let k=0;k<300;k++){
+  const r=call(other,'prepare_preview',o(1)).request;
+  call(other,'discard_preview',q(r.id));
+ }
+ const second=call(other,'prepare_preview',o(2)).request;
+ a.equal(call(other,'confirm_request',q(second.id)).request.status,'confirmed');
+});
+test('submitted history is preserved when the package reaches its full history limit',()=>{
+ const d=data();d.requests=[];
+ for(let k=0;k<256;k++){
+  const x=call(d,'prepare_preview',o(1)).request;
+  call(d,'confirm_request',q(x.id));call(d,'cancel_request',q(x.id));
+ }
+ const before=structuredClone(d);
+ a.throws(()=>call(d,'prepare_preview',o(2)),{code:'capacity_reached',message:'We could not start a new refund request. Please contact the store.'});
+ a.deepEqual(d,before);
+});
 test('each product photo links to the Arduino picture guide, independently of sales terms',()=>{
  const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
  const photos=path.join(__dirname,'../gui/photos');

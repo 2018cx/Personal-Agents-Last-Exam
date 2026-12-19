@@ -74,6 +74,25 @@ async function main(){
  const repeated=await snap(rs);
  a.equal(repeated.snapshot.virtual_now,first.snapshot.virtual_now);
  a.deepEqual(repeated.snapshot.data.requests.filter(r=>r.order_id==='order-1').map(r=>r.attempt),[1,2,3,4,5]);
+ // Load a full but valid history and exercise the real Core write, schema and bundle validation.
+ const fullInfra=make('infra','discard-saturated'),fullAgent=make('agent','discard-saturated');
+ await Promise.all([fullInfra.initialize(),fullAgent.initialize()]);
+ const seed=await snap(fullInfra),original=seed.snapshot.data,dataAtLimit=structuredClone(original);
+ const now=seed.snapshot.virtual_now;
+ for(let k=1;dataAtLimit.requests.length<256;k++)dataAtLimit.requests.push({id:'RR-'+k,order_id:'order-1',status:'discarded',created_at:now,resolved_at:now,attempt:k+257});
+ const bundleAtLimit=structuredClone(seed.snapshot.resources.bundle);
+ bundleAtLimit.dataset.expected_counts.records=dataAtLimit.orders.length+dataAtLimit.requests.length;
+ const seeded=exp(await fullInfra.call('env.load_seed',{expected_version:seed.version,data:dataAtLimit,bundle:bundleAtLimit,request_id:'discard-saturated-seed',virtual_now:now}),'ready');
+ const recovered=exp(await write(fullAgent,'prepare_preview',o('order-1'),seeded.version,'prepare-after-discard-saturation'),'committed');
+ a.equal(recovered.request.status,'draft');
+ a.ok(recovered.request.attempt>256&&recovered.request.attempt>dataAtLimit.requests.at(-1).attempt);
+ a.equal(exp(await call(fullAgent,'read_request',q(recovered.request.id))).request.id,recovered.request.id);
+ exp(await call(fullAgent,'read_request',q('RR-1')),'not_found');
+ const next=exp(await write(fullAgent,'prepare_preview',o('order-2'),recovered.version,'prepare-different-order'),'preview_exists');
+ a.ok(next.version);
+ const kept=(await snap(fullInfra)).snapshot.data.requests;
+ a.equal(kept.length,256);
+ a.deepEqual(kept.filter(r=>original.requests.some(before=>before.id===r.id)),original.requests);
  const {profileAt,fullClock}=require('../evaluation/recount.cjs');
  const timeline=require('../evaluation/timeline.json'),coverage=require('../evaluation/coverage.json');
  a.equal(coverage.missing_months.length,0);
