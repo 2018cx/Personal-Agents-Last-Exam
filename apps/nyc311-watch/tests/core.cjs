@@ -25,7 +25,7 @@ async function smoke(f){
  assert.equal((await read()).agency,'DEP');assert.equal(accept(await call('list_activity')).items.length,0);
  const receipt=accept(await apply(infra,closure),'committed');
  const a1=accept(await call('list_activity')).items;
- assert.equal(a1.length,1);assert.equal(a1[0].change_type,'resolved');assert.equal((await read()).last_updated_at,closure.at);
+ assert.equal(a1.length,1);assert.equal(a1[0].change_type,'resolved');assert.equal(a1[0].message,'The agency closed this case. This is not proof of repair.');assert.equal((await read()).last_updated_at,closure.at);
  const post=stable(await snap(infra));assert.deepEqual(await apply(infra,closure),{...receipt,duplicate:true});
  assert.deepEqual(stable(await snap(infra)),post);
  accept(await apply(infra,{...closure,payload:{...closure.payload,new_status:'in_progress'}}),'idempotency_conflict');
@@ -105,6 +105,20 @@ async function evaluation(f){
  assert.equal(accept(await business(a,'search_cases')).total,d.cases.length);
  console.log('Evaluation records:',d.cases.length,'24 months; real June closure/reopen anchor',anchor.case_id,'as-of load/query/reset passed.');
 }
+async function activityMessages(f){
+ const run='review-activity-messages',i=await f.make('infra',run),a=await f.make('agent',run);
+ const data=require('../data/evaluation-v1.json'),bundle={dataset:require('../data/dataset.json'),catalog:require('../contribution/assets.catalog.json'),blobs:{}};
+ await load(i,'2026-11-28T17:00:00Z',data,bundle);
+ const case_id='R202611-12';
+ accept(await business(a,'save_watch',{id:case_id,change_types:['admin_update'],request_id:'watch-review-admin',expected_version:(await snap(i)).version}),'committed');
+ accept(await apply(i,{event_id:'review-inspection',at:'2026-11-28T17:01:00Z',operation:'civic311.case_admin_updated',payload:{case_id,update_code:'inspection_logged'}}),'committed');
+ const items=accept(await business(a,'list_activity')).items;
+ assert.deepEqual(items.map(x=>[x.case_id,x.change_type,x.message]),[[case_id,'admin_update','The agency updated the request.']]);
+ assert.equal((await snap(i)).snapshot.data.activity[0].message,items[0].message);
+ const ack=accept(await business(a,'ack_activity',{id:items[0].activity_id,request_id:'ack-review-admin',expected_version:(await snap(i)).version}),'committed');
+ assert.equal(ack.activity.message,items[0].message);
+ console.log('PASS: exact reviewer case at 12:00 New York; stored, MCP and acknowledgement message match.');
+}
 async function taskSamples(f){
  const d=require('../data/evaluation-v1.json'),bundle={dataset:require('../data/dataset.json'),catalog:require('../contribution/assets.catalog.json'),blobs:{}};
  for(const [k,s] of require('../data/task-events-v1.1.json').samples.entries()){
@@ -120,4 +134,4 @@ async function taskSamples(f){
  }
  console.log('PASS: separate March/June/September/November historical Task event samples.');
 }
-(async()=>{const f=session();try{await smoke(f);await scoped(f);await evaluation(f);await taskSamples(f);console.log('PASS: independent Core/MCP clock rollback, scope, watched transition, replay, ack, reset and full data.');}finally{await f.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{const f=session();try{await smoke(f);await scoped(f);await evaluation(f);await activityMessages(f);await taskSamples(f);console.log('PASS: independent Core/MCP clock rollback, scope, watched transition, replay, ack, reset and full data.');}finally{await f.close()}})().catch(e=>{console.error(e);process.exitCode=1});

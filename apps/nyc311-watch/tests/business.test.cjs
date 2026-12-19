@@ -42,6 +42,17 @@ test('reopening and admin updates preserve other fields; acknowledgements surviv
  a.equal(call(now,d,'list_activity',{unread_only:true}).items.length,2);
  a.equal(call(now,d,'list_watches').items.length,0);p.validateSeed(now,d);
 });
+test('legacy administrative activity receives the same public message without mutating history',()=>{
+ const d=seed();watch(d,['admin_update']);
+ const admin={event_id:'legacy-admin',at:'2026-11-21T14:04:00Z',operation:'civic311.case_admin_updated',payload:{case_id:'C17',update_code:'record_corrected'}};
+ event(d,admin);
+ d.activity[0].message='A sandbox administrative update was recorded.';
+ const before=structuredClone(d),now=ctx(admin.at);
+ const [row]=call(now,d,'list_activity').items;
+ a.equal(row.message,'The agency updated the request.');
+ a.deepEqual(d,before);
+ a.equal(call(now,d,'ack_activity',{id:row.activity_id}).activity.message,row.message);
+});
 test('an update on another case is unrelated and owner binding is enforced',()=>{
  const d=seed(),w=watch(d);
  event(d,{...closure,payload:{...closure.payload,case_id:'C18'}});
