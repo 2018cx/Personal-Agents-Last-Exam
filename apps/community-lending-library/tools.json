@@ -142,6 +142,17 @@
                     "type": "null"
                   }
                 ]
+              },
+              "your_due_at": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -152,7 +163,8 @@
               "queue_length",
               "your_position",
               "your_active_loan",
-              "has_circulating_copy"
+              "has_circulating_copy",
+              "your_due_at"
             ],
             "additionalProperties": false
           },
@@ -315,6 +327,17 @@
                   "type": "null"
                 }
               ]
+            },
+            "your_due_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [
@@ -325,7 +348,8 @@
             "queue_length",
             "your_position",
             "your_active_loan",
-            "has_circulating_copy"
+            "has_circulating_copy",
+            "your_due_at"
           ],
           "additionalProperties": false
         },
@@ -1288,6 +1312,17 @@
                   "type": "null"
                 }
               ]
+            },
+            "your_due_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [
@@ -1298,7 +1333,8 @@
             "queue_length",
             "your_position",
             "your_active_loan",
-            "has_circulating_copy"
+            "has_circulating_copy",
+            "your_due_at"
           ],
           "additionalProperties": false
         }
@@ -1481,6 +1517,17 @@
                   "type": "null"
                 }
               ]
+            },
+            "your_due_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [
@@ -1491,7 +1538,8 @@
             "queue_length",
             "your_position",
             "your_active_loan",
-            "has_circulating_copy"
+            "has_circulating_copy",
+            "your_due_at"
           ],
           "additionalProperties": false
         }
@@ -1639,6 +1687,12 @@
                   "type": "null"
                 }
               ]
+            },
+            "item_name": {
+              "type": "string"
+            },
+            "copy_label": {
+              "type": "string"
             }
           },
           "required": [
@@ -1650,7 +1704,9 @@
             "requested_at",
             "status",
             "event_id",
-            "resolved_at"
+            "resolved_at",
+            "item_name",
+            "copy_label"
           ],
           "additionalProperties": false
         }
@@ -1798,6 +1854,12 @@
                   "type": "null"
                 }
               ]
+            },
+            "item_name": {
+              "type": "string"
+            },
+            "copy_label": {
+              "type": "string"
             }
           },
           "required": [
@@ -1809,7 +1871,9 @@
             "requested_at",
             "status",
             "event_id",
-            "resolved_at"
+            "resolved_at",
+            "item_name",
+            "copy_label"
           ],
           "additionalProperties": false
         }
@@ -1957,6 +2021,12 @@
                   "type": "null"
                 }
               ]
+            },
+            "item_name": {
+              "type": "string"
+            },
+            "copy_label": {
+              "type": "string"
             }
           },
           "required": [
@@ -1968,7 +2038,9 @@
             "requested_at",
             "status",
             "event_id",
-            "resolved_at"
+            "resolved_at",
+            "item_name",
+            "copy_label"
           ],
           "additionalProperties": false
         }

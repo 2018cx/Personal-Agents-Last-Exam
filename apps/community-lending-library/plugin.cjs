@@ -70,8 +70,10 @@ const hasCirculation=(d,id)=>itemCopies(d,id).some(c=>!c.maintenance);
 const available=(d,id)=>itemCopies(d,id).filter(c=>copyStatus(d,c)==='available').sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
 function summary(d,id,m){
  const x=need(lookup(d.items,id),'not_found','This item is not in the catalog.'), queue=forItem(d,id),pos=queue.findIndex(q=>own(q,m));
- const copyIds=new Set(itemCopies(d,id).map(c=>c.id)), dates=d.loans.filter(l=>current(l)&&copyIds.has(l.copy_id)).map(l=>l.due_at).sort((a,b)=>epoch(a)-epoch(b));
- return {...x,next_due_at:dates[0]??null,available:available(d,id).length,queue_length:queue.length,your_position:pos<0?null:pos+1, your_active_loan:borrowed(d,id,m), has_circulating_copy:hasCirculation(d,id)};
+ const copyIds=new Set(itemCopies(d,id).map(c=>c.id));
+ const loans=d.loans.filter(l=>current(l)&&copyIds.has(l.copy_id)).sort((a,b)=>epoch(a.due_at)-epoch(b.due_at));
+ const yourLoan=loans.find(l=>own(l,m));
+ return {...x,next_due_at:loans[0]?.due_at??null,your_due_at:yourLoan?.due_at??null,available:available(d,id).length,queue_length:queue.length,your_position:pos<0?null:pos+1, your_active_loan:!!yourLoan, has_circulating_copy:hasCirculation(d,id)};
 }
 function createId(d,k,prefix,list,max=700){
  if(list.length>=max)fail('capacity_reached','Local fixture state limit reached.');
@@ -176,6 +178,7 @@ function handleTool(ctx,orig,name,a){
  if(!name.startsWith(APP+'.'))fail('invalid_arguments','Unknown lending tool.');
  const t=epoch(ctx.virtual_now), now=iso(t), d=reconcile(structuredClone(orig),t);
  const mine=(xs,id)=>need(xs.find(r=>r.id===id&&own(r,m)));
+ const attemptRow=(x,labels=copyLabels(d))=>({...publicRow(x),...need(labels.get(x.copy_id))});
  const read=result=>({data:orig,result}), write=result=>({data:reconcile(d,t),result});
  switch(name.slice(APP.length+1)){
   case 'search_items':{
@@ -185,7 +188,7 @@ function handleTool(ctx,orig,name,a){
   case 'get_item':return read({now,item:summary(d,a.item_id,m),copies:itemCopies(d,a.item_id).map(c=>{const loan=d.loans.find(l=>l.copy_id===c.id&&current(l));return {id:c.id,accession:c.accession,status:copyStatus(d,c),...(loan?{due_at:loan.due_at}:{}),...(own(loan,m)?{your_due_at:loan.due_at}:{})};})});
   case 'list_holds':{const labels=copyLabels(d);return read({now,member_name:lookup(d.members,m).name,holds:d.holds.filter(h=>own(h,m)).map(h=>({...publicRow(h),...labels.get(h.copy_id),checkout_pending:d.attempts.some(r=>pending(r)&&r.operation==='checkout'&&r.reference_id===h.id)})),queue:d.queue.filter(q=>own(q,m)).map(q=>({item_id:q.item_id,item_name:lookup(d.items,q.item_id).name,position:summary(d,q.item_id,m).your_position,length:forItem(d,q.item_id).length}))});}
   case 'list_loans':{const labels=copyLabels(d);return read({now,loans:d.loans.filter(x=>own(x,m)).map(x=>({...publicRow(x),...labels.get(x.copy_id),overdue:due(x,t),return_pending:returnPending(d,x)}))});}
-  case 'list_activity':{const labels=copyLabels(d);return read({now,attempts:d.attempts.filter(x=>own(x,m)).map(x=>({...publicRow(x),...labels.get(x.copy_id)}))});}
+  case 'list_activity':{const labels=copyLabels(d);return read({now,attempts:d.attempts.filter(x=>own(x,m)).map(x=>attemptRow(x,labels))});}
   case 'preview_renewal':return read(renewal(d,mine(d.loans,a.loan_id),t));
   case 'confirm_hold':{
    const c=need(d.copies.find(c=>c.id===a.copy_id&&c.item_id===a.item_id));
@@ -211,15 +214,15 @@ function handleTool(ctx,orig,name,a){
    const h=mine(d.holds,a.hold_id);
    if(!open(h))fail('hold_not_open','The hold expired or was cancelled.');
    if(hasOverdue(d,m,t))fail('overdue','Return overdue copies before checkout.');
-   return write({attempt:publicRow(makeAttempt(d,'checkout',h,t))});
+   return write({attempt:attemptRow(makeAttempt(d,'checkout',h,t))});
   }
   case 'request_return':{
    const l=mine(d.loans,a.loan_id);if(!current(l))fail('loan_closed','This loan is already closed.');
-   return write({attempt:publicRow(makeAttempt(d,'return',l,t))});
+   return write({attempt:attemptRow(makeAttempt(d,'return',l,t))});
   }
   case 'cancel_request':{
    const r=mine(d.attempts,a.attempt_id);if(!pending(r))fail('request_not_pending','This desk attempt is already terminal.');
-   return write({attempt:publicRow(finishAttempt(r,'cancelled',t))});
+   return write({attempt:attemptRow(finishAttempt(r,'cancelled',t))});
   }
   case 'confirm_renewal':{
    const l=mine(d.loans,a.loan_id), approval=renewal(d,l,t);
