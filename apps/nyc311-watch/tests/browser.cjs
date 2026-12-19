@@ -167,7 +167,8 @@ async function urlFrom(child){
   await reload();await see('Department of Environmental Protection');assert.equal((await read()).agency,'DEP');assert.deepEqual(await activity(),[]);
   await shot('unmatched-agency');
   accept(await apply(i,closure),'committed');assert.equal((await apply(i,closure)).duplicate,true);
-  await click('Watches and activity');await see('The agency closed this case.');assert.equal((await activity()).length,1);
+  await click('Watches and activity');await see('The agency closed this case. This is not proof of repair.');assert.equal((await activity()).length,1);
+  assert.equal(await page.locator('.reminder p').first().innerText(),(await activity())[0].message);
   await shot('single-closure');
   await click('Acknowledge C17');await see('Activity acknowledged.');
   assert.ok((await activity())[0].acknowledged_at);await shot('acknowledged');
@@ -630,7 +631,7 @@ async function urlFrom(child){
   const historicShot=await extra('january-closure-after-capture');
   supplemental.push(historicShot);
   const exactOther='R202611-12';
-  accept(await business(a,'save_watch',{id:exactOther,change_types:['resolved'],request_id:'review-unrelated-watch',expected_version:(await snap(i)).version}),'committed');
+  accept(await business(a,'save_watch',{id:exactOther,change_types:['resolved','admin_update'],request_id:'review-unrelated-watch',expected_version:(await snap(i)).version}),'committed');
   const noWarning=async()=>assert.equal(await page.getByText(staleNotice,{exact:true}).count(),0);
   await click('Subscribe');await see('Watch settings for '+historic);await noWarning();
   await page.getByRole('checkbox',{name:'Agency closure'}).check();
@@ -642,6 +643,16 @@ async function urlFrom(child){
   await click('Remove watch');await see('Remove watch for '+historic+'?');await noWarning();
   await click('Keep watch');await see('Service Request '+historic);
   review.latest={case_id:historic,last_updated_at:coreRead.last_updated_at,display:stamp,search_matches_read:true,subscribe_after_unrelated_save:true,edit_after_clock:true,remove_after_clock:true};
+
+  accept(await apply(i,{event_id:'review-activity-inspection',at:'2026-12-05T12:03:00Z',operation:'civic311.case_admin_updated',payload:{case_id:exactOther,update_code:'inspection_logged'}}),'committed');
+  await directRoute('activity','activity');
+  await see('The agency updated the request.');
+  const admin=page.locator('.reminder').filter({hasText:exactOther});
+  const fromCore=(await activity()).find(x=>x.case_id===exactOther&&x.change_type==='admin_update');
+  assert.equal(await admin.locator('p').first().innerText(),fromCore.message);
+  assert.doesNotMatch(await admin.innerText(),/sandbox/i);
+  review.activityMessages={closure_caveat:true,admin_gui_matches_core:true};
+  await shot('matching-activity-copy');
 
   // A separate, genuine read-only Web Host must refuse bookmarked write pages.
   const ro=await f.make('infra','readonly','scenario');
