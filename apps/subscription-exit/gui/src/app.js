@@ -17,6 +17,8 @@ css.replaceSync(`
 .se-steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}.se-steps li{padding:7px 0;border-bottom:2px solid var(--line)}.se-steps [aria-current=step]{font-weight:700;color:var(--ink);border-color:#1ed760}
 .se-options{display:grid;gap:8px}.se-choice{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px}.se-choice:has(input:checked){border-color:#78d5a5;background:#233d31}
 .se-faq{padding:8px 0;border-top:1px solid var(--line)}.se-faq summary{cursor:pointer;font-weight:700}.se-faq p{margin:8px 0 0}.se-choice input{width:auto;min-width:0;accent-color:#1ed760}.se-notice:not(:empty){background:#233d31;border-left:4px solid #70e6a0;border-radius:6px;padding:11px 13px;font-weight:620}.se-error:not(:empty){background:#492e35;border-color:#fa91a7}
+.se-offer{display:grid;grid-template-columns:144px minmax(0,1fr);align-items:center;gap:24px;padding:16px;background:linear-gradient(105deg,#393d79,#721969);color:#fff;border-radius:7px;min-width:0}.se-offer img{display:block;width:100%;height:auto;border-radius:4px}.se-offer-copy{display:grid;gap:7px;min-width:0}.se-offer h2{font-size:23px;line-height:1.23}.se-offer small{font-size:12px;line-height:1.4}.se-main .se-offer-button{background:#fff;color:#111;border:0;justify-self:start;font-size:14px}.se-main .se-offer-button:hover{background:#e5e5e5}
+@media(max-width:730px){.se-offer{grid-template-columns:minmax(0,1fr);gap:12px}.se-offer img{width:104px}.se-offer h2{font-size:20px}}
 .se-free-overview .se-main h1{font-size:26px}.se-free-overview .se-card{padding:17px 24px;gap:5px}.se-group-actions{display:grid;gap:0}
 .se-main .se-overview-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 4px;min-height:48px;font-size:15px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}.se-main .se-overview-row:last-child{border-bottom:0}.se-main .se-overview-row:hover{background:var(--soft)}
 .se-overview-row span{color:var(--muted);font-size:21px;margin-left:12px}
@@ -83,6 +85,15 @@ function planCard(x){
     data('Payment method',paid?'Managed by Echo Arbor':'No payment method needed')));
  n.classList.add('se-primary-card');
  return n;
+}
+function premiumOffer(x){
+ const monthly=price(x.plan,x.plan.price_notice_active?1299:1199); // Individual public rates from the shipped catalogue, not the account's tier.
+ return el('section',{class:'se-offer','aria-label':'Premium Individual offer'},
+  el('img',{src:'/premium-offer.png',alt:'Premium campaign artwork',width:144,height:144}),
+  el('div',{class:'se-offer-copy'},el('h2',{},'Listen without limits. Try 3 months of Premium Individual for $0.'),
+   el('p',{},'Only '+monthly+'/month after. Cancel anytime.'),
+   el('small',{},'Premium Individual only. $0 for 3 months, then '+monthly+' per month. Offer only available if you have not tried Premium before. Terms apply. Offer ends December 31, 2026.'),
+   button('Try 3 months for $0',()=>display('plans','New subscriptions are not available here.'),'se-offer-button')));
 }
 function benefitCard(plan){
  const tier=plan.name;
@@ -245,7 +256,7 @@ async function display(target=view,notice='',mode='push',route=null){
   if(target==='account'){
    const row=(label,page)=>{const b=button(label,()=>display(page),'se-overview-row');b.append(el('span',{'aria-hidden':'true'},'›'));return b;};
    const group=(title,...controls)=>card(title,el('div',{class:'se-group-actions'},...controls));
-   area.replaceChildren(heading('Account overview',freshFree?'':x.account_name),planCard(x),
+   area.replaceChildren(heading('Account overview',freshFree?'':x.account_name),freshFree?premiumOffer(x):null,planCard(x),
     group('Subscription',row('Manage subscription','manage')),
     group('Payment',row('View order history','billing')),
     group('Security',row('Account security','security')),

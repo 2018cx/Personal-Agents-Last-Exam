@@ -1,0 +1,10 @@
+{
+  "file": "public/premium-offer.png",
+  "source": "https://www.spotify.com/us/account/overview/",
+  "reference": "../evidence/reference/spotify-free-overview-2026-12-03.png",
+  "capture_date": "2026-12-03",
+  "crop_pixels": [306, 188, 450, 332],
+  "rights_holder": "Spotify AB",
+  "rights": "Spotify campaign artwork from the existing signed-in reference capture; copyright remains with Spotify. Not covered by the App MIT license; no separate open license claimed.",
+  "usage": "Local visual fidelity for the Free account overview; no playback, purchase or network access."
+}

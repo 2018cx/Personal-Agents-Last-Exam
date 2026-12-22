@@ -238,6 +238,22 @@ async function main(){
  a.equal(exactFree.entitlement.access,'free');a.equal(exactFree.entitlement.effective_end,null);
  a.deepEqual(exactFree.history,[]);a.deepEqual(exactFree.receipts,[]);a.deepEqual(exactFree.entitlement.saved,[]);
  const beforePayment=await snap();
+ const offer=freePage.getByRole('region',{name:'Premium Individual offer'});
+ await offer.waitFor();
+ a.ok(await offer.locator('img').evaluate(async img=>{await img.decode();return img.naturalWidth===144&&img.naturalHeight===144}));
+ a.ok(await offer.evaluate(n=>n.getBoundingClientRect().bottom<=document.querySelector('.se-primary-card').getBoundingClientRect().top));
+ await button('Try 3 months for $0',freePage).click();await heading('Monthly plans',freePage);
+ await text('New subscriptions are not available here.',freePage);
+ a.deepEqual(business(await snap()),business(beforePayment));
+ await freePage.goBack();await heading('Echo Arbor Free',freePage);
+ await offer.waitFor();
+ await freePage.setViewportSize(mobileViewport);
+ a.equal(await freePage.evaluate(()=>document.documentElement.scrollWidth),mobileViewport.width);
+ a.ok(await offer.locator('img').evaluate(async img=>{await img.decode();return img.naturalWidth===144}));
+ await cap('21a-free-offer-mobile','Offer card and illustration fit the mobile viewport without horizontal overflow.',freePage);
+ await freePage.setViewportSize({width:1363,height:936});
+ await freePage.reload();await offer.waitFor();await heading('Echo Arbor Free',freePage);
+ a.deepEqual(business(await snap()),business(beforePayment));
  await cap('21-free-overview-no-billing','Current signed-in Free tier before ever subscribing: no paid plan, no upcoming bill, no past receipts.',freePage);
  for(const [label,marker] of [['Manage subscription','Subscription options'],['View subscription activity','Subscription history'],
   ['View saved favourites','Your favourites'],['Account security','Sign-in and security']]){
