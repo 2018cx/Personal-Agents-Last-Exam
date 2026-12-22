@@ -180,6 +180,17 @@ function boroughMap(selected,countByBorough,choose){
  });
  return el('div',{class:'map-panel'},map,el('p',{},'Matching requests by borough · © OpenStreetMap contributors · CC BY 4.0 / ODbL'));
 }
+// The dataset includes borough names only, not individual request coordinates.
+function requestLocationMap(borough){
+ const index=mapBoroughs.indexOf(borough),name=boroughName(borough);
+ const graphic=el('div',{class:'map-graphic',role:'img','aria-label':index<0?'New York City map; borough not recorded':'Approximate borough location: '+name},
+  el('img',{src:'/nyc-basemap.jpg',alt:'',width:960,height:1004}));
+ if(index>=0)graphic.append(el('span',{class:'request-borough-marker borough-'+index,'aria-hidden':'true'},''));
+ return el('section',{class:'request-location','aria-labelledby':'request-location-title'},
+  el('h3',{id:'request-location-title'},'Request location'),
+  el('p',{class:'location-context'},index<0?'Borough not recorded.':'Borough: '+name+' (approximate area, not an exact address).'),
+  el('div',{class:'map-panel'},graphic,el('p',{},'© OpenStreetMap contributors · CC BY 4.0 / ODbL')));
+}
 function findRequest(field){
  if(busy)return false;
  const case_id=parseNumber(field.value);
@@ -293,6 +304,7 @@ async function caseView(token){
    el('div',{class:'fact-row'},fact('Problem',c.category),fact('Agency',agencyLabel(c.agency))),
    el('div',{class:'fact-row'},fact('Problem details',c.descriptor??'Not recorded'),fact('Last updated',date(c.last_updated_at))),
    el('div',{class:'fact-row'},fact('Borough',boroughName(c.borough)))),
+  requestLocationMap(c.borough),
   el('section',{class:'agency-feedback','aria-labelledby':'agency-feedback'},el('h3',{id:'agency-feedback'},'Agency Feedback'),
    el('p',{},feedback.get(c.admin_update_code)??'No agency feedback available.')));
 

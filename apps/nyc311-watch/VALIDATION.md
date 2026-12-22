@@ -78,3 +78,12 @@ and [mobile](evidence/review-dec18/mobile-january-closure.png) captures.
   Cave-in detail **0.9625**; mean **0.8138**, two of two scored. See
   [paired report](evidence/layout/report/index.html) and
   [exact inputs and attribution](evidence/layout/README.md).
+
+## December 22 request location re-review
+
+The request detail page now reuses the checked-in licensed NYC OpenStreetMap
+image, with a noninteractive borough-level highlight (not an individual
+address) and visible attribution. The lookup map, business data, Core and
+schemas are unchanged. See [current location evidence](evidence/review-dec22-location/README.md)
+for five boroughs in both viewports, reload, and the new official v9 detail
+score. The earlier paired layout report above is historical.

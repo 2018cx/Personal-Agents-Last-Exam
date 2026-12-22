@@ -242,6 +242,18 @@ async function urlFrom(child){
   assert.deepEqual(dateCells.map(cell=>cell.label),['Date reported','Date Closed']);
   assert.equal(dateCells[0].y,dateCells[1].y);assert.ok(dateCells[0].x<dateCells[1].x);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const loc=page.getByRole('region',{name:'Request location',exact:true});
+  const names=['BRONX','MANHATTAN','QUEENS','BROOKLYN','STATEN ISLAND'];
+  const marker=loc.locator('.request-borough-marker');
+  assert.equal(await marker.count(),1);
+  assert.ok((await marker.getAttribute('class')).includes('borough-'+names.indexOf(matchedRead.borough)));
+  assert.ok(await loc.locator('img').evaluate(im=>im.complete&&im.naturalWidth===960&&im.naturalHeight===1004));
+  assert.equal(await loc.locator('img').getAttribute('src'),'/nyc-basemap.jpg');
+  assert.match(await loc.innerText(),/approximate area, not an exact address/);
+  assert.match(await loc.innerText(),/© OpenStreetMap contributors/);
+  const mapBox=await loc.boundingBox(), feedbackBox=await page.getByRole('region',{name:'Agency Feedback',exact:true}).boundingBox();
+  assert.ok(detailBox.y+detailBox.height<=mapBox.y && mapBox.y+mapBox.height<=feedbackBox.y);
+  assert.equal(await loc.locator('button,canvas').count(),0);
   await shot('matched-closed-cave-in-detail');
   await page.reload();await see('Date Closed');await see('Cave-in');
   assert.deepEqual(accept(await business(a,'read_case',{id:matched.case_id})).item,matchedRead);
