@@ -1,4 +1,6 @@
-# Free overview Premium offer re-review
+# Free overview Premium offer re-review (December 22, historical)
+
+For the current licensed photograph and non-offer-state regression, see the [December 24 re-review](../review-dec24-offer/README.md).
 
 Addresses [December 22 re-review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/20#issuecomment-7940702070). The offer card appears above the current plan on the never-subscribed Free account overview. The local 144 × 144 PNG is an exact crop of the existing Spotify reference, with source and rights in [provenance](../../gui/premium-offer-provenance.json). The Individual public rate follows the existing January 15 announcement boundary, independent of the account's tier. The button opens read-only plan comparison with a clear note; it never starts a purchase or changes state.
 

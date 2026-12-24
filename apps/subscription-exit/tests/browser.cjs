@@ -39,7 +39,11 @@ async function main(){
  const snap=async()=>expect(await i.call('env.snapshot'));
  const reset=async()=>expect(await i.call('env.reset',{expected_version:(await snap()).version}),'ready');
  const forward=async(id,virtual_now)=>expect(await i.call('env.advance_time',{expected_version:(await snap()).version,request_id:id,virtual_now}),'committed');
- const account=async(p=page)=>{await nav('Account overview',p);await heading('Your plan',p);};
+ const noOfferOrNull=async(p=page)=>{
+  a.equal(await p.getByRole('region',{name:'Premium Individual offer'}).count(),0);
+  a.deepEqual(await p.locator('.se-main').evaluate(n=>[...n.childNodes].filter(c=>c.nodeType===Node.TEXT_NODE&&c.textContent.trim()).map(c=>c.textContent)),[]);
+ };
+ const account=async(p=page)=>{await nav('Account overview',p);await heading('Your plan',p);await noOfferOrNull(p);};
  const manage=async(p=page)=>{await nav('Manage subscription',p);await heading('Subscription options',p);};
  const buy=async(p=page)=>{await button('Cancel subscription',p).click();await heading('Compare your benefits',p);await button('Continue',p).click();await heading('Help us improve',p);await button('Continue',p).click();await heading('What happens next',p);};
  const cancel=async(p=page)=>{await buy(p);await button('Confirm cancellation',p).click();await heading('Your plan will change to Free',p);};
@@ -69,7 +73,8 @@ async function main(){
   }
  };
  const initial=(await snap()).snapshot;
- await page.goto(h.accessUrl);await heading('Your plan');
+ await page.goto(h.accessUrl);await heading('Your plan');await noOfferOrNull();
+ await page.reload();await heading('Your plan');await noOfferOrNull();
  const icon=page.locator('link[rel="icon"]');
  a.equal(await icon.getAttribute('href'),'/favicon.svg');
  const favicon=await page.request.get(new URL('/favicon.svg',page.url()).href);
@@ -144,7 +149,8 @@ async function main(){
  a.equal((await snap()).snapshot.data.action_receipts.length,1);
  await button('View subscription activity').click();await heading('Subscription history');
  await page.goBack();await heading('Your plan will change to Free');
- await button('Back to account').click();await heading('Your plan');await text('Ending at the next billing date');
+ await button('Back to account').click();await heading('Your plan');await text('Ending at the next billing date');await noOfferOrNull();
+ await page.reload();await text('Ending at the next billing date');await noOfferOrNull();
  await nav('Subscription activity');await heading('Subscription history');
  const activity=page.getByRole('region',{name:'Account details'});
  a.equal(await activity.getByRole('table').count(),1);
@@ -174,7 +180,7 @@ async function main(){
  await cap('12-renewed-period-cancel','New cancellation after initial renewal ends access at the renewed period boundary.');
  await forward('renewed-end',end2);await manage();await text('There is no paid plan to cancel.');
  await cap('13-free-at-boundary','At exact renewed boundary Free has no paid action or next bill.');
- await account();await heading('Echo Arbor Free');
+ await account();await heading('Echo Arbor Free');await page.reload();await heading('Echo Arbor Free');await noOfferOrNull();
  a.equal(await page.locator('.se-pill').textContent(),'Free');
  await cap('13b-free-account-overview','The authenticated fixture shows the Free plan card, no upcoming bill and the management entry.');
  for(let trial=0;trial<2;trial++){
@@ -203,7 +209,8 @@ async function main(){
  await cap('17-sorted-favourites','Favourites are sorted newest first and show their UTC date in a table.');
  const mc=await b.newContext({viewport:mobileViewport,isMobile:true,hasTouch:true,deviceScaleFactor:1,timezoneId:'Asia/Shanghai'}),mp=await mc.newPage();observe(mp);
  // A fresh access link provisions the Web Host cookie for the separate mobile context.
- await mp.goto(h.accessUrl);await heading('Your plan',mp);
+ await mp.goto(h.accessUrl);await heading('Your plan',mp);await noOfferOrNull(mp);
+ await mp.reload();await heading('Your plan',mp);await noOfferOrNull(mp);
  a.ok(await mp.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
  await cap('18-mobile-account','390-pixel viewport displays the plan, named account and ordered sections without horizontal scroll.',mp);
  await manage(mp);await buy(mp);a.ok(await mp.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));

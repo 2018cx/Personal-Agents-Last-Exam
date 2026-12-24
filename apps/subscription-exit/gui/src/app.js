@@ -89,7 +89,7 @@ function planCard(x){
 function premiumOffer(x){
  const monthly=price(x.plan,x.plan.price_notice_active?1299:1199); // Individual public rates from the shipped catalogue, not the account's tier.
  return el('section',{class:'se-offer','aria-label':'Premium Individual offer'},
-  el('img',{src:'/premium-offer.png',alt:'Premium campaign artwork',width:144,height:144}),
+  el('img',{src:'/premium-offer.png',alt:'Earphones resting on a wooden desk',width:144,height:144}),
   el('div',{class:'se-offer-copy'},el('h2',{},'Listen without limits. Try 3 months of Premium Individual for $0.'),
    el('p',{},'Only '+monthly+'/month after. Cancel anytime.'),
    el('small',{},'Premium Individual only. $0 for 3 months, then '+monthly+' per month. Offer only available if you have not tried Premium before. Terms apply. Offer ends December 31, 2026.'),
@@ -256,7 +256,7 @@ async function display(target=view,notice='',mode='push',route=null){
   if(target==='account'){
    const row=(label,page)=>{const b=button(label,()=>display(page),'se-overview-row');b.append(el('span',{'aria-hidden':'true'},'›'));return b;};
    const group=(title,...controls)=>card(title,el('div',{class:'se-group-actions'},...controls));
-   area.replaceChildren(heading('Account overview',freshFree?'':x.account_name),freshFree?premiumOffer(x):null,planCard(x),
+   area.replaceChildren(heading('Account overview',freshFree?'':x.account_name),...(freshFree?[premiumOffer(x)]:[]),planCard(x),
     group('Subscription',row('Manage subscription','manage')),
     group('Payment',row('View order history','billing')),
     group('Security',row('Account security','security')),

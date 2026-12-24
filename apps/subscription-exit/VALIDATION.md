@@ -31,3 +31,5 @@ The [December 18 browser evidence](evidence/review-dec18/README.md) drives these
 The [primary Chromium trace](evidence/interaction-trace.json) covers 24 actual browser states. The [interaction regression](tests/review-browser.cjs) runs automatically at 1280×900 and 390×640 and writes a [separate trace](evidence/review-trace.json). It uses two tabs against the same Web Host and independent Core reads. For the reply-loss cases only, Playwright forwards the real write, observes the committed response and delivers an empty body to the browser, then compares the complete retry payload and both snapshots. The expected Core result is a duplicate acknowledgement with no second write. No test changes the runtime or replaces a business response with a fabricated success.
 
 For [layout reproduction](evidence/layout/README.md), optionally set PALE_LAYOUT_JS to a JavaScript file containing the official v9 FACTS expression before launching the browser suite.
+
+December 24 re-review: [licensed music photograph and non-offer-state regression](evidence/review-dec24-offer/README.md).
