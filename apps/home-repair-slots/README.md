@@ -2,8 +2,8 @@
 
 This synthetic App follows [Environment PR #5](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5)
 and its approved design at `0aed3106731a56a44c110199ba66bbb085844750`.
-Implementation lead/maintainer: Xiao Cui (@2018cx). The approved document is
-unchanged. The maintainer-directed code prefix is `home-repair-slots.*` for
+Implementation lead/maintainer: Xiao Cui (@2018cx). The previously approved narrow design document is
+unchanged. The [December 26 reviewer follow-up](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-8080570393) requests a broader marketplace app and new reference comparisons. That expansion has not been implemented or accepted. The maintainer-directed code prefix is `home-repair-slots.*` for
 both business operations and the one incoming event.
 
 Use Node 18+ and the public PALE reference runtime 1.6.0 / Core API 1.2.0.
@@ -107,6 +107,6 @@ the S1/S2/S4 scenario or the first generated booking ID B5.
 Current regression commands and tested runtime, Node and Chromium versions are in the [evidence index](evidence/README.md). The booking list projects providers, appointment dates and statuses. Core derives `manageable` from booking status and its virtual clock; past confirmations are read-only and the write-side rules remain authoritative.
 
 ### Full-window evaluation delivery
-The eight dated actions above describe the original small smoke fixture. A separate, versioned [evaluation package](evaluation/README.md) now delivers 68 synthetic booking actions on 44 distinct dates across all 24 months, with three separately bound households from 2025-01-01 to 2026-12-31. The package includes deterministic provenance, machine-readable monthly/source counts, and an independent Core load/query/reset test. The smoke history represents the same instants. The approved proposal is unchanged.
+The eight dated actions above describe the original small smoke fixture. A separate, versioned [evaluation package](evaluation/README.md) now delivers 68 synthetic booking actions on 44 distinct dates across all 24 months, with three separately bound households from 2025-01-01 to 2026-12-31. The package includes deterministic provenance, machine-readable monthly/source counts, and an independent Core load/query/reset test. The smoke history represents the same instants. The evaluation package also contains 46 shared, openly licensed DataSF city/category-month aggregates, not individual Taskrabbit listings or 138 distinct records. These are exposed through the evaluation API and are not a substitute for a marketplace catalog or an operational booking input. The default smoke fixture and original proposal remain unchanged.
 
 See the [evaluation and GUI evidence index](evidence/README.md) for links, commands, baseline mapping and separate browser versus MCP results.
