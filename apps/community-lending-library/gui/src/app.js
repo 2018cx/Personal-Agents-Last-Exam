@@ -174,18 +174,20 @@ async function show(next=page,message){
   if(page==='Catalog'){
    const data=await call('search_items',query.trim()?{query:query.trim()}:{});if(t!==serial)return;
    const search=el('input',{type:'search','aria-label':'Search catalog',placeholder:'Search by item name',maxlength:160,value:query});
+   // A filter/sort redraw also submits any currently typed catalog search.
+   const applySearchDraft=()=>{if(search.value!==query){query=search.value;group='all';part=0;}};
    const filter=el('select',{'aria-label':'Availability'},...['all','available','unavailable'].map((v,i)=>el('option',{value:v},['All statuses','Available now','Not available now'][i])));filter.value=facet;
-   const check=el('input',{type:'checkbox',id:'available-only'});check.checked=facet==='available';check.addEventListener('change',()=>{facet=check.checked?'available':'all';part=0;navigate('Catalog');});
+   const check=el('input',{type:'checkbox',id:'available-only'});check.checked=facet==='available';check.addEventListener('change',()=>{applySearchDraft();facet=check.checked?'available':'all';part=0;navigate('Catalog');});
    const groups=new Map();for(const i of data.items){const k=category(i);groups.set(k,(groups.get(k)||0)+1);}
-   const groupButton=(key,label)=>el('button',{type:'button','aria-pressed':String(group===key),onclick:()=>{group=key;part=0;navigate('Catalog');}},label);
+   const groupButton=(key,label)=>el('button',{type:'button','aria-pressed':String(group===key),onclick:()=>{applySearchDraft();group=key;part=0;navigate('Catalog');}},label);
    const groupNodes=[groupButton('all','All categories · '+data.items.length)];
    for(const [k,n] of [...groups.entries()].sort())groupNodes.push(el('div',{},groupButton(k,k+' · '+n)));
    const form=el('form',{class:'catalog-search'},search,el('button',{type:'submit',class:'primary'},'Search'));
    form.addEventListener('submit',e=>{e.preventDefault();query=search.value;group='all';part=0;navigate('Catalog');});
-   filter.addEventListener('change',()=>{facet=filter.value;part=0;navigate('Catalog');});
+   filter.addEventListener('change',()=>{applySearchDraft();facet=filter.value;part=0;navigate('Catalog');});
    const items=data.items.filter(i=>(group==='all'||group===category(i)||group.split('/')[0]===category(i))&&(facet==='all'||(facet==='available'?i.available>0:i.available===0)));
    if(sort==='reverse')items.sort((a,b)=>b.name.localeCompare(a.name));else if(sort==='availability')items.sort((a,b)=>b.available-a.available||a.name.localeCompare(b.name));else items.sort((a,b)=>a.name.localeCompare(b.name));
-   const select=(label,v,options,change)=>{const n=el('select',{'aria-label':label},...options.map(([id,text])=>el('option',{value:id},text)));n.value=v;n.addEventListener('change',()=>{change(n.value);part=0;navigate('Catalog');});return n;};
+   const select=(label,v,options,change)=>{const n=el('select',{'aria-label':label},...options.map(([id,text])=>el('option',{value:id},text)));n.value=v;n.addEventListener('change',()=>{applySearchDraft();change(n.value);part=0;navigate('Catalog');});return n;};
    const pages=Math.max(1,Math.ceil(items.length/per));if(part>=pages){part=pages-1;saveRoute('Catalog',true);}
    const active=items.slice(part*per,(part+1)*per);
    const grid=el('div',{class:'attachment-grid item-grid '+(mode==='list'?'is-list':'')},...active.map(i=>card(titleRow(i.name,catalogBadge(i,data.now)),itemSummary(i),desc(category(i)+(i.subcategory?' / '+i.subcategory:'')+' · '+i.available+' available'),button('Open '+i.name,()=>pick(i.id),t))));

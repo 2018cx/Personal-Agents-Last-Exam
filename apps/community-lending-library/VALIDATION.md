@@ -1,5 +1,7 @@
 # Community Lending Library implementation validation
 
+[Dec 26 catalog draft-search fix and regression evidence](evidence/review-dec26-catalog/README.md).
+
 [Re-review of ae1d915](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/50#issuecomment-7693083527). The approved proposal and PALE runtime source are unchanged by this app patch. Main verified at `ee1be4bf7f991443a531f49180a6b27f900ba746` (Runtime 1.6.0 / Core API 1.2.0). See [ordered browser evidence](evidence/README.md), [data generation and recount](data/README.md), and the [revision manifest](evidence/revision.json).
 
 From the App directory, set an absolute path to an official runtime checkout:

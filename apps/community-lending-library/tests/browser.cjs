@@ -67,6 +67,58 @@ async function main(){
    await page.goto(host.accessUrl);try {await text('Search the cooperative catalog');} catch (error) {console.error(JSON.stringify({status:await page.locator('body').innerText(),errors}));throw error;}
    return {agent,page,press,text,data,screen,apply,errors,host};
   }
+  // A typed (not yet submitted) catalog query must be applied when a filter/sort redraws the view.
+  const draft=await boot('lending-review-draft-search','evaluation');
+  const draftBefore=await draft.data();
+  const puzzle=(await draft.agent.call(APP+'.search_items',{query:'puzzle'})).items;
+  assert.ok(puzzle.length>1&&puzzle.some(i=>i.available>0),'test seed has meaningful puzzle matches');
+  const draftCases=[
+   ['available-only',async()=>draft.page.getByRole('checkbox',{name:'Available now only'}).check(),xs=>xs.filter(i=>i.available>0),'available','name'],
+   ['availability',async()=>draft.page.getByLabel('Availability',{exact:true}).selectOption('available'),xs=>xs.filter(i=>i.available>0),'available','name'],
+   ['sort',async()=>draft.page.getByLabel('Sort results').selectOption('reverse'),xs=>xs,'all','reverse'],
+   ['availability-none',async()=>draft.page.getByLabel('Availability',{exact:true}).selectOption('unavailable'),xs=>xs.filter(i=>i.available===0),'unavailable','name'],
+   ['category',async()=>draft.page.getByRole('button',{name:/^STEAM Kits · /}).click(),xs=>xs.filter(i=>i.category==='STEAM Kits'),'all','name','STEAM Kits'],
+   ['per-page',async()=>draft.page.getByLabel('Results per page').selectOption('24'),xs=>xs,'all','name','all','24']
+  ];
+  const draftFailures=[];
+  for(const width of [1280,390]){
+   await draft.page.setViewportSize({width,height:width===1280?850:844});
+   for(const [name,operate,filter,availability,sorting,category='all',per='12'] of draftCases){
+    await draft.page.goto(draft.host.accessUrl);
+    await draft.text('Search the cooperative catalog');
+    const box=draft.page.getByRole('searchbox',{name:'Search catalog'});
+    assert.equal(await box.inputValue(),'');
+    await box.fill('puzzle');
+    assert.equal(new URLSearchParams(new URL(draft.page.url()).hash.slice(1)).get('q'),null,'query has not been submitted');
+    await operate();
+    await draft.text('Search the cooperative catalog');
+    const expected=filter(puzzle).map(i=>i.name).sort((a,b)=>sorting==='reverse'?b.localeCompare(a):a.localeCompare(b));
+    try{
+     assert.equal(await box.inputValue(),'puzzle','typed search text');
+     const route=new URLSearchParams(new URL(draft.page.url()).hash.slice(1));
+     assert.equal(route.get('q'),'puzzle','applied search route');
+     assert.equal(route.get('availability')||'all',availability);
+     assert.equal(route.get('sort')||'name',sorting);
+     assert.equal(route.get('category')||'all',category);
+     assert.equal(route.get('per')||'12',per);
+     assert.deepEqual(await draft.page.locator('.item-grid .record h3').allTextContents(),expected,'exact Core-derived result names/order');
+     assert.equal(await draft.page.getByText('No matching items.',{exact:true}).count(),expected.length?0:1);
+     assert.equal(await draft.page.getByLabel('Availability',{exact:true}).inputValue(),availability);
+     assert.equal(await draft.page.getByRole('checkbox',{name:'Available now only'}).isChecked(),availability==='available');
+     console.log('PASS: unsubmitted puzzle query + '+name+' at '+width+'px ('+expected.length+' exact results)');
+     await draft.screen('draft-'+width+'-'+name,'Unsubmitted puzzle query applied together with '+name+'; exact Core-derived matches at '+width+'px.');
+    }catch(error){draftFailures.push(width+'px '+name+': '+error.message);}
+   }
+  }
+  const draftAfter=await draft.data();
+  assert.deepEqual(draftAfter.snapshot.data,draftBefore.snapshot.data);
+  assert.deepEqual(draftAfter.version,draftBefore.version);
+  assert.deepEqual(draft.errors,[]);
+  assert.deepEqual(draftFailures,[],'Unsubmitted catalog query regression');
+  if(process.env.PALE_LENDING_DRAFT_ONLY==='1'){
+   if(screenDir)fs.writeFileSync(path.join(screenDir,'steps.json'),JSON.stringify(markers,null,2)+'\n');
+   return;
+  }
   const {agent,page,press,text,data,screen,apply,errors,host}=await boot('lending-review-normal','happy-cycle');
   const read=(name,args={})=>agent.call(APP+'.'+name,args);
   const desk=(operation,attempt,outcome,id)=>apply(id,'desk_outcome',{operation,attempt,outcome,member_id:'M1',copy_id:'C4'});
