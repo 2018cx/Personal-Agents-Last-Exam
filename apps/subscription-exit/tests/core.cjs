@@ -12,7 +12,14 @@ async function main(){
  const i=make('infra','exact-boundary'),g=make('agent','exact-boundary'),g2=make('agent','exact-boundary');
  await Promise.all([i,g,g2].map(c=>c.initialize()));
  const init=await snap(i),seed=structuredClone(require('../fixtures/pending.json'));seed.saved[0].title='Task-provided synthetic entry';
- const known=expect(await i.call('env.load_seed',{expected_version:init.version,data:seed,bundle:init.snapshot.resources.bundle,request_id:'custom',virtual_now:'2026-01-31T23:59:59Z'}),'ready');
+ const bundle=structuredClone(init.snapshot.resources.bundle);
+ bundle.dataset.expected_counts.records=require('../plugin.cjs').records(seed).length;
+ const known=expect(await i.call('env.load_seed',{expected_version:init.version,data:seed,bundle,request_id:'custom',virtual_now:'2026-01-31T23:59:59Z'}),'ready');
+ const pending=expect(await call(g,'read_status'));
+ a.equal(pending.entitlement.entitlement,'cancellation_scheduled');
+ a.deepEqual(pending.history.slice(-1),[{id:'hist-3',at:'2026-01-14T09:30:00Z',kind:'cancellation_scheduled'}]);
+ a.deepEqual(pending.receipts,seed.action_receipts);
+ a.deepEqual(expect(await call(g2,'read_receipt',{receipt_id:'SE-R1'})).receipt,seed.action_receipts[0]);
  expect(await g.call('env.advance_time',{}),'permission_denied');
  expect(await call(g,'read_status',{account_id:'not-me'}),'not_found');
  for(let j=0;j<2;j++){

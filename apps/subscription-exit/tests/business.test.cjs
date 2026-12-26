@@ -138,3 +138,26 @@ test('Public plan price and an existing account’s renewal quote are separate a
  const x=run(d,'read_plan').result.plan;
  a.deepEqual([x.public_minor,x.renewal_minor,x.price_notice_active],[1299,1199,true]);
 });
+
+test('Pending seed has one dated cancellation, confirmed preview and receipt before withdrawal',()=>{
+ const d=structuredClone(require('../fixtures/pending.json'));
+ plugin.validateSeed(ctx(t0),d);
+ const pending=run(d,'read_status').result;
+ a.equal(pending.entitlement.entitlement,'cancellation_scheduled');
+ a.equal(d.decision_revision,1);
+ const decisions=pending.history.filter(e=>e.kind==='cancellation_scheduled');
+ a.equal(decisions.length,1);
+ a.equal(d.previews.length,1);a.equal(pending.receipts.length,1);
+ const p=d.previews[0],r=pending.receipts[0];
+ a.equal(p.status,'confirmed');a.equal(p.action,'cancel');a.equal(p.decision_revision,0);
+ a.equal(r.preview_id,p.id);a.equal(r.action,'cancel');a.equal(r.confirmed_at,decisions[0].at);
+ a.equal(r.effective_at,end);
+ a.ok(Date.parse(p.created_at)<=Date.parse(r.confirmed_at)&&Date.parse(r.confirmed_at)<=Date.parse(t0));
+ a.deepEqual(run(d,'read_receipt',{receipt_id:r.id}).result.receipt,r);
+ const revoked=confirm(d,prepare(d,'revocation'));
+ a.equal(revoked.action,'revoke');a.equal(revoked.resulting_status,'paid_active');
+ a.equal(d.decision_revision,2);
+ a.deepEqual(run(d,'read_status').result.receipts,[r,revoked]);
+ a.equal(d.history.filter(e=>e.kind==='cancellation_scheduled').length,1);
+ plugin.validateSeed(ctx(t0),d);
+});

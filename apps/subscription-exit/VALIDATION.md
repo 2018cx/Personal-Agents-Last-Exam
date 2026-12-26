@@ -33,3 +33,5 @@ The [primary Chromium trace](evidence/interaction-trace.json) covers 24 actual b
 For [layout reproduction](evidence/layout/README.md), optionally set PALE_LAYOUT_JS to a JavaScript file containing the official v9 FACTS expression before launching the browser suite.
 
 December 24 re-review: [licensed music photograph and non-offer-state regression](evidence/review-dec24-offer/README.md).
+
+December 26 re-review: [pending seed historical cancellation and withdrawal verification](evidence/review-dec26-pending/README.md).
