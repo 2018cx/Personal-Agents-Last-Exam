@@ -18,7 +18,7 @@ async function main(){
  try{
   browser=await chromium.launch({chromiumSandbox:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
   console.log('Browser '+browser.version()+' · Node '+process.version+' · viewport 1280 × 850');
-  async function boot(run,preset,member){
+  async function boot(run,preset,member,options={}){
    const infra=new Client(APP,'infra',run,stateDir,run+'-infra',{registry:p.registry,initialProfile:'sandbox'});
    const agent=new Client(APP,'agent',run,stateDir,run+'-agent',{registry:p.registry});clients.push(infra,agent);
    await Promise.all([infra.initialize(),agent.initialize()]);
@@ -31,11 +31,20 @@ async function main(){
    const loaded=await infra.call('env.load_seed',{...seed,bundle:{...before.snapshot.resources.bundle,dataset:d||prefix?datasetFor(seed.data):datasetFor(seed.data,before.snapshot.resources.bundle.dataset)},expected_version:before.version,request_id:run+'-seed'});
    assert.equal(loaded.status,'ready',JSON.stringify(loaded));
    const host=await start({app:APP,registry:p.registry,run,stateDir,profile:'sandbox'});hosts.push(host);
-   const page=await browser.newPage({viewport:{width:1280,height:850}}),errors=[];
+   const page=await browser.newPage({viewport:{width:1280,height:850},...options}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    page.on('request',r=>{if(new URL(r.url()).origin!==host.url)errors.push('Unexpected asset or external request');});
    page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text());});
-   const press=label=>page.getByRole('button',{name:label,exact:true}).click();
+   let lastDeliberate=null;
+   const press=async label=>{
+    const target=page.getByRole('button',{name:label,exact:true});
+    await target.scrollIntoViewIfNeeded();
+    const b=await target.boundingBox(), now=performance.now();
+    // Ordinary single clicks on a newly drawn control in the same physical
+    // place are deliberate separate actions, not the rapid-click cases below.
+    if(lastDeliberate&&Math.hypot(b.x+b.width/2-lastDeliberate.x,b.y+b.height/2-lastDeliberate.y)<=20)await page.waitForTimeout(800);
+    await target.click();lastDeliberate={x:b.x+b.width/2,y:b.y+b.height/2,at:performance.now()};
+   };
    const text=str=>page.getByText(str,{exact:false}).first().waitFor({state:'visible'});
    const apply=async(id,operation,payload)=>{
     const d=await data();
@@ -65,7 +74,143 @@ async function main(){
     markers.push({shot:name,run,expected,observed,version:s.version,virtual_now:s.snapshot.virtual_now});
    };
    await page.goto(host.accessUrl);try {await text('Search the cooperative catalog');} catch (error) {console.error(JSON.stringify({status:await page.locator('body').innerText(),errors}));throw error;}
-   return {agent,page,press,text,data,screen,apply,errors,host};
+   return {agent,page,press,text,data,screen,apply,errors,host,close:()=>Promise.allSettled([page.close(),agent.close(),infra.close(),host.close()])};
+  }
+  // Genuine physical rapid-repeat regression: no locator re-targeting after the
+  // first click. A second mouse/touch activation uses the original coordinates.
+  if(process.env.PALE_LENDING_DRAFT_ONLY!=='1'){
+   const rapidFailures=[];let rapidSerial=0;
+   const runCases=async(name,width,gap,setup,check)=>{
+    if(process.env.PALE_LENDING_RAPID_WIDTHS&&!process.env.PALE_LENDING_RAPID_WIDTHS.split(',').includes(String(width)))return;
+    if(process.env.PALE_LENDING_RAPID_CASES&&!process.env.PALE_LENDING_RAPID_CASES.split(',').includes(name))return;
+    const touch=width===390, view={width,height:touch?844:width===1920?1080:width===1440?900:850};
+    const r=await boot('lending-rapid-'+(++rapidSerial),'evaluation',name.startsWith('hold-')?'M4':undefined,{viewport:view,hasTouch:touch});
+    const activate=({x,y})=>touch?r.page.touchscreen.tap(x,y):r.page.mouse.click(x,y);
+    const business=async(operation,args)=>{
+     const before=await r.data();const result=await r.agent.call(APP+'.'+operation,{...args,expected_version:before.version,request_id:'setup-'+rapidSerial+'-'+operation+'-'+before.version.revision});
+     assert.equal(result.status,'committed',JSON.stringify(result));return result;
+    };
+    const queue=async()=> (await r.agent.call(APP+'.list_holds')).queue.map(q=>q.item_id).sort();
+    try{
+     const {target,ready,keyboardTarget}=await setup(r,business);
+     await target.scrollIntoViewIfNeeded();
+     const box=await target.boundingBox(), point={x:box.x+box.width/2,y:box.y+box.height/2};
+     assert.ok(point.x>=0&&point.y>=0&&point.x<view.width&&point.y<view.height);
+     await r.page.evaluate(()=>{
+      const status=document.querySelector('#status');
+      window.__rapidEvents=[];window.__rapidDraw=performance.now();
+      new MutationObserver(()=>{window.__rapidDraw=performance.now();}).observe(status,{childList:true,subtree:true,characterData:true});
+      for(const type of ['pointerdown','click'])document.addEventListener(type,e=>{const snapshot={type,at:performance.now(),x:e.clientX,y:e.clientY,detail:e.detail,target:e.target.closest?.('button,input,select,label')?.textContent?.trim()||'(noncontrol)'};setTimeout(()=>{window.__rapidEvents.push({...snapshot,prevented:e.defaultPrevented});},0);},true);
+     });
+     const before=await r.data(),started=performance.now();
+     await activate(point);
+     await ready();
+     // Use the requested interval after the confirmed redraw; this is a
+     // stricter slow-double-click case even when Core/host latency is high.
+     const redrawn=performance.now();const drawTime=await r.page.evaluate(()=>({draw:window.__rapidDraw,now:performance.now()}));await r.page.waitForTimeout(Math.max(0,gap-(drawTime.now-drawTime.draw)));
+     const jitter=touch?3:0;
+     const second={x:point.x+jitter,y:point.y+jitter};
+     const elapsed=Math.round(performance.now()-started),postdraw=Math.round(performance.now()-redrawn);
+     if(keyboardTarget){await keyboardTarget.focus();await r.page.keyboard.press('Enter');}
+     else await activate(second);
+     await r.page.waitForTimeout(850);
+     const timing=await r.page.evaluate(()=>({events:window.__rapidEvents,draw:window.__rapidDraw}));
+     const actual=timing.events[keyboardTarget?2:2], hit=actual?.target;
+     const browserDelay=Math.round(actual?.at-drawTime.draw);
+     console.log('RAPID TIMING '+name+' '+width+' '+gap+' '+JSON.stringify({...timing,initialDraw:drawTime.draw,browserDelay}));
+
+     try{
+      assert.ok(browserDelay>=0&&browserDelay<750,'physical/keyboard intent must be exercised within the post-draw guard window; browser delay '+browserDelay);
+      if(!keyboardTarget)assert.ok(timing.events[2]?.prevented&&timing.events[3]?.prevented,'second physical pointerdown/click must be prevented');
+      await check(r,before,queue);
+      assert.deepEqual(r.errors,[]);
+      console.log('PASS rapid '+name+' '+width+'px '+gap+'ms postdraw '+postdraw+'ms first-to-second '+elapsed+'ms second target '+hit);
+      if(screenDir){await r.screen('rapid-'+name+'-'+width+'-'+gap,'Rapid-repeat regression verified by independent Core; subsequent deliberate actions may also have completed.');}
+     }catch(e){console.error('FAIL '+name+' '+width+' '+gap+' postdraw '+postdraw+' first-to-second '+elapsed+' hit '+hit+': '+e.message);rapidFailures.push(name+' '+width+'px '+gap+'ms postdraw '+postdraw+'ms first-to-second '+elapsed+'ms second target '+hit+': '+e.message);}
+    }finally{await r.close();}
+   };
+   const buttonAt=(r,label)=>r.page.getByRole('button',{name:label,exact:true});
+   const goHolds=async r=>{await r.press('Holds and queue');await r.text('Your queue positions');};
+   for(const width of [1280,1440,1920,390])for(const gap of [250,400]){
+    await runCases('leave',width,gap,async(r,business)=>{
+     await business('join_queue',{item_id:'I5'});await goHolds(r);
+     return {target:buttonAt(r,'Leave waitlist for Easy-Grip Animal Stampers'),ready:()=>r.text('You left this item’s waitlist.')};
+    },async(r,before,queue)=>{
+     assert.deepEqual(await queue(),['I5']);
+     assert.equal((await r.data()).version.revision,before.version.revision+1);
+     // After the repeat window, the deliberate second leave must still work.
+     await r.press('Leave waitlist for 9 Inch Wood Easels');await buttonAt(r,'Leave waitlist for 9 Inch Wood Easels').waitFor({state:'detached'});
+     assert.deepEqual(await queue(),[]);
+    });
+   }
+   for(const gap of [250,400])await runCases('join',1920,gap,async r=>{
+    await r.page.getByRole('searchbox',{name:'Search catalog'}).fill('9 Inch Wood Easels');await r.press('Search');await r.press('Open 9 Inch Wood Easels');
+    return {target:buttonAt(r,'Join waitlist'),ready:()=>r.text('Your queue entry was recorded.')};
+   },async(r,before,queue)=>{
+    assert.deepEqual(await queue(),['I41','I5']);
+    assert.equal((await r.data()).version.revision,before.version.revision+1);
+    // Keyboard control remains available.
+    await buttonAt(r,'Leave waitlist').focus();await r.page.keyboard.press('Enter');await buttonAt(r,'Join waitlist').waitFor();
+    assert.deepEqual(await queue(),['I41']);
+   });
+   for(const [name,label] of [['hold-checkout','Request checkout for '],['hold-cancel','Cancel hold for ']])for(const gap of [250,400]){
+    await runCases(name,390,gap,async(r,business)=>{
+     const items=(await r.agent.call(APP+'.search_items',{})).items.filter(i=>i.available>0);
+     for(const it of items.slice(0,2)){const d=await r.agent.call(APP+'.get_item',{item_id:it.id});await business('confirm_hold',{item_id:it.id,copy_id:d.copies.find(c=>c.status==='available').id});}
+     await goHolds(r);
+     const open=(await r.agent.call(APP+'.list_holds')).holds.filter(h=>h.status==='open');
+     assert.equal(open.length,2);
+     const intended=r.page.getByRole('button',{name:new RegExp('^'+label)}).last();
+     if(name==='hold-cancel')await intended.click();
+     const target=name==='hold-cancel'?buttonAt(r,'Confirm cancellation'):intended;
+     await r.page.evaluate(()=>window.scrollTo(0,0));
+     const other=await r.page.getByRole('button',{name:/^Request checkout for /}).first().boundingBox();
+     const b=await target.boundingBox();
+     await r.page.evaluate(y=>window.scrollTo(0,y),b.y+b.height/2-other.y-other.height/2);
+     return {target,ready:()=>r.text(name==='hold-cancel'?'Hold cancelled.':'Checkout requested.')};
+    },async(r,before)=>{
+     const after=await r.data();assert.equal(after.version.revision,before.version.revision+1);
+     const open=(await r.agent.call(APP+'.list_holds')).holds.filter(h=>h.status==='open');
+     assert.equal(open.length,name==='hold-cancel'?1:2);
+     assert.equal(open.filter(h=>h.checkout_pending).length,name==='hold-checkout'?1:0);
+    });
+   }
+   for(const [name,expectedPage,expectedMode] of [['Next page','1','grid'],['Previous page','0','grid'],['List view','0','list']])for(const gap of [250,400]){
+    await runCases(name.replaceAll(' ','-').toLowerCase(),390,gap,async r=>{
+     if(name==='Previous page'){await r.press('Next page');await r.text('13–24 of 44 results');}
+     return {target:buttonAt(r,name),ready:()=>r.text(expectedPage==='1'?'13–24 of 44 results':'1–12 of 44 results')};
+    },async(r,before)=>{
+     const route=new URLSearchParams(new URL(r.page.url()).hash.slice(1));
+     assert.equal(route.get('page')||'0',expectedPage);
+     assert.equal(route.get('mode')||'grid',expectedMode);
+     assert.equal(route.get('category')||'all','all');
+     assert.deepEqual((await r.data()).version,before.version);
+    });
+   }
+   // Scroll-align the mode toggle with category/label/native select at the
+   // redraw top, exercising capture before native control defaults.
+   for(const [name,landmark] of [['list-aligned','button'],['native-label','label'],['native-select','select']]){
+    await runCases(name,390,250,async r=>{
+     const target=buttonAt(r,'List view');
+     await r.page.evaluate(()=>window.scrollTo(0,0));
+     const other=landmark==='button'?r.page.getByRole('button',{name:/^STEAM Kits · /}):landmark==='label'?r.page.locator('label[for="available-only"]'):r.page.getByLabel('Availability',{exact:true});
+     const a=await other.boundingBox(),b=await target.boundingBox();
+     await r.page.evaluate(y=>window.scrollTo(0,y),Math.max(0,b.y+b.height/2-a.y-a.height/2));
+     return {target,ready:()=>r.page.locator('.item-grid.is-list').waitFor()};
+    },async(r,before)=>{
+     const route=new URLSearchParams(new URL(r.page.url()).hash.slice(1));
+     assert.equal(route.get('mode'),'list');assert.equal(route.get('category')||'all','all');assert.equal(route.get('availability')||'all','all');
+     assert.deepEqual((await r.data()).version,before.version);
+    });
+   }
+   // A real keyboard activation on the newly drawn button is intentional and
+   // must still operate, even inside the physical-repeat guard window.
+   await runCases('keyboard',1280,250,async(r,business)=>{
+    await business('join_queue',{item_id:'I5'});await goHolds(r);
+    return {target:buttonAt(r,'Leave waitlist for Easy-Grip Animal Stampers'),ready:()=>r.text('You left this item’s waitlist.'),keyboardTarget:buttonAt(r,'Leave waitlist for 9 Inch Wood Easels')};
+   },async(r,before,queue)=>{assert.deepEqual(await queue(),[]);assert.equal((await r.data()).version.revision,before.version.revision+2);});
+   assert.deepEqual(rapidFailures,[],'physical repeat controls');
+   if(process.env.PALE_LENDING_RAPID_ONLY==='1')return;
   }
   // A typed (not yet submitted) catalog query must be applied when a filter/sort redraws the view.
   const draft=await boot('lending-review-draft-search','evaluation');
