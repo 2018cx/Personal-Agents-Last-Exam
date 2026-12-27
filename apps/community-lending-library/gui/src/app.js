@@ -6,6 +6,37 @@ const brand=el('div',{class:'masthead'},el('h1',{},'Community Lending Library'),
 root.replaceChildren(el('header',{class:'lending-header'},brand,el('div',{class:'nav-strip'},nav)),el('main',{class:'app-main'},status,el('div',{class:'detail'},stage)));
 const pages=['Catalog','Holds and queue','Current loans','Activity and receipts'];
 let csrf, tools=new Set(), page='Catalog', selection=null, serial=0;
+// A physical double-click/tap can hit a different control after the old DOM
+// has been replaced and scrolled to the top. Prevent only repeat activations
+// at the same screen position, not unrelated pointer or keyboard actions.
+const REPEAT_MS=750, REPEAT_RADIUS=20;
+let lastPointer=null, redrawGuard=null, blockedPointer=null;
+const control=target=>target instanceof Element&&target.closest('button,input,select,textarea,label,a[href],summary,[role="button"]');
+function suppressRepeat(e){
+ if(!redrawGuard||performance.now()>redrawGuard.until)return false;
+ if(Math.hypot(e.clientX-redrawGuard.x,e.clientY-redrawGuard.y)>REPEAT_RADIUS)return false;
+ e.preventDefault();e.stopImmediatePropagation();return true;
+}
+root.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ if(suppressRepeat(e)){blockedPointer={x:e.clientX,y:e.clientY};return;}
+ // An accepted new-position action is new user intent.
+ redrawGuard=null;blockedPointer=null;lastPointer=control(e.target)?{x:e.clientX,y:e.clientY,generation:serial}:null;
+},true);
+root.addEventListener('mousedown',e=>{if(e.button===0)suppressRepeat(e);},true);
+root.addEventListener('click',e=>{
+ // Keyboard/assistive activation has no physical click count.
+ if(blockedPointer&&Math.hypot(e.clientX-blockedPointer.x,e.clientY-blockedPointer.y)<=REPEAT_RADIUS){
+  blockedPointer=null;e.preventDefault();e.stopImmediatePropagation();return;
+ }
+ if(e.detail!==0){if(suppressRepeat(e))return;}
+ else {lastPointer=null;redrawGuard=null;}
+},true);
+root.addEventListener('keydown',()=>{lastPointer=null;redrawGuard=null;blockedPointer=null;},true);
+// Editing the Catalog draft after a redraw is explicit new intent, including
+// touch/IME edits which need not dispatch a normal keydown.
+root.addEventListener('input',e=>{if(e.target instanceof HTMLInputElement&&e.target.type==='search'){redrawGuard=null;blockedPointer=null;lastPointer=null;}},true);
+
 const say=text=>{status.textContent=text;};
 const supported=n=>tools.has(app+n);
 const p=text=>el('p',{},text);
@@ -65,13 +96,14 @@ function action(target,label,name,args,version,t,message){
  const go=button(label,async()=>{
   if(t!==serial||!target.isConnected||sending||done)return;
   attempt??={...args,expected_version:version,request_id:crypto.randomUUID()};
+  const activatingPointer=lastPointer?.generation===serial?lastPointer:null;
   sending=true;
   const locks=[...stage.querySelectorAll('button')].filter(b=>!b.disabled||b.dataset.locked==='yes');
   for(const b of locks){b.disabled=true;b.dataset.locked='yes';}
   let uncertain=false;
   try{
    await call(name,attempt);done=true;
-   if(t===serial&&target.isConnected)await show(page,message);
+   if(t===serial&&target.isConnected)await show(page,message,activatingPointer);
   }catch(e){
    if(e.code){done=true;if(t===serial){error.textContent=displayError(e);say('Action not completed.');}}
    else if(t===serial){uncertain=true;go.textContent='Retry '+label;say('No receipt received. Retry the same request or refresh and verify before sending a new one.');}
@@ -170,13 +202,15 @@ function applySearchDraft(){
 }
 const navigate=dest=>{applySearchDraft();saveRoute(dest);return show(dest);};
 
-async function show(next=page,message){
+async function show(next=page,message,initiatingPointer=lastPointer?.generation===serial?lastPointer:null){
+ lastPointer=null;
  page=next;const t=++serial;
+ redrawGuard=initiatingPointer?{...initiatingPointer,generation:t,until:Infinity}:null;
  for(const b of nav.querySelectorAll('[data-page]')){
   if(b.dataset.page===(next==='Item'?'Catalog':next))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
  const title=el('h2',{},page);stage.replaceChildren(title);window.scrollTo(0,0);say('Loading…');
- const mount=(...nodes)=>{if(t===serial){stage.replaceChildren(el('div',{class:'fields'},title,...nodes));say(message||'');}};
+ const mount=(...nodes)=>{if(t===serial){stage.replaceChildren(el('div',{class:'fields'},title,...nodes));say(message||'');if(redrawGuard?.generation===t)redrawGuard.until=performance.now()+REPEAT_MS;}};
  try{
   if(page==='Catalog'){
    const data=await call('search_items',query.trim()?{query:query.trim()}:{});if(t!==serial)return;
@@ -283,7 +317,7 @@ async function show(next=page,message){
   if(page==='Item'&&e.code==='not_found'){
    title.textContent='Item not found';
    mount(p('This item is not in the catalog.'),button('Back to catalog',()=>navigate('Catalog'),t));
-  }else say(displayError(e));
+  }else {say(displayError(e));if(redrawGuard?.generation===t)redrawGuard.until=performance.now()+REPEAT_MS;}
  }
 }
 async function init(){
@@ -371,7 +405,7 @@ async function init(){
  tools=new Set((await request('/api/tools')).tools.map(t=>t.name));
  nav.replaceChildren(...pages.map(label=>{const b=button(label,()=>navigate(label));b.dataset.page=label;return b;}),button('Refresh',()=>page==='Catalog'?navigate('Catalog'):show()));
  if(supported('list_holds')){const {member_name}=await call('list_holds');signedIn.textContent='Signed in as '+member_name;}
- window.addEventListener('popstate',()=>show(readRoute()));
+ window.addEventListener('popstate',()=>show(readRoute(),undefined,null));
  const first=readRoute();saveRoute(first,true);await show(first);
 }
 init().catch(e=>{
