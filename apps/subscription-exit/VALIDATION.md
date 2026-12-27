@@ -35,3 +35,5 @@ For [layout reproduction](evidence/layout/README.md), optionally set PALE_LAYOUT
 December 24 re-review: [licensed music photograph and non-offer-state regression](evidence/review-dec24-offer/README.md).
 
 December 26 re-review: [pending seed historical cancellation and withdrawal verification](evidence/review-dec26-pending/README.md).
+
+December 27 re-review: [transition double-click safety and browser regression](evidence/review-dec27-double-click/README.md).
