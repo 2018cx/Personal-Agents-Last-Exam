@@ -1,5 +1,7 @@
 # Community Lending Library implementation validation
 
+[Dec 27 rapid repeat physical pointer regression and evidence](evidence/review-dec27-rapid/README.md).
+
 [Dec 27 catalog navigation draft fix and regression evidence](evidence/review-dec27-catalog/README.md).
 
 [Dec 26 catalog draft-search fix and regression evidence](evidence/review-dec26-catalog/README.md).
