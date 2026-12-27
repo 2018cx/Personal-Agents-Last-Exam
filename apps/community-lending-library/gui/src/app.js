@@ -161,7 +161,14 @@ function saveRoute(dest,replace=false){
  const hash='#'+q.toString();
  if(hash!==location.hash)history[replace?'replaceState':'pushState'](null,'',location.pathname+hash);
 }
-const navigate=dest=>{saveRoute(dest);return show(dest);};
+// Commit a changed Catalog draft before any redraw or navigation that would remove its input.
+function applySearchDraft(){
+ if(page!=='Catalog')return false;
+ const search=stage.querySelector('.catalog-search input');
+ if(!search||search.value===query)return false;
+ query=search.value;group='all';part=0;return true;
+}
+const navigate=dest=>{applySearchDraft();saveRoute(dest);return show(dest);};
 
 async function show(next=page,message){
  page=next;const t=++serial;
@@ -174,8 +181,6 @@ async function show(next=page,message){
   if(page==='Catalog'){
    const data=await call('search_items',query.trim()?{query:query.trim()}:{});if(t!==serial)return;
    const search=el('input',{type:'search','aria-label':'Search catalog',placeholder:'Search by item name',maxlength:160,value:query});
-   // A filter/sort redraw also submits any currently typed catalog search.
-   const applySearchDraft=()=>{if(search.value!==query){query=search.value;group='all';part=0;}};
    const filter=el('select',{'aria-label':'Availability'},...['all','available','unavailable'].map((v,i)=>el('option',{value:v},['All statuses','Available now','Not available now'][i])));filter.value=facet;
    const check=el('input',{type:'checkbox',id:'available-only'});check.checked=facet==='available';check.addEventListener('change',()=>{applySearchDraft();facet=check.checked?'available':'all';part=0;navigate('Catalog');});
    const groups=new Map();for(const i of data.items){const k=category(i);groups.set(k,(groups.get(k)||0)+1);}
@@ -194,7 +199,7 @@ async function show(next=page,message){
    const sidebar=el('aside',{class:'filter-panel','aria-label':'Catalog filters'},form,el('h3',{},'Availability'),el('label',{for:'available-only',class:'checkbox'},check,'Available now only'),el('h4',{},'Category'),...groupNodes,el('h4',{},'Status'),filter);
    const label=items.length?String(part*per+1)+'–'+String(part*per+active.length)+' of '+items.length+' results':'0 results';
    const board=el('div',{},el('div',{class:'catalog-toolbar result-bar'},el('strong',{},label),select('Results per page',per,[[12,'12 per page'],[24,'24 per page'],[48,'48 per page']],value=>{per=Number(value);}),select('Sort results',sort,[['name','Name A–Z'],['reverse','Name Z–A'],['availability','Available first']],value=>{sort=value;}),button(mode==='list'?'Grid view':'List view',()=>{mode=mode==='list'?'grid':'list';navigate('Catalog');},t)),active.length?grid:p('No matching items.'));
-   if(pages>1)board.append(el('div',{class:'catalog-toolbar'},part>0?button('Previous page',()=>{part--;navigate('Catalog');}):null,p('Page '+(part+1)+' of '+pages),part<pages-1?button('Next page',()=>{part++;navigate('Catalog');}):null));
+   if(pages>1)board.append(el('div',{class:'catalog-toolbar'},part>0?button('Previous page',()=>{if(!applySearchDraft())part--;navigate('Catalog');}):null,p('Page '+(part+1)+' of '+pages),part<pages-1?button('Next page',()=>{if(!applySearchDraft())part++;navigate('Catalog');}):null));
    mount(p('Search the cooperative catalog.'),el('div',{class:'catalog-layout'},sidebar,board));
   } else if(page==='Item'){
    if(!selection){mount(p('Open an item from Catalog.'));return;}
@@ -364,7 +369,7 @@ async function init(){
  if(token){const route=new URLSearchParams(location.hash.slice(1));route.delete('access');history.replaceState(null,'',location.pathname+(route.size?'#'+route.toString():''));({csrf}=await request('/session',{token}));}
  else ({csrf}=await request('/session'));
  tools=new Set((await request('/api/tools')).tools.map(t=>t.name));
- nav.replaceChildren(...pages.map(label=>{const b=button(label,()=>navigate(label));b.dataset.page=label;return b;}),button('Refresh',()=>show()));
+ nav.replaceChildren(...pages.map(label=>{const b=button(label,()=>navigate(label));b.dataset.page=label;return b;}),button('Refresh',()=>page==='Catalog'?navigate('Catalog'):show()));
  if(supported('list_holds')){const {member_name}=await call('list_holds');signedIn.textContent='Signed in as '+member_name;}
  window.addEventListener('popstate',()=>show(readRoute()));
  const first=readRoute();saveRoute(first,true);await show(first);

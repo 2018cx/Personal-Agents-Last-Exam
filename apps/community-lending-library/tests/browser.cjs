@@ -78,14 +78,21 @@ async function main(){
    ['sort',async()=>draft.page.getByLabel('Sort results').selectOption('reverse'),xs=>xs,'all','reverse'],
    ['availability-none',async()=>draft.page.getByLabel('Availability',{exact:true}).selectOption('unavailable'),xs=>xs.filter(i=>i.available===0),'unavailable','name'],
    ['category',async()=>draft.page.getByRole('button',{name:/^STEAM Kits · /}).click(),xs=>xs.filter(i=>i.category==='STEAM Kits'),'all','name','STEAM Kits'],
-   ['per-page',async()=>draft.page.getByLabel('Results per page').selectOption('24'),xs=>xs,'all','name','all','24']
+   ['per-page',async()=>draft.page.getByLabel('Results per page').selectOption('24'),xs=>xs,'all','name','all','24'],
+   ['list-view',()=>draft.press('List view'),xs=>xs,'all','name','all','12','list'],
+   ['grid-view',()=>draft.press('Grid view'),xs=>xs,'all','name','all','12','grid','List view'],
+   ['next-page',()=>draft.press('Next page'),xs=>xs,'all','name'],
+   ['previous-page',()=>draft.press('Previous page'),xs=>xs,'all','name','all','12','grid','Next page'],
+   ['refresh',()=>draft.press('Refresh'),xs=>xs,'all','name'],
+   ['refresh-page-2',()=>draft.press('Refresh'),xs=>xs,'all','name','all','12','grid','Next page']
   ];
   const draftFailures=[];
   for(const width of [1280,390]){
    await draft.page.setViewportSize({width,height:width===1280?850:844});
-   for(const [name,operate,filter,availability,sorting,category='all',per='12'] of draftCases){
+   for(const [name,operate,filter,availability,sorting,category='all',per='12',viewMode='grid',setup] of draftCases){
     await draft.page.goto(draft.host.accessUrl);
     await draft.text('Search the cooperative catalog');
+    if(setup){await draft.press(setup);await draft.text('Search the cooperative catalog');}
     const box=draft.page.getByRole('searchbox',{name:'Search catalog'});
     assert.equal(await box.inputValue(),'');
     await box.fill('puzzle');
@@ -101,6 +108,9 @@ async function main(){
      assert.equal(route.get('sort')||'name',sorting);
      assert.equal(route.get('category')||'all',category);
      assert.equal(route.get('per')||'12',per);
+     assert.equal(route.get('mode')||'grid',viewMode);
+     assert.equal(route.get('page')||'0','0','new search must start at first page');
+     assert.equal(await draft.page.locator('.item-grid.is-list').count(),expected.length&&viewMode==='list'?1:0);
      assert.deepEqual(await draft.page.locator('.item-grid .record h3').allTextContents(),expected,'exact Core-derived result names/order');
      assert.equal(await draft.page.getByText('No matching items.',{exact:true}).count(),expected.length?0:1);
      assert.equal(await draft.page.getByLabel('Availability',{exact:true}).inputValue(),availability);
@@ -109,6 +119,25 @@ async function main(){
      await draft.screen('draft-'+width+'-'+name,'Unsubmitted puzzle query applied together with '+name+'; exact Core-derived matches at '+width+'px.');
     }catch(error){draftFailures.push(width+'px '+name+': '+error.message);}
    }
+  }
+  // Unchanged drafts still paginate normally, and visual mode/Refresh retain the page.
+  for(const width of [1280,390]){
+   await draft.page.setViewportSize({width,height:width===1280?850:844});
+   await draft.page.goto(draft.host.accessUrl);await draft.text('Search the cooperative catalog');
+   const route=()=>new URLSearchParams(new URL(draft.page.url()).hash.slice(1));
+   const all=(await draft.agent.call(APP+'.search_items',{})).items.map(i=>i.name).sort((a,b)=>a.localeCompare(b));
+   await draft.press('Next page');await draft.text('Search the cooperative catalog');
+   assert.equal(route().get('page'),'1');
+   assert.deepEqual(await draft.page.locator('.item-grid .record h3').allTextContents(),all.slice(12,24));
+   await draft.press('List view');await draft.text('Search the cooperative catalog');
+   assert.equal(route().get('page'),'1');assert.equal(route().get('mode'),'list');
+   await draft.press('Refresh');await draft.text('Search the cooperative catalog');
+   assert.equal(route().get('page'),'1');assert.equal(route().get('mode'),'list');
+   assert.deepEqual(await draft.page.locator('.item-grid .record h3').allTextContents(),all.slice(12,24));
+   await draft.press('Previous page');await draft.text('Search the cooperative catalog');
+   assert.equal(route().get('page'),null);
+   assert.deepEqual(await draft.page.locator('.item-grid .record h3').allTextContents(),all.slice(0,12));
+   console.log('PASS: unchanged query paging, List view and Refresh at '+width+'px');
   }
   const draftAfter=await draft.data();
   assert.deepEqual(draftAfter.snapshot.data,draftBefore.snapshot.data);
