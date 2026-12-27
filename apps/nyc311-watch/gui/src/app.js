@@ -78,7 +78,19 @@ function restoreRoute(){
  if(location.hash!==href())history.replaceState(history.state,'',href());
  if(reversed)return 'The date range was removed. Choose an end date on or after the start date.';
 }
+// Store scroll with the history entry, not with a route name (the same
+// lookup route may occur several times with different filters or offsets).
+history.scrollRestoration='manual';
+let renderedHash=null;
+function rememberScroll(){
+ if(root.dataset.ready!=='true'||renderedHash!==location.hash)return;
+ const scrollY=window.scrollY;
+ if(history.state?.scrollY!==scrollY)history.replaceState({...history.state,scrollY},'',location.href);
+}
+addEventListener('scroll',rememberScroll,{passive:true});
+addEventListener('pagehide',rememberScroll);
 function navigation(next,replace=false,viewState=null){
+ rememberScroll();
  page=next;const target=href(next);
  if(location.hash!==target)history[replace?'replaceState':'pushState'](viewState,'',target);
  else if(replace||viewState)history.replaceState(viewState,'',target);
@@ -126,7 +138,7 @@ function confirmation(panel,caption,operation,params,version,done,token,watch,ac
   args??={...params,expected_version:version,request_id:crypto.randomUUID()};
   busy=true;action.disabled=true;error.textContent='';
   try{
-   await call(operation,args);finished=true;
+   await call(operation,args);finished=true;delete panel.dataset.retry;
   }catch(e){
    if(token!==step||!panel.isConnected)return;
    if(!e.known){
@@ -362,21 +374,21 @@ function checkFeed(){
  if(document.visibilityState==='visible')void refreshFeed?.();
 }
 async function dashboard(token){
- let reading=false,requested=false,previous;
+ let reading=false,requested=false,pending=false,previous;
  const refresh=btn('Refresh',()=>read(true));
  const content=el('div',{class:'feed'});
  const current=()=>token===step&&page==='Watches and activity'&&!busy&&!content.querySelector('[data-retry]');
- async function read(manual=false){
+ async function read(manual=false,afterWrite=false){
   if(!current())return;
   requested ||= manual;
-  if(reading)return;
+  if(reading){pending ||= afterWrite;return;}
   reading=true;
   try{
    const [w,a]=await pairedRead(token,()=>call('list_watches'),()=>call('list_activity'));
    if(!current())return;
    const signature=JSON.stringify([w.version,w.items,a.items]);
    if(previous!==signature){
-    const focused=document.activeElement;
+    const focused=document.activeElement,scrollY=window.scrollY;
     const restore=content.contains(focused);
     const key=focused.dataset?.feedKey,sectionId=focused.closest('.activity-block')?.querySelector('h3')?.id;
     const active=el('section',{class:'activity-block'},el('h3',{id:'subscriptions',tabindex:'-1'},'Your watches'));
@@ -389,9 +401,9 @@ async function dashboard(token){
     if(!a.items.length)activity.append(el('p',{class:'empty'},'No activity yet.'));
     else for(const x of a.items){
      const card=el('section',{class:'reminder'},el('h4',{},x.case_id+' · '+label[x.change_type]),el('p',{},x.message),el('p',{},date(x.at)));
-     if(x.acknowledged_at)card.append(el('p',{},'Acknowledged'));
+     if(x.acknowledged_at)card.append(el('p',{class:'acknowledged',tabindex:'-1','data-feed-key':'activity:'+x.activity_id},'Acknowledged'));
      else if(has('ack_activity')){
-      const ack=confirmation(card,'Acknowledge '+x.case_id,'ack_activity',{id:x.activity_id},a.version,()=>show('Watches and activity','Activity acknowledged.'),token);
+      const ack=confirmation(card,'Acknowledge '+x.case_id,'ack_activity',{id:x.activity_id},a.version,async()=>{await read(false,true);say('Activity acknowledged.')},token);
       ack.dataset.feedKey='activity:'+x.activity_id;
      }
      activity.append(card);
@@ -402,13 +414,14 @@ async function dashboard(token){
      target.focus({preventScroll:true});
     }
     if(previous)say('Watches and activity updated.');
+    if(afterWrite)window.scrollTo(0,scrollY);
     previous=signature;
    }
    if(requested)say('Watches and activity refreshed.');
   }catch(e){
    if(!previous)throw e;
    if(current())say('Could not update activity. Try Refresh.');
-  }finally{reading=requested=false;}
+  }finally{reading=requested=false;if(pending){pending=false;void read(false,true);}}
  }
  out.append(refresh,content);
  await read();
@@ -423,7 +436,7 @@ function notFound(){
  out.append(el('section',{class:'not-found'},el('p',{class:'notice'},number?'Service request '+number+' was not found.':'Enter a valid service request number.'),
   btn('Try again',()=>toLookup('lookup-number'))));
 }
-async function show(next=page,message){
+async function show(next=page,message,scrollY=0){
  page=next;const token=++step;refreshFeed=null;
  for(const b of nav.querySelectorAll('[data-page]')){
   if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
@@ -435,13 +448,13 @@ async function show(next=page,message){
  if(next!=='Lookup')crumb.append(' / '+titles[next]);
  out.replaceChildren();root.dataset.ready='false';say('Loading…');
  heading.focus({preventScroll:true});window.scrollTo(0,0);
- try{await (next==='Lookup'?lookup(token):next==='Case'?caseView(token):next==='Not found'?notFound():next==='Page not found'?missingPage():next==='Help'?helpView():next==='Watches and activity'?dashboard(token):watchView(token));if(token===step){root.dataset.ready='true';say(message??'');}}
+ try{await (next==='Lookup'?lookup(token):next==='Case'?caseView(token):next==='Not found'?notFound():next==='Page not found'?missingPage():next==='Help'?helpView():next==='Watches and activity'?dashboard(token):watchView(token));if(token===step){say(message??'');renderedHash=location.hash;window.scrollTo(0,scrollY);root.dataset.ready='true';rememberScroll();}}
  catch(e){
   if(token!==step)return;
   if(e.code==='not_found'&&['Case','Watch settings','Watch preview','Remove watch'].includes(next))return missing(id);
   say('Could not load this page. Please try again.');
   out.replaceChildren(btn('Try again',()=>show(next)),btn('Back to lookup',()=>toLookup('lookup-number')));
-  root.dataset.ready='true';
+  renderedHash=location.hash;root.dataset.ready='true';rememberScroll();
  }
 }
 async function init(){
@@ -454,11 +467,11 @@ async function init(){
  const updates=btn('Watches and activity',()=>navTo('Watches and activity'));updates.dataset.page='Watches and activity';
  const helpLink=btn('Help',()=>{id=null;filters={};offset=0;return navTo('Help')});helpLink.dataset.page='Help';
  nav.replaceChildren(mainLink,updates,helpLink);
- addEventListener('popstate',()=>{const message=restoreRoute();void show(page,message)});
+ addEventListener('popstate',()=>{const message=restoreRoute();void show(page,message,history.state?.scrollY??0)});
  addEventListener('focus',checkFeed);
  addEventListener('pageshow',checkFeed);
  document.addEventListener('visibilitychange',checkFeed);
  setInterval(checkFeed,5000);
- await show(page,initialMessage);
+ await show(page,initialMessage,history.state?.scrollY??0);
 }
 init().catch(()=>say('Could not connect. Reopen the service link to try again.'));

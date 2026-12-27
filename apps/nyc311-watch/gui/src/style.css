@@ -180,3 +180,8 @@ a:focus-visible,.borough:focus-visible { outline:3px solid #165eb0; outline-offs
 .request-location .location-context { margin:0 0 10px; }
 .request-location .map-panel { width:min(100%,460px); border:1px solid #94aebd; }
 .request-borough-marker { position:absolute; width:30px; height:30px; transform:translate(-50%,-50%); border-radius:50%; background:#ffec4590; border:3px solid #542565; box-shadow:0 0 0 2px white; }
+
+/* Acknowledgement and polling messages must not move the visible activity feed. */
+#app[data-route="activity"] [role=status]:empty { display:block; }
+/* Keep the acknowledgement slot the height of the control it replaces. */
+.reminder .acknowledged { margin:0; min-height:41px; display:flex; align-items:center; }
