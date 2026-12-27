@@ -180,7 +180,7 @@ function write(area,label,n,args,version,token,done){
  let pending,busy=false,finished=false;
  const error=el('p',{class:'form-error','aria-live':'polite'});
  const b=btn(label,async()=>{
-  if(busy||finished||token!==generation||!area.isConnected)return;
+  if(b.disabled||busy||finished||token!==generation||!area.isConnected)return;
   pending??={...args,expected_version:version,request_id:crypto.randomUUID()};
   error.textContent='';
   busy=true;const neighbors=[...area.querySelectorAll('button')].filter(x=>x!==b);for(const x of [b,...neighbors])x.disabled=true;
@@ -270,7 +270,15 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
     el('h3',{},review?'Return summary':'Refund summary'),
     noPayout?el('p',{class:'quiet'},'No refund was issued.'):review&&!available(r.order)?noRefund():amount(r.order),
     bar);
+   // A second click on the previous step can land on newly rendered decision
+   // controls, especially when the shorter review view resets scroll position.
+   // Give this view a fresh activation window before either write is available.
+   const decisions=review?[...bar.querySelectorAll('button')]:[];
+   for(const decision of decisions)decision.disabled=true;
    stage.append(el('div',{class:'portal-grid'},left,right));
+   if(decisions.length)setTimeout(()=>{
+    if(token===generation&&bar.isConnected)for(const decision of decisions)decision.disabled=false;
+   },550);
   }
   stage.append(el('div',{class:'utility'},btn('Refresh status',()=>render(view,'',false))));
   if(notice)say(notice);if(moveFocus)h.focus();
