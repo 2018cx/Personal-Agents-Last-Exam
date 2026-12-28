@@ -57,6 +57,8 @@ layout.replaceSync(`
 #app .next h3 { margin:0 0 6px; }
 #app .next p { margin:0; }
 
+#app[data-view=review] .review-details { min-height:100vh; }
+#app[data-view=review] .review-decisions { max-width:36rem; margin:24px 0; }
 #app[data-view=status] .portal-grid { align-items:stretch; }
 #app[data-view=status] .status-cards { display:grid; gap:8px; margin:12px 0; }
 #app[data-view=status] .status-card { display:block; min-height:84px; border:1px solid #e0dcec; border-radius:8px; padding:10px 12px; background:#fff; }
@@ -77,7 +79,7 @@ const can=n=>tools.has(app+n);
 const btn=(label,action,kind='')=>el('button',{type:'button',class:kind,onclick:()=>Promise.resolve().then(action).catch(()=>say('Could not open this view. Please refresh.',true))},label);
 async function http(path,body){
  const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Pale-CSRF':csrf||''},body:JSON.stringify(body)}:{});
- const d=await r.json();if(!r.ok)throw Object.assign(Error(d.error||'Host request failed.'),{known:true});return d;
+ const d=await r.json();if(!r.ok)throw Object.assign(Error(d.error||'Host request failed.'),{known:r.status<500,httpStatus:r.status});return d;
 }
 async function call(op,args){
  if(!can(op))throw Object.assign(Error('Operation is unavailable in this session.'),{known:true});
@@ -92,6 +94,7 @@ const fmtTime=new Intl.DateTimeFormat(pageLanguage,{hour:'numeric',minute:'2-dig
 const fmtZone=new Intl.DateTimeFormat(pageLanguage,{timeZoneName:'short'});
 const date=x=>{const d=new Date(x);return fmtDate.format(d)+' · '+fmtTime.format(d)+' '+(fmtZone.formatToParts(d).find(p=>p.type==='timeZoneName')?.value??'');};
 const money=(o,n=o.refund_minor)=>new Intl.NumberFormat(pageLanguage,{style:'currency',currency:o.currency,currencyDisplay:'narrowSymbol'}).format(n/100);
+const readError=e=>[401,403].includes(e.httpStatus)?'Your session has ended. Open the returns portal link again.':!e.known||e.httpStatus>=500?'Could not connect to the returns portal. Check your connection and retry.':e.message||'Could not load this view. Retry to see the latest details.';
 const orderNumber=o=>o.order_number?'#'+o.order_number:o.id;
 const requestName=q=>q.attempt?'Request '+q.attempt:'Refund request';
 const statusName=s=>({draft:'Preview',confirmed:'Confirmed',cancelled:'Cancelled',discarded:'Discarded preview',dispatched:'Dispatched',rejected:'Rejected'})[s];
@@ -102,7 +105,7 @@ const productPhotos=new Map([["Arduino Mega 2560 Rev3","arduino-arduino-mega-256
 function productArt(name){
  const filename=productPhotos.get(name);
  if(!filename)return null;
- return el('a',{href:'/photos/credits.html#'+encodeURIComponent(filename),class:'item-photo','aria-label':'Photo credit: '+name},
+ return el('a',{href:'/photos/credits.html?return='+encodeURIComponent('/#'+routeURL(view).split('#')[1])+'#'+encodeURIComponent(filename),class:'item-photo','aria-label':'Photo credit: '+name},
   el('img',{src:'/photos/'+filename,alt:name,class:'item-art',width:'68',height:'68',decoding:'async'}));
 }
 const productClass=name=>'merchandise'+(productPhotos.has(name)?' with-photo':'');
@@ -138,19 +141,43 @@ function routeFromURL(){
  if(['review','status'].includes(slug)&&ident.test(order??'')&&ident.test(request??''))return [slug==='review'?'Request review':'Request status',order,request];
  return ['Order lookup',null,null];
 }
+history.scrollRestoration='manual';
+let restoring=false,historyTimer;
+const historyEntries=new Map(),locationKey=()=>location.pathname+location.search+location.hash;
+const entryState=()=>historyEntries.get(history.state?.entry)??history.state??{};
+function saveHistory(extra={},flush=false){
+ if(restoring)return;
+ const state={...entryState(),entry:history.state?.entry??crypto.randomUUID(),scroll:window.scrollY,...extra};
+ historyEntries.set(state.entry,state);
+ clearTimeout(historyTimer);
+ const entryURL=locationKey();
+ const persist=()=>{if(!restoring&&locationKey()===entryURL&&(history.state?.entry===state.entry||!history.state?.entry))history.replaceState(state,'',entryURL);};
+ if(flush||!history.state?.entry)persist();
+ else historyTimer=setTimeout(persist,750);
+}
+addEventListener('scroll',()=>saveHistory(),{passive:true});
+addEventListener('pagehide',()=>saveHistory({},true));
 function changeRoute(target,mode){
  const to=routeURL(target);
- if(to!==location.pathname+location.search+location.hash)history[mode==='push'?'pushState':'replaceState'](null,'',to);
+ if(to!==locationKey()){
+  const state=mode==='push'?{parent:locationKey(),scroll:0,entry:crypto.randomUUID()}:entryState();
+  history[mode==='push'?'pushState':'replaceState'](state,'',to);
+ }
 }
 function openRoute(mode='replace'){
  const [target,order,request]=routeFromURL();
  orderId=order;requestId=request;
- return render(target,'',false,mode);
+ return render(target,'',true,mode,entryState().scroll??0);
 }
 function enterView(target){
  view=target;root.dataset.view=slugByView[target];document.title=target+' · Paperfield Goods';
  const previous=target==='Order detail'?'Order lookup':target==='Request review'||target==='Request status'?'Order detail':null;
- nav.replaceChildren(...(previous?[btn('Back',()=>render(previous))]:[]));
+ nav.replaceChildren(...(previous?[btn('Back',()=>{
+  const parent=entryState().parent;
+  const route=new URLSearchParams(parent?.split('#')[1]??'');
+  if(route.get('page')===slugByView[previous]&&(previous==='Order lookup'||route.get('order')===orderId)){saveHistory({},true);history.back();return;}
+  return render(previous,'',true,'replace');
+ })]:[]));
  const h=el('h2',{tabindex:'-1'},target);stage.replaceChildren(h);return h;
 }
 function progress(q){
@@ -163,7 +190,7 @@ function progress(q){
 }
 function returnsHistory(requests){
  const at=x=>x.resolved_at??x.submitted_at??x.created_at;
- const entries=requests.filter(x=>x.status!=='draft').sort((a,b)=>Date.parse(at(b))-Date.parse(at(a)));
+ const entries=requests.filter(x=>x.status!=='draft').sort((a,b)=>Date.parse(at(b))-Date.parse(at(a))||(b.attempt??0)-(a.attempt??0)||requests.indexOf(b)-requests.indexOf(a));
  const baseLabel=x=>'View '+requestName(x).toLowerCase()+' · '+statusName(x.status).toLowerCase();
  const repeated=x=>entries.some(other=>other!==x&&baseLabel(other)===baseLabel(x));
  const opened=x=>baseLabel(x)+(repeated(x)?' · '+date(at(x)):'');
@@ -173,48 +200,75 @@ function returnsHistory(requests){
    btn(opened(x),()=>{requestId=x.id;return render('Request status');})))):el('p',{class:'quiet'},'No previous return requests for this order.'));
 }
 const permittedErrors=new Set(['preview_exists','return_expired','ineligible','already_requested','already_dispatched','not_draft','not_confirmed','capacity_reached','not_found','permission_denied']);
-const explain=(e,operation)=>e.code==='stale_version'?(operation==='prepare_preview'?'This order has changed. Refresh to see the latest details.':'This request has changed. Refresh to see the latest status.'):permittedErrors.has(e.code)?e.message:'Could not complete that action. Refresh and check the current request.';
+const explain=(e,operation)=>[401,403].includes(e.httpStatus)?readError(e):e.code==='stale_version'?(operation==='prepare_preview'?'This order has changed. Refresh to see the latest details.':'This request has changed. Refresh to see the latest status.'):permittedErrors.has(e.code)?e.message:'Could not complete that action. Refresh and check the current request.';
 
-function write(area,label,n,args,version,token,done){
+// The runtime's revision is global. Only rebase a definitively refused write
+// when the same entity, eligibility and epoch are unchanged. In particular,
+// a missing acknowledgement must reuse the exact original request ID/version.
+const scoped=r=>JSON.stringify([r.order,r.request??null,r.requests??null,r.policy??null]);
+async function writeCurrent(n,pending,observed){
+ for(let attempt=0;;attempt++){
+  try{return await call(n,pending);}
+  catch(e){
+   if(e.code!=='stale_version')throw e;
+   const fresh=await call(n==='prepare_preview'?'read_order':'read_request',
+    n==='prepare_preview'?{order_id:pending.order_id}:{refund_request_id:pending.refund_request_id});
+   if(fresh.version.epoch!==observed.version.epoch||scoped(fresh)!==scoped(observed))throw e;
+   if(attempt>=2)throw Object.assign(Error('The portal is busy. Retry the same action.'),{retryable:true});
+   // The previous call was explicitly refused; preserve retry identity for the new attempt.
+   pending.expected_version=fresh.version;pending.request_id=crypto.randomUUID();
+  }
+ }
+}
+function write(area,label,n,args,observed,token,done){
  if(!can(n))return;
  let pending,busy=false,finished=false;
- const error=el('p',{class:'form-error','aria-live':'polite'});
+ const error=el('p',{class:'form-error','aria-live':'polite',tabindex:'-1'});
  const b=btn(label,async()=>{
   if(b.disabled||busy||finished||token!==generation||!area.isConnected)return;
-  pending??={...args,expected_version:version,request_id:crypto.randomUUID()};
+  pending??={...args,expected_version:observed.version,request_id:crypto.randomUUID()};
   error.textContent='';
   busy=true;const neighbors=[...area.querySelectorAll('button')].filter(x=>x!==b);for(const x of [b,...neighbors])x.disabled=true;
-  try{const r=await call(n,pending);finished=true;if(token===generation)await done(r);}
+  try{const r=await writeCurrent(n,pending,observed);finished=true;if(token===generation)await done(r);}
   catch(e){
    if(token!==generation)return;
-   if(e.known){finished=true;error.textContent=explain(e,n);}
-   else{b.textContent='Retry '+label;error.textContent='No acknowledgement. Retry the same action or refresh to verify the current request.';}
-  }finally{busy=false;b.disabled=finished;for(const x of neighbors)x.disabled=false;}
+   if(e.known){finished=true;error.textContent=explain(e,n);error.focus({preventScroll:true});}
+   else{b.textContent='Retry '+label;error.textContent=e.retryable?e.message:'No acknowledgement. Retry the same action or refresh to verify the current request.';}
+  }finally{busy=false;b.disabled=finished;for(const x of neighbors)x.disabled=false;if(!finished&&token===generation)b.focus({preventScroll:true});}
  },/^(Confirm|Prepare)/.test(label)?'primary':'');
  area.append(b,error);
 }
-async function render(target=view,notice='',moveFocus=true,navMode='push'){
+async function render(target=view,notice='',moveFocus=true,navMode='push',restoreScroll=null){
  if(target!=='Order lookup'&&!orderId)return render('Order lookup','Find an order first.',moveFocus,'replace');
  if((target==='Request review'||target==='Request status')&&!requestId)return render('Order detail','Open a preview or request first.',moveFocus,'replace');
- changeRoute(target,navMode);
+ const same=routeURL(target)===locationKey();
+ const priorScroll=restoreScroll??(same?window.scrollY:0);
+ const priorFocus=!moveFocus?document.activeElement?.textContent:null;
+ if(!same&&navMode==='push')saveHistory({},true);
+ restoring=true;changeRoute(target,navMode);
+ const settle=h=>{
+  const focus=priorFocus&&[...stage.querySelectorAll('button')].find(b=>b.textContent===priorFocus&&!b.disabled);
+  (focus||h).focus({preventScroll:true});
+  window.scrollTo(0,priorScroll);restoring=false;saveHistory();
+ };
  const token=++generation;let h=enterView(target);say('');
  if(target==='Order lookup'){
-  const input=el('input',{id:'order-id',type:'text',autocomplete:'off','aria-describedby':'order-help order-error'});input.value=orderNumberValue||'';
+  const input=el('input',{id:'order-id',type:'text',autocomplete:'off','aria-describedby':'order-help order-error'});input.value=entryState().lookupDraft??orderNumberValue??'';
   const error=el('p',{id:'order-error',class:'form-error','aria-live':'polite'});
   const invalid=s=>{input.setAttribute('aria-invalid','true');error.textContent=s;};
-  input.addEventListener('input',()=>{input.removeAttribute('aria-invalid');error.textContent='';});
+  input.addEventListener('input',()=>{input.removeAttribute('aria-invalid');error.textContent='';orderNumberValue=input.value;saveHistory({lookupDraft:input.value});});
   const form=el('form',{class:'fields'},el('div',{class:'field'},el('label',{for:'order-id'},'Order number'),input,el('small',{id:'order-help'},'Use the number from your order confirmation. A leading # is optional.'),error),el('div',{class:'actions'},el('button',{type:'submit',class:'primary'},'Find order')));
   form.addEventListener('submit',async e=>{
    e.preventDefault();const id=input.value.trim().replace(/^#\s*/,'');
    if(!id){invalid('Enter your order number.');return;}
    if(!/^(?:[0-9]{5,12}|[A-Za-z][A-Za-z0-9_-]{0,79})$/.test(id)){invalid('That order number has the wrong format. Try a number like #10421.');return;}
-   input.removeAttribute('aria-invalid');error.textContent='';
+   input.removeAttribute('aria-invalid');error.textContent='';saveHistory({lookupDraft:input.value});
    const op=++generation,button=form.querySelector('button');button.disabled=true;
    try{const r=await call('lookup_order',{order_id:id});if(op!==generation)return;orderId=r.order.id;orderNumberValue=orderNumber(r.order);requestId=null;await render('Order detail');}
-   catch(e){if(op===generation)invalid(e.code==='not_found'?'No order matched that number in this account. Check it and try again.':explain(e));}
+   catch(e){if(op===generation){invalid(e.code==='not_found'?'No order matched that number in this account. Check it and try again.':readError(e));input.focus({preventScroll:true});}}
    finally{button.disabled=false;}
   });
-  stage.replaceChildren(el('div',{class:'portal-card lookup-panel'},h,el('p',{class:'lead'},'Begin with the order number from your confirmation. We’ll show the refundable item and any requests already on file.'),el('div',{class:'lookup-policy'},el('p',{},el('strong',{},'Refund requests only.'),' Start within 30 days of receipt for an unused item in its original packaging.')),form,el('p',{class:'lookup-footnote'},el('strong',{},'Can’t find the number? '),'Check the order confirmation, including any leading #. See My returns after opening an order.')));if(notice)say(notice);if(moveFocus)h.focus();return;
+  stage.replaceChildren(el('div',{class:'portal-card lookup-panel'},h,el('p',{class:'lead'},'Begin with the order number from your confirmation. We’ll show the refundable item and any requests already on file.'),el('div',{class:'lookup-policy'},el('p',{},el('strong',{},'Refund requests only.'),' Start within 30 days of receipt for an unused item in its original packaging.')),form,el('p',{class:'lookup-footnote'},el('strong',{},'Can’t find the number? '),'Check the order confirmation, including any leading #. See My returns after opening an order.')));if(notice)say(notice);settle(h);return;
  }
  if(!orderId)return render('Order lookup','Find an order first.');
  try{
@@ -223,7 +277,7 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
    const r=await call('read_order',{order_id:orderId});if(token!==generation)return;orderId=r.order.id;changeRoute(target,'replace');orderNumberValue=orderNumber(r.order);
    const draft=r.requests.find(x=>x.status==='draft');
    if(draft)bar.append(btn('Review preview',()=>{requestId=draft.id;return render('Request review');}));
-   else if(r.order.eligibility==='eligible')write(bar,'Prepare refund preview','prepare_preview',{order_id:orderId},r.version,token,async x=>{requestId=x.request.id;await render('Request review');});
+   else if(r.order.eligibility==='eligible')write(bar,'Prepare refund preview','prepare_preview',{order_id:orderId},r,token,async x=>{requestId=x.request.id;await render('Request review');});
    const dispatched=r.requests.find(x=>x.status==='dispatched');
    const pending=r.requests.find(x=>x.status==='confirmed');
    const refund=dispatched?[dispatched.resolved_at?field('Refund dispatched',date(dispatched.resolved_at)):el('p',{},'Refund dispatched'),...amount(r.order)]:pending?[field('Refund requested',date(pending.submitted_at??pending.created_at)),...amount(r.order)]:available(r.order)?amount(r.order):noRefund();
@@ -231,24 +285,24 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
   }else{
    if(!requestId)return render('Order detail','Open a preview or request first.');
    const r=await call('read_request',{refund_request_id:requestId});if(token!==generation)return;
-   if(r.order.id!==orderId&&r.order.order_number!==orderId)throw Object.assign(Error('No matching refund request was found for this order.'),{code:'not_found'});
+   if(r.order.id!==orderId&&r.order.order_number!==orderId)throw Object.assign(Error('No matching refund request was found for this order.'),{code:'not_found',known:true});
    orderId=r.order.id;changeRoute(target,'replace');orderNumberValue=orderNumber(r.order);
    const q=r.request,args={refund_request_id:q.id};
    const requestView=q.status==='draft'?'Request review':'Request status';
    if(target!==requestView){target=requestView;changeRoute(target,'replace');h=enterView(target);}
    if(q.status==='draft'&&target==='Request review'){
-    if(r.order.eligibility==='eligible')write(bar,'Confirm refund request','confirm_request',args,r.version,token,()=>render('Request status','Refund request submitted.',true,'replace'));
-    write(bar,'Discard preview','discard_preview',args,r.version,token,()=>render('Order detail','Preview discarded. No refund request was submitted.'));
+    if(r.order.eligibility==='eligible')write(bar,'Confirm refund request','confirm_request',args,r,token,()=>render('Request status','Refund request submitted.',true,'replace'));
+    write(bar,'Discard preview','discard_preview',args,r,token,()=>render('Order detail','Preview discarded. No refund request was submitted.'));
    }
    if(q.status==='confirmed'&&target==='Request status'&&can('cancel_request'))bar.append(btn('Cancel request…',()=>{
     const prompt=el('p',{tabindex:'-1'},'Cancel this refund request?');
     const confirm=el('div',{class:'portal-actions'},prompt,btn('Keep request',()=>render('Request status')));
-    bar.replaceChildren(confirm);prompt.focus();write(confirm,'Confirm cancellation','cancel_request',args,r.version,token,()=>render('Request status','Refund request cancelled.'));
+    bar.replaceChildren(confirm);prompt.focus();write(confirm,'Confirm cancellation','cancel_request',args,r,token,()=>render('Request status','Refund request cancelled.'));
    }));
    const next={
     confirmed:'You can cancel this request before dispatch.',
     cancelled:'No action is needed. If this order is still eligible, you can start a new request.',
-    discarded:'This preview was never submitted. Go back to the order to start again.',
+    discarded:'This preview was never submitted. '+(r.order.eligibility==='eligible'?'Go back to the order to start again.':r.order.deadline_passed?'The return deadline has passed.':r.order.eligibility==='already_requested'?'An active request already exists. View the current request from the order.':'This order is not eligible for a new request.'),
     rejected:'This request was not approved. Review the store policy before attempting a new request.',
     dispatched:'Dispatched requests cannot be cancelled.'
    };
@@ -270,29 +324,34 @@ async function render(target=view,notice='',moveFocus=true,navMode='push'){
     el('h3',{},review?'Return summary':'Refund summary'),
     noPayout?el('p',{class:'quiet'},'No refund was issued.'):review&&!available(r.order)?noRefund():amount(r.order),
     bar);
-   // A second click on the previous step can land on newly rendered decision
-   // controls, especially when the shorter review view resets scroll position.
-   // Give this view a fresh activation window before either write is available.
-   const decisions=review?[...bar.querySelectorAll('button')]:[];
-   for(const decision of decisions)decision.disabled=true;
-   stage.append(el('div',{class:'portal-grid'},left,right));
-   if(decisions.length)setTimeout(()=>{
-    if(token===generation&&bar.isConnected)for(const decision of decisions)decision.disabled=false;
-   },550);
+   if(review){
+    // Keep decision controls outside the initial viewport, independent of
+    // how long the transition takes or where the previous button was clicked.
+    right.append(el('p',{class:'quiet'},'Review the order details, then scroll down to confirm or discard the preview.'));
+    const decisionPanel=el('section',{class:'portal-card review-decisions','aria-label':'Preview decision'},el('h3',{},'Decide on this refund preview'),bar);
+    stage.append(el('div',{class:'portal-grid review-details'},left,right),decisionPanel);
+   }else stage.append(el('div',{class:'portal-grid'},left,right));
   }
   stage.append(el('div',{class:'utility'},btn('Refresh status',()=>render(view,'',false))));
-  if(notice)say(notice);if(moveFocus)h.focus();
- }catch(e){if(token===generation){stage.append(el('p',{class:'form-error',role:'alert'},explain(e)));if(moveFocus)h.focus();}}
+  if(notice)say(notice);settle(h);
+ }catch(e){if(token===generation){stage.append(el('p',{class:'form-error',role:'alert'},readError(e)),btn('Retry',()=>render(view,'',false,'replace')));settle(h);}}
 }
+let access=new URLSearchParams(location.hash.slice(1)).get('access'),sessionReady=false,historyListening=false;
 async function start(){
- const access=new URLSearchParams(location.hash.slice(1)).get('access');
- if(access){
-  const so=new URLSearchParams(location.hash.slice(1));so.delete('access');
-  history.replaceState(null,'',location.pathname+location.search+(so.size?'#'+so:''));
+ if(!sessionReady){
+  ({csrf}=await http('/session',access?{token:access}:undefined));sessionReady=true;
+  if(access){
+   const so=new URLSearchParams(location.hash.slice(1));so.delete('access');
+   history.replaceState(history.state,'',location.pathname+location.search+(so.size?'#'+so:''));
+   access=null;
+  }
  }
- ({csrf}=await http('/session',access?{token:access}:undefined));
  tools=new Set((await http('/api/tools')).tools.map(t=>t.name));
- addEventListener('popstate',()=>{void openRoute().catch(()=>say('Could not open this view. Please refresh.',true));});
+ if(!historyListening){addEventListener('popstate',()=>{void openRoute().catch(()=>say('Could not open this view. Please refresh.',true));});historyListening=true;}
  await openRoute();
 }
-start().catch(()=>say('Your session has ended. Open the returns portal link again.',true));
+function launch(){start().catch(e=>{
+ say(readError(e),true);
+ if(![401,403].includes(e.httpStatus))stage.replaceChildren(btn('Retry connection',launch));
+ });}
+launch();
