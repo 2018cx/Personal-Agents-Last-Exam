@@ -12,7 +12,7 @@ css.replaceSync(`
 .se-intro{display:grid;gap:6px}.se-muted{color:var(--muted);font-size:14px}.se-card{padding:21px 24px;border:1px solid var(--line);border-radius:14px;background:#242424;display:grid;gap:12px;min-width:0}.se-primary-card{border-top:6px solid #a9c9b5}.se-primary-card h3{font-size:clamp(27px,5vw,39px);letter-spacing:-.045em;line-height:1.08}
 .se-pill{background:#385147;color:#d4ffdf;width:max-content;max-width:100%;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}.se-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.se-data{display:grid;gap:4px;background:var(--soft);padding:11px 13px;border-radius:9px}.se-data strong{font-size:15px;overflow-wrap:anywhere}
 .se-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.se-main button{border-radius:999px;padding:9px 17px;background:#242424;color:white;border:1px solid #858585;font-weight:700;min-height:44px}.se-main button:hover,.se-head-note:hover{background:#3b3b3b}.se-main button:focus-visible,.se-head-note:focus-visible{outline:2px solid #77f1a2;outline-offset:3px}
-.se-final-actions{display:grid;justify-items:end;gap:12px}.se-final-actions>.se-actions{justify-content:flex-end;width:100%}.se-local-notice{flex-basis:100%;width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.se-reason-actions{display:grid;gap:12px}.se-reason-actions>.se-keep-action{justify-content:flex-end;width:100%}.se-final-actions{display:grid;justify-items:end;gap:12px}.se-final-actions>.se-actions{justify-content:flex-end;width:100%}.se-local-notice{flex-basis:100%;width:100%;box-sizing:border-box;overflow-wrap:anywhere}
 .se-main button:disabled{opacity:.65;cursor:default}
 .se-main .se-primary{background:#1ed760;color:#000;border-color:transparent}.se-main .se-primary:hover{background:#5bef8d}.se-main .se-danger{background:#f7f7f7;color:#111;border-color:transparent}.se-main .se-danger:hover{background:white}
 .se-free-payment .se-main{gap:0}.se-free-payment .se-main h1{font-size:clamp(32px,6vw,48px);margin:54px 0 34px}.se-main .se-payment-back{width:48px;height:48px;padding:0;justify-self:start;border:0;font-size:29px;line-height:1}.se-payment-plan{width:min(100%,400px);box-sizing:border-box;padding:15px 16px 0;border-radius:6px;background:#242424}.se-payment-plan p{margin:0 0 14px}.se-main .se-payment-plan button{background:transparent;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;padding:10px 0}.se-main .se-payment-plan button:hover{background:var(--soft)}.se-payment-empty{text-align:center;margin:46px 0 0}.se-payment-empty p{margin:12px 0 0;font-size:14px}.se-empty{padding:42px 12px;text-align:center;color:var(--muted)}.se-group-actions button span:first-child{margin-left:0}.se-back-row{justify-self:start}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table td .se-muted{margin:4px 0 0}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
@@ -20,6 +20,7 @@ css.replaceSync(`
 .se-options{display:grid;gap:8px}.se-choice{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px}.se-choice:has(input:checked){border-color:#78d5a5;background:#233d31}
 .se-faq{padding:8px 0;border-top:1px solid var(--line)}.se-faq summary{cursor:pointer;font-weight:700}.se-faq p{margin:8px 0 0}.se-choice input{width:auto;min-width:0;accent-color:#1ed760}.se-notice:not(:empty){background:#233d31;border-left:4px solid #70e6a0;border-radius:6px;padding:11px 13px;font-weight:620}.se-error:not(:empty){background:#492e35;border-color:#fa91a7}
 .se-offer{display:grid;grid-template-columns:144px minmax(0,1fr);align-items:center;gap:24px;padding:16px;background:linear-gradient(105deg,#393d79,#721969);color:#fff;border-radius:7px;min-width:0}.se-offer img{display:block;width:100%;height:auto;border-radius:4px}.se-offer-copy{display:grid;gap:7px;min-width:0}.se-offer h2{font-size:23px;line-height:1.23}.se-offer small{font-size:12px;line-height:1.4}.se-main .se-offer-button{background:#fff;color:#111;border:0;justify-self:start;font-size:14px}.se-main .se-offer-button:hover{background:#e5e5e5}
+@media(min-width:731px){.se-benefit-actions{justify-content:center}}
 @media(max-width:730px){.se-offer{grid-template-columns:minmax(0,1fr);gap:12px}.se-offer img{width:104px}.se-offer h2{font-size:20px}}
 .se-free-overview .se-main h1{font-size:26px}.se-free-overview .se-card{padding:17px 24px;gap:5px}.se-group-actions{display:grid;gap:0}
 .se-main .se-overview-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 4px;min-height:48px;font-size:15px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}.se-main .se-overview-row:last-child{border-bottom:0}.se-main .se-overview-row:hover{background:var(--soft)}
@@ -368,11 +369,13 @@ async function display(target=view,notice='',mode='push',route=null){
   }else{
    const cancel=draftNow.action==='cancel';
    const back=actions();
+   back.classList.add('se-keep-action');
    write(back,cancel?'Keep current plan':'Keep cancellation','abandon',{preview_id:draftNow.id},x.version,token,async()=>{draft=null;await display('manage','Your plan was not changed.');},'');
    if(target==='benefits'){
+    const stepActions=actions(nextStep('reason'),back);stepActions.classList.add('se-benefit-actions');
     area.replaceChildren(heading('Before you cancel','Compare your plan with Free before making a change.'),steps(1),benefitCard(x.plan),
       card('Your current access',changeDetails(x,true),faq('Will I lose my saved favourites?',libraryNote),
-       actions(nextStep('reason'),back)),message);
+       stepActions),message);
    }else if(target==='reason'){
     const key='se-reason:'+routeEpoch+':'+draftNow.id, previous=sessionStorage.getItem(key);
     const choice=(val,label)=>{
@@ -385,7 +388,10 @@ async function display(target=view,notice='',mode='push',route=null){
       card('Help us improve',muted('Choose one reason or continue without answering.'),
        el('div',{class:'se-options',role:'group','aria-label':'Reason for leaving'},
         choice('price','The price'),choice('usage','I do not listen often'),choice('elsewhere','I use another service'),choice('other','Another reason'))),
-      card('Review before making a change',el('p',{},'Your '+x.plan.name+' plan has not changed. You can review the effective date and what happens to your account on the next page.'),actions(nextStep('confirm'),button('Back',()=>backStep('benefits')),back)),message);
+      card('Review before making a change',el('p',{},'Your '+x.plan.name+' plan has not changed. You can review the effective date and what happens to your account on the next page.'),
+       // Keep the preview-discard decision away from the preceding Continue,
+       // including on wrapped narrow layouts; users can still choose it intentionally.
+       el('div',{class:'se-reason-actions'},actions(nextStep('confirm'),button('Back',()=>backStep('benefits'))),back)),message);
    }else{
     const yes=actions();
     write(yes,cancel?'Confirm cancellation':'Confirm withdrawal','confirm',{preview_id:draftNow.id},x.version,token,async r=>{result=r.receipt;draft=null;routeEpoch=r.version.epoch;await display('result');},cancel?'se-danger':'se-primary');
