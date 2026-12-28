@@ -15,7 +15,7 @@ const expect=(r,status='ok')=>{a.equal(r.status,status,JSON.stringify(r));return
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,chromiumSandbox:true});
   let failures=0;
   const baseline=process.env.PALE_BASELINE==='1';
-  const cases=[[1280,900,60,'reason'],[1280,900,300,'reason'],[1440,900,180,'reason'],[1920,1080,300,'reason'],[390,844,60,'benefits'],[390,844,300,'benefits'],[390,844,180,'reason'],[1280,900,180,'benefits'],[1280,900,180,'manage'],[1280,900,180,'back']];
+  const cases=[[1280,900,600,'reason'],[1280,900,800,'reason'],[1280,900,1000,'reason'],[390,844,600,'reason'],[390,844,800,'reason'],[390,844,1000,'reason'],[1280,900,60,'reason'],[1280,900,300,'reason'],[1440,900,180,'reason'],[1920,1080,300,'reason'],[390,844,60,'benefits'],[390,844,300,'benefits'],[390,844,180,'reason'],[1280,900,180,'benefits'],[1280,900,180,'manage'],[1280,900,180,'back']];
   for(const [width,height,delay,stage] of cases){
    const prior=await snap(),seed=structuredClone(fixture),bundle=structuredClone(prior.snapshot.resources.bundle);
    bundle.dataset.expected_counts.records=plugin.records(seed).length;
@@ -51,6 +51,7 @@ const expect=(r,status='ok')=>{a.equal(r.status,status,JSON.stringify(r));return
      fs.mkdirSync(process.env.PALE_SCREENSHOTS,{recursive:true});
      await page.screenshot({path:path.join(process.env.PALE_SCREENSHOTS,(baseline?'old':'fixed')+'-'+width+'-'+stage+'.png'),fullPage:true});
     }
+    if(!baseline&&stage==='reason'&&delay>550)a.ok(!second||!['Confirm cancellation','Keep current plan'].includes(second.label),'Final decision must not occupy prior Continue coordinates');
     if(baseline)a.equal(await page.getByRole('heading',{name:expected,exact:true}).count(),1);else await heading(expected);a.deepEqual(after.snapshot.data,before.snapshot.data);a.deepEqual(after.version,before.version);
     if(stage==='reason'){
      await btn('Confirm cancellation').click();await heading('Your plan will change to Free');

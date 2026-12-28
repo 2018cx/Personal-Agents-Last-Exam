@@ -33,11 +33,12 @@ module.exports=async function review({browser,host,infra,agent,snap,initial,obse
   const go=async(route,marker,tab=p)=>{
    await tab.goto(host.url+'/#page='+route);await heading(marker,tab);
   };
-  const focused=async(tab=p)=>{
+  const focused=async(tab=p,restoreAccount=false)=>{
    await tab.locator('h1:focus').waitFor();
    const state=await tab.evaluate(()=>({h1:document.activeElement.textContent,top:window.scrollY,
-    width:document.documentElement.scrollWidth,viewport:window.innerWidth}));
-   assert.equal(state.top,0);assert.ok(state.width<=state.viewport);
+    width:document.documentElement.scrollWidth,viewport:window.innerWidth,
+    savedTop:Math.min(history.state?.seScroll||0,Math.max(0,document.documentElement.scrollHeight-innerHeight))}));
+   assert.equal(state.top,restoreAccount?state.savedTop:0);assert.ok(state.width<=state.viewport);
    return state.h1;
   };
   const capture=async(label,extra={})=>{
@@ -71,7 +72,7 @@ module.exports=async function review({browser,host,infra,agent,snap,initial,obse
     await text('Your monthly rate changes from USD 11.99 to USD 12.99 on 1 February 2026 (UTC).');
     await capture('orders',{rows:rows.length});
    }
-   await click('Back to account','Your plan');await focused();
+   await click('Back to account','Your plan');await focused(p,true);
   }
   for(const [name,title] of [['benefits','Before you cancel'],['reason','Optional feedback'],
    ['confirm','Review your change'],['result','Subscription confirmation']]){
