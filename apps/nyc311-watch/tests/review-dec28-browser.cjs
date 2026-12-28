@@ -115,9 +115,9 @@ async function hostUrl(host){
     return r.fulfill({response});
    };
    await page.route('**/api/call',lost);
-   await byKey(oldKey).click();await page.getByText('Activity acknowledged.',{exact:true}).waitFor();assert.equal(await byKey(oldKey).textContent(),'Acknowledged');
+   await byKey(oldKey).click();await page.locator('[data-feed-key="'+oldKey+'"].acknowledged').waitFor();assert.equal(await byKey(oldKey).textContent(),'Acknowledged');
    const secondKey='activity:'+(await activity()).find(x=>!x.acknowledged_at).activity_id;
-   await byKey(secondKey).click();await page.getByText('Activity acknowledged.',{exact:true}).waitFor();
+   await byKey(secondKey).click();await page.locator('[data-feed-key="'+secondKey+'"].acknowledged').waitFor();
    assert.equal((await activity()).filter(x=>x.acknowledged_at).length,2);
    assert.equal(await byKey(secondKey).textContent(),'Acknowledged');
    await event(14);await click('Refresh');await page.getByText('Watches and activity refreshed.').waitFor();
