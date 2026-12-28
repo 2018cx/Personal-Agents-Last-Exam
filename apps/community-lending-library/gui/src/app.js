@@ -43,16 +43,34 @@ function armRemoval(){
  lastPointer=null;
  if(pointer)redrawGuard={...pointer,until:performance.now()+REPEAT_MS};
 }
-function removePreview(review,opener){
- armRemoval();review.remove();opener?.focus({preventScroll:true});
+function removePreview(review,opener,keepFootprint=false){
+ armRemoval();
+ if(keepFootprint){
+  // Keep the dismissed loan panel's physical footprint, so neither this
+  // loan's return action nor another row's action can slide under a slow tap.
+  // Hide controls without changing the rendered box (including the table's
+  // intrinsic column width). No target adjustment can pick a nearby action.
+  review.dataset.discarded='yes';review.inert=true;
+ }else review.remove();
+ opener?.focus({preventScroll:true});
 }
 function actionKey(name,args){return name+':'+Object.values(args).join(':');}
 const findAction=key=>[...stage.querySelectorAll('[data-action-key]')].find(node=>node.dataset.actionKey===key);
+function actionRecord(key){
+ return [...stage.querySelectorAll('[data-record-key]')].find(node=>node.dataset.recordKey===key.split(':').at(-1));
+}
 function focusResult(key){
  const node=findAction(key);if(node){node.focus({preventScroll:true});return;}
- const record=[...stage.querySelectorAll('[data-record-key]')].find(node=>node.dataset.recordKey===key.split(':').at(-1));
+ const record=actionRecord(key);
  if(record){record.tabIndex=-1;record.focus({preventScroll:true});}
  else {stage.querySelector('h2')?.setAttribute('tabindex','-1');stage.querySelector('h2')?.focus({preventScroll:true});}
+}
+function showReceipt(key,message){
+ const record=actionRecord(key);
+ const local=record?.matches('tr')?record.lastElementChild:record;
+ const receipt=el('p',{class:'action-receipt'},message);
+ (local||stage.querySelector('.fields')||stage).append(receipt);
+ receipt.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 const holdTerms=(d,holds,loans,args)=>{
  const c=d.copies.find(c=>c.id===args.copy_id);
@@ -148,11 +166,11 @@ function action(target,label,name,args,version,t,message,preview){
    done=true;
    if(t===serial&&target.isConnected)await show(page,message,activatingPointer,{focus:key,scroll:window.scrollY,tableScroll:stage.querySelector('.scroll-table')?.scrollLeft});
   }catch(e){
-   if(e.code){done=true;if(t===serial){error.textContent=displayError(e);say('Action not completed.');}}
+   if(e.code){done=true;if(t===serial){error.textContent=displayError(e);say('Action not completed.');error.tabIndex=-1;error.focus({preventScroll:true});error.scrollIntoView({block:'nearest',inline:'nearest'});}}
    else if(t===serial){uncertain=uncertainWrite=true;go.textContent='Retry '+label;error.textContent='No receipt received. Retry the same request or refresh and verify before sending a new one.';say(error.textContent);error.scrollIntoView({block:'nearest',inline:'nearest'});}
   }finally{
    sending=false;
-   if(uncertain)go.disabled=false;
+   if(uncertain){go.disabled=false;go.focus({preventScroll:true});error.scrollIntoView({block:'nearest',inline:'nearest'});}
    else for(const b of locks){b.disabled=false;delete b.dataset.locked;}
    if(done)go.disabled=true;
   }
@@ -248,12 +266,12 @@ function applySearchDraft(){
 }
 let catalogContext=null,rendered=false,catalogSaveTimer=null;
 history.scrollRestoration='manual';
-function snapshotCatalog(){
+function snapshotCatalog(appliedOnly=false){
  clearTimeout(catalogSaveTimer);catalogSaveTimer=null;
  if(page!=='Catalog'||!rendered)return null;
  const search=stage.querySelector('.catalog-search input');
  if(!search)return null;
- const context={hash:location.hash,scroll:window.scrollY,draft:search.value};
+ const context={hash:location.hash,scroll:window.scrollY,draft:appliedOnly?(new URLSearchParams(location.hash.slice(1)).get('q')||''):search.value};
  history.replaceState({...history.state,catalog:context},'',location.href);
  catalogContext=context;return context;
 }
@@ -265,7 +283,7 @@ function returnCatalog(){
  saveRoute('Catalog');return show('Catalog');
 }
 const navigate=(dest,restore={})=>{
- if(page==='Catalog'&&dest!=='Catalog')snapshotCatalog();
+ if(page==='Catalog'){snapshotCatalog(dest==='Catalog');if(dest==='Catalog')applySearchDraft();}
  else applySearchDraft();
  if(page==='Item'&&dest==='Catalog')return returnCatalog();
  saveRoute(dest,false,dest==='Item'&&catalogContext?{fromCatalog:catalogContext}:null);
@@ -294,8 +312,8 @@ async function show(next=page,message,initiatingPointer=lastPointer?.generation=
  for(const b of nav.querySelectorAll('[data-page]')){
   if(b.dataset.page===(next==='Item'?'Catalog':next))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
- const title=el('h2',{},page);stage.replaceChildren(title);window.scrollTo(0,0);say('Loading…');
- const mount=(...nodes)=>{if(t===serial){stage.replaceChildren(el('div',{class:'fields'},title,...nodes));say(message||'');rendered=true;if(restore.focus)focusResult(restore.focus);if(restore.selector)stage.querySelector(restore.selector)?.focus({preventScroll:true});if(restore.tableScroll!=null){const table=stage.querySelector('.scroll-table');if(table)table.scrollLeft=restore.tableScroll;}if(restore.scroll!=null)window.scrollTo(0,restore.scroll);if(redrawGuard?.generation===t)redrawGuard.until=performance.now()+REPEAT_MS;}};
+ const title=el('h2',{tabindex:'-1'},page);stage.replaceChildren(title);window.scrollTo(0,0);say('Loading…');
+ const mount=(...nodes)=>{if(t===serial){stage.replaceChildren(el('div',{class:'fields'},title,...nodes));say(message||'');rendered=true;if(restore.focus)focusResult(restore.focus);if(restore.selector){const control=stage.querySelector(restore.selector)||stage.querySelector('[data-pager]')||title;control.focus({preventScroll:true});control.scrollIntoView({block:'nearest',inline:'nearest'});}if(restore.tableScroll!=null){const table=stage.querySelector('.scroll-table');if(table)table.scrollLeft=restore.tableScroll;}if(restore.scroll!=null)window.scrollTo(0,restore.scroll);if(message&&restore.focus)showReceipt(restore.focus,message);if(redrawGuard?.generation===t)redrawGuard.until=performance.now()+REPEAT_MS;}};
  try{
   if(page==='Catalog'){
    const data=await call('search_items',query.trim()?{query:query.trim()}:{});if(t!==serial)return;
@@ -303,27 +321,27 @@ async function show(next=page,message,initiatingPointer=lastPointer?.generation=
    const filter=el('select',{'aria-label':'Availability'},...['all','available','unavailable'].map((v,i)=>el('option',{value:v},['All statuses','Available now','Not available now'][i])));filter.value=facet;
    const check=el('input',{type:'checkbox',id:'available-only'});check.checked=facet==='available';check.addEventListener('change',()=>{applySearchDraft();facet=check.checked?'available':'all';part=0;navigate('Catalog',{selector:'#available-only'});});
    const groups=new Map();for(const i of data.items){const k=category(i);groups.set(k,(groups.get(k)||0)+1);}
-   const groupButton=(key,label)=>el('button',{type:'button','aria-pressed':String(group===key),onclick:()=>{applySearchDraft();group=key;part=0;navigate('Catalog');}},label);
+   const groupButton=(key,label)=>el('button',{type:'button','data-group-key':key,'aria-pressed':String(group===key),onclick:()=>{applySearchDraft();group=key;part=0;navigate('Catalog',{selector:'[data-group-key='+CSS.escape(key)+']'});}},label);
    const groupNodes=[groupButton('all','All categories · '+data.items.length)];
    for(const [k,n] of [...groups.entries()].sort())groupNodes.push(el('div',{},groupButton(k,k+' · '+n)));
    const form=el('form',{class:'catalog-search'},search,el('button',{type:'submit',class:'primary'},'Search'));
    form.addEventListener('submit',e=>{e.preventDefault();query=search.value;group='all';part=0;navigate('Catalog',{selector:document.activeElement===search?'input[type=search]':'.catalog-search button'});});
-   filter.addEventListener('change',()=>{applySearchDraft();facet=filter.value;part=0;navigate('Catalog');});
+   filter.addEventListener('change',()=>{applySearchDraft();facet=filter.value;part=0;navigate('Catalog',{selector:'select[aria-label="Availability"]'});});
    const items=data.items.filter(i=>(group==='all'||group===category(i)||group.split('/')[0]===category(i))&&(facet==='all'||(facet==='available'?i.available>0:i.available===0)));
    if(sort==='reverse')items.sort((a,b)=>b.name.localeCompare(a.name));else if(sort==='availability')items.sort((a,b)=>b.available-a.available||a.name.localeCompare(b.name));else items.sort((a,b)=>a.name.localeCompare(b.name));
-   const select=(label,v,options,change)=>{const n=el('select',{'aria-label':label},...options.map(([id,text])=>el('option',{value:id},text)));n.value=v;n.addEventListener('change',()=>{applySearchDraft();change(n.value);part=0;navigate('Catalog');});return n;};
+   const select=(label,v,options,change)=>{const n=el('select',{'aria-label':label},...options.map(([id,text])=>el('option',{value:id},text)));n.value=v;n.addEventListener('change',()=>{applySearchDraft();change(n.value);part=0;navigate('Catalog',{selector:'select[aria-label="'+label+'"]'});});return n;};
    const pages=Math.max(1,Math.ceil(items.length/per));if(part>=pages){part=pages-1;saveRoute('Catalog',true);}
    const active=items.slice(part*per,(part+1)*per);
    const grid=el('div',{class:'attachment-grid item-grid '+(mode==='list'?'is-list':'')},...active.map(i=>card(titleRow(i.name,catalogBadge(i,data.now)),itemSummary(i),desc(category(i)+(i.subcategory?' / '+i.subcategory:'')+' · '+i.available+' available'),button('Open '+i.name,()=>pick(i.id),t))));
    const sidebar=el('aside',{class:'filter-panel','aria-label':'Catalog filters'},form,el('h3',{},'Availability'),el('label',{for:'available-only',class:'checkbox'},check,'Available now only'),el('h4',{},'Category'),...groupNodes,el('h4',{},'Status'),filter);
    const label=items.length?String(part*per+1)+'–'+String(part*per+active.length)+' of '+items.length+' results':'0 results';
-   const board=el('div',{},el('div',{class:'catalog-toolbar result-bar'},el('strong',{},label),select('Results per page',per,[[12,'12 per page'],[24,'24 per page'],[48,'48 per page']],value=>{per=Number(value);}),select('Sort results',sort,[['name','Name A–Z'],['reverse','Name Z–A'],['availability','Available first']],value=>{sort=value;}),button(mode==='list'?'Grid view':'List view',()=>{mode=mode==='list'?'grid':'list';navigate('Catalog');},t)),active.length?grid:p('No matching items.'));
-   if(pages>1)board.append(el('div',{class:'catalog-toolbar'},part>0?button('Previous page',()=>{if(!applySearchDraft())part--;navigate('Catalog');}):null,p('Page '+(part+1)+' of '+pages),part<pages-1?button('Next page',()=>{if(!applySearchDraft())part++;navigate('Catalog');}):null));
+   const board=el('div',{},el('div',{class:'catalog-toolbar result-bar'},el('strong',{},label),select('Results per page',per,[[12,'12 per page'],[24,'24 per page'],[48,'48 per page']],value=>{per=Number(value);}),select('Sort results',sort,[['name','Name A–Z'],['reverse','Name Z–A'],['availability','Available first']],value=>{sort=value;}),el('button',{type:'button','data-view-toggle':'',onclick:()=>{mode=mode==='list'?'grid':'list';navigate('Catalog',{selector:'[data-view-toggle]'});}},mode==='list'?'Grid view':'List view')),active.length?grid:p('No matching items.'));
+   if(pages>1)board.append(el('div',{class:'catalog-toolbar','data-pager':'',tabindex:'-1'},part>0?el('button',{type:'button','data-pager-prev':'',onclick:()=>{if(!applySearchDraft())part--;navigate('Catalog',{selector:'[data-pager-prev],[data-pager-next]'});}},'Previous page'):null,p('Page '+(part+1)+' of '+pages),part<pages-1?el('button',{type:'button','data-pager-next':'',onclick:()=>{if(!applySearchDraft())part++;navigate('Catalog',{selector:'[data-pager-next]' });}},'Next page'):null));
    mount(p('Search the cooperative catalog.'),el('div',{class:'catalog-layout'},sidebar,board));
   } else if(page==='Item'){
    if(!selection){mount(p('Open an item from Catalog.'));return;}
    const [d,member,loans]=await Promise.all([call('get_item',{item_id:selection}),call('list_holds'),call('list_loans')]);if(t!==serial)return;
-   const i=d.item;title.textContent=i.name;const operations=el('div',{class:'actions'});
+   const i=d.item;title.textContent=i.name;const operations=el('div',{class:'actions','data-record-key':i.id});
    const holdsByCopy=new Map(member.holds.filter(h=>h.status==='open').map(h=>[h.copy_id,h]));
    const hasHold=d.copies.some(c=>holdsByCopy.has(c.id));
    if(!i.available&&i.your_position==null&&!hasHold&&!i.your_active_loan&&i.has_circulating_copy)action(operations,'Join waitlist','join_queue',{item_id:i.id},d.version,t,'Your queue entry was recorded.');
@@ -359,7 +377,7 @@ async function show(next=page,message,initiatingPointer=lastPointer?.generation=
     return view;
    };
    const holds=(open)=>d.holds.filter(h=>(h.status==='open')===open).sort(newest('created_at')).map(showHold);
-   const queues=d.queue.map(q=>{const name=q.item_name;const view=card(titleRow(name,'Waiting'),p('Position '+q.position+' of '+q.length));action(view,'Leave waitlist for '+name,'leave_queue',{item_id:q.item_id},d.version,t,'You left this item’s waitlist.');return view;});
+   const queues=d.queue.map(q=>{const name=q.item_name;const view=card(titleRow(name,'Waiting'),p('Position '+q.position+' of '+q.length));view.dataset.recordKey=q.item_id;action(view,'Leave waitlist for '+name,'leave_queue',{item_id:q.item_id},d.version,t,'You left this item’s waitlist.');return view;});
    mount(panel('Open holds',rows(holds(true),'No open holds.')),panel('Your queue positions',rows(queues,'You are not waiting for any item.')),panel('Past holds',rows(holds(false),'No past holds.')));
   } else if(page==='Current loans'){
    const d=await call('list_loans');if(t!==serial)return;
@@ -368,17 +386,19 @@ async function show(next=page,message,initiatingPointer=lastPointer?.generation=
     const state=l.returned_at?'Returned '+when(l.returned_at):l.return_pending?'Return request pending':l.overdue?'Overdue':'On loan';
     const ops=el('div',{class:'loan-actions'}),view=el('tr',{},cell(el('strong',{},name),desc(label)),cell(when(l.checked_out_at)),cell(when(l.due_at)),cell(state),cell(ops));view.dataset.recordKey=l.id;
     if(!l.returned_at&&!l.return_pending){
+     // Keep return above the renewal preview; the dismissed panel retains
+     // its footprint so no other loan moves into the physical tap area.
+     action(ops,'Request return for '+name+' · '+label,'request_return',{loan_id:l.id},d.version,t,'Return requested.');
      if(!l.renewed&&supported('preview_renewal')){
       const rev=el('div',{});ops.append(rev);
       const opener=button('Preview renewal for '+name+' · '+label,async()=>{
        const r=await call('preview_renewal',{loan_id:l.id});if(t!==serial||!rev.isConnected)return;
        const review=el('div',{class:'actions'},p(r.eligible?'Proposed due: '+when(r.proposed_due_at):'Renewal unavailable: '+nice(r.reason)+'. Due date remains '+when(r.due_at)));
        if(r.eligible)action(review,'Confirm renewal','confirm_renewal',{loan_id:l.id},r.version,t,'Renewal confirmed.',{terms:renewalTerms(r),read:freshRenewal});
-       review.append(button('Discard preview',()=>{removePreview(review,opener);say('Preview discarded; the due date was not changed.');},t));
+       review.append(button('Discard preview',()=>{removePreview(review,opener,true);say('Preview discarded; the due date was not changed.');},t));
        if(rev.querySelector('[data-preview]'))armRemoval();rev.querySelector('[data-preview]')?.remove();review.dataset.preview='';rev.append(review);
       },t);opener.dataset.actionKey=actionKey('confirm_renewal',{loan_id:l.id})+':preview';rev.append(opener);
      }
-     action(ops,'Request return for '+name+' · '+label,'request_return',{loan_id:l.id},d.version,t,'Return requested.');
     }
     return view;
    };
@@ -477,6 +497,12 @@ async function init(){
   '#app table th {background:#f0f4f8;}',
   '#app table td small {display:block;}',
   '#app .loan-actions {display:grid;gap:.3rem;}',
+  '#app .action-receipt {background:#e7f3ed;border-left:3px solid #28794f;padding:.4rem .55rem;margin:.2rem 0;color:#18523a;font-size:.875rem;line-height:1.4;max-width:100%;overflow-wrap:anywhere !important;word-break:normal;}',
+  '#app .loan-actions [data-preview] {position:relative;padding-bottom:26px;}',
+  '#app .loan-actions [data-discarded="yes"] > * {visibility:hidden;pointer-events:none;}',
+  '#app .loan-actions [data-discarded="yes"]::after {content:"Preview discarded; no request was sent.";position:absolute;inset:0 auto auto 0;color:#445268;font-size:.875rem;pointer-events:none;}',
+
+  '#app .form-error:focus,#app [data-pager]:focus {outline:2px solid #195080;outline-offset:2px;}',
   '#app .calendar-grid {width:100%;table-layout:fixed;max-width:none;}',
   '#app .calendar-grid .due-day {background:#d6e8f6;font-weight:700;}',
   '#app .calendar-grid small {display:block;}',
