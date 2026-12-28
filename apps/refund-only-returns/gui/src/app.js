@@ -76,7 +76,7 @@ let csrf,tools=new Set(),orderId=null,orderNumberValue='',requestId=null,view='O
 const app='refund-only-returns.';
 const say=(s,failed=false)=>{status.textContent=failed?'':s;status.hidden=failed||!s;alert.hidden=!failed||!s;alert.textContent=failed?s:'';};
 const can=n=>tools.has(app+n);
-const btn=(label,action,kind='')=>el('button',{type:'button',class:kind,onclick:()=>Promise.resolve().then(action).catch(()=>say('Could not open this view. Please refresh.',true))},label);
+const btn=(label,action,kind='')=>el('button',{type:'button',class:kind,onclick:event=>Promise.resolve().then(()=>action(event)).catch(()=>say('Could not open this view. Please refresh.',true))},label);
 async function http(path,body){
  const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Pale-CSRF':csrf||''},body:JSON.stringify(body)}:{});
  const d=await r.json();if(!r.ok)throw Object.assign(Error(d.error||'Host request failed.'),{known:r.status<500,httpStatus:r.status});return d;
@@ -169,10 +169,23 @@ function openRoute(mode='replace'){
  orderId=order;requestId=request;
  return render(target,'',true,mode,entryState().scroll??0);
 }
+// A pointer press on Back may return to a different page under the same
+// physical location. Consume at most one subsequent click at that location
+// until the pointer moves away; keyboard activation remains independent.
+let backPointer=null;
+const nearBack=e=>backPointer&&Math.abs(e.clientX-backPointer.x)<=4&&Math.abs(e.clientY-backPointer.y)<=4;
+addEventListener('pointermove',e=>{if(backPointer&&!nearBack(e))backPointer=null;},{passive:true});
+addEventListener('click',e=>{
+ if(!backPointer)return;
+ const repeated=e.detail>0&&nearBack(e);
+ backPointer=null;
+ if(repeated){e.preventDefault();e.stopImmediatePropagation();}
+},true);
 function enterView(target){
  view=target;root.dataset.view=slugByView[target];document.title=target+' · Paperfield Goods';
  const previous=target==='Order detail'?'Order lookup':target==='Request review'||target==='Request status'?'Order detail':null;
- nav.replaceChildren(...(previous?[btn('Back',()=>{
+ nav.replaceChildren(...(previous?[btn('Back',event=>{
+  if(event.detail>0)backPointer={x:event.clientX,y:event.clientY};
   const parent=entryState().parent;
   const route=new URLSearchParams(parent?.split('#')[1]??'');
   if(route.get('page')===slugByView[previous]&&(previous==='Order lookup'||route.get('order')===orderId)){saveHistory({},true);history.back();return;}
@@ -203,9 +216,15 @@ const permittedErrors=new Set(['preview_exists','return_expired','ineligible','a
 const explain=(e,operation)=>[401,403].includes(e.httpStatus)?readError(e):e.code==='stale_version'?(operation==='prepare_preview'?'This order has changed. Refresh to see the latest details.':'This request has changed. Refresh to see the latest status.'):permittedErrors.has(e.code)?e.message:'Could not complete that action. Refresh and check the current request.';
 
 // The runtime's revision is global. Only rebase a definitively refused write
-// when the same entity, eligibility and epoch are unchanged. In particular,
-// a missing acknowledgement must reuse the exact original request ID/version.
-const scoped=r=>JSON.stringify([r.order,r.request??null,r.requests??null,r.policy??null]);
+// when fields relevant to this operation and the epoch are unchanged. The
+// return window gates creation/confirmation, not cancelling an already
+// confirmed request or discarding an open preview. A missing acknowledgement
+// must reuse the exact original request ID/version.
+function scoped(operation,r){
+ const {deadline_passed,eligibility,...order}=r.order;
+ if(operation==='cancel_request'||operation==='discard_preview')return JSON.stringify([order,r.request??null]);
+ return JSON.stringify([r.order,r.request??null,r.requests??null,r.policy??null]);
+}
 async function writeCurrent(n,pending,observed){
  for(let attempt=0;;attempt++){
   try{return await call(n,pending);}
@@ -213,7 +232,7 @@ async function writeCurrent(n,pending,observed){
    if(e.code!=='stale_version')throw e;
    const fresh=await call(n==='prepare_preview'?'read_order':'read_request',
     n==='prepare_preview'?{order_id:pending.order_id}:{refund_request_id:pending.refund_request_id});
-   if(fresh.version.epoch!==observed.version.epoch||scoped(fresh)!==scoped(observed))throw e;
+   if(fresh.version.epoch!==observed.version.epoch||scoped(n,fresh)!==scoped(n,observed))throw e;
    if(attempt>=2)throw Object.assign(Error('The portal is busy. Retry the same action.'),{retryable:true});
    // The previous call was explicitly refused; preserve retry identity for the new attempt.
    pending.expected_version=fresh.version;pending.request_id=crypto.randomUUID();
@@ -249,7 +268,11 @@ async function render(target=view,notice='',moveFocus=true,navMode='push',restor
  const settle=h=>{
   const focus=priorFocus&&[...stage.querySelectorAll('button')].find(b=>b.textContent===priorFocus&&!b.disabled);
   (focus||h).focus({preventScroll:true});
-  window.scrollTo(0,priorScroll);restoring=false;saveHistory();
+  window.scrollTo(0,priorScroll);
+  // A new result is more important than preserving the old action's scroll.
+  // Keep heading focus and the live announcement, but reveal the whole banner.
+  if(notice&&!status.hidden)status.scrollIntoView({block:'nearest',inline:'nearest'});
+  restoring=false;saveHistory();
  };
  const token=++generation;let h=enterView(target);say('');
  if(target==='Order lookup'){
