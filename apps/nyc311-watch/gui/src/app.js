@@ -5,7 +5,7 @@ const heading=el('h2',{tabindex:'-1'}), lead=el('p',{}), crumb=el('p',{class:'tr
 const fastField=el('input',{type:'search','aria-label':'Search by service request number',placeholder:'Request number',maxlength:'80',required:true});
 const fast=el('form',{class:'quick-search',role:'search'},fastField,el('button',{type:'submit'},'Search'));
 fast.addEventListener('submit',e=>{e.preventDefault();if(findRequest(fastField))fast.reset()});
-const toLookup=target=>{id=null;offset=0;filters={};return navTo('Lookup').then(()=>focusTarget(target));};
+const toLookup=target=>{id=null;offset=0;filters={};lookupDraft=null;return navTo('Lookup').then(()=>focusTarget(target));};
 const focusTarget=target=>{const e=document.getElementById(target);if(e){e.focus();e.scrollIntoView({block:'start'});}};
 const brand=el('a',{href:'#/lookup',class:'brand','aria-label':'NYC 311 home',onclick:e=>{e.preventDefault();void toLookup('lookup-number')}},el('span',{},'NYC'),el('span',{},'311'));
 function footerColumn(name,links){
@@ -41,7 +41,7 @@ const boroughs=['BRONX','BROOKLYN','MANHATTAN','QUEENS','STATEN ISLAND'];
 const when=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'});
 const boroughName=b=>b.toLowerCase().replace(/(^| )\p{L}/gu,m=>m.toUpperCase());
 const date=at=>at?when.format(new Date(at))+' (New York time)':'—';
-let csrf,allowed=new Set(),page='Lookup',id=null,step=0,busy=false,offset=0,filters={},draft=[];
+let csrf,allowed=new Set(),page='Lookup',id=null,step=0,busy=false,offset=0,filters={},draft=[],lookupDraft=null;
 const routeNames={'Page not found':'page-not-found',Lookup:'lookup',Case:'request','Not found':'not-found','Watches and activity':'activity','Watch settings':'watch','Watch preview':'preview','Remove watch':'remove',Help:'help'};
 const titles={'Page not found':'Page not found',Lookup:'Look Up Service Requests',Case:'Service Request Status','Not found':'Service Request Not Found','Watches and activity':'Watches and activity','Watch settings':'Watch Request Changes','Watch preview':'Review Watch','Remove watch':'Remove Watch',Help:'Help with Service Requests'};
 const summaries={'Page not found':'',Lookup:'Check the status of a service request or browse requests on a map.',Case:'Review the request details and the latest agency status.','Not found':'','Watches and activity':'See the street-condition requests you are watching and recent updates.','Watch settings':'Choose the changes you want to follow.','Watch preview':'Review your selections before saving.','Remove watch':'Review the change before removing this watch.',Help:''};
@@ -81,13 +81,19 @@ function restoreRoute(){
 // Store scroll with the history entry, not with a route name (the same
 // lookup route may occur several times with different filters or offsets).
 history.scrollRestoration='manual';
-let renderedHash=null;
+let renderedHash=null,scrollTimer;
 function rememberScroll(){
+ clearTimeout(scrollTimer);scrollTimer=undefined;
  if(root.dataset.ready!=='true'||renderedHash!==location.hash)return;
  const scrollY=window.scrollY;
  if(history.state?.scrollY!==scrollY)history.replaceState({...history.state,scrollY},'',location.href);
 }
-addEventListener('scroll',rememberScroll,{passive:true});
+// Chrome rate-limits history mutations. Coalesce continuous scrolling and
+// flush the departing entry exactly once on app navigation.
+addEventListener('scroll',()=>{
+ clearTimeout(scrollTimer);
+ scrollTimer=setTimeout(rememberScroll,400);
+},{passive:true});
 addEventListener('pagehide',rememberScroll);
 function navigation(next,replace=false,viewState=null){
  rememberScroll();
@@ -100,7 +106,7 @@ function navTo(next,message,options){
 }
 const has=n=>allowed.has('civic311.'+n);
 const say=t=>{live.textContent=t};
-function btn(title,cb){return el('button',{type:'button',onclick:()=>{if(!busy)Promise.resolve().then(cb).catch(()=>say('Please try again.'));}},title);}
+function btn(title,cb){return el('button',{type:'button',onclick:event=>{if(!busy)Promise.resolve().then(()=>cb(event)).catch(()=>say('Please try again.'));}},title);}
 async function req(url,body){
  const res=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json','X-Pale-CSRF':csrf??''},body:JSON.stringify(body)}:{});
  const j=await res.json();
@@ -129,16 +135,33 @@ const sameWatch=(a,b)=>a===b||!!(a&&b&&a.id===b.id&&a.version===b.version&&
  a.choices.length===b.choices.length&&a.choices.every((x,i)=>x===b.choices[i]));
 const watchState=(target,watch,expected)=>({target,watch,expected});
 const retryConfirmation='The account was updated. Review this confirmation and try again.';
+const ownWatchChanges=new Map();
+let previewActivation;
+function separatePreviewConfirmation(){
+ const p=previewActivation,action=out.querySelector('[data-watch-confirm]');
+ if(!p||!action)return;
+ const r=action.getBoundingClientRect();
+ // Keep the second destructive action outside the previous pointer area,
+ // even when a repeat click occurs after the gesture guard has expired.
+ if(p.x>=r.left-24&&p.x<=r.right+24&&p.y>=r.top-24&&p.y<=r.bottom+24){
+  action.style.marginBlockStart=Math.ceil(p.y-r.top+40)+'px';
+ }
+}
+function repeatedPreviewPointer(event){
+ const p=previewActivation;
+ return event.detail>0&&p&&performance.now()-p.at<750&&Math.hypot(event.clientX-p.x,event.clientY-p.y)<24;
+}
 function confirmation(panel,caption,operation,params,version,done,token,watch,actions=panel){
  let args,finished=false;
  const error=el('p',{role:'alert',class:'form-error'});
- const action=btn(caption,async()=>{
-  if(busy||finished||token!==step||!panel.isConnected)return;
+ const action=btn(caption,async event=>{
+  if(busy||finished||token!==step||!panel.isConnected||operation==='save_watch'&&repeatedPreviewPointer(event))return;
   // Freeze all arguments on first attempt. A lost response is not a rejected write.
   args??={...params,expected_version:version,request_id:crypto.randomUUID()};
   busy=true;action.disabled=true;error.textContent='';
   try{
-   await call(operation,args);finished=true;delete panel.dataset.retry;
+   const result=await call(operation,args);finished=true;delete panel.dataset.retry;
+   if(operation==='save_watch'||operation==='remove_watch')ownWatchChanges.set(id,{before:watch,after:operation==='save_watch'?watchSnapshot(result.watch):null});
   }catch(e){
    if(token!==step||!panel.isConnected)return;
    if(!e.known){
@@ -149,7 +172,6 @@ function confirmation(panel,caption,operation,params,version,done,token,watch,ac
    finished=true;busy=false;delete panel.dataset.retry;
    if(['stale_version','not_found','already_watched','already_acknowledged'].includes(e.code)){
     // Rebuild from fresh public reads, never replay a rejected change automatically.
-    if(operation==='ack_activity')return show('Watches and activity','Activity changed in another window. Review it again.');
     const target=id;
     const fresh=await call('list_watches');
     if(token!==step||!panel.isConnected)return;
@@ -209,7 +231,7 @@ function findRequest(field){
  if(!case_id){
   say('Enter a service request number.');field.focus();return false;
  }
- filters={case_id};offset=0;id=null;void navTo('Lookup');return true;
+ filters={case_id};offset=0;id=null;lookupDraft=null;void navTo('Lookup').then(()=>focusTarget('matches'));return true;
 }
 const validDay=v=>/^\d{4}-\d{2}-\d{2}$/.test(v??'')&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
 const localDay=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/New_York'});
@@ -253,20 +275,24 @@ async function lookup(token){
  if(case_id&&!r.items.length)return missing(case_id);
  const field=el('input',{id:'lookup-number',type:'text',maxlength:'80','aria-label':'Service request number',value:case_id??'',placeholder:'e.g. R202611-13',required:true});
  const numberHelp=el('a',{href:'#/help',onclick:e=>{e.preventDefault();void navTo('Help').then(()=>focusTarget('number-help'))}},'Where is my request number?');
- const borough=select('Borough',boroughs,area),status=select('Status',['open','in_progress','closed'],condition);
+ const appliedKey=JSON.stringify(filters);
+ const edit=lookupDraft?.base===appliedKey?lookupDraft.values:filters;
+ const borough=select('Borough',boroughs,edit.borough),status=select('Status',['open','in_progress','closed'],edit.status);
  borough.id='borough-filter';
- const from=el('input',{type:'date','aria-label':'Date from',value:filters.from??''});
- const to=el('input',{type:'date','aria-label':'Date to',value:filters.to??''});
- const kind=select('Problem Area',r.areas,filters.kind);
- let problem=select('Problem',r.problems(kind.value),filters.problem);
+ const from=el('input',{type:'date','aria-label':'Date from',value:edit.from??''});
+ const to=el('input',{type:'date','aria-label':'Date to',value:edit.to??''});
+ const kind=select('Problem Area',r.areas,edit.kind);
+ let problem=select('Problem',r.problems(kind.value),edit.problem);
  const problemLabel=el('label',{},'Problem',problem);
  const messages=el('p',{role:'alert',class:'form-error'});
  kind.addEventListener('change',()=>{const next=select('Problem',r.problems(kind.value),problem.value);problem.replaceWith(next);problem=next;});
+ const readFilters=()=>({borough:borough.value,status:status.value,from:from.value,to:to.value,kind:kind.value,problem:problem.value});
  const apply=(bors=borough.value,marker)=>{
   if(busy)return;
+  if([from,to].some(x=>x.validity.badInput||x.value&&!validDay(x.value))){messages.textContent='Enter a valid date with a four-digit year.';return;}
   if(from.value&&to.value&&from.value>to.value){messages.textContent='Choose an end date on or after the start date.';return;}
-  filters=Object.fromEntries(Object.entries({borough:bors,status:status.value,from:from.value,to:to.value,kind:kind.value,problem:problem.value}).filter(([,v])=>v));offset=0;id=null;
-  void navTo('Lookup').then(()=>{if(marker)focusTarget(marker)});
+  filters=Object.fromEntries(Object.entries({...readFilters(),borough:bors}).filter(([,v])=>v));offset=0;id=null;lookupDraft=null;
+  void navTo('Lookup').then(()=>focusTarget(marker||'matches'));
  };
  const form=el('form',{class:'request-lookup'},el('label',{},'Service request number',field),el('button',{type:'submit',class:'primary'},'Search cases'));
  form.addEventListener('submit',e=>{e.preventDefault();findRequest(field)});
@@ -274,6 +300,8 @@ async function lookup(token){
   el('label',{},'Borough',borough),el('fieldset',{class:'date-filter'},el('legend',{},'Date'),el('label',{},'From',from),el('label',{},'To',to)),
   el('label',{},'Problem Area',kind),problemLabel,el('label',{},'Status',status),messages,
   el('button',{type:'submit',class:'primary'},'Apply filters'),el('button',{type:'reset'},'Clear filters'));
+ activeFilters.addEventListener('input',()=>{lookupDraft={base:appliedKey,values:readFilters()};});
+ activeFilters.addEventListener('change',()=>{lookupDraft={base:appliedKey,values:readFilters()};});
  activeFilters.addEventListener('submit',e=>{e.preventDefault();apply()});
  activeFilters.addEventListener('reset',e=>{e.preventDefault();borough.value='';status.value='';from.value='';to.value='';kind.value='';problem.value='';apply()});
  const paging=section();
@@ -333,10 +361,13 @@ async function watchView(token){
  const prior=history.state;
  // Core's account version still guards each write; navigation tracks only this watch.
  if(prior?.target===c.case_id&&!sameWatch(prior.watch,snapshot)){
-  return navTo(page==='Remove watch'?'Remove watch':'Watch settings',changedWatch,{replace:true,state});
+  const own=ownWatchChanges.get(c.case_id);
+  const ownChange=own&&sameWatch(own.before,prior.watch)&&sameWatch(own.after,snapshot);
+  if(ownChange)draft=w?ordered(w.change_types):[];
+  return navTo(page==='Remove watch'?'Remove watch':'Watch settings',ownChange?'Your watch was updated.':changedWatch,{replace:true,state});
  }
  if(page==='Watch settings'&&!prior&&!draft.length&&w)draft=ordered(w.change_types);
- history.replaceState(state,'',href());
+ history.replaceState({...history.state,...state},'',href());
  if(page==='Remove watch'){
   if(!w){out.append(el('p',{class:'empty'},'No active watch to remove.'),btn('Back to request',()=>navTo('Case')));return;}
   const actions=section(btn('Keep watch',()=>navTo('Case')));
@@ -350,7 +381,8 @@ async function watchView(token){
     el('ul',{},draft.map(x=>el('li',{},label[x]))),el('p',{},'Updates will appear under Watches and activity.'),
     section(btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state})),btn('Discard preview',()=>navTo('Case','Nothing saved.'))));
   out.append(preview);
-  confirmation(preview,'Confirm watch','save_watch',{id:c.case_id,change_types:draft,...(w?{watch_id:w.watch_id}:{})},expected,()=>navTo('Case','Watch saved.',{replace:true}),token,snapshot);return;
+  const confirm=confirmation(preview,'Confirm watch','save_watch',{id:c.case_id,change_types:draft,...(w?{watch_id:w.watch_id}:{})},expected,()=>navTo('Case','Watch saved.',{replace:true}),token,snapshot);
+  confirm.dataset.watchConfirm='true';return;
  }
  const checks=choices.map(x=>el('input',{type:'checkbox',value:x,'aria-label':label[x],...(draft.includes(x)?{checked:true}:{})}));
  const err=el('p',{role:'alert',class:'form-error'});
@@ -359,17 +391,18 @@ async function watchView(token){
   err);
  function readDraft(){return checks.filter(x=>x.checked).map(x=>x.value)}
  for(const check of checks)check.addEventListener('change',()=>{draft=readDraft();history.replaceState(state,'',href());err.textContent=''});
- const preview=btn('Preview watch',()=>{
+ const preview=btn('Preview watch',event=>{
   draft=readDraft();
   if(!draft.length){err.textContent='Select at least one change.';return;}
   if(w&&w.change_types.length===draft.length&&w.change_types.every(x=>draft.includes(x))){err.textContent='Choose a different set of changes to update this watch.';return;}
+  previewActivation=event.detail>0?{at:performance.now(),x:event.clientX,y:event.clientY}:null;
   return navTo('Watch preview',undefined,{state});
  });
  preview.className='primary';card.append(section(btn('Cancel',()=>navTo('Case','Nothing saved.')),preview));out.append(card);
 }
 // Only a visible activity page owns a refresh cycle. Drafts and requests
 // awaiting a retry are never replaced by background work.
-let refreshFeed=null;
+let refreshFeed=null;const pendingAcks=new Map();
 function checkFeed(){
  if(document.visibilityState==='visible')void refreshFeed?.();
 }
@@ -377,7 +410,7 @@ async function dashboard(token){
  let reading=false,requested=false,pending=false,previous;
  const refresh=btn('Refresh',()=>read(true));
  const content=el('div',{class:'feed'});
- const current=()=>token===step&&page==='Watches and activity'&&!busy&&!content.querySelector('[data-retry]');
+ const current=()=>token===step&&page==='Watches and activity'&&!busy;
  async function read(manual=false,afterWrite=false){
   if(!current())return;
   requested ||= manual;
@@ -386,7 +419,7 @@ async function dashboard(token){
   try{
    const [w,a]=await pairedRead(token,()=>call('list_watches'),()=>call('list_activity'));
    if(!current())return;
-   const signature=JSON.stringify([w.version,w.items,a.items]);
+   const signature=JSON.stringify([w.version,w.items,a.items,[...pendingAcks.keys()]]);
    if(previous!==signature){
     const focused=document.activeElement,scrollY=window.scrollY;
     const restore=content.contains(focused);
@@ -401,10 +434,42 @@ async function dashboard(token){
     if(!a.items.length)activity.append(el('p',{class:'empty'},'No activity yet.'));
     else for(const x of a.items){
      const card=el('section',{class:'reminder'},el('h4',{},x.case_id+' · '+label[x.change_type]),el('p',{},x.message),el('p',{},date(x.at)));
-     if(x.acknowledged_at)card.append(el('p',{class:'acknowledged',tabindex:'-1','data-feed-key':'activity:'+x.activity_id},'Acknowledged'));
-     else if(has('ack_activity')){
-      const ack=confirmation(card,'Acknowledge '+x.case_id,'ack_activity',{id:x.activity_id},a.version,async()=>{await read(false,true);say('Activity acknowledged.')},token);
-      ack.dataset.feedKey='activity:'+x.activity_id;
+     const retry=pendingAcks.get(x.activity_id);
+     if(x.acknowledged_at)card.append(el('p',{class:'acknowledged',tabindex:'-1',...(retry?{}:{'data-feed-key':'activity:'+x.activity_id})},'Acknowledged'));
+     if(has('ack_activity')&&(!x.acknowledged_at||retry)){
+      const ack=btn('Acknowledge '+x.case_id,async()=>{
+       if(busy||!card.isConnected)return;
+       const args=pendingAcks.get(x.activity_id)??{id:x.activity_id,expected_version:a.version,request_id:crypto.randomUUID()};
+       const wasFocused=document.activeElement===ack;
+       const scrollY=window.scrollY;
+       busy=true;ack.disabled=true;
+       let message;
+       try{
+        await call('ack_activity',args);pendingAcks.delete(x.activity_id);message='Activity acknowledged.';
+       }catch(e){
+        if(!e.known){
+         pendingAcks.set(x.activity_id,args);message='No confirmation received. Try again to check this same request.';
+        }else{
+         pendingAcks.delete(x.activity_id);
+         message=['stale_version','not_found','already_acknowledged'].includes(e.code)?'Activity was updated before this acknowledgement. Review it again.':'This change is unavailable. Refresh and try again.';
+        }
+       }finally{busy=false;ack.disabled=false;}
+       if(token===step&&card.isConnected){
+        // Use a fresh paired read without replacing the page or its scroll/focus.
+        while(reading&&token===step)await new Promise(resolve=>setTimeout(resolve,20));
+        await read(false,true);say(message);
+        if(wasFocused&&token===step&&document.activeElement===document.body){
+         const target=[...content.querySelectorAll('[data-feed-key]')].find(e=>e.dataset.feedKey==='activity:'+x.activity_id)||document.getElementById('activity');
+         target?.focus({preventScroll:true});
+        }
+        if(token===step)window.scrollTo(0,scrollY);
+        // A read failure must leave the retry possible and visible.
+        if(pendingAcks.has(x.activity_id)&&card.isConnected)error.textContent=message;
+       }
+      });
+      ack.className='primary';ack.dataset.feedKey='activity:'+x.activity_id;
+      const error=el('p',{role:'alert',class:'form-error'},retry?'No confirmation received. Try again to check this same request.':'');
+      card.append(ack,error);
      }
      activity.append(card);
     }
@@ -414,7 +479,7 @@ async function dashboard(token){
      target.focus({preventScroll:true});
     }
     if(previous)say('Watches and activity updated.');
-    if(afterWrite)window.scrollTo(0,scrollY);
+    window.scrollTo(0,scrollY);
     previous=signature;
    }
    if(requested)say('Watches and activity refreshed.');
@@ -442,13 +507,13 @@ async function show(next=page,message,scrollY=0){
   if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
  heading.textContent=titles[page];lead.textContent=summaries[page];lead.hidden=!lead.textContent;root.dataset.route=routeNames[page];
- crumb.replaceChildren('Home / ',el('a',{href:'#/lookup',onclick:e=>{e.preventDefault();void toLookup('lookup-number')}},'Service Requests'));
+ crumb.replaceChildren('Home / ',el('a',{href:href('Lookup'),onclick:e=>{e.preventDefault();id=null;void navTo('Lookup').then(()=>focusTarget('matches'));}},'Service Requests'));
  if(['Watch settings','Watch preview','Remove watch'].includes(next)&&id)
   crumb.append(' / ',el('a',{href:href('Case'),onclick:e=>{e.preventDefault();void navTo('Case')}},'Service Request Status'));
  if(next!=='Lookup')crumb.append(' / '+titles[next]);
  out.replaceChildren();root.dataset.ready='false';say('Loading…');
  heading.focus({preventScroll:true});window.scrollTo(0,0);
- try{await (next==='Lookup'?lookup(token):next==='Case'?caseView(token):next==='Not found'?notFound():next==='Page not found'?missingPage():next==='Help'?helpView():next==='Watches and activity'?dashboard(token):watchView(token));if(token===step){say(message??'');renderedHash=location.hash;window.scrollTo(0,scrollY);root.dataset.ready='true';rememberScroll();}}
+ try{await (next==='Lookup'?lookup(token):next==='Case'?caseView(token):next==='Not found'?notFound():next==='Page not found'?missingPage():next==='Help'?helpView():next==='Watches and activity'?dashboard(token):watchView(token));if(token===step){say(message??'');renderedHash=location.hash;window.scrollTo(0,scrollY);if(next==='Watch preview')separatePreviewConfirmation();root.dataset.ready='true';rememberScroll();}}
  catch(e){
   if(token!==step)return;
   if(e.code==='not_found'&&['Case','Watch settings','Watch preview','Remove watch'].includes(next))return missing(id);
@@ -467,7 +532,7 @@ async function init(){
  const updates=btn('Watches and activity',()=>navTo('Watches and activity'));updates.dataset.page='Watches and activity';
  const helpLink=btn('Help',()=>{id=null;filters={};offset=0;return navTo('Help')});helpLink.dataset.page='Help';
  nav.replaceChildren(mainLink,updates,helpLink);
- addEventListener('popstate',()=>{const message=restoreRoute();void show(page,message,history.state?.scrollY??0)});
+ addEventListener('popstate',()=>{clearTimeout(scrollTimer);const message=restoreRoute();void show(page,message,history.state?.scrollY??0)});
  addEventListener('focus',checkFeed);
  addEventListener('pageshow',checkFeed);
  document.addEventListener('visibilitychange',checkFeed);
