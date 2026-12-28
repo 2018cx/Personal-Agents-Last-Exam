@@ -76,6 +76,145 @@ async function main(){
    await page.goto(host.accessUrl);try {await text('Search the cooperative catalog');} catch (error) {console.error(JSON.stringify({status:await page.locator('body').innerText(),errors}));throw error;}
    return {agent,page,press,text,data,screen,apply,errors,host,close:()=>Promise.allSettled([page.close(),agent.close(),infra.close(),host.close()])};
   }
+  if(process.env.PALE_LENDING_EVENING_TWO_LOANS==='1'){
+   const r=await boot('evening-two-loans','evaluation',undefined,{viewport:{width:390,height:844},hasTouch:true});
+   try{
+    const item=await r.agent.call(APP+'.get_item',{item_id:'I7'}),copy=item.copies.find(c=>c.status==='available').id;
+    const hold=await r.agent.call(APP+'.confirm_hold',{item_id:'I7',copy_id:copy,expected_version:item.version,request_id:'evening-two-hold'});
+    assert.equal(hold.status,'committed');
+    const checkout=await r.agent.call(APP+'.request_checkout',{hold_id:hold.hold.id,expected_version:hold.version,request_id:'evening-two-checkout'});
+    assert.equal(checkout.status,'committed');
+    await r.apply('evening-two-desk','desk_outcome',{operation:'checkout',attempt:checkout.attempt.attempt,outcome:'accepted',member_id:'M1',copy_id:copy});
+    await r.press('Current loans');await r.text('On loan now');
+    const loans=r.page.locator('.scroll-table').first().locator('tbody tr');assert.equal(await loans.count(),2);
+    const confirm=r.page.getByRole('button',{name:/Preview renewal for Rotary Cutter/});await confirm.click();
+    const discard=r.page.getByRole('button',{name:'Discard preview',exact:true});await discard.scrollIntoViewIfNeeded();
+    const b=await discard.boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2,before=await r.data();
+    await r.page.touchscreen.tap(x,y);await r.page.waitForTimeout(1100);await r.page.touchscreen.tap(x,y);await r.page.waitForTimeout(200);
+    assert.deepEqual((await r.data()).version,before.version);assert.deepEqual((await r.data()).snapshot.data,before.snapshot.data);
+    const ret=loans.last().getByRole('button',{name:/^Request return/});await ret.scrollIntoViewIfNeeded();await ret.focus();await ret.press('Enter');
+    const receipt=loans.last().locator('.action-receipt').filter({hasText:'Return requested.'});await receipt.waitFor();
+    const rb=await receipt.boundingBox();assert.ok(rb.x>=-1&&rb.x+rb.width<=391&&rb.y>=-1&&rb.y+rb.height<=845,JSON.stringify(rb));
+    assert.equal((await r.data()).version.revision,before.version.revision+1);
+    assert.equal(await r.page.evaluate(()=>document.activeElement.dataset.recordKey),await loans.last().getAttribute('data-record-key'));
+    console.log('PASS evening two active loans: 1100ms discard unchanged; intentional second-row request visibly confirmed and focused');
+   }finally{await r.close();}
+   return;
+  }
+  // Dec 28 evening re-review: all reported scenarios through the real Web
+  // Host and independent Core readbacks, not browser DOM-only substitutes.
+  if(process.env.PALE_LENDING_EVENING_ONLY==='1'){
+   const visible=async(r,selector,message)=>{
+    const receipt=r.page.locator(selector).filter({hasText:message});
+    await receipt.waitFor();
+    const b=await receipt.boundingBox(),v=r.page.viewportSize();
+    assert.ok(b.y>=-1&&b.y+b.height<=v.height+1&&b.x>=-1&&b.x+b.width<=v.width+1,JSON.stringify({b,v,message}));
+   };
+   const focus=async(r,pred)=>r.page.waitForFunction(pred);
+   const open=async(r,q,label)=>{
+    await r.page.getByRole('searchbox').fill(q);await r.press('Search');await r.press('Open '+label);
+    await r.page.getByRole('heading',{level:2,name:label}).waitFor();
+   };
+   if(process.env.PALE_LENDING_EVENING_FAILURE_ONLY!=='1'&&process.env.PALE_LENDING_EVENING_DISCARD_ONLY!=='1'){
+   for(const width of [390,1280]){
+    const height=width===390?844:900;
+    const r=await boot('evening-catalog-'+width,'evaluation',undefined,{viewport:{width,height}});
+    try{
+     const query=r.page.getByRole('searchbox'),search=r.page.getByRole('button',{name:'Search',exact:true});
+     await query.fill('puzzle');await r.page.waitForTimeout(550);await search.click();await r.text('1–5 of 5 results');
+     await r.page.goBack();await r.text('1–12 of 44 results');assert.equal(await query.inputValue(),'');
+     const next=r.page.getByRole('button',{name:'Next page',exact:true});await next.scrollIntoViewIfNeeded();
+     // Flush a real scroll immediately before route navigation (<400 ms).
+     await r.page.evaluate(()=>{window.dispatchEvent(new Event('scroll'));});
+     const scroll=await r.page.evaluate(()=>scrollY);assert.ok(scroll>500);await next.click();await r.text('13–24 of 44 results');
+     await focus(r,()=>document.activeElement.matches('[data-pager-next]'));
+     await r.page.goBack();await r.text('1–12 of 44 results');assert.ok(Math.abs(await r.page.evaluate(()=>scrollY)-scroll)<4,'pagination Back scroll');
+     assert.equal(await query.inputValue(),'');
+     // Keyboard focus for each category, paging direction, native select and view toggle.
+     const category=r.page.getByRole('button',{name:/^STEAM Kits ·/});await category.focus();await category.press('Enter');
+     await focus(r,()=>document.activeElement.dataset.groupKey==='STEAM Kits');
+     const all=r.page.getByRole('button',{name:/^All categories ·/});await all.focus();await all.press('Enter');await r.text('1–12 of 44 results');
+     await focus(r,()=>document.activeElement.dataset.groupKey==='all');
+     await next.focus();await next.press('Enter');await r.text('13–24 of 44 results');
+     await focus(r,()=>document.activeElement.matches('[data-pager-next]'));
+     const prev=r.page.getByRole('button',{name:'Previous page',exact:true});await prev.focus();await prev.press('Enter');await r.text('1–12 of 44 results');
+     await focus(r,()=>document.activeElement.matches('[data-pager-next]'));
+     const toggle=r.page.getByRole('button',{name:'List view',exact:true});await toggle.focus();await toggle.press('Enter');await focus(r,()=>document.activeElement.matches('[data-view-toggle]')&&document.activeElement.textContent==='Grid view');
+     for(const [label,value] of [['Availability','available'],['Results per page','24'],['Sort results','reverse']]){
+      const n=r.page.getByLabel(label,{exact:true});await n.focus();await n.selectOption(value);
+      await r.page.waitForFunction(label=>document.activeElement.getAttribute('aria-label')===label,label);
+     }
+     assert.deepEqual(r.errors,[]);
+     console.log('PASS evening catalog applied-search Back, immediate scroll Back, category/paging/toggle and 3 select focus '+width);
+    }finally{await r.close();}
+    for(const [q,label] of [['Newspaper Pot Maker','Newspaper Pot Maker'],['Laser Tape','2-in-1 Laser Tape Measure']]){
+     const h=await boot('evening-hold-'+width+'-'+q.replaceAll(' ','-'),'evaluation',undefined,{viewport:{width,height}});
+     try{
+      await open(h,q,label);
+      const preview=h.page.getByRole('button',{name:/^Preview hold for Copy/}).first();await preview.click();
+      const confirm=h.page.getByRole('button',{name:'Confirm hold',exact:true});await confirm.focus();
+      const before=await h.data();await confirm.press('Enter');
+      await visible(h,'.action-receipt','Hold confirmed');await focus(h,()=>document.activeElement.dataset.recordKey?.startsWith('C'));
+      assert.equal((await h.data()).version.revision,before.version.revision+1);
+      console.log('PASS evening hold success receipt visible and copy focus '+width+' '+label);
+     }finally{await h.close();}
+    }
+   }
+   const queue=await boot('evening-queue','evaluation',undefined,{viewport:{width:390,height:844}});
+   try{
+    await open(queue,'9 Inch Wood Easels','9 Inch Wood Easels');
+    await queue.press('Join waitlist');await visible(queue,'.action-receipt','Your queue entry was recorded.');
+    await queue.press('Leave waitlist');await visible(queue,'.action-receipt','You left this item’s waitlist.');
+    assert.ok(!(await queue.agent.call(APP+'.list_holds')).queue.some(q=>q.item_id==='I5'));
+    console.log('PASS evening item join/leave waitlist receipts visible 390');
+   }finally{await queue.close();}
+   }
+   if(process.env.PALE_LENDING_EVENING_FAILURE_ONLY!=='1')for(const gap of [800,1000,1200]){
+    const r=await boot('evening-discard-'+gap,'evaluation',undefined,{viewport:{width:390,height:844},hasTouch:true});
+    try{
+     await r.press('Current loans');await r.text('On loan now');
+     await r.page.getByRole('button',{name:/Preview renewal for Rotary Cutter/}).click();
+     const discard=r.page.getByRole('button',{name:'Discard preview',exact:true});await discard.scrollIntoViewIfNeeded();
+     const b=await discard.boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2,before=await r.data();
+     const landedBefore=await r.page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('button')?.textContent,{x,y});
+     assert.equal(landedBefore,'Discard preview');
+     await r.page.touchscreen.tap(x,y);await r.page.waitForTimeout(gap);
+     const middle=await r.data();
+     assert.deepEqual(middle.version,before.version);
+     assert.equal(await r.page.evaluate(({x,y})=>Boolean(document.elementFromPoint(x,y)?.closest('button,input,select,a[href]')),{x,y}),false,'discard coordinate remains inert beyond guard');
+     await r.page.touchscreen.tap(x,y);await r.page.waitForTimeout(200);
+     assert.deepEqual((await r.data()).version,before.version);assert.deepEqual((await r.data()).snapshot.data,before.snapshot.data);
+     assert.match(await r.page.evaluate(()=>document.activeElement.textContent),/Preview renewal for Rotary Cutter/);
+     console.log('PASS evening discard '+gap+'ms exact-coordinate touch, zero Core mutations');
+    }finally{await r.close();}
+   }
+   if(process.env.PALE_LENDING_EVENING_DISCARD_ONLY==='1')return;
+   const lost=await boot('evening-lost','evaluation',undefined,{viewport:{width:390,height:844}});
+   try{
+    await open(lost,'Laser Tape','2-in-1 Laser Tape Measure');await lost.press('Preview hold for Copy 1');
+    let first=true;await lost.page.route('**/api/call',async route=>{
+     if(route.request().postDataJSON()?.name===APP+'.confirm_hold'&&first){first=false;await route.fetch();return route.abort();}
+     return route.continue();
+    });
+    await lost.press('Confirm hold');await visible(lost,'.form-error','No receipt received');
+    await focus(lost,()=>document.activeElement.textContent==='Retry Confirm hold');
+    await lost.press('Retry Confirm hold');await visible(lost,'.action-receipt','Hold confirmed');
+    console.log('PASS evening unknown commit, retry focus, visible success and independent resend');
+   }finally{await lost.close();}
+   const refusal=await boot('evening-refused','evaluation',undefined,{viewport:{width:390,height:844}});
+   try{
+    await open(refusal,'Laser Tape','2-in-1 Laser Tape Measure');await refusal.press('Preview hold for Copy 1');
+    // A real second hold reaches the member cap; selection remains stale and must not mutate.
+    const other=await refusal.agent.call(APP+'.get_item',{item_id:'I7'});const before=await refusal.data();
+    const held=await refusal.agent.call(APP+'.confirm_hold',{item_id:'I7',copy_id:other.copies.find(c=>c.status==='available').id,expected_version:before.version,request_id:'evening-relevant-change'});
+    assert.equal(held.status,'committed');const frozen=await refusal.data();
+    await refusal.press('Confirm hold');await visible(refusal,'.form-error','State changed since this preview');
+    await focus(refusal,()=>document.activeElement.matches('.form-error'));
+    assert.deepEqual((await refusal.data()).version,frozen.version);
+    console.log('PASS evening refused hold focus and no mutation');
+   }finally{await refusal.close();}
+   return;
+  }
   // Dec 28 reviewer repros: physical discard, history/draft, focus, stale
   // revalidation, and separate committed-write/read failure. Core readbacks
   // are independent of the browser and all tests use the actual Web Host.
