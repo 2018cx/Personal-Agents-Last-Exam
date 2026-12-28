@@ -19,14 +19,14 @@ const page=`<!doctype html>
 <body><main>
 <h1>Catalog credits</h1>
 <p>Item names, categories and manufacturer information come from the Indianapolis Public Library Library of Things catalog. Photos illustrate the type of item; each retains its own license.</p>
-<p><a href="/">Back to catalog</a></p>
+<p><a href="/#credits-return=1">Back to catalog</a></p>
 ${photos.map(({id,title,source,author,license,license_url,modifications})=>`<article id="${id}">
 <img width="112" height="86" src="/photos/${id.toLowerCase()}.jpg" alt="${escape(items[id].name)}">
 <div><h2>${escape(items[id].name)}</h2>
 <p>${link(source,title)} by ${escape(author)} · ${link(license_url,license)}</p>
 <p>${escape(modifications||'')}</p></div>
 </article>`).join('\n')}
-<p><a href="/">Back to catalog</a></p>
+<p><a href="/#credits-return=1">Back to catalog</a></p>
 </main></body></html>
 `;
 module.exports=page;
