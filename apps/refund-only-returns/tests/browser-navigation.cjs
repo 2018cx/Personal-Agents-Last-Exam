@@ -182,8 +182,10 @@ let p,h,i,b;
  a.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
  a.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(247, 244, 255)');
  if(out)await page.screenshot({type:'jpeg',quality:80,fullPage:true,path:path.join(out,'credits.jpg'),animations:'disabled'});
+ const returnURL=await page.getByRole('link',{name:'Back to returns portal'}).getAttribute('href');
  await page.getByRole('link',{name:'Back to returns portal'}).click();
- await verifyRoute('Order lookup',lookup,'Find order');
+ await verifyRoute('Order detail',new URL(returnURL,h.url).hash,'My returns');
+ await btn('Back').click();await verifyRoute('Order lookup',lookup,'Find order');
  // An independent profile without the session cookie sees a shopper-facing error.
  const unbound=await b.newPage({viewport});
  try{
@@ -201,11 +203,9 @@ let p,h,i,b;
  a.equal((await i.call('env.advance_time',{expected_version:now.version,request_id:'order-clock-change',virtual_now:'2026-01-10T09:10:00Z'})).status,'committed');
  const stale=await snap();
  await btn('Prepare refund preview').click();
- await page.getByText('This order has changed. Refresh to see the latest details.',{exact:true}).waitFor();
- a.deepEqual((await snap()).snapshot.data,stale.snapshot.data);
- a.deepEqual((await snap()).version,stale.version);
- await capture('order-stale','The order clock changes after the page read; the stale preview write makes no change');
- await btn('Refresh status').click();await btn('Prepare refund preview').click();
+ await title('Request review').waitFor();await btn('Confirm refund request').waitFor();
+ a.equal((await snap()).version.revision,stale.version.revision+1);
+ await capture('order-rebased','The order clock changes without affecting eligibility; the preview commits once.');
  await title('Request review').waitFor();await btn('Discard preview').waitFor();
  now=await snap();
  const draft=now.snapshot.data.requests.find(x=>x.status==='draft'&&x.order_id==='order-1');
