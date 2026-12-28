@@ -27,7 +27,7 @@ async function urlFrom(child){
   host=spawn(process.execPath,[path.join(runtime,'web/server.cjs'),'--app','civic311','--run',run,'--profile','sandbox','--state-dir',f.state,'--registry',f.staged.registry]);
   const url=await urlFrom(host);
   const executablePath=process.env.CHROMIUM_PATH||(['/usr/bin/chromium','/usr/bin/google-chrome'].find(x=>fs.existsSync(x)));
-  browser=await chromium.launch(executablePath?{executablePath,chromiumSandbox:true}:{chromiumSandbox:true});const context=await browser.newContext({viewport});const page=await context.newPage();
+  browser=await chromium.launch(executablePath?{executablePath,chromiumSandbox:!process.env.PALE_NO_SANDBOX,args:process.env.PALE_LOW_MEMORY?['--renderer-process-limit=1','--disable-gpu']:[]}:{chromiumSandbox:!process.env.PALE_NO_SANDBOX,args:process.env.PALE_LOW_MEMORY?['--renderer-process-limit=1','--disable-gpu']:[]});const context=await browser.newContext({viewport});const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   page.on('requestfailed',r=>errors.push(r.method()+' '+new URL(r.url()).pathname+' '+r.failure()?.errorText));
@@ -561,7 +561,25 @@ async function urlFrom(child){
   await otherTab.unroute('**/api/call',staleAck);
   assert.equal((await activity())[0].acknowledged_at,null);
   review.conflicts.push({operation:'ack_activity',acknowledged:false});
-  await lostReply('ack_activity','Acknowledge '+copied,'Activity acknowledged.');
+  // Unlike watch mutations, the feed can reconcile an acknowledgement directly
+  // via its authoritative activity read and need not issue a duplicate write.
+  const ackRecords=[];
+  const lostAck=async route=>{
+   const body=route.request().postDataJSON();
+   if(body.name!=='civic311.ack_activity')return route.continue();
+   const response=await route.fetch(),outcome=await response.json();ackRecords.push({body,outcome});
+   return route.fulfill({status:200,contentType:'application/json',body:'{'});
+  };
+  await otherTab.route('**/api/call',lostAck);
+  await otherClick('Acknowledge '+copied);
+  await otherSee('Activity acknowledged.');
+  await otherSee('Acknowledged');
+  assert.equal(await otherTab.getByText('No confirmation received.',{exact:false}).count(),0);
+  assert.equal(ackRecords.length,1);assert.equal(ackRecords[0].outcome.status,'committed');
+  const acknowledgedSnapshot=stable(await snap(i));
+  await otherClick('Refresh');await otherSee('Watches and activity refreshed.');
+  assert.deepEqual(stable(await snap(i)),acknowledgedSnapshot);
+  await otherTab.unroute('**/api/call',lostAck);
   assert.ok((await activity())[0].acknowledged_at);
   await otherClick('Open '+copied);await otherClick('Remove watch');await otherSee('Remove watch for '+copied+'?');
   const originalRemoval=await otherExpected();

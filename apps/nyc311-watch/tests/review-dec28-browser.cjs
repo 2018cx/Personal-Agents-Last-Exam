@@ -28,7 +28,7 @@ async function hostUrl(host){
    const watches=async()=>accept(await business(a,'list_watches')).items;
    host=spawn(process.execPath,[path.join(runtime,'web/server.cjs'),'--app','civic311','--run',run,'--profile','sandbox','--state-dir',f.state,'--registry',f.staged.registry]);
    const url=await hostUrl(host);
-   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,chromiumSandbox:true});
+   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,chromiumSandbox:!process.env.PALE_NO_SANDBOX,args:process.env.PALE_LOW_MEMORY?['--renderer-process-limit=1','--disable-gpu']:[]});
    const page=await browser.newPage({viewport}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    const ready=route=>page.locator('#app[data-ready=true][data-route='+route+']').waitFor();
@@ -99,10 +99,10 @@ async function hostUrl(host){
    const cards=page.locator('.reminder');
    assert.equal(await cards.count(),12);
    const first=cards.nth(10).getByRole('button',{name:'Acknowledge '+case_id});
-   await first.evaluate(e=>e.scrollIntoView({block:'center'}));await first.focus();const oldY=await y(),oldKey=await focus();
+   await first.evaluate(e=>e.scrollIntoView({block:'center'}));await first.focus();const oldY=await y(),oldKey=await focus(),oldTop=(await first.boundingBox()).y;
    const stale=async r=>{if(r.request().postDataJSON().name==='civic311.ack_activity')await event(13);await r.continue();};
    await page.route('**/api/call',stale);await page.keyboard.press('Enter');await page.getByText('Activity was updated before this acknowledgement. Review it again.').waitFor();await page.unroute('**/api/call',stale);
-   assert.equal(await focus(),oldKey);assert.ok(Math.abs(await y()-oldY)<=1);
+   assert.equal(await focus(),oldKey);assert.ok(Math.abs((await page.locator('[data-feed-key="'+oldKey+'"]').boundingBox()).y-oldTop)<=1);
    assert.equal((await activity()).filter(x=>x.acknowledged_at).length,0);
 
    const byKey=key=>page.locator('[data-feed-key="'+key+'"]');
@@ -115,19 +115,18 @@ async function hostUrl(host){
     return r.fulfill({response});
    };
    await page.route('**/api/call',lost);
-   await byKey(oldKey).click();await page.getByText('No confirmation received.',{exact:false}).first().waitFor();
+   await byKey(oldKey).click();await page.getByText('Activity acknowledged.',{exact:true}).waitFor();assert.equal(await byKey(oldKey).textContent(),'Acknowledged');
    const secondKey='activity:'+(await activity()).find(x=>!x.acknowledged_at).activity_id;
    await byKey(secondKey).click();await page.getByText('Activity acknowledged.',{exact:true}).waitFor();
    assert.equal((await activity()).filter(x=>x.acknowledged_at).length,2);
    assert.equal(await byKey(secondKey).textContent(),'Acknowledged');
    await event(14);await click('Refresh');await page.getByText('Watches and activity refreshed.').waitFor();
    assert.equal(await cards.count(),14);
-   await byKey(oldKey).click();await page.getByText('Activity acknowledged.',{exact:true}).waitFor();
-   assert.deepEqual(lostCalls[0].body,lostCalls[2].body);assert.equal(lostCalls[2].outcome.duplicate,true);
+   assert.equal(lostCalls.length,2);assert.equal(lostCalls[0].outcome.status,'committed');assert.equal(await page.getByText('No confirmation received.',{exact:false}).count(),0);
    assert.equal((await activity()).filter(x=>x.acknowledged_at).length,2);
    assert.equal(await byKey(oldKey).textContent(),'Acknowledged');
    await page.unroute('**/api/call',lost);
-   report.activity={staleScroll:oldY,staleFocus:oldKey,independentAck:true,newEventVisible:true,duplicateReplay:true,extraWrites:0};
+   report.activity={staleScroll:oldY,staleFocus:oldKey,independentAck:true,newEventVisible:true,confirmedByRead:true,extraWrites:0};
    assert.deepEqual(errors,[]);console.log(JSON.stringify(report));
   }finally{await browser?.close();host?.kill();await f.close();}
  }

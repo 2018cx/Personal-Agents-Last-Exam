@@ -31,7 +31,7 @@ async function hostUrl(host){
    assert.equal(records.length,5);
    host=spawn(process.execPath,[path.join(runtime,'web/server.cjs'),'--app','civic311','--run',run,'--profile','sandbox','--state-dir',f.state,'--registry',f.staged.registry]);
    const url=await hostUrl(host);
-   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,chromiumSandbox:true});
+   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,chromiumSandbox:!process.env.PALE_NO_SANDBOX,args:process.env.PALE_LOW_MEMORY?['--renderer-process-limit=1','--disable-gpu']:[]});
    const page=await browser.newPage({viewport}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    const ready=route=>page.locator('#app[data-ready=true][data-route='+route+']').waitFor();
@@ -72,7 +72,7 @@ async function hostUrl(host){
    const result={viewport,chromium:browser.version(),listURL:listURL.split('#')[1],detailY,listBefore,listAfter,listAgain,listReload,rowBefore:rowBefore.y,rowAfter:rowAfter.y,activityBefore,activityAfter,activityCardBefore,activityCardAfter,activityMax,acknowledgedId:after.at(-1).activity_id,errors};
    if(!baseline){
     // The first response is deliberately truncated only after Core commits.
-    // Retry must reuse its envelope and refresh this card without navigation.
+    // Authoritative read must reconcile the committed acknowledgement without another write.
     const retryCard=page.locator('.reminder').nth(3),retryButton=retryCard.getByRole('button',{name:'Acknowledge '+case_id}),calls=[];
     const intercept=async route=>{
      const body=route.request().postDataJSON();
@@ -83,16 +83,15 @@ async function hostUrl(host){
     };
     await page.route('**/api/call',intercept);
     await retryButton.evaluate(e=>e.scrollIntoView({block:'center'}));
-    await retryButton.click();await retryCard.getByText('No confirmation received.',{exact:false}).waitFor();
     const retryBefore=await y();await retryButton.click();await page.getByText('Activity acknowledged.',{exact:true}).waitFor();await retryButton.waitFor({state:'detached'});await retryCard.getByText('Acknowledged',{exact:true}).waitFor();
     await page.waitForTimeout(150);const retryAfter=await y();
     await page.unroute('**/api/call',intercept);
-    assert.equal(calls.length,2);assert.deepEqual(calls[0].body,calls[1].body);assert.equal(calls[0].outcome.status,'committed');assert.equal(calls[1].outcome.duplicate,true);
+    assert.equal(calls.length,1);assert.equal(calls[0].outcome.status,'committed');assert.equal(await retryCard.getByText('No confirmation received.',{exact:false}).count(),0);
     const retried=accept(await business(a,'list_activity')).items;
     assert.equal(retried.filter(x=>x.acknowledged_at).length,2);
     assert.ok(retried[3].acknowledged_at);
     assert.ok(Math.abs(retryAfter-retryBefore)<=1);
-    result.retry={scrollBefore:retryBefore,scrollAfter:retryAfter,duplicate:true,acknowledgedId:retried[3].activity_id};
+    result.retry={scrollBefore:retryBefore,scrollAfter:retryAfter,confirmedByRead:true,acknowledgedId:retried[3].activity_id};
    }
    results.push(result);console.log(JSON.stringify(result));assert.deepEqual(errors,[]);
    if(baseline){assert.ok(Math.abs(listAfter-listBefore)>100);assert.equal(activityAfter,0)}
