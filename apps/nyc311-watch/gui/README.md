@@ -49,11 +49,10 @@ version and payload. Only explicit confirmation calls a write tool.
 
 ## Keyboard and live updates
 
-Page changes focus the destination heading or the relevant control. Keyboard
+Page changes focus the destination heading or the relevant control. Search and filter submission focus the results; unsaved lookup filters remain visibly selected while paging the same applied results. The Service Requests breadcrumb carries the originating lookup filters and offset. Scroll position is written once after scrolling pauses and flushed before app navigation, not on each scroll event. Keyboard
 borough selection keeps focus on the marker and pagination targets the
 results. The activity view pairs watch and activity reads from the same
 revision, on entry, every five seconds while visible, when the window regains
 focus or visibility, and on Refresh. It keeps the focused item when the list
 changes and leaves the header field in place. No other route runs background
-reads. A write in flight or a pending retry prevents an activity refresh
-from replacing the action.
+reads. A write in flight briefly prevents a background refresh. A missing acknowledgement response preserves that reminder’s original write envelope for an explicit retry; paired reads, new events and actions on other reminders continue normally. Acknowledged status is read back independently while the retry remains accessible. Stale acknowledgements are refreshed in place with surviving focus and scroll, without blaming an unrelated browser window.
