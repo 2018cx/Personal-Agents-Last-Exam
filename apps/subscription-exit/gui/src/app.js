@@ -12,6 +12,7 @@ css.replaceSync(`
 .se-intro{display:grid;gap:6px}.se-muted{color:var(--muted);font-size:14px}.se-card{padding:21px 24px;border:1px solid var(--line);border-radius:14px;background:#242424;display:grid;gap:12px;min-width:0}.se-primary-card{border-top:6px solid #a9c9b5}.se-primary-card h3{font-size:clamp(27px,5vw,39px);letter-spacing:-.045em;line-height:1.08}
 .se-pill{background:#385147;color:#d4ffdf;width:max-content;max-width:100%;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}.se-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.se-data{display:grid;gap:4px;background:var(--soft);padding:11px 13px;border-radius:9px}.se-data strong{font-size:15px;overflow-wrap:anywhere}
 .se-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.se-main button{border-radius:999px;padding:9px 17px;background:#242424;color:white;border:1px solid #858585;font-weight:700;min-height:44px}.se-main button:hover,.se-head-note:hover{background:#3b3b3b}.se-main button:focus-visible,.se-head-note:focus-visible{outline:2px solid #77f1a2;outline-offset:3px}
+.se-final-actions{display:grid;justify-items:end;gap:12px}.se-final-actions>.se-actions{justify-content:flex-end;width:100%}.se-local-notice{flex-basis:100%;width:100%;box-sizing:border-box;overflow-wrap:anywhere}
 .se-main button:disabled{opacity:.65;cursor:default}
 .se-main .se-primary{background:#1ed760;color:#000;border-color:transparent}.se-main .se-primary:hover{background:#5bef8d}.se-main .se-danger{background:#f7f7f7;color:#111;border-color:transparent}.se-main .se-danger:hover{background:white}
 .se-free-payment .se-main{gap:0}.se-free-payment .se-main h1{font-size:clamp(32px,6vw,48px);margin:54px 0 34px}.se-main .se-payment-back{width:48px;height:48px;padding:0;justify-self:start;border:0;font-size:29px;line-height:1}.se-payment-plan{width:min(100%,400px);box-sizing:border-box;padding:15px 16px 0;border-radius:6px;background:#242424}.se-payment-plan p{margin:0 0 14px}.se-main .se-payment-plan button{background:transparent;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;padding:10px 0}.se-main .se-payment-plan button:hover{background:var(--soft)}.se-payment-empty{text-align:center;margin:46px 0 0}.se-payment-empty p{margin:12px 0 0;font-size:14px}.se-empty{padding:42px 12px;text-align:center;color:var(--muted)}.se-group-actions button span:first-child{margin-left:0}.se-back-row{justify-self:start}.se-table{width:100%;border-collapse:collapse;table-layout:fixed}.se-table td,.se-table th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.se-table td{vertical-align:top}.se-table td .se-muted{margin:4px 0 0}.se-table th{color:var(--muted)}.se-table tr:last-child td{border-bottom:0}
@@ -41,7 +42,7 @@ let csrf,allowed=new Set(),draft=null,result=null,view='account',generation=0,wr
 const possible=n=>allowed.has(prefix+n);
 const say=(s,error=false)=>{message.textContent=s;message.classList.toggle('se-error',error);};
 const button=(label,fn,cls='')=>el('button',{type:'button',class:cls,onclick:()=>Promise.resolve().then(fn).catch(e=>say(friendly(e),true))},label);
-const friendly=e=>({
+const friendly=(e,read=false)=>read?'We could not load this page. Check your connection and try again.':({
  stale_version:'Your account changed while you were reviewing. Check the current plan below before continuing.',
  stale_preview:'This change is no longer available. Check your current plan below.',
  period_outside_scenario:'Billing details and subscription changes are currently unavailable.',
@@ -124,7 +125,11 @@ function write(bar,label,op,args,version,token,done,cls='se-primary'){
     await display('manage',{error:friendly(e)},'replace');
    }else{
     b.disabled=false;b.textContent='Retry '+label;
+    // Keep the exact pending request, and place uncertainty next to its retry.
+    // Do not re-enable competing changes while the result is unknown.
+    message.classList.add('se-local-notice');bar.append(message);
     say('We did not get a response. Retry this request or check your subscription activity.',true);
+    b.focus({preventScroll:true});bar.scrollIntoView({block:'nearest',inline:'nearest'});
    }
    return;
   }finally{writing=false;}
@@ -199,8 +204,9 @@ function syncRoute(target,mode){
  }
  if(location.hash===next)return;
  const from=parseRoute();
+ if(mode==='push')history.replaceState({...history.state,seScroll:window.scrollY},'',location.href);
  const previousStep=mode==='push'&&ref&&from.ref===ref&&from.epoch===routeEpoch?from.page:null;
- history[mode==='replace'?'replaceState':'pushState']({previousStep},'',next);
+ history[mode==='replace'?'replaceState':'pushState']({previousStep,previousPage:mode==='push'?from.page:null},'',next);
 }
 function backStep(target){
  // Only traverse an actual predecessor for this same draft. A pasted link
@@ -224,7 +230,11 @@ function changeDetails(x,cancel,effectiveDate=x.entitlement.period_end){
 function faq(question,answer){
  return el('details',{class:'se-faq'},el('summary',{},question),el('p',{},answer));
 }
-const backToAccount=()=>button('Back to account',()=>display('account'),'se-back-row');
+function returnAccount(){
+ if(history.state?.previousPage==='account')history.back();
+ else return display('account');
+}
+const backToAccount=()=>button('Back to account',returnAccount,'se-back-row');
 const libraryNote='Your favourites remain in your library.';
 function nextStep(page){return button('Continue',()=>display(page),'se-primary');}
 // A new screen may put a different action under the preceding click.
@@ -232,6 +242,7 @@ function nextStep(page){return button('Continue',()=>display(page),'se-primary')
 const STEP_GUARD_MS=550;
 let renderedHash;
 async function display(target=view,notice='',mode='push',route=null){
+ const restoreScroll=mode==='read'&&Number.isFinite(history.state?.seScroll)?history.state.seScroll:0;
  if(route?.unknown||route?.legacy)history.replaceState(null,'',href(target));
  else syncRoute(target,mode);
  const transitioning=renderedHash!==undefined;
@@ -239,6 +250,7 @@ async function display(target=view,notice='',mode='push',route=null){
  if(route?.unknown)notice='Page not found. Here is your account overview.';
  view=target;const token=++generation;
  const keyboardNav=document.activeElement?.matches('button:focus-visible,a:focus-visible,input:focus-visible');
+ message.classList.remove('se-local-notice');
  area.replaceChildren(heading(titles[target]),message);say('');
  try{
   const x=await call('read_status');if(token!==generation)return;
@@ -261,7 +273,7 @@ async function display(target=view,notice='',mode='push',route=null){
   if(target==='account'){
    const row=(label,page)=>{const b=button(label,()=>display(page),'se-overview-row');b.append(el('span',{'aria-hidden':'true'},'›'));return b;};
    const group=(title,...controls)=>card(title,el('div',{class:'se-group-actions'},...controls));
-   area.replaceChildren(heading('Account overview',freshFree?'':x.account_name),...(freshFree?[premiumOffer(x)]:[]),planCard(x),
+   area.replaceChildren(heading('Account overview',freshFree?'':x.account_name),...(freshFree&&Date.parse(x.virtual_now)<Date.parse('2027-01-01T00:00:00Z')?[premiumOffer(x)]:[]),planCard(x),
     group('Subscription',row('Manage subscription','manage')),
     group('Payment',row('View order history','billing')),
     group('Security',row('Account security','security')),
@@ -276,7 +288,7 @@ async function display(target=view,notice='',mode='push',route=null){
      el('div',{class:'se-plan-details'},el('h3',{},'Subscription options'),
       muted('There is no paid plan to cancel.'),
       el('ul',{},rows.map(row=>el('li',{},el('span',{'aria-hidden':'true'},'✓'),row))),
-      button('Back to account',()=>display('account'),'se-return-account'))),message);
+      button('Back to account',returnAccount,'se-return-account'))),message);
   }else if(target==='manage'){
    area.append(planCard(x));
    const ongoing=x.open_previews.at(-1);
@@ -299,7 +311,7 @@ async function display(target=view,notice='',mode='push',route=null){
   }else if(target==='billing'){
    const billing=stateHistory(x).filter(r=>r.amount_minor!==undefined);
    if(freshFree&&!billing.length){
-    const back=button('‹',()=>display('account'),'se-payment-back');back.setAttribute('aria-label','Back to account');
+    const back=button('‹',returnAccount,'se-payment-back');back.setAttribute('aria-label','Back to account');
     area.replaceChildren(back,el('h1',{},'Payment history'),
      el('section',{class:'se-payment-plan','aria-label':'Current subscription'},
       el('p',{},'You are currently on our free service.'),button('View plans',()=>display('plans'))),
@@ -382,14 +394,17 @@ async function display(target=view,notice='',mode='push',route=null){
      card('What happens next',changeDetails(x,cancel),el('p',{},cancel?'Your plan will change to Free on '+date(e.period_end)+' (UTC).':'Your '+x.plan.name+' plan will continue after '+date(e.period_end)+' (UTC) at '+price(x.plan)+' per month.'),
       faq('What happens to my saved favourites?',libraryNote)),
      card('Review your decision',el('p',{},cancel?'Nothing changes until you confirm. After scheduling, you can withdraw the cancellation from Manage subscription before paid access ends.':'Confirming removes the scheduled end of your paid access. If you leave this review, the cancellation remains scheduled.'),
-      actions(yes,cancel?button('Back',()=>backStep('reason')):'',back)),message);
+      // Keep both final write controls physically separate from the left-hand
+      // Continue/Withdraw on the preceding page; no delay is needed to distinguish intent.
+      el('div',{class:'se-final-actions'},yes,back),cancel?actions(button('Back',()=>backStep('reason'))):null),message);
    }
   }
   if(notice)say(notice.error||notice,Boolean(notice.error));
  }catch(e){
   if(token===generation){
-   say(friendly(e),true);
-   area.append(actions(button('Reload plan',()=>display('manage','','replace')),backToAccount()));
+   say(friendly(e,true),true);
+   // Preserve the requested route, including the preview/receipt reference.
+   area.append(actions(button('Reload plan',()=>display(target,notice,'read',parseRoute())),backToAccount()));
   }
  }finally{
   if(token===generation){
@@ -408,7 +423,7 @@ async function display(target=view,notice='',mode='push',route=null){
    if(keyboardNav)title.classList.add('se-keyboard');
    title.focus({preventScroll:true});
    document.title=title.textContent+' · Echo Arbor';
-   window.scrollTo({left:0,top:0,behavior:'instant'});
+   window.scrollTo({left:0,top:restoreScroll,behavior:'instant'});
   }
  }
 }
@@ -421,4 +436,4 @@ async function init(){
  window.addEventListener('popstate',restore);window.addEventListener('hashchange',restore);
  const route=parseRoute();await display(route.page,'','read',route);
 }
-init().catch(e=>{area.append(message);say(friendly(e),true);});
+init().catch(e=>{area.append(message);say(friendly(e,true),true);});
