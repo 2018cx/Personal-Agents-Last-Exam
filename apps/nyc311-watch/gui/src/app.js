@@ -136,15 +136,34 @@ const sameWatch=(a,b)=>a===b||!!(a&&b&&a.id===b.id&&a.version===b.version&&
 const watchState=(target,watch,expected)=>({target,watch,expected});
 const retryConfirmation='The account was updated. Review this confirmation and try again.';
 const ownWatchChanges=new Map();
+function rememberOwnWatch(caseId,epoch,before,after){
+ const list=ownWatchChanges.get(caseId)??[];
+ list.push({epoch,before,after});ownWatchChanges.set(caseId,list);
+}
+function isOwnWatchChange(caseId,prior,snapshot,expected){
+ if(prior.expected?.epoch!==expected.epoch)return false;
+ const list=ownWatchChanges.get(caseId)??[];
+ let cursor,started=false;
+ for(const item of list){
+  if(item.epoch!==expected.epoch){started=false;continue;}
+  if((started&&sameWatch(cursor,item.before))||sameWatch(prior.watch,item.before)){
+   cursor=item.after;started=true;
+   if(sameWatch(cursor,snapshot))return true;
+  }else started=false;
+ }
+ return false;
+}
 let previewActivation;
 function separatePreviewConfirmation(){
- const p=previewActivation,action=out.querySelector('[data-watch-confirm]');
- if(!p||!action)return;
- const r=action.getBoundingClientRect();
- // Keep the second destructive action outside the previous pointer area,
- // even when a repeat click occurs after the gesture guard has expired.
- if(p.x>=r.left-24&&p.x<=r.right+24&&p.y>=r.top-24&&p.y<=r.bottom+24){
-  action.style.marginBlockStart=Math.ceil(p.y-r.top+40)+'px';
+ const p=previewActivation,panel=out.querySelector('.form-panel');
+ if(!p||!panel)return;
+ const rects=[...panel.querySelectorAll('button')].map(action=>action.getBoundingClientRect());
+ if(!rects.length)return;
+ // Keep every preview action, including discard and Back, outside the old
+ // pointer area even after the short gesture guard has expired.
+ const top=Math.min(...rects.map(r=>r.top)),bottom=Math.max(...rects.map(r=>r.bottom));
+ if(p.y>=top-24&&p.y<=bottom+24&&rects.some(r=>p.x>=r.left-24&&p.x<=r.right+24)){
+  panel.style.paddingBlockStart=(parseFloat(getComputedStyle(panel).paddingBlockStart)+Math.ceil(p.y-top+40))+'px';
  }
 }
 function repeatedPreviewPointer(event){
@@ -161,7 +180,7 @@ function confirmation(panel,caption,operation,params,version,done,token,watch,ac
   busy=true;action.disabled=true;error.textContent='';
   try{
    const result=await call(operation,args);finished=true;delete panel.dataset.retry;
-   if(operation==='save_watch'||operation==='remove_watch')ownWatchChanges.set(id,{before:watch,after:operation==='save_watch'?watchSnapshot(result.watch):null});
+   if(operation==='save_watch'||operation==='remove_watch')rememberOwnWatch(id,version.epoch,watch,operation==='save_watch'?watchSnapshot(result.watch):null);
   }catch(e){
    if(token!==step||!panel.isConnected)return;
    if(!e.known){
@@ -361,8 +380,7 @@ async function watchView(token){
  const prior=history.state;
  // Core's account version still guards each write; navigation tracks only this watch.
  if(prior?.target===c.case_id&&!sameWatch(prior.watch,snapshot)){
-  const own=ownWatchChanges.get(c.case_id);
-  const ownChange=own&&sameWatch(own.before,prior.watch)&&sameWatch(own.after,snapshot);
+  const ownChange=isOwnWatchChange(c.case_id,prior,snapshot,expected);
   if(ownChange)draft=w?ordered(w.change_types):[];
   return navTo(page==='Remove watch'?'Remove watch':'Watch settings',ownChange?'Your watch was updated.':changedWatch,{replace:true,state});
  }
@@ -379,7 +397,7 @@ async function watchView(token){
   if(!draft.length){out.append(el('p',{class:'empty'},'No changes selected. Choose changes before previewing.'),btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state})));return;}
   const preview=el('section',{class:'form-panel'},el('h3',{},'Review watch for '+c.case_id),
     el('ul',{},draft.map(x=>el('li',{},label[x]))),el('p',{},'Updates will appear under Watches and activity.'),
-    section(btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state})),btn('Discard preview',()=>navTo('Case','Nothing saved.'))));
+    section(btn('Back to watch settings',event=>{if(!repeatedPreviewPointer(event))return navTo('Watch settings',undefined,{state})}),btn('Discard preview',event=>{if(!repeatedPreviewPointer(event))return navTo('Case','Nothing saved.')})));
   out.append(preview);
   const confirm=confirmation(preview,'Confirm watch','save_watch',{id:c.case_id,change_types:draft,...(w?{watch_id:w.watch_id}:{})},expected,()=>navTo('Case','Watch saved.',{replace:true}),token,snapshot);
   confirm.dataset.watchConfirm='true';return;
@@ -402,16 +420,19 @@ async function watchView(token){
 }
 // Only a visible activity page owns a refresh cycle. Drafts and requests
 // awaiting a retry are never replaced by background work.
-let refreshFeed=null;const pendingAcks=new Map();
+let refreshFeed=null;const pendingAcks=new Map(),ackNotices=new Map();
 function checkFeed(){
  if(document.visibilityState==='visible')void refreshFeed?.();
 }
 async function dashboard(token){
- let reading=false,requested=false,pending=false,previous;
+ let reading=false,requested=false,pending=false,previous,protectedPointer;
  const refresh=btn('Refresh',()=>read(true));
  const content=el('div',{class:'feed'});
+ content.addEventListener('pointermove',event=>{
+  if(protectedPointer&&Math.hypot(event.clientX-protectedPointer.x,event.clientY-protectedPointer.y)>=24)protectedPointer=null;
+ });
  const current=()=>token===step&&page==='Watches and activity'&&!busy;
- async function read(manual=false,afterWrite=false){
+ async function read(manual=false,afterWrite=false,anchor=null){
   if(!current())return;
   requested ||= manual;
   if(reading){pending ||= afterWrite;return;}
@@ -419,7 +440,10 @@ async function dashboard(token){
   try{
    const [w,a]=await pairedRead(token,()=>call('list_watches'),()=>call('list_activity'));
    if(!current())return;
-   const signature=JSON.stringify([w.version,w.items,a.items,[...pendingAcks.keys()]]);
+   // A fresh authoritative read resolves a lost response without sending
+   // another request when the acknowledgement already exists.
+   for(const x of a.items)if(x.acknowledged_at){pendingAcks.delete(x.activity_id);ackNotices.delete(x.activity_id);}
+   const signature=JSON.stringify([w.version,w.items,a.items,[...pendingAcks.keys()],[...ackNotices]]);
    if(previous!==signature){
     const focused=document.activeElement,scrollY=window.scrollY;
     const restore=content.contains(focused);
@@ -433,42 +457,54 @@ async function dashboard(token){
     const activity=el('section',{class:'activity-block'},el('h3',{id:'activity',tabindex:'-1'},'Activity'));
     if(!a.items.length)activity.append(el('p',{class:'empty'},'No activity yet.'));
     else for(const x of a.items){
-     const card=el('section',{class:'reminder'},el('h4',{},x.case_id+' · '+label[x.change_type]),el('p',{},x.message),el('p',{},date(x.at)));
+     const card=el('section',{class:'reminder','data-activity-id':x.activity_id},el('h4',{},x.case_id+' · '+label[x.change_type]),el('p',{},x.message),el('p',{},date(x.at)));
      const retry=pendingAcks.get(x.activity_id);
-     if(x.acknowledged_at)card.append(el('p',{class:'acknowledged',tabindex:'-1',...(retry?{}:{'data-feed-key':'activity:'+x.activity_id})},'Acknowledged'));
-     if(has('ack_activity')&&(!x.acknowledged_at||retry)){
-      const ack=btn('Acknowledge '+x.case_id,async()=>{
+     if(x.acknowledged_at)card.append(el('p',{class:'acknowledged',tabindex:'-1','data-feed-key':'activity:'+x.activity_id},'Acknowledged'));
+     if(has('ack_activity')&&!x.acknowledged_at){
+      const ack=btn('Acknowledge '+x.case_id,async event=>{
        if(busy||!card.isConnected)return;
+       // A quick repeat in the same screen area must not write to a
+       // different reminder even if the browser cannot fully restore position.
+       const pp=protectedPointer;
+       if(event.detail>0&&pp&&pp.id!==x.activity_id&&Math.hypot(event.clientX-pp.x,event.clientY-pp.y)<24)return;
+       protectedPointer=null;
        const args=pendingAcks.get(x.activity_id)??{id:x.activity_id,expected_version:a.version,request_id:crypto.randomUUID()};
        const wasFocused=document.activeElement===ack;
-       const scrollY=window.scrollY;
+       const anchor={id:x.activity_id,top:ack.getBoundingClientRect().top,cardTop:card.getBoundingClientRect().top};
        busy=true;ack.disabled=true;
        let message;
        try{
-        await call('ack_activity',args);pendingAcks.delete(x.activity_id);message='Activity acknowledged.';
+        await call('ack_activity',args);pendingAcks.delete(x.activity_id);ackNotices.delete(x.activity_id);message='Activity acknowledged.';
        }catch(e){
         if(!e.known){
-         pendingAcks.set(x.activity_id,args);message='No confirmation received. Try again to check this same request.';
+         pendingAcks.set(x.activity_id,args);message='No confirmation received. Try again to check this same request.';ackNotices.set(x.activity_id,message);
         }else{
          pendingAcks.delete(x.activity_id);
          message=['stale_version','not_found','already_acknowledged'].includes(e.code)?'Activity was updated before this acknowledgement. Review it again.':'This change is unavailable. Refresh and try again.';
+         ackNotices.set(x.activity_id,message);
+         if(event.detail>0)protectedPointer={id:x.activity_id,x:event.clientX,y:event.clientY};
         }
        }finally{busy=false;ack.disabled=false;}
        if(token===step&&card.isConnected){
         // Use a fresh paired read without replacing the page or its scroll/focus.
         while(reading&&token===step)await new Promise(resolve=>setTimeout(resolve,20));
-        await read(false,true);say(message);
+        await read(false,true,anchor);
+        const target=[...content.querySelectorAll('[data-feed-key]')].find(e=>e.dataset.feedKey==='activity:'+x.activity_id);
+        // If the read confirms an acknowledged state after an uncertain
+        // response, remove the warning everywhere, including the live region.
+        if(target?.classList.contains('acknowledged'))message='Activity acknowledged.';
+        // A card-local alert is enough for a refusal; avoid two identical alerts.
+        say(ackNotices.has(x.activity_id)?'':message);
         if(wasFocused&&token===step&&document.activeElement===document.body){
          const target=[...content.querySelectorAll('[data-feed-key]')].find(e=>e.dataset.feedKey==='activity:'+x.activity_id)||document.getElementById('activity');
          target?.focus({preventScroll:true});
         }
-        if(token===step)window.scrollTo(0,scrollY);
-        // A read failure must leave the retry possible and visible.
-        if(pendingAcks.has(x.activity_id)&&card.isConnected)error.textContent=message;
+        // If the refresh failed, preserve the old card and its actionable notice.
+        if(ackNotices.has(x.activity_id)&&card.isConnected)error.textContent=message;
        }
       });
       ack.className='primary';ack.dataset.feedKey='activity:'+x.activity_id;
-      const error=el('p',{role:'alert',class:'form-error'},retry?'No confirmation received. Try again to check this same request.':'');
+      const error=el('p',{role:'alert',class:'form-error'},ackNotices.get(x.activity_id)??(retry?'No confirmation received. Try again to check this same request.':''));
       card.append(ack,error);
      }
      activity.append(card);
@@ -480,6 +516,14 @@ async function dashboard(token){
     }
     if(previous)say('Watches and activity updated.');
     window.scrollTo(0,scrollY);
+    if(anchor){
+     const card=[...content.querySelectorAll('[data-activity-id]')].find(e=>e.dataset.activityId===anchor.id);
+     if(card){
+      const action=card.querySelector('button[data-feed-key]');
+      const delta=(action??card).getBoundingClientRect().top-(action?anchor.top:anchor.cardTop);
+      window.scrollBy(0,delta);
+     }
+    }
     previous=signature;
    }
    if(requested)say('Watches and activity refreshed.');
@@ -507,7 +551,11 @@ async function show(next=page,message,scrollY=0){
   if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
  heading.textContent=titles[page];lead.textContent=summaries[page];lead.hidden=!lead.textContent;root.dataset.route=routeNames[page];
- crumb.replaceChildren('Home / ',el('a',{href:href('Lookup'),onclick:e=>{e.preventDefault();id=null;void navTo('Lookup').then(()=>focusTarget('matches'));}},'Service Requests'));
+ crumb.replaceChildren('Home / ',el('a',{href:next==='Not found'?'#/lookup':href('Lookup'),onclick:e=>{
+  e.preventDefault();
+  if(next==='Not found'){void toLookup('lookup-number');return;}
+  id=null;void navTo('Lookup').then(()=>focusTarget('matches'));
+ }},'Service Requests'));
  if(['Watch settings','Watch preview','Remove watch'].includes(next)&&id)
   crumb.append(' / ',el('a',{href:href('Case'),onclick:e=>{e.preventDefault();void navTo('Case')}},'Service Request Status'));
  if(next!=='Lookup')crumb.append(' / '+titles[next]);
