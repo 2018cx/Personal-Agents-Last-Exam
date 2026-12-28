@@ -84,7 +84,7 @@ async function hostUrl(host){
     await page.route('**/api/call',intercept);
     await retryButton.evaluate(e=>e.scrollIntoView({block:'center'}));
     await retryButton.click();await retryCard.getByText('No confirmation received.',{exact:false}).waitFor();
-    const retryBefore=await y();await retryButton.click();await retryCard.getByText('Acknowledged',{exact:true}).waitFor();
+    const retryBefore=await y();await retryButton.click();await page.getByText('Activity acknowledged.',{exact:true}).waitFor();await retryButton.waitFor({state:'detached'});await retryCard.getByText('Acknowledged',{exact:true}).waitFor();
     await page.waitForTimeout(150);const retryAfter=await y();
     await page.unroute('**/api/call',intercept);
     assert.equal(calls.length,2);assert.deepEqual(calls[0].body,calls[1].body);assert.equal(calls[0].outcome.status,'committed');assert.equal(calls[1].outcome.duplicate,true);

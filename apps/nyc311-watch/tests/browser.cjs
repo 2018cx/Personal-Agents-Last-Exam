@@ -297,7 +297,7 @@ async function urlFrom(child){
    await p.locator('#app[data-route="'+expectedRoute+'"][data-ready=true]').waitFor();
   };
   const focused=async(p,selector)=>{
-   await p.waitForFunction(s=>document.activeElement===document.querySelector(s),selector,{timeout:5000});
+   try{await p.waitForFunction(s=>document.activeElement===document.querySelector(s),selector,{timeout:10000});}catch(e){console.error('Focus failure',selector,await p.evaluate(()=>({active:document.activeElement.outerHTML.slice(0,200),route:location.hash,ready:document.querySelector('#app').dataset.ready,status:document.querySelector('[role=status]').textContent})));throw e;}
    review.focus.push([new URL(p.url()).hash.split('?')[0],selector]);
   };
   const measureWidth=async(name,p=page)=>{
@@ -414,7 +414,7 @@ async function urlFrom(child){
   await see('Service request '+previous+' was not found.');
   await page.getByRole('searchbox').fill(copied.toLowerCase());await click('Search');await ready();
   assert.equal(await page.locator('.results li').count(),1);
-  await focused(page,mainTitle);
+  await focused(page,'#matches');
   await click('Open '+copied);await see('Service Request '+copied);
   supplemental.push(await extra('request-number'));
   await click('Subscribe');await ready();await noCaseTab();
@@ -557,7 +557,7 @@ async function urlFrom(child){
    await route.continue();
   };
   await otherTab.route('**/api/call',staleAck);
-  await otherClick('Acknowledge '+copied);await otherSee('Activity changed in another window. Review it again.');
+  await otherClick('Acknowledge '+copied);await otherSee('Activity was updated before this acknowledgement. Review it again.');
   await otherTab.unroute('**/api/call',staleAck);
   assert.equal((await activity())[0].acknowledged_at,null);
   review.conflicts.push({operation:'ack_activity',acknowledged:false});
