@@ -76,6 +76,133 @@ async function main(){
    await page.goto(host.accessUrl);try {await text('Search the cooperative catalog');} catch (error) {console.error(JSON.stringify({status:await page.locator('body').innerText(),errors}));throw error;}
    return {agent,page,press,text,data,screen,apply,errors,host,close:()=>Promise.allSettled([page.close(),agent.close(),infra.close(),host.close()])};
   }
+  // Dec 28 reviewer repros: physical discard, history/draft, focus, stale
+  // revalidation, and separate committed-write/read failure. Core readbacks
+  // are independent of the browser and all tests use the actual Web Host.
+  if(process.env.PALE_LENDING_DEC28_ONLY==='1'){
+   for(const width of [390,1280]){
+    const height=width===390?844:850;
+    const r=await boot('dec28-catalog-'+width,'evaluation',undefined,{viewport:{width,height},hasTouch:width===390});
+    try{
+     await r.page.getByLabel('Results per page').selectOption('48');
+     await r.page.waitForFunction(()=>document.querySelectorAll('.item-grid .record').length>=40);
+     const item=r.page.locator('.item-grid .record').nth(39),open=item.getByRole('button');
+     const label=await open.textContent();
+     await open.scrollIntoViewIfNeeded();
+     const scroll=await r.page.evaluate(()=>scrollY);
+     assert.ok(scroll>1000);
+     const writes=await r.page.evaluate(async()=>{
+      const original=history.replaceState.bind(history);let n=0;
+      history.replaceState=(...args)=>{n++;return original(...args);};
+      try{for(let i=0;i<220;i++)window.dispatchEvent(new Event('scroll'));await new Promise(r=>setTimeout(r,450));return n;}
+      finally{history.replaceState=original;}
+     });
+     assert.ok(writes<=2,'coalesced history writes for 220 scroll events');
+     const search=r.page.getByRole('searchbox');await search.evaluate(n=>{n.value='unsent draft';n.dispatchEvent(new Event('input',{bubbles:true}));});
+     await open.click();await r.page.getByRole('button',{name:'Back to catalog'}).waitFor();
+     await r.page.goBack();await open.waitFor();
+     assert.equal(await search.inputValue(),'unsent draft');
+     assert.ok(Math.abs(await r.page.evaluate(()=>scrollY)-scroll)<3,'browser Back scroll');
+     await open.click();await r.page.getByRole('button',{name:'Back to catalog'}).click();
+     await open.waitFor();assert.equal(await search.inputValue(),'unsent draft');
+     assert.ok(Math.abs(await r.page.evaluate(()=>scrollY)-scroll)<3,'app Back scroll');
+     const credit=item.getByRole('link',{name:/Photo credit/});
+     await credit.scrollIntoViewIfNeeded();const creditScroll=await r.page.evaluate(()=>scrollY);
+     await credit.click();await r.page.getByRole('heading',{name:'Catalog credits'}).waitFor();
+     await r.page.getByRole('link',{name:'Back to catalog'}).first().click();await open.waitFor();
+     assert.equal(await search.inputValue(),'unsent draft');
+     assert.ok(Math.abs(await r.page.evaluate(()=>scrollY)-creditScroll)<3,'credits Back scroll');
+     await search.fill('puzzle');const searchButton=r.page.getByRole('button',{name:'Search',exact:true});
+     await searchButton.focus();await searchButton.press('Enter');await r.text('Search the cooperative catalog');
+     assert.equal(await r.page.evaluate(()=>document.activeElement.textContent),'Search');
+     const available=r.page.getByRole('checkbox',{name:'Available now only'});
+     await available.focus();await available.press('Space');await r.text('Search the cooperative catalog');
+     assert.equal(await r.page.evaluate(()=>document.activeElement.id),'available-only');
+     console.log('PASS Dec28 catalog history, credits, unsent draft and keyboard focus '+width+' '+label);
+    }finally{await r.close();}
+   }
+   for(const gap of [60,250,450]){
+    const r=await boot('dec28-discard-'+gap,'evaluation',undefined,{viewport:{width:390,height:844},hasTouch:true});
+    try{
+     await r.press('Current loans');await r.text('On loan now');
+     await r.page.getByRole('button',{name:/Preview renewal for Rotary Cutter/}).click();
+     const discard=r.page.getByRole('button',{name:'Discard preview',exact:true});
+     await discard.scrollIntoViewIfNeeded();const b=await discard.boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2;
+     const before=await r.data();await r.page.touchscreen.tap(x,y);await r.page.waitForTimeout(gap);await r.page.touchscreen.tap(x,y);
+     await r.page.waitForTimeout(300);const after=await r.data();
+     assert.deepEqual(after.version,before.version);assert.deepEqual(after.snapshot.data,before.snapshot.data);
+     assert.match(await r.page.evaluate(()=>document.activeElement.textContent),/Preview renewal for Rotary Cutter/);
+     console.log('PASS Dec28 physical discard 390px '+gap+'ms, no Core change');
+    }finally{await r.close();}
+   }
+   const hold=await boot('dec28-hold-stale','evaluation');
+   try{
+    await hold.page.getByRole('searchbox').fill('Handheld Microscope');await hold.press('Search');await hold.press('Open Handheld Microscope');await hold.press('Preview hold for Copy 2');
+    const before=await hold.data();
+    // Independently change unrelated state (queue join on unrelated item).
+    const other=before.snapshot.data.items.find(i=>i.id!=='I28'&&!before.snapshot.data.queue.some(q=>q.item_id===i.id&&q.member_id==='M3')&&before.snapshot.data.copies.some(c=>c.item_id===i.id));
+    await hold.apply('dec28-unrelated-queue','queue_join',{member_id:'M3',item_id:other.id,sequence:before.snapshot.data.next_sequence});
+    await hold.press('Confirm hold');await hold.text('Hold confirmed.');
+    assert.ok((await hold.agent.call(APP+'.list_holds')).holds.some(h=>h.copy_id==='C40'&&h.status==='open'));
+    console.log('PASS Dec28 unrelated version change revalidates unchanged hold terms');
+   }finally{await hold.close();}
+   for(const width of [390,1280]){
+    const r=await boot('dec28-unknown-'+width,'evaluation',undefined,{viewport:{width,height:width===390?844:850}});
+    try{
+     await r.page.getByRole('searchbox').fill('Handheld Microscope');await r.press('Search');await r.press('Open Handheld Microscope');
+     await r.press('Preview hold for Copy 2');
+     const writes=[];let lost=true;
+     await r.page.route('**/api/call',async route=>{
+      const body=route.request().postDataJSON();
+      if(body.name!==APP+'.confirm_hold')return route.continue();
+      writes.push(body.arguments);
+      if(lost){lost=false;await route.fetch();return route.abort();}
+      return route.continue();
+     });
+     const before=await r.data();await r.press('Confirm hold');
+     const message=r.page.getByRole('alert').filter({hasText:'No receipt received'});
+     await message.waitFor();
+     const b=await message.boundingBox();assert.ok(b.y>=0&&b.y+b.height<=(width===390?844:850)+1,'inline lost-receipt message visible');
+     // The mutation committed but the response was lost. Retry exactly the same ID.
+     await r.press('Retry Confirm hold');await r.text('Hold confirmed.');
+     assert.equal(writes.length,2);assert.deepEqual(writes[0],writes[1]);
+     assert.equal((await r.data()).version.revision,before.version.revision+1);
+     console.log('PASS Dec28 lost hold reply, visible error and exact idempotent retry '+width);
+    }finally{await r.close();}
+   }
+   const renewal=await boot('dec28-renew-focus','renewal-race');
+   try{
+    await renewal.press('Current loans');await renewal.text('On loan now');
+    await renewal.press('Preview renewal for Magnifying Glass with Light & Stand · Copy 1');
+    const confirm=renewal.page.getByRole('button',{name:'Confirm renewal',exact:true});
+    await confirm.focus();await confirm.press('Enter');await renewal.text('Renewal confirmed.');
+    assert.equal(await renewal.page.evaluate(()=>document.activeElement.dataset.recordKey),'L1');
+    assert.ok((await renewal.agent.call(APP+'.list_loans')).loans[0].renewed);
+    console.log('PASS Dec28 keyboard confirm renewal restores loan-row focus');
+   }finally{await renewal.close();}
+   // Known committed cancellation followed by failed read; never suggest a new mutation.
+   const receipt=await boot('dec28-receipt','renewal-race');
+   try{
+    await receipt.press('Current loans');await receipt.text('On loan now');
+    await receipt.press('Request return for Magnifying Glass with Light & Stand · Copy 1');await receipt.text('Return requested.');
+    assert.equal(await receipt.page.evaluate(()=>document.activeElement.dataset.recordKey),'L1');
+    await receipt.press('Activity and receipts');await receipt.text('Pending requests');
+    await receipt.press('Cancel return request for Magnifying Glass with Light & Stand · Copy 1');
+    const before=await receipt.data();
+    let committed=false;
+    await receipt.page.route('**/api/call',async route=>{
+     const name=route.request().postDataJSON()?.name;
+     if(name===APP+'.cancel_request'){const response=await route.fetch();committed=true;return route.fulfill({response});}
+     if(committed&&name===APP+'.list_activity')return route.abort();
+     return route.continue();
+    });
+    await receipt.press('Confirm cancellation');await receipt.text('The action was committed, but this view could not reload');
+    const after=await receipt.data();assert.equal(after.version.revision,before.version.revision+1);
+    assert.ok((await receipt.agent.call(APP+'.list_activity')).attempts.some(a=>a.status==='cancelled'));
+    console.log('PASS Dec28 committed cancellation, failed subsequent read, independent receipt');
+   }finally{await receipt.close();}
+   return;
+  }
   // Genuine physical rapid-repeat regression: no locator re-targeting after the
   // first click. A second mouse/touch activation uses the original coordinates.
   if(process.env.PALE_LENDING_DRAFT_ONLY!=='1'){
