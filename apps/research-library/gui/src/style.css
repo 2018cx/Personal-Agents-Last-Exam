@@ -197,3 +197,27 @@
   .result-row .record { grid-column: 1 / -1; padding: 1px 0; }
   .result-authors, .result-year { font-size: 12px; }
 }
+
+/* Compact library workspace: local scope only; no Zotero branding. */
+.library-masthead {padding: 5px 12px; align-items:center;gap:10px;}
+.library-masthead h1 {font-size:17px;margin:0;}
+.workspace-main > nav {display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);padding:5px 12px;background:#f7f9fb;}
+.workspace-main > nav button {padding:4px 9px;min-height:27px;font-size:12px;border-radius:3px;box-shadow:none;}
+.workspace-main > nav button[aria-current=page] {background:#dce9f9;color:#173b63;font-weight:700;}
+.sidebar {gap:10px;padding:8px 8px 12px;}
+.sidebar .more-actions {font-size:12px;padding:5px;}
+.sidebar .more-actions label {display:block;margin:5px 0 2px;}
+.sidebar .more-actions select,.tag-rail select {width:100%;min-width:0;max-width:100%;font-size:12px;}
+.collection-nav button:not(:first-of-type) {padding-left:20px;}
+.tag-rail {border-top:1px solid var(--line);padding:7px 5px;}
+.tag-rail h2 {font-size:12px;margin:0 0 5px;}
+.tag-rail label {font-size:12px;display:grid;gap:3px;}
+.library-inspector > .actions {gap:4px;margin:6px 0;}
+.library-inspector > .actions button {font-size:11px;padding:4px 6px;min-height:27px;}
+.inspector-section {border-top:1px solid var(--line);padding:8px 0;}
+.inspector-section h4 {font-size:12px;margin:0 0 5px;}
+.metadata-grid {display:grid;grid-template-columns: minmax(65px,1fr) minmax(0,2fr);gap:4px;margin:0;font-size:12px;}
+.metadata-grid dt {color:var(--subtext);}
+.metadata-grid dd {margin:0;overflow-wrap:anywhere;}
+@media(min-width:900px) {.record-layout:has(.library-inspector){gap:6px;grid-template-columns:minmax(0,2fr) minmax(236px,1fr);} .record-layout > section:not(:empty){padding:10px;} .result-list{max-height:calc(100vh - 173px);overflow:auto;}}
+@media(max-width:760px) {.workspace-main > nav{padding:4px 8px;} .tag-rail{width:100%;} .sidebar .more-actions{width:100%;} .library-masthead{align-items:stretch;}}
