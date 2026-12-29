@@ -170,14 +170,15 @@ function openRoute(mode='replace'){
  return render(target,'',true,mode,entryState().scroll??0);
 }
 // A pointer press on Back may return to a different page under the same
-// physical location. Consume at most one subsequent click at that location
-// until the pointer moves away; keyboard activation remains independent.
+// physical location. Consume at most one subsequent click there within one
+// second; movement, expiry and keyboard activation end the guard.
+const backRepeatWindowMs=1000;
 let backPointer=null;
 const nearBack=e=>backPointer&&Math.abs(e.clientX-backPointer.x)<=4&&Math.abs(e.clientY-backPointer.y)<=4;
 addEventListener('pointermove',e=>{if(backPointer&&!nearBack(e))backPointer=null;},{passive:true});
 addEventListener('click',e=>{
  if(!backPointer)return;
- const repeated=e.detail>0&&nearBack(e);
+ const repeated=e.detail>0&&nearBack(e)&&e.timeStamp<backPointer.until;
  backPointer=null;
  if(repeated){e.preventDefault();e.stopImmediatePropagation();}
 },true);
@@ -185,7 +186,7 @@ function enterView(target){
  view=target;root.dataset.view=slugByView[target];document.title=target+' · Paperfield Goods';
  const previous=target==='Order detail'?'Order lookup':target==='Request review'||target==='Request status'?'Order detail':null;
  nav.replaceChildren(...(previous?[btn('Back',event=>{
-  if(event.detail>0)backPointer={x:event.clientX,y:event.clientY};
+  if(event.detail>0)backPointer={x:event.clientX,y:event.clientY,until:event.timeStamp+backRepeatWindowMs};
   const parent=entryState().parent;
   const route=new URLSearchParams(parent?.split('#')[1]??'');
   if(route.get('page')===slugByView[previous]&&(previous==='Order lookup'||route.get('order')===orderId)){saveHistory({},true);history.back();return;}
