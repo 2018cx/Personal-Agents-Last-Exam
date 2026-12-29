@@ -18,7 +18,7 @@ async function run(){
   const auth=await post('/session',{token:new URLSearchParams(host.accessUrl.split('#')[1]).get('access')});
   assert.equal(auth.status,200);
   const headers={Cookie:auth.headers.get('set-cookie').split(';')[0],'X-Pale-CSRF':(await auth.json()).csrf};
-  for(const [url,text] of [['/','Research Library'],['/app.js','save_note']]){
+  for(const [url,text] of [['/','Research Library'],['/app.js','save_note'],['/style.css','library-masthead']]){
     const r=await fetch(host.url+url,{headers});assert.equal(r.status,200);assert.ok((await r.text()).includes(text));
   }
   assert.equal((await fetch(host.url+'/fixtures/minimal.json',{headers})).status,404);
@@ -27,6 +27,8 @@ async function run(){
   assert.equal((await post('/api/call',{name:'env.snapshot',arguments:{}},headers)).status,403);
   const l={library_id:'group-1'};
   const initial=(await infra.call('env.snapshot')).snapshot;
+  assert.deepEqual((await call('list_libraries',{})).libraries,[{id:'group-1',role:'viewer'}]);
+  assert.equal((await call('list_libraries',{library_id:'private-a'})).status,'invalid_arguments');
   const read=await call('search',{...l,tag:'methods'});assert.deepEqual(read.records.map(x=>x.id),['paper-17']);
   assert.deepEqual((await call('get',{...l,id:'paper-17'})).notes,[]);
   assert.equal((await call('search',{library_id:'private-a'})).status,'permission_denied');
@@ -36,6 +38,7 @@ async function run(){
   assert.deepEqual((await infra.call('env.snapshot')).snapshot.data,initial.data);
   const grant=await infra.call('env.apply_event',{expected_version:read.version,event:require('../examples/scenario.json')});
   assert.equal(grant.status,'committed');
+  assert.deepEqual((await call('list_libraries',{})).libraries,[{id:'group-1',role:'editor'}]);
   assert.equal((await call('import',{...args,request_id:'stale-write'})).status,'stale_version');
   const opened=await call('catalog_search',{...l,query:'Synthetic Survey'});
   const writeArgs={...args,expected_version:opened.version};
@@ -50,6 +53,7 @@ async function run(){
   assert.deepEqual((await call('get',{...l,id:'paper-17'})).notes,[]);
   const expiry=await infra.call('env.advance_time',{expected_version:note.version,virtual_now:'2027-01-08T12:00:00Z',request_id:'expiry'});
   assert.equal(expiry.status,'committed');
+  assert.equal((await call('list_libraries',{})).status,'session_expired');
   assert.equal((await call('save_note',{...base,request_id:'expired',expected_version:expiry.version,text:'blocked',expected_record_revision:note.record.revision})).status,'session_expired');
   const reset=await infra.call('env.reset',{expected_version:expiry.version});assert.equal(reset.status,'ready');
   assert.deepEqual((await infra.call('env.snapshot')).snapshot.data,initial.data);

@@ -74,10 +74,13 @@ const width = Number(process.env.PALE_WIDTH || 1363), height = Number(process.en
     console.log('CHROMIUM', log.chromium, 'NODE', log.node, 'VIEWPORT', width, height);
 
     await page.goto(host.accessUrl);
+    await results.getByRole('listitem').nth(71).waitFor();
+    assert.equal(await results.getByRole('listitem').count(),72);
+    await capture('00-fresh-full-history');
     await page.getByText('Switch library', { exact: true }).click();
-    const addr = page.getByLabel('Library address', { exact: true });
-    await addr.fill(library_id);
-    await addr.press('Tab');
+    const addr=page.getByLabel('Authorized library',{exact:true});
+    assert.equal(await addr.inputValue(),library_id);
+    assert.deepEqual(await addr.locator('option').evaluateAll(xs=>xs.map(x=>x.value)),[library_id]);
     await selectedCollection().click();
     await page.getByText('Filters', { exact: true }).click();
     await page.getByLabel('Reading status', { exact: true }).selectOption('read');

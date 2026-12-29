@@ -10,7 +10,7 @@ try{
  h=await start({app:id,registry:p.registry,run,stateDir,profile:'scenario'});
  i=new Client(id,'infra',run,stateDir,'evidence-infra',{registry:p.registry});await i.initialize();
  a=new Client(id,'agent',run,stateDir,'evidence-agent',{registry:p.registry});await a.initialize();
- b=await chromium.launch({chromiumSandbox:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+ b=await chromium.launch({chromiumSandbox:process.env.CHROMIUM_SANDBOX!=='0',...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  const pg=await b.newPage({viewport:{width:Number(process.env.PALE_WIDTH||1280),height:Number(process.env.PALE_HEIGHT||820)}}),errors=[];
  pg.setDefaultTimeout(6500);pg.on('pageerror',e=>errors.push(e.message));
  const capture=async name=>{ if(process.env.EVIDENCE_DIR)await pg.screenshot({path:path.join(process.env.EVIDENCE_DIR,name+'.png'),animations:'disabled',fullPage:true});};
@@ -20,7 +20,9 @@ try{
  const snap=()=>i.call('env.snapshot');const data=async()=>(await snap()).snapshot.data;
  const dialog=pg.getByRole('dialog');const confirm=async()=>{await click('Confirm');await dialog.waitFor({state:'hidden'});};
  await pg.goto(h.accessUrl);
-  await pg.getByRole('heading',{name:'Library records'}).waitFor();await capture('01-library');
+  await pg.getByRole('heading',{name:'Library records'}).waitFor();await pg.getByRole('button',{name:'Field Notes',exact:true}).waitFor();
+  const selector=pg.getByLabel('Authorized library',{exact:true});
+  assert.equal(await selector.inputValue(),'group-1');assert.deepEqual(await selector.locator('option').evaluateAll(xs=>xs.map(x=>x.value)),['group-1']);await capture('01-library');
   await pg.getByText('Filters',{exact:true}).click();await label('Tag').fill('no-match');await click('Search');await text('No results.');await capture('02-no-results');
   if(!(await label('Tag').isVisible()))await pg.getByText('Filters',{exact:true}).click();await label('Tag').fill('methods');await click('Search');await click('Field Notes');await text('Field Notes');await capture('03-item');
   await click('Catalog');await click('Import Synthetic Survey');await click('Cancel');await dialog.waitFor({state:'hidden'});
@@ -60,6 +62,6 @@ try{
   await click('Trash');await pg.getByRole('button',{name:'Restore Reviewed Synthetic Survey',exact:true}).waitFor();await capture('08-trash');await click('Restore Reviewed Synthetic Survey');await confirm();assert.equal((await data()).trash.length,0);
  assert(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.deepEqual(errors,[]);
- console.log('PASS: sandboxed Chromium actual actions, visible result, and separate Infra state assertions. Scope is this script, not a rerun of every earlier manual check.');
+ console.log('PASS: Chromium actual actions, visible result, and separate Infra state assertions. Scope is this script, not a rerun of every earlier manual check.');
 }finally{await b?.close();await i?.close();await a?.close();await h?.close();p.cleanup();fs.rmSync(stateDir,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});
