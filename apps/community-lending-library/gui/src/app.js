@@ -6,6 +6,9 @@ const brand=el('div',{class:'masthead'},el('h1',{},'Community Lending Library'),
 root.replaceChildren(el('header',{class:'lending-header'},brand,el('div',{class:'nav-strip'},nav)),el('main',{class:'app-main'},status,el('div',{class:'detail'},stage)));
 const pages=['Catalog','Holds and queue','Current loans','Activity and receipts'];
 let csrf, tools=new Set(), page='Catalog', selection=null, serial=0;
+// Retain completed action footprints on the same view until the user navigates.
+// Receipt-only slots are not active records and contain no write controls.
+let footprints=new Map();
 // A physical double-click/tap can hit a different control after the old DOM
 // has been replaced and scrolled to the top. Prevent only repeat activations
 // at the same screen position, not unrelated pointer or keyboard actions.
@@ -65,7 +68,40 @@ function focusResult(key){
  if(record){record.tabIndex=-1;record.focus({preventScroll:true});}
  else {stage.querySelector('h2')?.setAttribute('tabindex','-1');stage.querySelector('h2')?.focus({preventScroll:true});}
 }
+function captureFootprint(key,go){
+ const record=actionRecord(key);
+ const [name,id]=key.split(':');
+ if(!record||!((page==='Holds and queue'&&['cancel_hold','leave_queue'].includes(name))||(page==='Current loans'&&name==='confirm_renewal')))return null;
+ const local=name==='confirm_renewal'?record.querySelector('.loan-actions'):record;
+ if(!local)return null;
+ const rect=local.getBoundingClientRect(),g=go.getBoundingClientRect();
+ return {key,id,name,index:[...record.parentElement.children].indexOf(record),label:record.querySelector('h3,strong')?.textContent||id,
+  height:rect.height,width:rect.width,receiptY:g.y+g.height/2-rect.y};
+}
+function attachFootprint(local,fp){
+ local.classList.add('completed-action-slot');
+ local.style.minHeight=fp.height+'px';
+ if(fp.name==='confirm_renewal')local.style.minWidth=fp.width+'px';
+ const receipt=el('p',{class:'action-receipt','data-receipt-key':fp.key},fp.message);
+ // The visible receipt occupies the former write-control position; the rest
+ // of its reserved footprint is inert whitespace, never another item's action.
+ receipt.style.top=fp.receiptY+'px';
+ local.append(receipt);
+}
+function preserveRemovedRecords(records,name){
+ const slots=[...footprints.values()].filter(fp=>fp.name===name).sort((a,b)=>a.index-b.index);
+ for(const fp of slots){
+  if(records.some(r=>r.dataset.recordKey===fp.id))continue;
+  const slot=card(titleRow(fp.label,name==='cancel_hold'?'Hold cancelled':'Waitlist left'));
+  slot.dataset.recordKey=fp.id;
+  attachFootprint(slot,fp);
+  records.splice(Math.max(0,Math.min(fp.index,records.length)),0,slot);
+ }
+ return records;
+}
 function showReceipt(key,message){
+ const existing=[...stage.querySelectorAll('[data-receipt-key]')].find(x=>x.dataset.receiptKey===key);
+ if(existing){existing.scrollIntoView({block:'nearest',inline:'nearest'});return;}
  const record=actionRecord(key);
  const local=record?.matches('tr')?record.lastElementChild:record;
  const receipt=el('p',{class:'action-receipt'},message);
@@ -148,6 +184,7 @@ function action(target,label,name,args,version,t,message,preview){
   if(t!==serial||!target.isConnected||sending||done)return;
   attempt??={...args,expected_version:version,request_id:crypto.randomUUID()};
   const activatingPointer=lastPointer?.generation===serial?lastPointer:null;
+  const footprint=captureFootprint(key,go);
   sending=true;
   const locks=[...stage.querySelectorAll('button')].filter(b=>!b.disabled||b.dataset.locked==='yes');
   for(const b of locks){b.disabled=true;b.dataset.locked='yes';}
@@ -164,7 +201,10 @@ function action(target,label,name,args,version,t,message,preview){
     await call(name,attempt);
    }
    done=true;
-   if(t===serial&&target.isConnected)await show(page,message,activatingPointer,{focus:key,scroll:window.scrollY,tableScroll:stage.querySelector('.scroll-table')?.scrollLeft});
+   if(t===serial&&target.isConnected){
+    if(footprint)footprints.set(key,{...footprint,message});
+    await show(page,message,activatingPointer,{keepFootprints:true,focus:key,scroll:window.scrollY,tableScroll:stage.querySelector('.scroll-table')?.scrollLeft});
+   }
   }catch(e){
    if(e.code){done=true;if(t===serial){error.textContent=displayError(e);say('Action not completed.');error.tabIndex=-1;error.focus({preventScroll:true});error.scrollIntoView({block:'nearest',inline:'nearest'});}}
    else if(t===serial){uncertain=uncertainWrite=true;go.textContent='Retry '+label;error.textContent='No receipt received. Retry the same request or refresh and verify before sending a new one.';say(error.textContent);error.scrollIntoView({block:'nearest',inline:'nearest'});}
@@ -307,13 +347,14 @@ root.addEventListener('click',e=>{
 
 async function show(next=page,message,initiatingPointer=lastPointer?.generation===serial?lastPointer:null,restore={}){
  lastPointer=null;clearTimeout(catalogSaveTimer);catalogSaveTimer=null;
+ if(!restore.keepFootprints||next!==page)footprints=new Map();
  page=next;rendered=false;const t=++serial;
  redrawGuard=initiatingPointer?{...initiatingPointer,generation:t,until:Infinity}:null;
  for(const b of nav.querySelectorAll('[data-page]')){
   if(b.dataset.page===(next==='Item'?'Catalog':next))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
  const title=el('h2',{tabindex:'-1'},page);stage.replaceChildren(title);window.scrollTo(0,0);say('Loading…');
- const mount=(...nodes)=>{if(t===serial){stage.replaceChildren(el('div',{class:'fields'},title,...nodes));say(message||'');rendered=true;if(restore.focus)focusResult(restore.focus);if(restore.selector){const control=stage.querySelector(restore.selector)||stage.querySelector('[data-pager]')||title;control.focus({preventScroll:true});control.scrollIntoView({block:'nearest',inline:'nearest'});}if(restore.tableScroll!=null){const table=stage.querySelector('.scroll-table');if(table)table.scrollLeft=restore.tableScroll;}if(restore.scroll!=null)window.scrollTo(0,restore.scroll);if(message&&restore.focus)showReceipt(restore.focus,message);if(redrawGuard?.generation===t)redrawGuard.until=performance.now()+REPEAT_MS;}};
+ const mount=(...nodes)=>{if(t===serial){stage.replaceChildren(el('div',{class:'fields'},title,...nodes));say(message||'');rendered=true;if(restore.focus)focusResult(restore.focus);if(restore.selector){const control=stage.querySelector(restore.selector)||stage.querySelector('[data-pager]')||title;control.focus({preventScroll:true});control.scrollIntoView({block:restore.resultStart?'start':'nearest',inline:'nearest'});}if(restore.tableScroll!=null){const table=stage.querySelector('.scroll-table');if(table)table.scrollLeft=restore.tableScroll;}if(restore.scroll!=null)window.scrollTo(0,restore.scroll);if(message&&restore.focus)showReceipt(restore.focus,message);if(redrawGuard?.generation===t)redrawGuard.until=performance.now()+REPEAT_MS;}};
  try{
   if(page==='Catalog'){
    const data=await call('search_items',query.trim()?{query:query.trim()}:{});if(t!==serial)return;
@@ -335,8 +376,8 @@ async function show(next=page,message,initiatingPointer=lastPointer?.generation=
    const grid=el('div',{class:'attachment-grid item-grid '+(mode==='list'?'is-list':'')},...active.map(i=>card(titleRow(i.name,catalogBadge(i,data.now)),itemSummary(i),desc(category(i)+(i.subcategory?' / '+i.subcategory:'')+' · '+i.available+' available'),button('Open '+i.name,()=>pick(i.id),t))));
    const sidebar=el('aside',{class:'filter-panel','aria-label':'Catalog filters'},form,el('h3',{},'Availability'),el('label',{for:'available-only',class:'checkbox'},check,'Available now only'),el('h4',{},'Category'),...groupNodes,el('h4',{},'Status'),filter);
    const label=items.length?String(part*per+1)+'–'+String(part*per+active.length)+' of '+items.length+' results':'0 results';
-   const board=el('div',{},el('div',{class:'catalog-toolbar result-bar'},el('strong',{},label),select('Results per page',per,[[12,'12 per page'],[24,'24 per page'],[48,'48 per page']],value=>{per=Number(value);}),select('Sort results',sort,[['name','Name A–Z'],['reverse','Name Z–A'],['availability','Available first']],value=>{sort=value;}),el('button',{type:'button','data-view-toggle':'',onclick:()=>{mode=mode==='list'?'grid':'list';navigate('Catalog',{selector:'[data-view-toggle]'});}},mode==='list'?'Grid view':'List view')),active.length?grid:p('No matching items.'));
-   if(pages>1)board.append(el('div',{class:'catalog-toolbar','data-pager':'',tabindex:'-1'},part>0?el('button',{type:'button','data-pager-prev':'',onclick:()=>{if(!applySearchDraft())part--;navigate('Catalog',{selector:'[data-pager-prev],[data-pager-next]'});}},'Previous page'):null,p('Page '+(part+1)+' of '+pages),part<pages-1?el('button',{type:'button','data-pager-next':'',onclick:()=>{if(!applySearchDraft())part++;navigate('Catalog',{selector:'[data-pager-next]' });}},'Next page'):null));
+   const board=el('div',{},el('div',{class:'catalog-toolbar result-bar','data-result-start':'',tabindex:'-1'},el('strong',{},label),select('Results per page',per,[[12,'12 per page'],[24,'24 per page'],[48,'48 per page']],value=>{per=Number(value);}),select('Sort results',sort,[['name','Name A–Z'],['reverse','Name Z–A'],['availability','Available first']],value=>{sort=value;}),el('button',{type:'button','data-view-toggle':'',onclick:()=>{mode=mode==='list'?'grid':'list';navigate('Catalog',{selector:'[data-view-toggle]'});}},mode==='list'?'Grid view':'List view')),active.length?grid:p('No matching items.'));
+   if(pages>1)board.append(el('div',{class:'catalog-toolbar','data-pager':'',tabindex:'-1'},part>0?el('button',{type:'button','data-pager-prev':'',onclick:()=>{if(!applySearchDraft())part--;navigate('Catalog',{selector:'[data-result-start]',resultStart:true});}},'Previous page'):null,p('Page '+(part+1)+' of '+pages),part<pages-1?el('button',{type:'button','data-pager-next':'',onclick:()=>{if(!applySearchDraft())part++;navigate('Catalog',{selector:'[data-result-start]',resultStart:true});}},'Next page'):null));
    mount(p('Search the cooperative catalog.'),el('div',{class:'catalog-layout'},sidebar,board));
   } else if(page==='Item'){
    if(!selection){mount(p('Open an item from Catalog.'));return;}
@@ -378,7 +419,7 @@ async function show(next=page,message,initiatingPointer=lastPointer?.generation=
    };
    const holds=(open)=>d.holds.filter(h=>(h.status==='open')===open).sort(newest('created_at')).map(showHold);
    const queues=d.queue.map(q=>{const name=q.item_name;const view=card(titleRow(name,'Waiting'),p('Position '+q.position+' of '+q.length));view.dataset.recordKey=q.item_id;action(view,'Leave waitlist for '+name,'leave_queue',{item_id:q.item_id},d.version,t,'You left this item’s waitlist.');return view;});
-   mount(panel('Open holds',rows(holds(true),'No open holds.')),panel('Your queue positions',rows(queues,'You are not waiting for any item.')),panel('Past holds',rows(holds(false),'No past holds.')));
+   mount(panel('Open holds',rows(preserveRemovedRecords(holds(true),'cancel_hold'),'No open holds.')),panel('Your queue positions',rows(preserveRemovedRecords(queues,'leave_queue'),'You are not waiting for any item.')),panel('Past holds',rows(holds(false),'No past holds.')));
   } else if(page==='Current loans'){
    const d=await call('list_loans');if(t!==serial)return;
    const showLoan=l=>{
@@ -400,6 +441,8 @@ async function show(next=page,message,initiatingPointer=lastPointer?.generation=
       },t);opener.dataset.actionKey=actionKey('confirm_renewal',{loan_id:l.id})+':preview';rev.append(opener);
      }
     }
+    const fp=footprints.get(actionKey('confirm_renewal',{loan_id:l.id}));
+    if(fp)attachFootprint(ops,fp);
     return view;
    };
    const newest=(a,b)=>Date.parse(b.checked_out_at)-Date.parse(a.checked_out_at);
@@ -498,6 +541,8 @@ async function init(){
   '#app table td small {display:block;}',
   '#app .loan-actions {display:grid;gap:.3rem;}',
   '#app .action-receipt {background:#e7f3ed;border-left:3px solid #28794f;padding:.4rem .55rem;margin:.2rem 0;color:#18523a;font-size:.875rem;line-height:1.4;max-width:100%;overflow-wrap:anywhere !important;word-break:normal;}',
+  '#app .completed-action-slot {position:relative;box-sizing:border-box;align-content:start;}',
+  '#app .completed-action-slot > [data-receipt-key] {position:absolute;transform:translateY(-50%);left:.35rem;right:.35rem;margin:0;z-index:1;pointer-events:none;}',
   '#app .loan-actions [data-preview] {position:relative;padding-bottom:26px;}',
   '#app .loan-actions [data-discarded="yes"] > * {visibility:hidden;pointer-events:none;}',
   '#app .loan-actions [data-discarded="yes"]::after {content:"Preview discarded; no request was sent.";position:absolute;inset:0 auto auto 0;color:#445268;font-size:.875rem;pointer-events:none;}',
