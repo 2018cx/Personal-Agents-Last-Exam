@@ -65,7 +65,18 @@ function applyEvent(ctx, d, e) {
 }
 function handleTool(ctx,d,name,args) {
   if (Date.parse(ctx.virtual_now)>=Date.parse(d.session_expires_at)) fail('session_expired','This synthetic session has expired.');
-  const actor=person(ctx,d), library=find(d.libraries,args.library_id);
+  const actor=person(ctx,d);
+  if (!actor) den();
+  if (name==='library.list_libraries') {
+    // Only libraries to which the bound principal currently has a grant;
+    // never enumerate other principals, grants, or inaccessible library IDs.
+    const libraries=d.libraries.flatMap(l=>{
+      const role=l.grants.find(g=>g.principal_id===actor)?.role;
+      return ['viewer','editor'].includes(role)?[{id:l.id,role}]:[];
+    });
+    return {data:d,result:{libraries}};
+  }
+  const library=find(d.libraries,args.library_id);
   const role=library?.grants.find(x=>x.principal_id===actor)?.role;
   if (!actor || !['viewer','editor'].includes(role)) den();
   if (writes.has(name) && role!=='editor') den();

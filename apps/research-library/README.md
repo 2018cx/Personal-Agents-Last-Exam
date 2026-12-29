@@ -6,7 +6,7 @@ Implementation lead: **Xiao Cui (@2018cx)**. This does not assign ongoing mainte
 
 ## Reproduce the standalone implementation
 
-Requires Node 18+ and the public PALE runtime 1.6.0 / Core API 1.2.0 in a separate checkout pinned at commit `61b637164e4abddf81536bb48935cdb688a69ff1`. The approved proposal branch predates that runtime and intentionally does not vendor it.
+Requires Node 18+ and the public PALE runtime 1.6.0 / Core API 1.2.0 in a separate checkout pinned at commit `43bb3f3ab2cf2c48863205ce97470c325d1ab6ca`. The approved proposal branch predates that runtime and intentionally does not vendor it.
 
 From the root of the proposal branch, set `PALE_RUNTIME_ROOT` to the upstream checkout's absolute `runtime/` directory. Then run:
 
@@ -75,7 +75,7 @@ independent from the reusable catalog template used by future imports.
 
 ## Local Web Host and browser checks
 
-The App GUI layers App-owned GUI over the published PALE Web Host / fixed Agent MCP connection. It does not add business logic, request credentials, change the approved proposal, expose Infra, or use real Library records. For real HTTP+MCP evidence, set `PALE_RUNTIME_ROOT` to the runtime in the approved public checkout (commit `61b637164e4abddf81536bb48935cdb688a69ff1`) and run `node tests/web-host.cjs` from this directory. Use the same runtime's `cli.cjs verify --app "$PWD"` for the platform verifier. HTTP evidence is not a rendered browser pass.
+The App GUI layers App-owned GUI over the published PALE Web Host / fixed Agent MCP connection. It does not add business logic, request credentials, change the approved proposal, expose Infra, or use real Library records. For real HTTP+MCP evidence, set `PALE_RUNTIME_ROOT` to the runtime in the approved public checkout (commit `43bb3f3ab2cf2c48863205ce97470c325d1ab6ca`) and run `node tests/web-host.cjs` from this directory. Use the same runtime's `cli.cjs verify --app "$PWD"` for the platform verifier. HTTP evidence is not a rendered browser pass.
 
 To reproduce the GUI against a local loopback Host, put this package at `apps/research-library` in a disposable copy of the pinned public checkout and run at that checkout root:
 
@@ -84,7 +84,7 @@ printf '%s\n' '{"schema_version":1,"initial_time":"2027-01-08T08:00:00Z","apps":
 node runtime/web/server.cjs --app library --registry library-ui.registry.json --run library-ui --profile scenario --state-dir /tmp/pale-library-ui
 ```
 
-Open the printed loopback link. The initial principal is synthetic `b`, a viewer. Search `group-1` by title, tag or reading status; open “Field Notes”; its note authored by `a` must not render. Query `private-a` and verify denial. Open Catalog, select “Synthetic Survey,” Cancel, and check that the Library still has one visible record. Confirm as viewer and verify denial with no persisted effect. Separately, an authorized synthetic Infra client may apply `examples/scenario.json` with the observed Core version to grant editor access in that same run. Refresh before reopening the form. Confirm import, read back the record, edit its metadata and save your own private note; refresh and verify persistence. Hold an edit dialog across a separate Core write or clock advance and verify the stale/expiry message and unchanged business data. For a fresh synthetic run, reset with separate Infra and compare persisted business records and time, excluding changed Core epoch/audit.
+Open the printed loopback link. The initial principal is synthetic `b`, a viewer. The selector automatically chooses the authorized `group-1` without entering an internal ID. Search by title, tag or reading status; open “Field Notes”; its note authored by `a` must not render. The selector must not expose `private-a`; a direct scoped MCP attempt remains denied. Open Catalog, select “Synthetic Survey,” Cancel, and check that the Library still has one visible record. Confirm as viewer and verify denial with no persisted effect. Separately, an authorized synthetic Infra client may apply `examples/scenario.json` with the observed Core version to grant editor access in that same run. Refresh before reopening the form. Confirm import, read back the record, edit its metadata and save your own private note; refresh and verify persistence. Hold an edit dialog across a separate Core write or clock advance and verify the stale/expiry message and unchanged business data. For a fresh synthetic run, reset with separate Infra and compare persisted business records and time, excluding changed Core epoch/audit.
 
 The public Host exposes these sections against the standalone second-milestone backend. Exercise each branch separately before claiming GUI acceptance:
 
@@ -99,12 +99,12 @@ Viewer/editor grants remain authoritative in the App; tool discovery alone does 
 
 ## Delivery evidence index
 
-- **Business workflows and GUI:** [ordered Chromium evidence and independent Core readbacks](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/4#issuecomment-7204126885) for reviewed App code `43d7789694090b50af365b3f08d6ea52d0faf60c`. This data-only addition does not change the UI or the default fixtures.
+- **Business workflows and GUI:** [ordered Chromium evidence and independent Core readbacks](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/4#issuecomment-7204126885) for reviewed App code `43d7789694090b50af365b3f08d6ea52d0faf60c`. Historical evidence; the latest focused UI revision is linked below.
 - **Full-window history v1.0.0:** [provenance, loading and rerun instructions](data/history-v1/README.md), [scope approval and reviewed App code revision](data/history-v1/scope.json), [monthly/source counts and SHA-256s](data/history-v1/generated/coverage.json), [activity ledger](data/history-v1/generated/activity.jsonl) and [opt-in load payload](data/history-v1/generated/load-seed.json). Covers all 24 months of 2025–26: 486 activities on 408 dates, entirely synthetic. Use the separate public Infra/Agent MCP check to validate, load, query and reset the delivered bytes. The normal smoke run is unchanged.
 
 ## Standalone validation evidence
 
-Validated with public PALE runtime 1.6.0 / Core API 1.2.0 at pinned commit `61b637164e4abddf81536bb48935cdb688a69ff1`. The initial immutable backend milestone already delivered to the PR was `63241ad122603b31aea363942f1dfd378d82a4f5`; this candidate expands it without changing the approved proposal. The App instructions above reproduce the tests from a clean app-only copy and the pinned runtime.
+Earlier code was validated using the prior runtime; the supported current public PALE runtime 1.6.0 / Core API 1.2.0 is pinned at commit `43bb3f3ab2cf2c48863205ce97470c325d1ab6ca`. The initial immutable backend milestone already delivered to the PR was `63241ad122603b31aea363942f1dfd378d82a4f5`; this candidate expands it without changing the approved proposal. The App instructions above reproduce the tests from a clean app-only copy and the pinned runtime.
 
 | Layer | Status and observable result |
 | --- | --- |
@@ -114,7 +114,7 @@ Validated with public PALE runtime 1.6.0 / Core API 1.2.0 at pinned commit `61b6
 | Optional cross-App context / deployment | Not run: Mail, Calendar and Contacts are optional separate Task contexts, not App dependencies. No production deployment, live provider access or real personal data is in scope. |
 | Independent acceptance | Maintainer review, required exact-commit GitHub checks and independent reproduction are not claimed by these local results. |
 
-**Browser sequence and expected state.** Open a fresh synthetic viewer run. Filter group records by methods, open Field Notes, read its synthetic text preview and confirm another principal's private note remains hidden. Refresh in `private-a`: denied. Return to `group-1`, cancel catalog import, then confirm it as viewer: denied. Infra snapshot retains the two original records, a single collection and no exports. Apply the offset-bearing grant to the same run using independent Infra, import Synthetic Survey as editor, change its title and save a test note. Reload and open the record; both write results persist.
+**Browser sequence and expected state.** Open a fresh synthetic viewer run. Filter group records by methods, open Field Notes, read its synthetic text preview and confirm another principal's private note remains hidden. Refresh in `private-a`: denied. Cancel catalog import, then confirm it as viewer: denied. Infra snapshot retains the two original records, a single collection and no exports. Apply the offset-bearing grant to the same run using independent Infra, import Synthetic Survey as editor, change its title and save a test note. Reload and open the record; both write results persist.
 
 Leave an edit form for Field Notes open and independently apply a correct-version catalog-correction event, e.g. title “Field Notes Corrected.” The old browser confirmation is rejected; refresh shows the correction rather than the draft. Create and rename a collection to Fieldwork; add the imported record, then cancel removal. Preview just the imported record's citation and cancel saving; Infra shows no artifact. Confirm and read the returned local export ID. Exact rendered BibTeX equals preview and excludes the unselected record and private note. Infra shows `export-1` with only `import-1`. Cancel trash once, then confirm; the record disappears from active search. Restore in Trash and read its private note; remove collection membership and verify the original record remains. Reset twice using Infra, comparing business state with the original seed each time. Browser reload shows only the original active group record and empty Trash.
 
@@ -151,3 +151,7 @@ import cancellation and confirmation, adding the new record to the collection,
 and browser reload. Separate Agent and Infra MCP readbacks confirm the exact
 collection member IDs and exactly one imported record. Set `PALE_WIDTH=390`
 and `PALE_HEIGHT=844` to repeat the same actions at a narrow viewport.
+
+### December 29 focused review
+
+See [exact reproduction and evidence](evidence/review-dec29/README.md) and [record-kind classification](evidence/data/record-kinds.md). The old 61b6371 Host did not serve the App stylesheet; the supported 43bb3f3 Host does. A narrow read-only, actor-scoped library selector discovers granted IDs without exposing other libraries. The approved six workflows, historical seed and normal smoke seed are unchanged. The metadata scope intentionally remains title, author, year, tags, reading status, account notes and optional text preview; it is not a full Zotero bibliography schema (no item-type, DOI, publication, attachment-file management or external scholarly search). The local import catalog is fictional, not collected public citations. Any future small public metadata sample requires separate scope agreement and license/source verification.

@@ -813,7 +813,7 @@
   },
   {
     "name": "library.save_note",
-    "description": "Save your own private note without touching another author’s note.",
+    "description": "Save your own private note without touching another author\u2019s note.",
     "read_only": false,
     "scope": "library.save_note",
     "resource_target": "bound account and authorized library",
@@ -1358,7 +1358,7 @@
   },
   {
     "name": "library.set_membership",
-    "description": "Set an active record’s collection membership.",
+    "description": "Set an active record\u2019s collection membership.",
     "read_only": false,
     "scope": "library.set_membership",
     "resource_target": "bound account and authorized library",
@@ -2260,6 +2260,79 @@
         "app_id",
         "version",
         "record"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "library.list_libraries",
+    "description": "List only the current bound principal's authorized libraries and role.",
+    "read_only": true,
+    "scope": "library.search",
+    "resource_target": "bound account and authorized libraries",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "app_id": {
+          "const": "library"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999999
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999999999
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "libraries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,79}$"
+              },
+              "role": {
+                "enum": [
+                  "viewer",
+                  "editor"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "role"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "libraries"
       ],
       "additionalProperties": false
     }
