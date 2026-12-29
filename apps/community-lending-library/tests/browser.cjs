@@ -76,6 +76,96 @@ async function main(){
    await page.goto(host.accessUrl);try {await text('Search the cooperative catalog');} catch (error) {console.error(JSON.stringify({status:await page.locator('body').innerText(),errors}));throw error;}
    return {agent,page,press,text,data,screen,apply,errors,host,close:()=>Promise.allSettled([page.close(),agent.close(),infra.close(),host.close()])};
   }
+  if(process.env.PALE_LENDING_DEC29_ONLY==='1'){
+   let passed=0,failures=0;
+   const selected=process.env.PALE_LENDING_DEC29_CASE;
+   const run=async(name,width,fn)=>{
+    if(selected&&selected!==name)return;
+    const r=await boot('dec29-'+name+'-'+width,'evaluation',undefined,{viewport:{width,height:width===1280?900:844},hasTouch:width<500});
+    try{await fn(r);assert.deepEqual(r.errors,[]);passed++;console.log('PASS dec29 '+name+' '+width);}
+    catch(e){failures++;console.error('FAIL dec29 '+name+' '+width+' '+e.stack);console.error(JSON.stringify({hash:await r.page.evaluate(()=>location.hash),scroll:await r.page.evaluate(()=>scrollY),status:await r.page.locator('#status').innerText(),body:(await r.page.locator('body').innerText()).slice(0,600),errors:r.errors}));}
+    finally{await r.close();}
+   };
+   const buttonPoint=async button=>{await button.scrollIntoViewIfNeeded();const b=await button.boundingBox();return {x:b.x+b.width/2,y:b.y+b.height/2};};
+   const pressPoint=async(r,point)=>{if(r.page.viewportSize().width<500)await r.page.touchscreen.tap(point.x,point.y);else await r.page.mouse.click(point.x,point.y);};
+   const receiptVisible=async(r,receipt)=>{
+    await receipt.waitFor();const b=await receipt.boundingBox(), v=r.page.viewportSize();
+    assert.ok(b.y>=-1&&b.y+b.height<=v.height+1&&b.x>=-1&&b.x+b.width<=v.width+1,JSON.stringify({b,v}));
+   };
+   const createHold=async(r)=>{
+    const item=await r.agent.call(APP+'.get_item',{item_id:'I7'}),copy=item.copies.find(c=>c.status==='available').id;
+    const hold=await r.agent.call(APP+'.confirm_hold',{item_id:'I7',copy_id:copy,expected_version:item.version,request_id:'dec29-hold'});
+    assert.equal(hold.status,'committed');return {hold,copy};
+   };
+   for(const width of [1280,390]){
+    await run('pagination',width,async r=>{
+     const next=r.page.getByRole('button',{name:'Next page',exact:true});await next.scrollIntoViewIfNeeded();const former=await r.page.evaluate(()=>scrollY);
+     await next.click();await r.text('13–24 of 44 results');
+     for(const old of ['13–24 of 44 results','1–12 of 44 results']){
+      await r.page.waitForFunction(()=>document.activeElement.matches('[data-result-start]'),null,{timeout:3000});
+      const box=await r.page.locator('.item-grid .record').first().boundingBox();
+      const now=await r.page.evaluate(()=>scrollY);assert.ok(box.y>=-1&&box.y<r.page.viewportSize().height,JSON.stringify({box,former,now,old}));
+      if(old.startsWith('13')){await r.page.goBack();await r.text('1–12 of 44 results');assert.ok(Math.abs(await r.page.evaluate(()=>scrollY)-former)<5,'Back position');await next.click();await r.text('13–24 of 44 results');await r.page.getByRole('button',{name:'Previous page',exact:true}).click();await r.text('1–12 of 44 results');}
+     }
+    });
+    await run('waitlist',width,async r=>{
+     await r.press('Holds and queue');await r.text('Your queue positions');
+     const leave=r.page.getByRole('button',{name:/Leave waitlist for Easy-Grip Animal Stampers/});const pt=await buttonPoint(leave);
+     const before=await r.data(), scroll=await r.page.evaluate(()=>scrollY);
+     await pressPoint(r,pt);
+     const receipt=r.page.locator('section').filter({has:r.page.getByRole('heading',{name:'Your queue positions',exact:true})}).locator('.action-receipt');
+     await receiptVisible(r,receipt);
+     assert.ok(Math.abs(await r.page.evaluate(()=>scrollY)-scroll)<15,'left waitlist scroll moved too far');
+     const after=await r.data();assert.equal(after.version.revision,before.version.revision+1);assert.equal((await r.agent.call(APP+'.list_holds')).queue.length,0);
+     await r.page.waitForTimeout(1000);await pressPoint(r,pt);await r.page.waitForTimeout(150);
+     assert.deepEqual((await r.data()).version,after.version);
+     assert.equal(await r.page.evaluate(()=>document.activeElement.dataset.recordKey),'I41');
+    });
+    await run('renew',width,async r=>{
+     const {hold,copy}=await createHold(r);
+     const checkout=await r.agent.call(APP+'.request_checkout',{hold_id:hold.hold.id,expected_version:hold.version,request_id:'dec29-checkout'});assert.equal(checkout.status,'committed');
+     await r.apply('dec29-desk','desk_outcome',{operation:'checkout',attempt:checkout.attempt.attempt,outcome:'accepted',member_id:'M1',copy_id:copy});
+     await r.press('Current loans');await r.text('On loan now');const loans=r.page.locator('.scroll-table').first().locator('tbody tr');assert.equal(await loans.count(),2);
+     const first=loans.first();const second=loans.last();const id=await first.getAttribute('data-record-key'),other=await second.getAttribute('data-record-key');
+     await first.getByRole('button',{name:/^Preview renewal/}).click();
+     const go=first.getByRole('button',{name:'Confirm renewal',exact:true}),pt=await buttonPoint(go);
+     const before=await r.data(),otherBefore=before.snapshot.data.loans.find(l=>l.id===other);
+     await pressPoint(r,pt);
+     const receipt=first.locator('.action-receipt').filter({hasText:'Renewal confirmed.'});await receiptVisible(r,receipt);
+     const after=await r.data();assert.equal(after.version.revision,before.version.revision+1);assert.equal(after.snapshot.data.loans.find(l=>l.id===id).renewed,true);
+     for(const gap of [800,1000,1500]){
+      await r.page.waitForTimeout(gap);
+      const under=await r.page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('button')?.textContent||'',pt);
+      assert.doesNotMatch(under,/Request return|Confirm cancellation|Leave waitlist/);
+      await pressPoint(r,pt);await r.page.waitForTimeout(100);
+      assert.deepEqual((await r.data()).version,after.version);assert.deepEqual((await r.data()).snapshot.data.loans.find(l=>l.id===other),otherBefore);
+     }
+     const ret=second.getByRole('button',{name:/^Request return/});await ret.click();await receiptVisible(r,second.locator('.action-receipt').filter({hasText:'Return requested.'}));
+     assert.equal((await r.data()).version.revision,after.version.revision+1);
+    });
+    await run('cancel',width,async r=>{
+     const {hold}=await createHold(r);
+     await r.press('Holds and queue');await r.text('Your queue positions');
+     const open=r.page.getByRole('button',{name:/^Cancel hold for /});await open.click();
+     const go=r.page.getByRole('button',{name:'Confirm cancellation',exact:true}),pt=await buttonPoint(go),before=await r.data();
+     await pressPoint(r,pt);
+     const receipt=r.page.locator('section').filter({has:r.page.getByRole('heading',{name:'Open holds',exact:true})}).locator('.action-receipt').filter({hasText:'Hold cancelled.'});
+     await receiptVisible(r,receipt);const after=await r.data();assert.equal(after.version.revision,before.version.revision+1);
+     assert.equal(after.snapshot.data.holds.find(h=>h.id===hold.hold.id).status,'cancelled');
+     for(const gap of [800,1000,1500]){
+      await r.page.waitForTimeout(gap);
+      const under=await r.page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('button')?.textContent||'',pt);
+      assert.doesNotMatch(under,/Request return|Confirm cancellation|Leave waitlist/);
+      await pressPoint(r,pt);await r.page.waitForTimeout(100);
+      assert.deepEqual((await r.data()).version,after.version);assert.deepEqual((await r.data()).snapshot.data.queue,before.snapshot.data.queue);
+     }
+     const leave=r.page.getByRole('button',{name:/Leave waitlist for Easy-Grip Animal Stampers/});await leave.click();await receiptVisible(r,r.page.locator('section').filter({has:r.page.getByRole('heading',{name:'Your queue positions',exact:true})}).locator('.action-receipt'));
+     assert.equal((await r.data()).version.revision,after.version.revision+1);
+    });
+   }
+   console.log('DEC29 '+passed+' passed, '+failures+' failed');assert.equal(failures,0);
+   return;
+  }
   if(process.env.PALE_LENDING_EVENING_TWO_LOANS==='1'){
    const r=await boot('evening-two-loans','evaluation',undefined,{viewport:{width:390,height:844},hasTouch:true});
    try{
@@ -127,7 +217,7 @@ async function main(){
      // Flush a real scroll immediately before route navigation (<400 ms).
      await r.page.evaluate(()=>{window.dispatchEvent(new Event('scroll'));});
      const scroll=await r.page.evaluate(()=>scrollY);assert.ok(scroll>500);await next.click();await r.text('13–24 of 44 results');
-     await focus(r,()=>document.activeElement.matches('[data-pager-next]'));
+     await focus(r,()=>document.activeElement.matches('[data-result-start]'));
      await r.page.goBack();await r.text('1–12 of 44 results');assert.ok(Math.abs(await r.page.evaluate(()=>scrollY)-scroll)<4,'pagination Back scroll');
      assert.equal(await query.inputValue(),'');
      // Keyboard focus for each category, paging direction, native select and view toggle.
@@ -136,9 +226,9 @@ async function main(){
      const all=r.page.getByRole('button',{name:/^All categories ·/});await all.focus();await all.press('Enter');await r.text('1–12 of 44 results');
      await focus(r,()=>document.activeElement.dataset.groupKey==='all');
      await next.focus();await next.press('Enter');await r.text('13–24 of 44 results');
-     await focus(r,()=>document.activeElement.matches('[data-pager-next]'));
+     await focus(r,()=>document.activeElement.matches('[data-result-start]'));
      const prev=r.page.getByRole('button',{name:'Previous page',exact:true});await prev.focus();await prev.press('Enter');await r.text('1–12 of 44 results');
-     await focus(r,()=>document.activeElement.matches('[data-pager-next]'));
+     await focus(r,()=>document.activeElement.matches('[data-result-start]'));
      const toggle=r.page.getByRole('button',{name:'List view',exact:true});await toggle.focus();await toggle.press('Enter');await focus(r,()=>document.activeElement.matches('[data-view-toggle]')&&document.activeElement.textContent==='Grid view');
      for(const [label,value] of [['Availability','available'],['Results per page','24'],['Sort results','reverse']]){
       const n=r.page.getByLabel(label,{exact:true});await n.focus();await n.selectOption(value);
