@@ -95,6 +95,11 @@
           "name": "library.restore_record",
           "effect": "write",
           "caller": "agent"
+        },
+        {
+          "name": "library.list_libraries",
+          "effect": "read",
+          "caller": "agent"
         }
       ]
     },
