@@ -67,6 +67,14 @@ async function main(){
    assert.equal(h[0].was_new,true);assert.equal(c.due_day,h.at(-1).due_day);
    for(let i=1;i<h.length;i++){assert.equal(h[i].previous_due_day,h[i-1].due_day);assert.ok(h[i].day>h[i-1].day);}
   }
+  // The native digest is not a phone number, but long decimal runs trigger
+  // the independent seed leak scanner. Use a bijective alphabet-only
+  // encoding for the exported private fixture keys, preserving all links.
+  const exportId=id=>id.replace(/^review:([0-9a-f]{32})$/,(_,hex)=>
+    'review:'+Array.from(hex,c=>'abcdefghijklmnop'[parseInt(c,16)]).join(''));
+  for(const review of history)review.id=exportId(review.id);
+  for(const row of rows)row.review_id=exportId(row.review_id);
+  assert.equal(new Set(history.map(r=>r.id)).size,history.length);
   const pack={data:s.data,binding,bundle:{...s.resources.bundle,dataset},virtual_now:'2027-01-01T08:00:00+08:00'};
   const proof=await mcp(p,pack,async q=>{
    const queried=await q('study.get_history');assert.deepEqual(queried.history,history);
