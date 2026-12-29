@@ -16,7 +16,8 @@
       "library.read_export",
       "library.list_trash",
       "library.trash_record",
-      "library.restore_record"
+      "library.restore_record",
+      "library.list_libraries"
     ],
     "constraints": {}
   },
@@ -37,7 +38,8 @@
       "library.read_export",
       "library.list_trash",
       "library.trash_record",
-      "library.restore_record"
+      "library.restore_record",
+      "library.list_libraries"
     ],
     "constraints": {}
   }
