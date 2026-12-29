@@ -51,7 +51,7 @@ const expect=(r,status='ok')=>{a.equal(r.status,status,JSON.stringify(r));return
    if(process.env.PALE_SCREENSHOTS){fs.mkdirSync(process.env.PALE_SCREENSHOTS,{recursive:true});await page.screenshot({path:path.join(process.env.PALE_SCREENSHOTS,'pending-before-'+width+'.png'),fullPage:true});}
    a.deepEqual((await snap()).snapshot.data,initial.snapshot.data);
    a.deepEqual((await snap()).version,initial.version);
-   await page.getByRole('link',{name:'Account overview',exact:true}).click();await heading('Your plan');
+   await page.getByRole('link',{name:'Profile, account overview',exact:true}).click();await heading('Your plan');
    await btn('Manage subscription').click();await heading('Subscription options');
    await btn('Withdraw cancellation').click();await heading('Keep your subscription');
    await btn('Confirm withdrawal').click();await heading('Your plan stays active');

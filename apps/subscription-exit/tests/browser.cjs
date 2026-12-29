@@ -27,7 +27,7 @@ async function main(){
  observe(page);
  const button=(label,p=page)=>p.getByRole('button',{name:label,exact:true});
  const nav=async(label,p=page)=>{
-  const link=p.getByRole('link',{name:'Account overview',exact:true});
+  const link=p.getByRole('link',{name:'Profile, account overview',exact:true});
   await link.click();
   await p.getByRole('heading',{name:'Your plan',exact:true}).waitFor();
   if(label==='Account overview')return;
