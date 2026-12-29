@@ -153,7 +153,17 @@ function isOwnWatchChange(caseId,prior,snapshot,expected){
  }
  return false;
 }
-let previewActivation;
+let previewActivation,lastPointer;
+const pointerPositions=new WeakMap();
+// Touch hit testing may adjust a click onto a nearby control. Remember the
+// original press coordinates so a redraw cannot change the gesture's identity.
+root.addEventListener('pointerdown',event=>{
+ lastPointer={x:event.clientX,y:event.clientY,at:event.timeStamp};
+},{capture:true});
+root.addEventListener('touchstart',event=>{
+ const t=event.changedTouches[0];
+ if(t&&event.touches.length===1)lastPointer={x:t.clientX,y:t.clientY,at:event.timeStamp};
+},{capture:true,passive:true});
 function separatePreviewConfirmation(){
  const p=previewActivation,panel=out.querySelector('.form-panel');
  if(!p||!panel)return;
@@ -166,15 +176,29 @@ function separatePreviewConfirmation(){
   panel.style.paddingBlockStart=(parseFloat(getComputedStyle(panel).paddingBlockStart)+Math.ceil(p.y-top+40))+'px';
  }
 }
-function repeatedPreviewPointer(event){
+// The document can redraw and scroll between two taps: the second tap may
+// hit a breadcrumb, the header menu, or a footer link rather than the form.
+// Capture every pointer click inside the app while that preview gesture is
+// active. Keyboard/assistive clicks (detail=0) and different positions remain
+// available. The short guard lasts from preview readiness, not from the
+// outgoing request, so a slow load cannot consume it.
+root.addEventListener('click',event=>{
+ const pointer=event.detail>0?(lastPointer&&event.timeStamp-lastPointer.at<2000?lastPointer:
+  {x:event.clientX,y:event.clientY,at:event.timeStamp}):null;
+ lastPointer=null;
+ if(pointer)pointerPositions.set(event,pointer);
  const p=previewActivation;
- return event.detail>0&&p&&performance.now()-p.at<750&&Math.hypot(event.clientX-p.x,event.clientY-p.y)<24;
-}
+ if(page!=='Watch preview'||!pointer||!p||
+    (p.readyAt!==undefined&&pointer.at-p.readyAt>=2500)||
+    Math.hypot(pointer.x-p.x,pointer.y-p.y)>=24)return;
+ event.preventDefault();
+ event.stopImmediatePropagation();
+},{capture:true});
 function confirmation(panel,caption,operation,params,version,done,token,watch,actions=panel){
  let args,finished=false;
  const error=el('p',{role:'alert',class:'form-error'});
- const action=btn(caption,async event=>{
-  if(busy||finished||token!==step||!panel.isConnected||operation==='save_watch'&&repeatedPreviewPointer(event))return;
+ const action=btn(caption,async()=>{
+  if(busy||finished||token!==step||!panel.isConnected)return;
   // Freeze all arguments on first attempt. A lost response is not a rejected write.
   args??={...params,expected_version:version,request_id:crypto.randomUUID()};
   busy=true;action.disabled=true;error.textContent='';
@@ -397,7 +421,7 @@ async function watchView(token){
   if(!draft.length){out.append(el('p',{class:'empty'},'No changes selected. Choose changes before previewing.'),btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state})));return;}
   const preview=el('section',{class:'form-panel'},el('h3',{},'Review watch for '+c.case_id),
     el('ul',{},draft.map(x=>el('li',{},label[x]))),el('p',{},'Updates will appear under Watches and activity.'),
-    section(btn('Back to watch settings',event=>{if(!repeatedPreviewPointer(event))return navTo('Watch settings',undefined,{state})}),btn('Discard preview',event=>{if(!repeatedPreviewPointer(event))return navTo('Case','Nothing saved.')})));
+    section(btn('Back to watch settings',()=>navTo('Watch settings',undefined,{state})),btn('Discard preview',()=>navTo('Case','Nothing saved.'))));
   out.append(preview);
   const confirm=confirmation(preview,'Confirm watch','save_watch',{id:c.case_id,change_types:draft,...(w?{watch_id:w.watch_id}:{})},expected,()=>navTo('Case','Watch saved.',{replace:true}),token,snapshot);
   confirm.dataset.watchConfirm='true';return;
@@ -413,7 +437,7 @@ async function watchView(token){
   draft=readDraft();
   if(!draft.length){err.textContent='Select at least one change.';return;}
   if(w&&w.change_types.length===draft.length&&w.change_types.every(x=>draft.includes(x))){err.textContent='Choose a different set of changes to update this watch.';return;}
-  previewActivation=event.detail>0?{at:performance.now(),x:event.clientX,y:event.clientY}:null;
+  previewActivation=pointerPositions.get(event)??null;
   return navTo('Watch preview',undefined,{state});
  });
  preview.className='primary';card.append(section(btn('Cancel',()=>navTo('Case','Nothing saved.')),preview));out.append(card);
@@ -547,6 +571,7 @@ function notFound(){
 }
 async function show(next=page,message,scrollY=0){
  page=next;const token=++step;refreshFeed=null;
+ if(next!=='Watch preview')previewActivation=null;
  for(const b of nav.querySelectorAll('[data-page]')){
   if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
@@ -561,13 +586,13 @@ async function show(next=page,message,scrollY=0){
  if(next!=='Lookup')crumb.append(' / '+titles[next]);
  out.replaceChildren();root.dataset.ready='false';say('Loading…');
  heading.focus({preventScroll:true});window.scrollTo(0,0);
- try{await (next==='Lookup'?lookup(token):next==='Case'?caseView(token):next==='Not found'?notFound():next==='Page not found'?missingPage():next==='Help'?helpView():next==='Watches and activity'?dashboard(token):watchView(token));if(token===step){say(message??'');renderedHash=location.hash;window.scrollTo(0,scrollY);if(next==='Watch preview')separatePreviewConfirmation();root.dataset.ready='true';rememberScroll();}}
+ try{await (next==='Lookup'?lookup(token):next==='Case'?caseView(token):next==='Not found'?notFound():next==='Page not found'?missingPage():next==='Help'?helpView():next==='Watches and activity'?dashboard(token):watchView(token));if(token===step){say(message??'');renderedHash=location.hash;window.scrollTo(0,scrollY);if(next==='Watch preview'){separatePreviewConfirmation();if(previewActivation)previewActivation.readyAt=performance.now();}root.dataset.ready='true';rememberScroll();}}
  catch(e){
   if(token!==step)return;
   if(e.code==='not_found'&&['Case','Watch settings','Watch preview','Remove watch'].includes(next))return missing(id);
   say('Could not load this page. Please try again.');
   out.replaceChildren(btn('Try again',()=>show(next)),btn('Back to lookup',()=>toLookup('lookup-number')));
-  renderedHash=location.hash;root.dataset.ready='true';rememberScroll();
+  renderedHash=location.hash;if(next==='Watch preview'&&previewActivation)previewActivation.readyAt=performance.now();root.dataset.ready='true';rememberScroll();
  }
 }
 async function init(){
