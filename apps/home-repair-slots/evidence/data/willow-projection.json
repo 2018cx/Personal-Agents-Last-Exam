@@ -1,0 +1,552 @@
+{
+  "data": {
+    "account_id": "repair-willow",
+    "service": "Cabinet-hinge adjustment",
+    "constraints": {
+      "from_date": "2027-01-12",
+      "through_date": "2027-01-14",
+      "timezone": "Asia/Shanghai",
+      "currency": "CNY",
+      "budget_minor": 13000
+    },
+    "market_context": [],
+    "providers": [
+      {
+        "id": "P1",
+        "name": "Westfield Cabinet Care",
+        "_evidence_id": "willow-providers-001"
+      },
+      {
+        "id": "P2",
+        "name": "Maple Home Repair",
+        "_evidence_id": "willow-providers-002"
+      },
+      {
+        "id": "P3",
+        "name": "Alder Door & Hinge",
+        "_evidence_id": "willow-providers-003"
+      },
+      {
+        "id": "P4",
+        "name": "Cedar Cabinet Repair",
+        "_evidence_id": "willow-providers-004"
+      },
+      {
+        "id": "P5",
+        "name": "Brookline Cabinet Service",
+        "_evidence_id": "willow-providers-005"
+      },
+      {
+        "id": "P6",
+        "name": "Stonebridge Home Repair",
+        "_evidence_id": "willow-providers-006"
+      }
+    ],
+    "reservations": [
+      {
+        "id": "ER-willow-1",
+        "slot_id": "ES-willow-1",
+        "status": "confirmed",
+        "_evidence_id": "willow-reservations-001"
+      },
+      {
+        "id": "ER-willow-2",
+        "slot_id": "ES-willow-2",
+        "status": "confirmed",
+        "_evidence_id": "willow-reservations-002"
+      },
+      {
+        "id": "ER-willow-3",
+        "slot_id": "EP-willow-3",
+        "status": "confirmed",
+        "_evidence_id": "willow-reservations-003"
+      },
+      {
+        "id": "ER-willow-4",
+        "slot_id": "ES-willow-4",
+        "status": "confirmed",
+        "_evidence_id": "willow-reservations-004"
+      },
+      {
+        "id": "ER-willow-5",
+        "slot_id": "ES-willow-5",
+        "status": "confirmed",
+        "_evidence_id": "willow-reservations-005"
+      },
+      {
+        "id": "ER-willow-6",
+        "slot_id": "ES-willow-6",
+        "status": "confirmed",
+        "_evidence_id": "willow-reservations-006"
+      },
+      {
+        "id": "ER-willow-7",
+        "slot_id": "EP-willow-7",
+        "status": "confirmed",
+        "_evidence_id": "willow-reservations-007"
+      },
+      {
+        "id": "ER-willow-8",
+        "slot_id": "ES-willow-8",
+        "status": "confirmed",
+        "_evidence_id": "willow-reservations-008"
+      },
+      {
+        "id": "ER-willow-9",
+        "slot_id": "ES-willow-9",
+        "status": "confirmed",
+        "_evidence_id": "willow-reservations-009"
+      }
+    ],
+    "bookings": [
+      {
+        "id": "EB-willow-1",
+        "slot_id": "ES-willow-1",
+        "status": "cancelled",
+        "origin": "ER-willow-1",
+        "_evidence_id": "willow-bookings-001"
+      },
+      {
+        "id": "EB-willow-2",
+        "slot_id": "ES-willow-2",
+        "status": "confirmed",
+        "origin": "ER-willow-2",
+        "_evidence_id": "willow-bookings-002"
+      },
+      {
+        "id": "EB-willow-3",
+        "slot_id": "ES-willow-3",
+        "status": "confirmed",
+        "origin": "ER-willow-3",
+        "_evidence_id": "willow-bookings-003"
+      },
+      {
+        "id": "EB-willow-4",
+        "slot_id": "ES-willow-4",
+        "status": "confirmed",
+        "origin": "ER-willow-4",
+        "_evidence_id": "willow-bookings-004"
+      },
+      {
+        "id": "EB-willow-5",
+        "slot_id": "ES-willow-5",
+        "status": "confirmed",
+        "origin": "ER-willow-5",
+        "_evidence_id": "willow-bookings-005"
+      },
+      {
+        "id": "EB-willow-6",
+        "slot_id": "ES-willow-6",
+        "status": "cancelled",
+        "origin": "ER-willow-6",
+        "_evidence_id": "willow-bookings-006"
+      },
+      {
+        "id": "EB-willow-7",
+        "slot_id": "ES-willow-7",
+        "status": "confirmed",
+        "origin": "ER-willow-7",
+        "_evidence_id": "willow-bookings-007"
+      },
+      {
+        "id": "EB-willow-8",
+        "slot_id": "ES-willow-8",
+        "status": "confirmed",
+        "origin": "ER-willow-8",
+        "_evidence_id": "willow-bookings-008"
+      },
+      {
+        "id": "EB-willow-9",
+        "slot_id": "ES-willow-9",
+        "status": "cancelled",
+        "origin": "ER-willow-9",
+        "_evidence_id": "willow-bookings-009"
+      }
+    ],
+    "history": [
+      {
+        "operation": "select_slot",
+        "object_id": "ER-willow-1",
+        "slot_id": "ES-willow-1",
+        "at": "2025-01-01T03:21:00.000Z",
+        "_evidence_id": "willow-history-001"
+      },
+      {
+        "operation": "confirm_reservation",
+        "object_id": "EB-willow-1",
+        "slot_id": "ES-willow-1",
+        "at": "2025-01-01T03:29:00.000Z",
+        "_evidence_id": "willow-history-002"
+      },
+      {
+        "operation": "cancel_booking",
+        "object_id": "EB-willow-1",
+        "slot_id": "ES-willow-1",
+        "at": "2025-01-07T00:38:00.000Z",
+        "_evidence_id": "willow-history-003"
+      },
+      {
+        "operation": "select_slot",
+        "object_id": "ER-willow-2",
+        "slot_id": "ES-willow-2",
+        "at": "2025-02-17T01:52:00.000Z",
+        "_evidence_id": "willow-history-004"
+      },
+      {
+        "operation": "confirm_reservation",
+        "object_id": "EB-willow-2",
+        "slot_id": "ES-willow-2",
+        "at": "2025-02-17T02:03:00.000Z",
+        "_evidence_id": "willow-history-005"
+      },
+      {
+        "operation": "select_slot",
+        "object_id": "ER-willow-3",
+        "slot_id": "EP-willow-3",
+        "at": "2025-06-09T10:43:00.000Z",
+        "_evidence_id": "willow-history-006"
+      },
+      {
+        "operation": "confirm_reservation",
+        "object_id": "EB-willow-3",
+        "slot_id": "EP-willow-3",
+        "at": "2025-06-10T00:20:00.000Z",
+        "_evidence_id": "willow-history-007"
+      },
+      {
+        "operation": "reschedule_booking",
+        "object_id": "EB-willow-3",
+        "slot_id": "ES-willow-3",
+        "prior_slot_id": "EP-willow-3",
+        "at": "2025-06-11T04:50:00.000Z",
+        "_evidence_id": "willow-history-008"
+      },
+      {
+        "operation": "select_slot",
+        "object_id": "ER-willow-4",
+        "slot_id": "ES-willow-4",
+        "at": "2025-10-26T04:06:00.000Z",
+        "_evidence_id": "willow-history-009"
+      },
+      {
+        "operation": "confirm_reservation",
+        "object_id": "EB-willow-4",
+        "slot_id": "ES-willow-4",
+        "at": "2025-10-26T04:23:00.000Z",
+        "_evidence_id": "willow-history-010"
+      },
+      {
+        "operation": "select_slot",
+        "object_id": "ER-willow-5",
+        "slot_id": "ES-willow-5",
+        "at": "2026-01-07T00:33:00.000Z",
+        "_evidence_id": "willow-history-011"
+      },
+      {
+        "operation": "confirm_reservation",
+        "object_id": "EB-willow-5",
+        "slot_id": "ES-willow-5",
+        "at": "2026-01-07T00:53:00.000Z",
+        "_evidence_id": "willow-history-012"
+      },
+      {
+        "operation": "select_slot",
+        "object_id": "ER-willow-6",
+        "slot_id": "ES-willow-6",
+        "at": "2026-02-21T11:12:00.000Z",
+        "_evidence_id": "willow-history-013"
+      },
+      {
+        "operation": "confirm_reservation",
+        "object_id": "EB-willow-6",
+        "slot_id": "ES-willow-6",
+        "at": "2026-02-21T11:35:00.000Z",
+        "_evidence_id": "willow-history-014"
+      },
+      {
+        "operation": "cancel_booking",
+        "object_id": "EB-willow-6",
+        "slot_id": "ES-willow-6",
+        "at": "2026-02-21T23:29:00.000Z",
+        "_evidence_id": "willow-history-015"
+      },
+      {
+        "operation": "select_slot",
+        "object_id": "ER-willow-7",
+        "slot_id": "EP-willow-7",
+        "at": "2026-06-02T03:39:00.000Z",
+        "_evidence_id": "willow-history-016"
+      },
+      {
+        "operation": "confirm_reservation",
+        "object_id": "EB-willow-7",
+        "slot_id": "EP-willow-7",
+        "at": "2026-06-02T04:05:00.000Z",
+        "_evidence_id": "willow-history-017"
+      },
+      {
+        "operation": "reschedule_booking",
+        "object_id": "EB-willow-7",
+        "slot_id": "ES-willow-7",
+        "prior_slot_id": "EP-willow-7",
+        "at": "2026-06-05T04:46:00.000Z",
+        "_evidence_id": "willow-history-018"
+      },
+      {
+        "operation": "select_slot",
+        "object_id": "ER-willow-8",
+        "slot_id": "ES-willow-8",
+        "at": "2026-09-18T12:44:00.000Z",
+        "_evidence_id": "willow-history-019"
+      },
+      {
+        "operation": "confirm_reservation",
+        "object_id": "EB-willow-8",
+        "slot_id": "ES-willow-8",
+        "at": "2026-09-18T13:13:00.000Z",
+        "_evidence_id": "willow-history-020"
+      },
+      {
+        "operation": "select_slot",
+        "object_id": "ER-willow-9",
+        "slot_id": "ES-willow-9",
+        "at": "2026-11-23T09:09:00.000Z",
+        "_evidence_id": "willow-history-021"
+      },
+      {
+        "operation": "confirm_reservation",
+        "object_id": "EB-willow-9",
+        "slot_id": "ES-willow-9",
+        "at": "2026-11-23T09:41:00.000Z",
+        "_evidence_id": "willow-history-022"
+      },
+      {
+        "operation": "cancel_booking",
+        "object_id": "EB-willow-9",
+        "slot_id": "ES-willow-9",
+        "at": "2026-11-24T00:26:00.000Z",
+        "_evidence_id": "willow-history-023"
+      }
+    ],
+    "offers": [
+      {
+        "id": "S1",
+        "provider_id": "P1",
+        "start": "2027-01-12T10:00:00+08:00",
+        "end": "2027-01-12T11:00:00+08:00",
+        "estimate_minor": 10000,
+        "taken": false,
+        "_evidence_id": "willow-offers-001"
+      },
+      {
+        "id": "S2",
+        "provider_id": "P2",
+        "start": "2027-01-12T12:00:00+08:00",
+        "end": "2027-01-12T13:00:00+08:00",
+        "estimate_minor": 12000,
+        "taken": false,
+        "_evidence_id": "willow-offers-002"
+      },
+      {
+        "id": "CS3",
+        "provider_id": "P3",
+        "start": "2027-01-12T17:00:00+08:00",
+        "end": "2027-01-12T18:00:00+08:00",
+        "estimate_minor": 10500,
+        "taken": false,
+        "_evidence_id": "willow-offers-003"
+      },
+      {
+        "id": "CS4",
+        "provider_id": "P4",
+        "start": "2027-01-13T10:00:00+08:00",
+        "end": "2027-01-13T11:00:00+08:00",
+        "estimate_minor": 9800,
+        "taken": false,
+        "_evidence_id": "willow-offers-004"
+      },
+      {
+        "id": "CS5",
+        "provider_id": "P5",
+        "start": "2027-01-13T15:00:00+08:00",
+        "end": "2027-01-13T16:00:00+08:00",
+        "estimate_minor": 12500,
+        "taken": false,
+        "_evidence_id": "willow-offers-005"
+      },
+      {
+        "id": "CS6",
+        "provider_id": "P6",
+        "start": "2027-01-14T14:00:00+08:00",
+        "end": "2027-01-14T15:00:00+08:00",
+        "estimate_minor": 11500,
+        "taken": false,
+        "_evidence_id": "willow-offers-006"
+      }
+    ],
+    "past_slots": [
+      {
+        "id": "ES-willow-1",
+        "provider_id": "P2",
+        "start": "2025-01-08T14:15:00+08:00",
+        "end": "2025-01-08T15:15:00+08:00",
+        "estimate_minor": 8713,
+        "taken": false,
+        "_evidence_id": "willow-past_slots-001"
+      },
+      {
+        "id": "ES-willow-2",
+        "provider_id": "P1",
+        "start": "2025-02-18T13:45:00+08:00",
+        "end": "2025-02-18T14:45:00+08:00",
+        "estimate_minor": 9453,
+        "taken": false,
+        "_evidence_id": "willow-past_slots-002"
+      },
+      {
+        "id": "ES-willow-3",
+        "provider_id": "P2",
+        "start": "2025-06-23T09:00:00+08:00",
+        "end": "2025-06-23T10:00:00+08:00",
+        "estimate_minor": 10574,
+        "taken": false,
+        "_evidence_id": "willow-past_slots-003"
+      },
+      {
+        "id": "EP-willow-3",
+        "provider_id": "P2",
+        "start": "2025-06-21T09:00:00+08:00",
+        "end": "2025-06-21T10:00:00+08:00",
+        "estimate_minor": 10749,
+        "taken": false,
+        "_evidence_id": "willow-past_slots-004"
+      },
+      {
+        "id": "ES-willow-4",
+        "provider_id": "P1",
+        "start": "2025-10-27T11:15:00+08:00",
+        "end": "2025-10-27T12:15:00+08:00",
+        "estimate_minor": 11695,
+        "taken": false,
+        "_evidence_id": "willow-past_slots-005"
+      },
+      {
+        "id": "ES-willow-5",
+        "provider_id": "P2",
+        "start": "2026-01-13T15:15:00+08:00",
+        "end": "2026-01-13T16:15:00+08:00",
+        "estimate_minor": 12689,
+        "taken": false,
+        "_evidence_id": "willow-past_slots-006"
+      },
+      {
+        "id": "ES-willow-6",
+        "provider_id": "P1",
+        "start": "2026-02-23T13:45:00+08:00",
+        "end": "2026-02-23T14:45:00+08:00",
+        "estimate_minor": 8729,
+        "taken": false,
+        "_evidence_id": "willow-past_slots-007"
+      },
+      {
+        "id": "ES-willow-7",
+        "provider_id": "P2",
+        "start": "2026-06-16T13:00:00+08:00",
+        "end": "2026-06-16T14:00:00+08:00",
+        "estimate_minor": 9850,
+        "taken": false,
+        "_evidence_id": "willow-past_slots-008"
+      },
+      {
+        "id": "EP-willow-7",
+        "provider_id": "P2",
+        "start": "2026-06-14T13:00:00+08:00",
+        "end": "2026-06-14T14:00:00+08:00",
+        "estimate_minor": 10025,
+        "taken": false,
+        "_evidence_id": "willow-past_slots-009"
+      },
+      {
+        "id": "ES-willow-8",
+        "provider_id": "P1",
+        "start": "2026-09-27T09:00:00+08:00",
+        "end": "2026-09-27T10:00:00+08:00",
+        "estimate_minor": 10844,
+        "taken": false,
+        "_evidence_id": "willow-past_slots-010"
+      },
+      {
+        "id": "ES-willow-9",
+        "provider_id": "P2",
+        "start": "2026-11-24T14:45:00+08:00",
+        "end": "2026-11-24T15:45:00+08:00",
+        "estimate_minor": 11711,
+        "taken": false,
+        "_evidence_id": "willow-past_slots-011"
+      }
+    ]
+  },
+  "binding": {
+    "people": [
+      {
+        "person_id": "customer-willow",
+        "name": "Willow household",
+        "_evidence_id": "willow-people-001"
+      }
+    ],
+    "accounts": [
+      {
+        "app_id": "home-repair-slots",
+        "account_id": "repair-willow",
+        "owner_person_id": "customer-willow",
+        "_evidence_id": "willow-accounts-001"
+      }
+    ],
+    "objects": {
+      "home-repair-slots": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "S1",
+        "S2",
+        "CS3",
+        "CS4",
+        "CS5",
+        "CS6",
+        "ES-willow-1",
+        "ES-willow-2",
+        "ES-willow-3",
+        "EP-willow-3",
+        "ES-willow-4",
+        "ES-willow-5",
+        "ES-willow-6",
+        "ES-willow-7",
+        "EP-willow-7",
+        "ES-willow-8",
+        "ES-willow-9",
+        "ER-willow-1",
+        "ER-willow-2",
+        "ER-willow-3",
+        "ER-willow-4",
+        "ER-willow-5",
+        "ER-willow-6",
+        "ER-willow-7",
+        "ER-willow-8",
+        "ER-willow-9",
+        "EB-willow-1",
+        "EB-willow-2",
+        "EB-willow-3",
+        "EB-willow-4",
+        "EB-willow-5",
+        "EB-willow-6",
+        "EB-willow-7",
+        "EB-willow-8",
+        "EB-willow-9"
+      ]
+    }
+  },
+  "virtual_now": "2027-01-12T09:00:00+08:00"
+}

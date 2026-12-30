@@ -1,0 +1,1474 @@
+{
+  "smoke-providers-001": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "smoke-providers-002": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "smoke-offers-001": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "smoke-offers-002": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "smoke-offers-003": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "smoke-offers-004": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "smoke-offers-005": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "smoke-offers-006": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "smoke-offers-007": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "smoke-past_slots-001": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "smoke-past_slots-002": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "smoke-past_slots-003": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "smoke-past_slots-004": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "smoke-past_slots-005": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "smoke-bookings-001": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional household booking records."
+  },
+  "smoke-bookings-002": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional household booking records."
+  },
+  "smoke-bookings-003": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional household booking records."
+  },
+  "smoke-bookings-004": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional household booking records."
+  },
+  "smoke-bookings-005": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional household booking records."
+  },
+  "smoke-bookings-006": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional household booking records."
+  },
+  "smoke-bookings-007": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional household booking records."
+  },
+  "smoke-bookings-008": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional household booking records."
+  },
+  "smoke-reservations-001": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Fictional household booking previews."
+  },
+  "smoke-history-001": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "smoke-history-002": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "smoke-history-003": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "smoke-history-004": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "smoke-history-005": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "smoke-history-006": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "smoke-history-007": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "smoke-history-008": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "smoke-people-001": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Synthetic bound principals, no real private people."
+  },
+  "smoke-accounts-001": {
+    "label": "synthetic",
+    "source_id": "authored",
+    "reason": "Synthetic account ownership bindings."
+  },
+  "willow-providers-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "willow-providers-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "willow-providers-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "willow-providers-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "willow-providers-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "willow-providers-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "willow-offers-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "willow-offers-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "willow-offers-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "willow-offers-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "willow-offers-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "willow-offers-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "willow-past_slots-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "willow-past_slots-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "willow-past_slots-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "willow-past_slots-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "willow-past_slots-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "willow-past_slots-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "willow-past_slots-007": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "willow-past_slots-008": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "willow-past_slots-009": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "willow-past_slots-010": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "willow-past_slots-011": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "willow-bookings-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking records."
+  },
+  "willow-bookings-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking records."
+  },
+  "willow-bookings-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking records."
+  },
+  "willow-bookings-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking records."
+  },
+  "willow-bookings-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking records."
+  },
+  "willow-bookings-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking records."
+  },
+  "willow-bookings-007": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking records."
+  },
+  "willow-bookings-008": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking records."
+  },
+  "willow-bookings-009": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking records."
+  },
+  "willow-reservations-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking previews."
+  },
+  "willow-reservations-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking previews."
+  },
+  "willow-reservations-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking previews."
+  },
+  "willow-reservations-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking previews."
+  },
+  "willow-reservations-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking previews."
+  },
+  "willow-reservations-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking previews."
+  },
+  "willow-reservations-007": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking previews."
+  },
+  "willow-reservations-008": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking previews."
+  },
+  "willow-reservations-009": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Fictional household booking previews."
+  },
+  "willow-history-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-007": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-008": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-009": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-010": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-011": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-012": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-013": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-014": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-015": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-016": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-017": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-018": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-019": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-020": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-021": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-022": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-history-023": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "willow-people-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Synthetic bound principals, no real private people."
+  },
+  "willow-accounts-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-willow",
+    "reason": "Synthetic account ownership bindings."
+  },
+  "cedar-providers-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "cedar-providers-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "cedar-providers-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "cedar-providers-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "cedar-providers-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "cedar-providers-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "cedar-offers-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "cedar-offers-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "cedar-offers-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "cedar-offers-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "cedar-offers-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "cedar-offers-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "cedar-past_slots-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "cedar-past_slots-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "cedar-past_slots-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "cedar-past_slots-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "cedar-past_slots-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "cedar-past_slots-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "cedar-past_slots-007": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "cedar-past_slots-008": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "cedar-past_slots-009": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "cedar-past_slots-010": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "cedar-past_slots-011": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "cedar-bookings-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking records."
+  },
+  "cedar-bookings-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking records."
+  },
+  "cedar-bookings-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking records."
+  },
+  "cedar-bookings-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking records."
+  },
+  "cedar-bookings-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking records."
+  },
+  "cedar-bookings-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking records."
+  },
+  "cedar-bookings-007": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking records."
+  },
+  "cedar-bookings-008": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking records."
+  },
+  "cedar-bookings-009": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking records."
+  },
+  "cedar-reservations-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking previews."
+  },
+  "cedar-reservations-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking previews."
+  },
+  "cedar-reservations-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking previews."
+  },
+  "cedar-reservations-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking previews."
+  },
+  "cedar-reservations-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking previews."
+  },
+  "cedar-reservations-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking previews."
+  },
+  "cedar-reservations-007": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking previews."
+  },
+  "cedar-reservations-008": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking previews."
+  },
+  "cedar-reservations-009": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Fictional household booking previews."
+  },
+  "cedar-history-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-007": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-008": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-009": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-010": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-011": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-012": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-013": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-014": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-015": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-016": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-017": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-018": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-019": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-020": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-021": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-history-022": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "cedar-people-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Synthetic bound principals, no real private people."
+  },
+  "cedar-accounts-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-cedar",
+    "reason": "Synthetic account ownership bindings."
+  },
+  "fern-providers-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "fern-providers-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "fern-providers-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "fern-providers-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "fern-providers-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "fern-providers-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers."
+  },
+  "fern-offers-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "fern-offers-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "fern-offers-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "fern-offers-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "fern-offers-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "fern-offers-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers."
+  },
+  "fern-past_slots-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "fern-past_slots-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "fern-past_slots-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "fern-past_slots-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "fern-past_slots-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "fern-past_slots-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "fern-past_slots-007": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "fern-past_slots-008": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "fern-past_slots-009": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "fern-past_slots-010": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "fern-past_slots-011": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private prior appointment state; independently authored."
+  },
+  "fern-bookings-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking records."
+  },
+  "fern-bookings-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking records."
+  },
+  "fern-bookings-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking records."
+  },
+  "fern-bookings-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking records."
+  },
+  "fern-bookings-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking records."
+  },
+  "fern-bookings-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking records."
+  },
+  "fern-bookings-007": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking records."
+  },
+  "fern-bookings-008": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking records."
+  },
+  "fern-bookings-009": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking records."
+  },
+  "fern-reservations-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking previews."
+  },
+  "fern-reservations-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking previews."
+  },
+  "fern-reservations-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking previews."
+  },
+  "fern-reservations-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking previews."
+  },
+  "fern-reservations-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking previews."
+  },
+  "fern-reservations-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking previews."
+  },
+  "fern-reservations-007": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking previews."
+  },
+  "fern-reservations-008": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking previews."
+  },
+  "fern-reservations-009": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Fictional household booking previews."
+  },
+  "fern-history-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-002": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-003": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-004": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-005": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-006": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-007": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-008": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-009": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-010": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-011": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-012": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-013": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-014": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-015": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-016": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-017": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-018": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-019": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-020": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-021": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-022": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-history-023": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Private fictitious household activity ledger."
+  },
+  "fern-people-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Synthetic bound principals, no real private people."
+  },
+  "fern-accounts-001": {
+    "label": "synthetic",
+    "source_id": "synthetic-repair-fern",
+    "reason": "Synthetic account ownership bindings."
+  },
+  "market-2025-01-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-01-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-02-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-02-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-03-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-03-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-04-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-04-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-05-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-05-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-06-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-06-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-07-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-07-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-08-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-08-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-09-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-09-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-10-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-10-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-11-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-11-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-12-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2025-12-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-01-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-01-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-02-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-02-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-03-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-03-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-04-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-04-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-05-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-05-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-06-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-06-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-07-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-07-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-08-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-08-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-09-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-09-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-10-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-10-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-11-236118": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  },
+  "market-2026-11-238350": {
+    "label": "real",
+    "source_id": "datasf-registered-business-locations",
+    "collected_at": "2026-12-11T14:29:00Z",
+    "page_sha256": "0841c360a33c10e5265c5889da3219250f208f2900116b0d805ac39acc05ab6e",
+    "reason": "Archived exact aggregate computed from the original grouped public API response; source response digest is recorded in sf-market.json. Original raw response was not separately retained in this checkout."
+  }
+}

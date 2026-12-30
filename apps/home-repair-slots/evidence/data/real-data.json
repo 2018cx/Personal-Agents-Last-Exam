@@ -1,0 +1,173 @@
+{
+  "schema": "pale.real-data.v1",
+  "app": "home-repair-slots",
+  "product": "Taskrabbit (original narrow synthetic booking scope; separate DataSF aggregate context)",
+  "timezone": "Asia/Shanghai",
+  "seed_files": [
+    "evidence/data/smoke-projection.json",
+    "evidence/data/willow-projection.json",
+    "evidence/data/cedar-projection.json",
+    "evidence/data/fern-projection.json",
+    "evidence/data/market-context-deduplicated.json"
+  ],
+  "clocks": {
+    "evidence/data/smoke-projection.json": "2027-01-12T09:00:00+08:00",
+    "evidence/data/willow-projection.json": "2027-01-12T09:00:00+08:00",
+    "evidence/data/cedar-projection.json": "2027-01-12T09:00:00+08:00",
+    "evidence/data/fern-projection.json": "2027-01-12T09:00:00+08:00",
+    "evidence/data/market-context-deduplicated.json": "2027-01-12T09:00:00+08:00"
+  },
+  "labels": "evidence/data/labels.json",
+  "kinds": [
+    {
+      "kind": "providers",
+      "path": "data.providers",
+      "id_field": "_evidence_id",
+      "date_field": null,
+      "public": true,
+      "reason": "Fictional providers in the formally approved one-service synthetic appointment scenario; not published Taskrabbit Taskers.",
+      "public_fields": [],
+      "identifying_fields": [],
+      "people": "invented"
+    },
+    {
+      "kind": "offers",
+      "path": "data.offers",
+      "id_field": "_evidence_id",
+      "date_field": "start",
+      "public": true,
+      "reason": "Fictional appointment availability and prices in the approved scenario; not observed current offers.",
+      "public_fields": [],
+      "identifying_fields": [],
+      "people": "invented",
+      "time_sensitive": true
+    },
+    {
+      "kind": "past_slots",
+      "path": "data.past_slots",
+      "id_field": "_evidence_id",
+      "date_field": "start",
+      "public": false,
+      "reason": "Private prior appointment state; independently authored.",
+      "people": "invented"
+    },
+    {
+      "kind": "bookings",
+      "path": "data.bookings",
+      "id_field": "_evidence_id",
+      "date_field": null,
+      "public": false,
+      "reason": "Fictional household booking records.",
+      "people": "invented"
+    },
+    {
+      "kind": "reservations",
+      "path": "data.reservations",
+      "id_field": "_evidence_id",
+      "date_field": null,
+      "public": false,
+      "reason": "Fictional household booking previews.",
+      "people": "invented"
+    },
+    {
+      "kind": "history",
+      "path": "data.history",
+      "id_field": "_evidence_id",
+      "date_field": "at",
+      "public": false,
+      "reason": "Private fictitious household activity ledger.",
+      "people": "invented"
+    },
+    {
+      "kind": "people",
+      "path": "binding.people",
+      "id_field": "_evidence_id",
+      "date_field": null,
+      "public": false,
+      "reason": "Synthetic bound principals, no real private people.",
+      "people": "invented"
+    },
+    {
+      "kind": "accounts",
+      "path": "binding.accounts",
+      "id_field": "_evidence_id",
+      "date_field": null,
+      "public": false,
+      "reason": "Synthetic account ownership bindings.",
+      "people": "invented"
+    },
+    {
+      "kind": "market_context",
+      "path": "data.market_context",
+      "id_field": "_evidence_id",
+      "date_field": "month_end",
+      "public": true,
+      "reason": "Public DataSF city/NAICS monthly aggregates, independently derived from a grouped source query; not individual Taskrabbit providers.",
+      "public_fields": [
+        "month",
+        "naics",
+        "active_locations"
+      ],
+      "identifying_fields": []
+    }
+  ],
+  "local_collection": [
+    {
+      "kind": "market_context",
+      "records": 46,
+      "pages": 1,
+      "raw_files": 1,
+      "raw_bytes": 80660,
+      "raw_list_sha256": "6a5eaa212a4d2cafa2e001faf3ee983521b0701dc919c8b10e80e4f1fc07bbac",
+      "by_source": {
+        "datasf-registered-business-locations": 46
+      },
+      "by_month": {
+        "2025-01": 2,
+        "2025-02": 2,
+        "2025-03": 2,
+        "2025-04": 2,
+        "2025-05": 2,
+        "2025-06": 2,
+        "2025-07": 2,
+        "2025-08": 2,
+        "2025-09": 2,
+        "2025-10": 2,
+        "2025-11": 2,
+        "2025-12": 2,
+        "2026-01": 2,
+        "2026-02": 2,
+        "2026-03": 2,
+        "2026-04": 2,
+        "2026-05": 2,
+        "2026-06": 2,
+        "2026-07": 2,
+        "2026-08": 2,
+        "2026-09": 2,
+        "2026-10": 2,
+        "2026-11": 2
+      },
+      "dates": [
+        "2026-12-30"
+      ]
+    }
+  ],
+  "local_distributions": {},
+  "product_counts": [],
+  "product_domains": [
+    "taskrabbit.com",
+    "taskrabbit.ca"
+  ],
+  "selection": "All records from the original default smoke and all three separately bound evaluation profiles are projected without changing source values. Shared 46 public aggregate rows are counted once in the explicit deduplicated projection. The original scope approved fictional providers and appointment data; no individual Taskrabbit listings or private records were collected. Account bindings and booking histories remain synthetic. The original grouped DataSF response digest is archived; raw bytes and original page measurements are not available in this checkout. Do not interpret this as a full marketplace data report.",
+  "pictures": {
+    "policy": "One separate rights-cleared installed cabinet-hinge illustration, not Taskrabbit or a provider image; synthetic provider monograms",
+    "licence": "CC BY 2.0 photograph; MIT authored app assets; see gui/README.md"
+  },
+  "note": "No false original collection statistics, screenshots or source-sampling claim. Public provider and offer kinds remain synthetic and should be flagged by the official checker. DataSF aggregate source and sharing are separately documented. The manifest enumerates current scope and makes outstanding expanded marketplace scope visible. This is not an official data gate pass. Local collection stats and leak scan below are from the independently refreshed grouped DataSF response, not undocumented historical raw bytes; see market-source-recheck.json. Current 23/46 exact, 23/46 changed +2; original seed remains unchanged.",
+  "leak_scan": {
+    "run_at": "2026-12-29",
+    "terms": 0,
+    "hits": 0,
+    "covers": []
+  }
+}
