@@ -1,0 +1,24 @@
+# Expanded offline navigation and rights assessment
+
+Follow-up to [review #5](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-8080570393). This is a bounded extension of the approved offline environment, not a replica of the complete live Taskrabbit marketplace. Existing downstream booking IDs, prices, constraints, tools and fixtures remain identical.
+
+| Reviewer request | Implemented or precise remaining dependency |
+| --- | --- |
+| Home → city/category → service → provider → booking | New independent home page with functional links to the real aggregate market directory and bookable synthetic repair service; original offers, selection, confirmation, changes and cancellation remain linked. |
+| Public market data visible in the app | Real DataSF registered-location counts (46 distinct month/category observations; 23 months × 2 NAICS codes), PDDL-1.0; category/month filtering; frozen observations shown with current independent recheck. Neither table is a Taskrabbit provider or live offer catalogue. |
+| Account menu and sign-in | New local account view exposes existing authenticated PALE session and Core-bound scenario information. No fake Taskrabbit authentication, registration or credential collection. |
+| Provider profile and reviews | Expandable provider details and availability, clearly identified as synthetic; verified real ratings, reviews, work images and biographies are not fabricated. |
+| Chat and payment | Accessible explanatory entry points; no external recipient, account, payment processor or authorized integration. Confirm remains a local synthetic booking, not a live transaction. |
+| Hourly fees, USD, local city timezone | Original CNY totals and Shanghai simulation clock are immutable downstream scenario contracts. Accurate current Taskrabbit rates, minimums and fees require an authorized published dataset. A generic USD conversion would invent marketplace facts. |
+| Actual large-scale catalogue and signed-in reference pairs | Not delivered. Taskrabbit's own [Acceptable Use Policy](https://support.taskrabbit.com/hc/en-us/articles/46260475390107-Taskrabbit-Platform-Acceptable-Use-Policy), particularly section 2, restricts automated and manual data collection and republication, copying/reusing platform content without permission, and AI-created accounts. It also restricts academic use outside permitted purposes. We cannot collect thousands of individual photos and reviews or open an AI-created account for this purpose without written authorization. The earlier signed-out reference archive is NOT a same-state signed-in comparison. |
+| Genuine photos | Existing CC BY 2.0 installed hinge photo, source and attribution included. Not Taskrabbit or a provider photo. |
+| Evidence and current scope | README, dataset and evidence index explicitly distinguish the offline extension from the blocked marketplace replica. Full real-data gate remains unsatisfied; the original snapshots and fixture are unmodified. |
+
+Suggested resolution: maintain the approved reproducible scope with the offline extensions, or supply explicit redistribution and research-access permission plus approved licensed marketplace data/reference images. Alternatively approve a rights-cleared independent synthetic catalogue, clearly labeled, and a revised proposal; do not treat that as real Taskrabbit data.
+
+## Verification
+- New independent browser tests at 390×844, 1280×900, and 1920×1080 pass the new home navigation, filtering (46 → 23 → 1), local account read, provider-profile expansion and unchanged Core snapshots, then rerun the full previous booking workflow, stale race, reset/replay and history checks. All external network requests are rejected during the browser tests.
+- [Desktop home](1280x900-home.jpg), [real market view](1280x900-market.jpg), [filtered market](1280x900-market-filtered.jpg), [local account](1280x900-account.jpg), [provider details](1280x900-profile.jpg). Actual browser logs and ordered traces are included for each viewport. These are **local app screenshots**, not same-state Taskrabbit captures.
+- Reproduce exact public aggregate values with `node evidence/review-expansion/check-market.cjs`. The bundled [anonymous grouped source response](current-grouped-api.json) hashes to the current collection digest and yields 763 groups / 894 locations; all 46 archived and all 46 refreshed display values independently match. No names, addresses, photographs or individual reviews are present.
+- The official App verifier and independent Core test pass (37/37 + 2 stages, 7/7 business, Core atomic booking and resets). The earlier structural 0.60/0.82 scores relate to prior archived directory/quote states and are not claimed for the new homepage.
+- The full marketplace real-data and new same-state signed-in visual gates remain open for the rights/access reasons described above.

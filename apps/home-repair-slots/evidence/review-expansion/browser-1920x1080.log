@@ -1,0 +1,1 @@
+PASS: Chromium 143.0.7499.0 actual clicks, no literal null, independent Core state/readback, stale race, reschedule/cancel, historical lookup and reset/replay.

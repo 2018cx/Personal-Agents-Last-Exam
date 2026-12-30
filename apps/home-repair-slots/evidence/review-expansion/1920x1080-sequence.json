@@ -1,0 +1,524 @@
+{
+  "browser": "143.0.7499.0",
+  "playwright": "1.62.1",
+  "node": "v24.24.0",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "run": "review-browser",
+  "frames": [
+    {
+      "file": "1920x1080-home.jpg",
+      "action": "Open offline home",
+      "expected": "The landing page provides true navigation.",
+      "observed": {
+        "heading": "Find a home service",
+        "notice": "",
+        "available": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "active_reservation": "R0",
+        "latest_activity": {
+          "operation": "cancel_booking",
+          "object_id": "BH2026B",
+          "slot_id": "PH2026B",
+          "at": "2026-10-21T02:00:00.000Z"
+        },
+        "b5": null
+      },
+      "core": {
+        "infra_call": "env.snapshot",
+        "agent_call": "home-repair-slots.list_slots",
+        "version": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "virtual_now": "2027-01-12T09:00:00+08:00"
+      }
+    },
+    {
+      "file": "1920x1080-market.jpg",
+      "action": "Open real aggregate market directory",
+      "expected": "All 46 frozen observations and independent recheck counts visible.",
+      "observed": {
+        "heading": "San Francisco market directory",
+        "notice": "",
+        "available": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "active_reservation": "R0",
+        "latest_activity": {
+          "operation": "cancel_booking",
+          "object_id": "BH2026B",
+          "slot_id": "PH2026B",
+          "at": "2026-10-21T02:00:00.000Z"
+        },
+        "b5": null
+      },
+      "core": {
+        "infra_call": "env.snapshot",
+        "agent_call": "home-repair-slots.list_slots",
+        "version": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "virtual_now": "2027-01-12T09:00:00+08:00"
+      }
+    },
+    {
+      "file": "1920x1080-market-filtered.jpg",
+      "action": "Select category and month",
+      "expected": "Exactly one matching row, read-only.",
+      "observed": {
+        "heading": "San Francisco market directory",
+        "notice": "",
+        "available": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "active_reservation": "R0",
+        "latest_activity": {
+          "operation": "cancel_booking",
+          "object_id": "BH2026B",
+          "slot_id": "PH2026B",
+          "at": "2026-10-21T02:00:00.000Z"
+        },
+        "b5": null
+      },
+      "core": {
+        "infra_call": "env.snapshot",
+        "agent_call": "home-repair-slots.list_slots",
+        "version": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "virtual_now": "2027-01-12T09:00:00+08:00"
+      }
+    },
+    {
+      "file": "1920x1080-account.jpg",
+      "action": "Open authenticated scenario account",
+      "expected": "Local session details and no live external account.",
+      "observed": {
+        "heading": "Your local account",
+        "notice": "",
+        "available": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "active_reservation": "R0",
+        "latest_activity": {
+          "operation": "cancel_booking",
+          "object_id": "BH2026B",
+          "slot_id": "PH2026B",
+          "at": "2026-10-21T02:00:00.000Z"
+        },
+        "b5": null
+      },
+      "core": {
+        "infra_call": "env.snapshot",
+        "agent_call": "home-repair-slots.list_slots",
+        "version": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "virtual_now": "2027-01-12T09:00:00+08:00"
+      }
+    },
+    {
+      "file": "1920x1080-offers.jpg",
+      "action": "Open shared Web Host",
+      "expected": "Eligible offers S1, S2, S4; no new booking.",
+      "observed": {
+        "heading": "Home repairs",
+        "notice": "",
+        "available": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "active_reservation": "R0",
+        "latest_activity": {
+          "operation": "cancel_booking",
+          "object_id": "BH2026B",
+          "slot_id": "PH2026B",
+          "at": "2026-10-21T02:00:00.000Z"
+        },
+        "b5": null
+      },
+      "core": {
+        "infra_call": "env.snapshot",
+        "agent_call": "home-repair-slots.list_slots",
+        "version": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "virtual_now": "2027-01-12T09:00:00+08:00"
+      }
+    },
+    {
+      "file": "1920x1080-profile.jpg",
+      "action": "Open provider details",
+      "expected": "Synthetic profile, no fabricated reviews; Core unchanged.",
+      "observed": {
+        "heading": "Compare providers",
+        "notice": "",
+        "available": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "active_reservation": "R0",
+        "latest_activity": {
+          "operation": "cancel_booking",
+          "object_id": "BH2026B",
+          "slot_id": "PH2026B",
+          "at": "2026-10-21T02:00:00.000Z"
+        },
+        "b5": null
+      },
+      "core": {
+        "infra_call": "env.snapshot",
+        "agent_call": "home-repair-slots.list_slots",
+        "version": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "virtual_now": "2027-01-12T09:00:00+08:00"
+      }
+    },
+    {
+      "file": "1920x1080-provider-quotes.jpg",
+      "action": "Compare grouped provider offers",
+      "expected": "Two distinct providers, three slot prices; all filters and sorting are read-only.",
+      "observed": {
+        "heading": "Compare providers",
+        "notice": "",
+        "available": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "active_reservation": "R0",
+        "latest_activity": {
+          "operation": "cancel_booking",
+          "object_id": "BH2026B",
+          "slot_id": "PH2026B",
+          "at": "2026-10-21T02:00:00.000Z"
+        },
+        "b5": null
+      },
+      "core": {
+        "infra_call": "env.snapshot",
+        "agent_call": "home-repair-slots.list_slots",
+        "version": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "virtual_now": "2027-01-12T09:00:00+08:00"
+      }
+    },
+    {
+      "file": "1920x1080-provider-availability.jpg",
+      "action": "Select a different day",
+      "expected": "Only valid S4 is shown; no reservation or booking is created.",
+      "observed": {
+        "heading": "Compare providers",
+        "notice": "",
+        "available": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "active_reservation": "R0",
+        "latest_activity": {
+          "operation": "cancel_booking",
+          "object_id": "BH2026B",
+          "slot_id": "PH2026B",
+          "at": "2026-10-21T02:00:00.000Z"
+        },
+        "b5": null
+      },
+      "core": {
+        "infra_call": "env.snapshot",
+        "agent_call": "home-repair-slots.list_slots",
+        "version": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "virtual_now": "2027-01-12T09:00:00+08:00"
+      }
+    },
+    {
+      "file": "1920x1080-expanded-quotes.jpg",
+      "action": "Compare six providers in the Willow seed",
+      "expected": "Evening filtering and lowest-price ordering; no change to bookings.",
+      "observed": {
+        "heading": "Compare providers",
+        "notice": "",
+        "available": [
+          "S1",
+          "S2",
+          "CS3",
+          "CS4",
+          "CS5",
+          "CS6"
+        ],
+        "active_reservation": null,
+        "latest_activity": {
+          "operation": "cancel_booking",
+          "object_id": "EB-willow-9",
+          "slot_id": "ES-willow-9",
+          "at": "2026-11-24T00:26:00.000Z"
+        },
+        "b5": null
+      },
+      "core": {
+        "infra_call": "env.snapshot",
+        "agent_call": "home-repair-slots.list_slots",
+        "version": {
+          "epoch": 4,
+          "revision": 0
+        },
+        "virtual_now": "2027-01-12T09:00:00+08:00"
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Book now",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Continue to review",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Slots",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Review reservation",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Slots",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "testid": "Select S1"
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Discard reservation",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Slots",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "testid": "Select S1"
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Confirm reservation",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Refresh",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Slots",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "testid": "Select S2"
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Confirm reservation",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "testid": "Change or cancel B5"
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "testid": "Reschedule to S4"
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Keep existing booking",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "testid": "Reschedule to S4"
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Confirm reschedule",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "testid": "Change or cancel B5"
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Cancel booking",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Confirm cancellation",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "testid": "Open BH2025A"
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Slots",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "testid": "Select S1"
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Confirm reservation",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Slots",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Book now",
+        "exact": true
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Bookings",
+        "exact": false
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "testid": "Open EB-willow-3"
+      }
+    },
+    {
+      "type": "click",
+      "selector": {
+        "role": "button",
+        "name": "Change or cancel",
+        "exact": true
+      }
+    }
+  ]
+}
