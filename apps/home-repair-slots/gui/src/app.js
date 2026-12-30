@@ -232,7 +232,7 @@ root.className='app-shell';
 const stepBar=el('div',{class:'flow-step',hidden:true});
 stepBar.style.display='none';
 root.replaceChildren(
- el('aside',{class:'sidebar'},el('div',{class:'brand'},el('h1',{},el('a',{href:'#view=slots'},'Home Repair Slots'))),nav),stepBar,
+ el('aside',{class:'sidebar'},el('div',{class:'brand'},el('h1',{},el('a',{href:'#view=home'},'Home Repair Slots'))),nav),stepBar,
  el('section',{class:'app-main','aria-label':'Booking workspace'},live,el('div',{class:'detail'},stage)));
 let csrf,tools=new Set(),screen='Slots',selectedReservation=null,selectedBooking=null,selectedProvider=null,turn=0;
 const msg=t=>{live.textContent=t;};
@@ -304,9 +304,9 @@ const reviewDescriptions={
 };
 const providerDescription=(id)=>providerDescriptions[id]??reviewDescriptions[id]??'Cabinet hinge inspection and adjustment by appointment.';
 const providerGroups=(slots)=>{const groups=new Map();for(const s of slots){if(!groups.has(s.provider_id))groups.set(s.provider_id,[]);groups.get(s.provider_id).push(s);}return [...groups.values()];};
-const routes={Slots:'slots','Compare providers':'offers','Choose date and time':'availability','Review reservation':'review',Bookings:'bookings','Change or cancel':'manage'};
+const routes={Home:'home','Market directory':'market','Account':'account',Slots:'slots','Compare providers':'offers','Choose date and time':'availability','Review reservation':'review',Bookings:'bookings','Change or cancel':'manage'};
 const currentRoute=()=>{const p=new URLSearchParams(location.hash.slice(1));
- return {view:Object.keys(routes).find(k=>routes[k]===p.get('view'))||'Slots',booking:p.get('booking'),provider:p.get('provider')};};
+ return {view:Object.keys(routes).find(k=>routes[k]===p.get('view'))||'Home',booking:p.get('booking'),provider:p.get('provider')};};
 const locationFor=(view,booking,providerId)=>'#'+new URLSearchParams({view:routes[view],...(booking&&['Bookings','Change or cancel'].includes(view)?{booking}:{}),...(providerId&&view==='Choose date and time'?{provider:providerId}:{})});
 const navigate=(view,outcome,booking=selectedBooking,providerId=selectedProvider)=>{
  const url=locationFor(view,booking,providerId);
@@ -339,12 +339,43 @@ async function show(next=screen,outcome){
  document.body.dataset.directory=String(next==='Slots');
  stage.replaceChildren();msg('Loading…');
  const title=el('h2',{},next);
+ const countryNote='This is an offline PALE scenario. The original appointment prices and clock remain synthetic and are not US marketplace quotes.';
+
  try{
   const state=await call('list_slots');if(token!==turn)return;
   count.textContent=String(state.booking_ids.length);
   const day=d=>new Intl.DateTimeFormat('en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
   const notice=el('p',{class:'muted'},day(state.constraints.from_date)+' – '+day(state.constraints.through_date)+' · Budget '+amount(state.constraints.budget_minor,state.constraints));
-  if(next==='Slots'){
+  if(next==='Home'){
+   const go=button('Find a cabinet repair appointment',()=>navigate('Slots'),token);go.classList.add('primary');
+   end(token,el('h2',{},'Find a home service'),
+    el('div',{class:'directory-hero'},el('div',{},el('p',{},'Browse home repair options, compare appointment windows, and manage your local bookings.'),go),
+     el('figure',{},el('img',{src:'/cabinet-repair-hero.jpg',alt:'Installed cabinet hinge',width:'960',height:'640'}),el('figcaption',{},'Illustrative photograph: Tony Webster, CC BY 2.0.'))),
+    el('section',{'aria-label':'Services'},el('h3',{},'Service categories'),
+      el('p',{},'Cabinets and fittings — bookable in this local scenario.'),
+      actions(button('Home repair appointments',()=>navigate('Slots'),token),button('Compare providers',()=>navigate('Compare providers'),token))),
+    el('section',{'aria-label':'City directory'},el('h3',{},'Explore local market data'),el('p',{},'San Francisco · public business registrations for residential remodeling and finish carpentry. These businesses are not Taskrabbit Taskers or bookable providers.'),
+      actions(button('Browse San Francisco market',()=>navigate('Market directory'),token))),
+    el('section',{'aria-label':'Your account'},el('h3',{},'Your appointments'),actions(button('Account details',()=>navigate('Account'),token),button('Your bookings',()=>navigate('Bookings'),token))),el('p',{class:'muted'},countryNote));
+  }else if(next==='Market directory'){
+   const data=await request('/market-context.json');if(token!==turn)return;
+   const cats={'236118':'Residential remodelers','238350':'Finish carpentry contractors'};
+   const choose=el('select',{'aria-label':'Market category'},el('option',{value:''},'All categories'),Object.entries(cats).map(([k,v])=>el('option',{value:k},v)));
+   const months=[...new Set(data.records.map(r=>r.month))].sort();
+   const month=el('select',{'aria-label':'Market month'},el('option',{value:''},'All months'),months.map(m=>el('option',{value:m},m)));
+   const body=el('tbody'),total=el('p',{role:'status'}),table=el('table',{},el('thead',{},el('tr',{},['Month','Category','Archived active locations','Current recheck'].map(x=>el('th',{scope:'col'},x)))),body);
+   const render=()=>{const selected=data.records.filter(r=>(!choose.value||choose.value===r.naics)&&(!month.value||month.value===r.month));body.replaceChildren(...selected.map(r=>el('tr',{},el('td',{},r.month),el('td',{},cats[r.naics]),el('td',{},String(r.active_locations)),el('td',{},String(r.current_active_locations)))));total.textContent=selected.length+' matching records';};
+   choose.addEventListener('change',render);month.addEventListener('change',render);render();
+   end(token,el('h2',{},'San Francisco market directory'),el('p',{class:'muted'},'DataSF, public registered business locations (PDDL-1.0). Archived 2026-12-11; rechecked 2026-12-30. This counts locations, not people, ratings, prices or available appointments. No claim of Taskrabbit affiliation.'),
+     el('section',{'aria-label':'Market filters'},el('label',{},'Category ',choose),el('label',{},' Month ',month),total,table),
+     el('p',{},'Source: data.sf.gov/d/g8m3-pdis. Historical counts and refreshed counts are both shown rather than overwriting old observations.'),
+     actions(button('Back to home',()=>navigate('Home'),token),button('Book local synthetic service',()=>navigate('Slots'),token)));
+  }else if(next==='Account'){
+   end(token,el('h2',{},'Your local account'),el('p',{},'The PALE Web Host has authenticated this scenario session. The Core owns the bound household and permissions. No separate Taskrabbit account is created.'),
+     record('Session details',[field('Environment','Offline PALE household'),field('Booking records',String(state.booking_ids.length)),field('Currency',state.constraints.currency),field('Time zone',state.constraints.timezone)]),
+     actions(button('Your bookings',()=>navigate('Bookings'),token),button('Back to home',()=>navigate('Home'),token)),
+     el('section',{'aria-label':'External account and payment'},el('h3',{},'External account and payment'),el('p',{},'Live registration, real messages, contact details and payment are unavailable: the app has no external identity, recipient, payment processor, or authorization for these actions.')));
+  }else if(next==='Slots'){
    selectedReservation=state.reservation_id;
    const rows=providerGroups(state.slots).map(group=>{
     const windows=group.map(s=>{
@@ -367,7 +398,7 @@ async function show(next=screen,outcome){
    }},label);
    const titleService=el('h2',{id:'home-repairs'},'Home repairs');
    const crumbs=el('nav',{class:'directory-crumb','aria-label':'Breadcrumb'},
-    jump('Home','home-repairs'),el('span',{'aria-hidden':'true'},'/'),
+    el('a',{href:'#view=home',onclick:event=>{event.preventDefault();navigate('Home');}},'Home'),el('span',{'aria-hidden':'true'},'/'),
     jump('Services','available-appointments'),el('span',{'aria-hidden':'true'},'/'),
     el('span',{'aria-current':'page'},'Home repairs'));
    const service=el('div',{class:'directory-hero'},
@@ -455,7 +486,8 @@ async function show(next=screen,outcome){
         el('strong',{class:'quote-price'},(g.length>1?'From ':'')+amount(best(g),state.constraints))),
        el('p',{class:'quote-summary'},providerDescription(s.provider_id)),el('strong',{class:'provider-meta'},'Available appointment windows'),
        el('ul',{},g.map(x=>el('li',{},appointmentTime(x,state),' · ',amount(x.estimate_minor,state.constraints)))),
-       el('details',{},el('summary',{},'What’s included'),el('p',{},visitDetails[s.provider_id]??'The provider inspects the hinge and reviews adjustment options.')),pick));
+       el('details',{},el('summary',{},'What’s included'),el('p',{},visitDetails[s.provider_id]??'The provider inspects the hinge and reviews adjustment options.')),
+       el('details',{'class':'provider-profile'},el('summary',{},'View profile and reviews'),el('p',{},'Fictional local provider: '+provider(s,state)),el('p',{},providerDescription(s.provider_id)),el('p',{},'No verified individual provider profile, customer rating, reviews or work photos are available. No real person is represented.'),el('details',{},el('summary',{},'Contact provider'),el('p',{},'Live contact is unavailable: no authorized real recipient or messaging connection.'))),pick));
     });
     list.replaceChildren(...(quotes.length?quotes:[el('li',{},'No appointments match these filters.')]));
    };
@@ -533,7 +565,7 @@ async function show(next=screen,outcome){
     el('section',{'aria-label':'Price details'},el('h3',{class:'section-title'},'Price details'),
      el('div',{class:'review-price-line'},el('strong',{},'Total estimate'),
       el('p',{class:'total-amount'},amount(r.slot.estimate_minor,state.constraints))),
-     el('p',{class:'total-note'},'All-inclusive estimate.')));
+     el('p',{class:'total-note'},'All-inclusive estimate.'),el('details',{},el('summary',{},'Payment and fees'),el('p',{},'Confirming reserves this synthetic slot only. No charge, card collection, hourly minimum or marketplace support fee is applied; the fixture defines a fixed all-inclusive appointment estimate.'))));
    end(token,title,notice,review,
     status==='invalidated'?el('p',{class:'alert'},'This slot was taken before confirmation. Check alternatives or discard the reservation.'):null,bar);
   }else{
@@ -587,10 +619,10 @@ async function init(){
  if(access){history.replaceState(null,'',location.pathname);({csrf}=await request('/session','POST',{token:access}));}
  else ({csrf}=await request('/session'));
  tools=new Set((await request('/api/tools')).tools.map(t=>t.name));
- nav.replaceChildren(...['Slots','Compare providers','Review reservation','Bookings','Change or cancel'].map(n=>{
+ nav.replaceChildren(...['Home','Market directory','Account','Slots','Compare providers','Review reservation','Bookings','Change or cancel'].map(n=>{
   const b=button(n,()=>navigate(n));b.dataset.screen=n;if(n==='Bookings')b.append(count);return b;
  }),button('Refresh',()=>show()));
- if(!location.hash)history.replaceState(null,'',locationFor('Slots'));
+ if(!location.hash)history.replaceState(null,'',locationFor('Home'));
  addEventListener('hashchange',restore);
  await restore();
 }
