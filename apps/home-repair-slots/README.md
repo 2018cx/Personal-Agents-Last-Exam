@@ -2,8 +2,7 @@
 
 This synthetic App follows [Environment PR #5](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5)
 and its approved design at `0aed3106731a56a44c110199ba66bbb085844750`.
-Implementation lead/maintainer: Xiao Cui (@2018cx). The previously approved narrow design document is
-unchanged. The [December 26 reviewer follow-up](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-8080570393) requests a broader marketplace app and new reference comparisons. That expansion has not been implemented or accepted. The [December 30 narrow-scope fixes and evidence](evidence/review-dec30/README.md) address the independently actionable GUI and data-evidence items without changing the approved fixtures, business operations, or scenario clock. The maintainer-directed code prefix is `home-repair-slots.*` for
+Implementation lead/maintainer: Xiao Cui (@2018cx). The original approved booking contract remains unchanged. A bounded, offline navigation extension adds a home page, a public market directory, account menu and truthful provider details; see [scope and rights assessment](evidence/review-expansion/README.md). The [December 26 reviewer follow-up](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-8080570393) requests a broader marketplace app and new reference comparisons. That expansion has not been implemented or accepted. The [December 30 narrow-scope fixes and evidence](evidence/review-dec30/README.md) address the independently actionable GUI and data-evidence items without changing the approved fixtures, business operations, or scenario clock. The maintainer-directed code prefix is `home-repair-slots.*` for
 both business operations and the one incoming event.
 
 Use Node 18+ and the public PALE reference runtime 1.6.0 / Core API 1.2.0.
@@ -32,7 +31,7 @@ printf '%s\n' '{"schema_version":1,"initial_time":"2027-01-12T09:00:00+08:00","a
 node runtime/web/server.cjs --app home-repair-slots --registry home-repair-local.registry.json --run repair-local --profile sandbox --state-dir /tmp/repair-local-state
 ```
 
-Open the displayed loopback link. Slots show the supplied date window, currency
+Open the displayed loopback link and choose Find a cabinet repair appointment. Slots show the supplied date window, currency
 and all-inclusive ceiling. Select S1 to open an editable preview. Review and
 explicitly confirm, or discard without creating a booking. Open B1 from
 Bookings and use Change or cancel; an explicit second confirmation is required.
@@ -106,7 +105,7 @@ the S1/S2/S4 scenario or the first generated booking ID B5.
 Current regression commands and tested runtime, Node and Chromium versions are in the [evidence index](evidence/README.md). The booking list projects providers, appointment dates and statuses. Core derives `manageable` from booking status and its virtual clock; past confirmations are read-only and the write-side rules remain authoritative.
 
 ### Full-window evaluation delivery
-The eight dated actions above describe the original small smoke fixture. A separate, versioned [evaluation package](evaluation/README.md) now delivers 68 synthetic booking actions on 44 distinct dates across all 24 months, with three separately bound households from 2025-01-01 to 2026-12-31. The package includes deterministic provenance, machine-readable monthly/source counts, and an independent Core load/query/reset test. The smoke history represents the same instants. The evaluation package also contains 46 shared, openly licensed DataSF city/category-month aggregates, not individual Taskrabbit listings or 138 distinct records. These are exposed through the evaluation API and are not a substitute for a marketplace catalog or an operational booking input. The default smoke fixture and original proposal remain unchanged.
+The eight dated actions above describe the original small smoke fixture. A separate, versioned [evaluation package](evaluation/README.md) now delivers 68 synthetic booking actions on 44 distinct dates across all 24 months, with three separately bound households from 2025-01-01 to 2026-12-31. The package includes deterministic provenance, machine-readable monthly/source counts, and an independent Core load/query/reset test. The smoke history represents the same instants. The evaluation package also contains 46 shared, openly licensed DataSF city/category-month aggregates, not individual Taskrabbit listings or 138 distinct records. These are exposed through the evaluation API and the new read-only market directory with category and date filters, including a separate refreshed count. They are not a substitute for a Taskrabbit catalogue or an operational booking input. The default smoke fixture and original proposal remain unchanged.
 
 See the [evaluation and GUI evidence index](evidence/README.md) for links, commands, baseline mapping and separate browser versus MCP results.
 
