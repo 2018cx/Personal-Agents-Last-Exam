@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path.insert(0, str(ROOT / 'skills/env/skills/gui-layout-compare/scripts'))
+sys.path.insert(0, os.environ.get('PALE_LAYOUT_SKILL_ROOT', str(ROOT / 'skills/env/skills/gui-layout-compare/scripts')))
 from layout_facts import FACTS
 
 PARSER = argparse.ArgumentParser(description=__doc__)
@@ -23,7 +23,7 @@ args = PARSER.parse_args()
 args.out.mkdir(parents=True, exist_ok=True)
 host_js = """
 const path = require('node:path'), fs = require('node:fs');
-const runtime = path.resolve('runtime'), app = path.resolve('apps/home-repair-slots');
+const runtime = path.resolve(process.env.PALE_RUNTIME_ROOT||'runtime'), app = path.resolve('apps/home-repair-slots');
 const {prepare}=require(path.join(runtime,'prepare.cjs'));
 const {Client}=require(path.join(runtime,'client.cjs'));
 const {start}=require(path.join(runtime,'web/server.cjs'));
@@ -72,12 +72,12 @@ try:
                 screenshot=shot.name, screenshot_sha256=hashlib.sha256(shot.read_bytes()).hexdigest(),
                 operator='OpenAI Dot for Xiao Cui (@2018cx)', status='captured',
                 masking='None; isolated synthetic dataset. No access URL is recorded.',
-                app_sha=app_sha, browser=browser.version, viewport=[1363, 936],
+                app_sha=app_sha, gui_sha256=hashlib.sha256((ROOT/'apps/home-repair-slots/gui/src/app.js').read_bytes()).hexdigest(), worktree_status='dirty' if subprocess.check_output(['git','status','--porcelain','--','apps/home-repair-slots/gui'],cwd=ROOT,text=True).strip() else 'clean', browser=browser.version, viewport=[1363, 936],
                 settle_ms=args.settle_ms, run='reference-compare', profile='sandbox', seed=('fixtures/minimal.json' if args.smoke else 'evaluation/seed.json'), captured_at=datetime.now(timezone.utc).isoformat(),
             )
 
         page.get_by_role('list', name='Available appointment offers').wait_for()
-        hero = page.get_by_role('img', name='A repair worker adjusting a cabinet hinge')
+        hero = page.get_by_role('img', name='An installed soft-close cabinet door hinge')
         assert hero.evaluate('async img => { await img.decode(); return img.naturalWidth; }') == 960
         snap('directory')
         page.get_by_role('button', name='Book now', exact=True).click()
