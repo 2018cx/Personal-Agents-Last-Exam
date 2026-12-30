@@ -2,7 +2,7 @@
   "schema_version": "pale.dataset.v1",
   "dataset_id": "home-repair-slots-v1",
   "version": "0.1.0",
-  "description": "Small independently authored fictional default smoke; source declarations include the separately loaded full-window synthetic evaluation profiles and shared, openly licensed DataSF aggregates. Expected counts and record_source_ids still describe the default smoke fixture; no Taskrabbit listings collected.",
+  "description": "Small independently authored fictional default smoke; source declarations include the separately loaded full-window synthetic evaluation profiles and shared, openly licensed DataSF aggregates. Expected counts and record_source_ids still describe the default smoke fixture; no Taskrabbit listings collected. The offline home and market-directory interface displays the frozen 46 aggregate observations and independently refreshed counts; these are not individual provider listings or live offers.",
   "record_source_ids": [
     "authored"
   ],
@@ -115,7 +115,7 @@
   ],
   "transformations": [
     "Deterministic IDs, fixed synthetic minor-unit prices and offset timestamps.",
-    "Authored booking confirmation/cancellation history spans 2025–2026; task clock and active slots are independent."
+    "Authored booking confirmation/cancellation history spans 2025\u20132026; task clock and active slots are independent."
   ],
   "expected_counts": {
     "records": 20,
