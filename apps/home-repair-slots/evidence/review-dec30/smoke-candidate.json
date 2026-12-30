@@ -1,0 +1,109 @@
+{
+  "directory": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:35665/#view=slots",
+    "viewport": 1363,
+    "scroll_h": 3301,
+    "top": {
+      "h": 68,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1073
+    },
+    "content": {
+      "x": 112,
+      "w": 1073
+    },
+    "cards": {
+      "cols": 3,
+      "w": 369,
+      "h": 162
+    },
+    "rows": {
+      "w": 1140,
+      "h": 375,
+      "cells": 3
+    },
+    "pictures": 0.09,
+    "type": {
+      "body_px": 16,
+      "heading_px": 22
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(24, 41, 36)"
+    },
+    "shot": "smoke-directory-app.jpg"
+  },
+  "quotes": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:35665/#view=offers",
+    "viewport": 1363,
+    "scroll_h": 1185,
+    "top": {
+      "h": 144,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 2,
+      "w": 750
+    },
+    "content": {
+      "x": 137,
+      "w": 1062
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 22
+    },
+    "palette": {
+      "page_bg": "rgb(246, 248, 246)",
+      "text": "rgb(24, 41, 36)"
+    },
+    "shot": "smoke-quotes-app.jpg"
+  },
+  "schedule": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:35665/#view=availability&provider=P1",
+    "viewport": 1363,
+    "scroll_h": 1185,
+    "top": {
+      "h": 144,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 2,
+      "w": 750
+    },
+    "content": {
+      "x": 137,
+      "w": 1046
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 22
+    },
+    "palette": {
+      "page_bg": "rgb(246, 248, 246)",
+      "text": "rgb(24, 41, 36)"
+    },
+    "shot": "smoke-schedule-app.jpg"
+  }
+}
