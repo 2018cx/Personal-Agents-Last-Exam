@@ -3,7 +3,7 @@
 This synthetic App follows [Environment PR #5](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5)
 and its approved design at `0aed3106731a56a44c110199ba66bbb085844750`.
 Implementation lead/maintainer: Xiao Cui (@2018cx). The previously approved narrow design document is
-unchanged. The [December 26 reviewer follow-up](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-8080570393) requests a broader marketplace app and new reference comparisons. That expansion has not been implemented or accepted. The maintainer-directed code prefix is `home-repair-slots.*` for
+unchanged. The [December 26 reviewer follow-up](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-8080570393) requests a broader marketplace app and new reference comparisons. That expansion has not been implemented or accepted. The [December 30 narrow-scope fixes and evidence](evidence/review-dec30/README.md) address the independently actionable GUI and data-evidence items without changing the approved fixtures, business operations, or scenario clock. The maintainer-directed code prefix is `home-repair-slots.*` for
 both business operations and the one incoming event.
 
 Use Node 18+ and the public PALE reference runtime 1.6.0 / Core API 1.2.0.
@@ -58,8 +58,7 @@ calendar, cross-App change, or external service is implemented. Agent/model
 trials and independent final maintainer acceptance are not claimed.
 
 All fixture names, estimates and booking data are original synthetic examples.
-Taskrabbit is a public workflow reference only; no content or branding was
-copied. The PALE template compatibility schemas and envelope structures retain
+Taskrabbit is a public workflow reference only; no marketplace content or branding was copied. The service photograph is separately licensed CC BY 2.0 and attributed in [GUI README](gui/README.md). The PALE template compatibility schemas and envelope structures retain
 the upstream MIT notice in `UPSTREAM-MIT-NOTICE`. Original code and synthetic fixture data are released under the MIT license in
 `LICENSE`. Human dataset quality review remains pending.
 
@@ -110,3 +109,5 @@ Current regression commands and tested runtime, Node and Chromium versions are i
 The eight dated actions above describe the original small smoke fixture. A separate, versioned [evaluation package](evaluation/README.md) now delivers 68 synthetic booking actions on 44 distinct dates across all 24 months, with three separately bound households from 2025-01-01 to 2026-12-31. The package includes deterministic provenance, machine-readable monthly/source counts, and an independent Core load/query/reset test. The smoke history represents the same instants. The evaluation package also contains 46 shared, openly licensed DataSF city/category-month aggregates, not individual Taskrabbit listings or 138 distinct records. These are exposed through the evaluation API and are not a substitute for a marketplace catalog or an operational booking input. The default smoke fixture and original proposal remain unchanged.
 
 See the [evaluation and GUI evidence index](evidence/README.md) for links, commands, baseline mapping and separate browser versus MCP results.
+
+The [real-data classification and report](evidence/data/record-kinds.md) enumerate the original scope, the 46 archived aggregate records and the unresolved marketplace collection / archived reference samples. The official real-data check has remaining failures; this is not a claim of acceptance.
