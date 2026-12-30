@@ -2,6 +2,10 @@
 
 PALE [#5](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5), Xiao Cui (@2018cx). This index addresses [Jasonya’s December 1 follow-up](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-7305293938) under [delivery evidence §1](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/blob/b4c340d3981a0d0cf21ed8fef99ab320f659c07c/docs/submission-evidence.md#1-gui-reference-implementation-and-workflow-sequence). App version: the **implementation submission HEAD containing this file**. The original proposal, rules and evaluation fixtures are unchanged. The [December 26 follow-up](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-8080570393) requests a broader marketplace scope and same-state signed-in reference evidence. This index describes the existing narrow synthetic implementation, not delivery of that requested expansion. Full data provenance and the deterministic 24-month recount are in [evaluation/README.md](../evaluation/README.md).
 
+## December 30 extension and scope boundaries
+
+See the [scope and rights assessment](review-expansion/README.md) for the independent home, market directory, account and provider detail additions, tests and explicit reasons why live marketplace replication cannot be delivered without permission. Existing layout scores are historical, not the new entry-page measurements.
+
 ## December 30 scope-preserving follow-up
 
 See the [new exact-source review evidence](review-dec30/README.md) for both default smoke and Willow captures, the real licensed service photograph, current UI fixes and regressions at 390/1280/1920 CSS pixels. The [record-kind and data provenance manifest](data/record-kinds.md) records current coverage and unresolved public marketplace requirements. The older screenshots, original comparisons and historical scores below are retained as historical evidence, not newer captures.
