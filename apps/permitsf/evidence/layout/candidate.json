@@ -1,7 +1,7 @@
 {
   "home": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/",
+    "url": "http://127.0.0.1:41973/",
     "viewport": 1363,
     "scroll_h": 1627,
     "top": {
@@ -38,7 +38,7 @@
   },
   "department-dbi": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1082",
+    "url": "http://127.0.0.1:41973/categories/1082",
     "viewport": 1363,
     "scroll_h": 1510,
     "top": {
@@ -75,7 +75,7 @@
   },
   "department-electrical": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1087",
+    "url": "http://127.0.0.1:41973/categories/1087",
     "viewport": 1363,
     "scroll_h": 1275,
     "top": {
@@ -112,7 +112,7 @@
   },
   "department-plumbing": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1088",
+    "url": "http://127.0.0.1:41973/categories/1088",
     "viewport": 1363,
     "scroll_h": 1103,
     "top": {
@@ -124,9 +124,12 @@
     },
     "columns": {
       "n": 1,
-      "w": 0
+      "w": 669
     },
-    "content": null,
+    "content": {
+      "x": 157,
+      "w": 669
+    },
     "cards": null,
     "rows": null,
     "pictures": 0.161,
@@ -142,7 +145,7 @@
   },
   "department-fire": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1081",
+    "url": "http://127.0.0.1:41973/categories/1081",
     "viewport": 1363,
     "scroll_h": 1275,
     "top": {
@@ -179,7 +182,7 @@
   },
   "department-events": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1083",
+    "url": "http://127.0.0.1:41973/categories/1083",
     "viewport": 1363,
     "scroll_h": 1065,
     "top": {
@@ -191,9 +194,12 @@
     },
     "columns": {
       "n": 1,
-      "w": 0
+      "w": 647
     },
-    "content": null,
+    "content": {
+      "x": 157,
+      "w": 647
+    },
     "cards": null,
     "rows": null,
     "pictures": 0.167,
@@ -209,7 +215,7 @@
   },
   "service-contractor": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1082/record-types/6470",
+    "url": "http://127.0.0.1:41973/categories/1082/record-types/6470",
     "viewport": 1363,
     "scroll_h": 936,
     "top": {
@@ -246,7 +252,7 @@
   },
   "service-doors": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1082/record-types/6434",
+    "url": "http://127.0.0.1:41973/categories/1082/record-types/6434",
     "viewport": 1363,
     "scroll_h": 958,
     "top": {
@@ -283,7 +289,7 @@
   },
   "service-reroof": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1082/record-types/6472",
+    "url": "http://127.0.0.1:41973/categories/1082/record-types/6472",
     "viewport": 1363,
     "scroll_h": 958,
     "top": {
@@ -320,7 +326,7 @@
   },
   "service-sign": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1082/record-types/6473",
+    "url": "http://127.0.0.1:41973/categories/1082/record-types/6473",
     "viewport": 1363,
     "scroll_h": 958,
     "top": {
@@ -357,7 +363,7 @@
   },
   "service-kitchen": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1082/record-types/6477",
+    "url": "http://127.0.0.1:41973/categories/1082/record-types/6477",
     "viewport": 1363,
     "scroll_h": 958,
     "top": {
@@ -394,7 +400,7 @@
   },
   "service-electrical": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1087/record-types/6474",
+    "url": "http://127.0.0.1:41973/categories/1087/record-types/6474",
     "viewport": 1363,
     "scroll_h": 958,
     "top": {
@@ -431,7 +437,7 @@
   },
   "service-solar": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1087/record-types/6532",
+    "url": "http://127.0.0.1:41973/categories/1087/record-types/6532",
     "viewport": 1363,
     "scroll_h": 958,
     "top": {
@@ -468,7 +474,7 @@
   },
   "service-electrical-nonaddress": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1087/record-types/6476",
+    "url": "http://127.0.0.1:41973/categories/1087/record-types/6476",
     "viewport": 1363,
     "scroll_h": 936,
     "top": {
@@ -501,7 +507,7 @@
   },
   "service-plumbing": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1088/record-types/6475",
+    "url": "http://127.0.0.1:41973/categories/1088/record-types/6475",
     "viewport": 1363,
     "scroll_h": 958,
     "top": {
@@ -538,9 +544,9 @@
   },
   "service-water": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1081/record-types/6471",
+    "url": "http://127.0.0.1:41973/categories/1081/record-types/6471",
     "viewport": 1363,
-    "scroll_h": 936,
+    "scroll_h": 1134,
     "top": {
       "h": 70,
       "bg": "rgb(255, 255, 255)"
@@ -550,18 +556,22 @@
     },
     "columns": {
       "n": 1,
-      "w": 1051
+      "w": 869
     },
     "content": {
-      "x": 157,
-      "w": 1051
+      "x": 104,
+      "w": 869
     },
     "cards": null,
-    "rows": null,
+    "rows": {
+      "w": 588,
+      "h": 48,
+      "cells": 1
+    },
     "pictures": 0,
     "type": {
       "body_px": 16,
-      "heading_px": 28
+      "heading_px": 20
     },
     "palette": {
       "page_bg": "rgb(255, 255, 255)",
@@ -571,9 +581,9 @@
   },
   "service-fire-alarm": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1081/record-types/6430",
+    "url": "http://127.0.0.1:41973/categories/1081/record-types/6430",
     "viewport": 1363,
-    "scroll_h": 958,
+    "scroll_h": 1047,
     "top": {
       "h": 70,
       "bg": "rgb(255, 255, 255)"
@@ -583,22 +593,18 @@
     },
     "columns": {
       "n": 1,
-      "w": 1051
+      "w": 869
     },
     "content": {
-      "x": 157,
-      "w": 1051
+      "x": 104,
+      "w": 869
     },
     "cards": null,
-    "rows": {
-      "w": 548,
-      "h": 25,
-      "cells": 1
-    },
+    "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 16,
-      "heading_px": 28
+      "heading_px": 20
     },
     "palette": {
       "page_bg": "rgb(255, 255, 255)",
@@ -608,9 +614,9 @@
   },
   "service-fire-sprinkler": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1081/record-types/6431",
+    "url": "http://127.0.0.1:41973/categories/1081/record-types/6431",
     "viewport": 1363,
-    "scroll_h": 958,
+    "scroll_h": 1098,
     "top": {
       "h": 70,
       "bg": "rgb(255, 255, 255)"
@@ -620,22 +626,18 @@
     },
     "columns": {
       "n": 1,
-      "w": 1051
+      "w": 869
     },
     "content": {
       "x": 157,
-      "w": 1051
+      "w": 869
     },
     "cards": null,
-    "rows": {
-      "w": 548,
-      "h": 25,
-      "cells": 1
-    },
+    "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 16,
-      "heading_px": 28
+      "heading_px": 20
     },
     "palette": {
       "page_bg": "rgb(255, 255, 255)",
@@ -645,7 +647,7 @@
   },
   "service-event": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/categories/1083/record-types/6432",
+    "url": "http://127.0.0.1:41973/categories/1083/record-types/6432",
     "viewport": 1363,
     "scroll_h": 936,
     "top": {
@@ -682,7 +684,7 @@
   },
   "account-applications": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/dashboard/records",
+    "url": "http://127.0.0.1:41973/dashboard/records",
     "viewport": 1363,
     "scroll_h": 956,
     "top": {
@@ -715,7 +717,7 @@
   },
   "account-projects": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/dashboard/projects",
+    "url": "http://127.0.0.1:41973/dashboard/projects",
     "viewport": 1363,
     "scroll_h": 956,
     "top": {
@@ -748,7 +750,7 @@
   },
   "account-documents": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/dashboard/docs",
+    "url": "http://127.0.0.1:41973/dashboard/docs",
     "viewport": 1363,
     "scroll_h": 956,
     "top": {
@@ -781,7 +783,7 @@
   },
   "account-payments": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/dashboard/payments",
+    "url": "http://127.0.0.1:41973/dashboard/payments",
     "viewport": 1363,
     "scroll_h": 1001,
     "top": {
@@ -814,7 +816,7 @@
   },
   "account-inspections": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/dashboard/inspections",
+    "url": "http://127.0.0.1:41973/dashboard/inspections",
     "viewport": 1363,
     "scroll_h": 1001,
     "top": {
@@ -847,7 +849,7 @@
   },
   "account-messages": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/dashboard/messages",
+    "url": "http://127.0.0.1:41973/dashboard/messages",
     "viewport": 1363,
     "scroll_h": 956,
     "top": {
@@ -880,7 +882,7 @@
   },
   "account-dashboard": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/dashboard",
+    "url": "http://127.0.0.1:41973/dashboard",
     "viewport": 1363,
     "scroll_h": 1049,
     "top": {
@@ -913,9 +915,9 @@
   },
   "account-profile": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/dashboard/profile",
+    "url": "http://127.0.0.1:41973/dashboard/profile",
     "viewport": 1363,
-    "scroll_h": 1006,
+    "scroll_h": 956,
     "top": {
       "h": 70,
       "bg": "rgb(255, 255, 255)"
@@ -932,7 +934,11 @@
       "w": 1084
     },
     "cards": null,
-    "rows": null,
+    "rows": {
+      "w": 804,
+      "h": 78,
+      "cells": 2
+    },
     "pictures": 0,
     "type": {
       "body_px": 16,
@@ -946,7 +952,7 @@
   },
   "claim": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/claimRecord",
+    "url": "http://127.0.0.1:41973/claimRecord",
     "viewport": 1363,
     "scroll_h": 936,
     "top": {
@@ -958,9 +964,12 @@
     },
     "columns": {
       "n": 1,
-      "w": 0
+      "w": 836
     },
-    "content": null,
+    "content": {
+      "x": 372,
+      "w": 836
+    },
     "cards": null,
     "rows": null,
     "pictures": 0,
@@ -976,7 +985,7 @@
   },
   "search-locations-empty": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/search",
+    "url": "http://127.0.0.1:41973/search",
     "viewport": 1363,
     "scroll_h": 936,
     "top": {
@@ -988,15 +997,18 @@
     },
     "columns": {
       "n": 1,
-      "w": 0
+      "w": 1096
     },
-    "content": null,
+    "content": {
+      "x": 112,
+      "w": 1096
+    },
     "cards": null,
     "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 16,
-      "heading_px": 28
+      "heading_px": 24
     },
     "palette": {
       "page_bg": "rgb(255, 255, 255)",
@@ -1006,7 +1018,7 @@
   },
   "search-records-empty": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/search?mode=records",
+    "url": "http://127.0.0.1:41973/search?mode=records",
     "viewport": 1363,
     "scroll_h": 936,
     "top": {
@@ -1018,18 +1030,18 @@
     },
     "columns": {
       "n": 1,
-      "w": 1051
+      "w": 1096
     },
     "content": {
-      "x": 157,
-      "w": 1051
+      "x": 112,
+      "w": 1096
     },
     "cards": null,
     "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 16,
-      "heading_px": 28
+      "heading_px": 24
     },
     "palette": {
       "page_bg": "rgb(255, 255, 255)",
@@ -1039,9 +1051,9 @@
   },
   "search-records-result": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/search?mode=records",
+    "url": "http://127.0.0.1:41973/search?mode=records",
     "viewport": 1363,
-    "scroll_h": 936,
+    "scroll_h": 1872,
     "top": {
       "h": 70,
       "bg": "rgb(255, 255, 255)"
@@ -1051,18 +1063,22 @@
     },
     "columns": {
       "n": 1,
-      "w": 1051
+      "w": 475
     },
     "content": {
-      "x": 157,
-      "w": 1051
+      "x": 342,
+      "w": 475
     },
     "cards": null,
-    "rows": null,
+    "rows": {
+      "w": 678,
+      "h": 60,
+      "cells": 2
+    },
     "pictures": 0,
     "type": {
       "body_px": 16,
-      "heading_px": 28
+      "heading_px": 24
     },
     "palette": {
       "page_bg": "rgb(255, 255, 255)",
@@ -1072,7 +1088,7 @@
   },
   "record-detail": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40621/records/27710",
+    "url": "http://127.0.0.1:41973/records/27710",
     "viewport": 1363,
     "scroll_h": 1489,
     "top": {
@@ -1109,7 +1125,7 @@
   },
   "record-files": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:46763/records/27710?tab=files",
+    "url": "http://127.0.0.1:41973/records/27710?tab=files",
     "viewport": 1363,
     "scroll_h": 1378,
     "top": {
@@ -1146,7 +1162,7 @@
   },
   "location-records": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:46763/locations/27710",
+    "url": "http://127.0.0.1:41973/locations/27710",
     "viewport": 1363,
     "scroll_h": 2964,
     "top": {
@@ -1183,7 +1199,7 @@
   },
   "location-details": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:46763/locations/27710?tab=details",
+    "url": "http://127.0.0.1:41973/locations/27710?tab=details",
     "viewport": 1363,
     "scroll_h": 1383,
     "top": {

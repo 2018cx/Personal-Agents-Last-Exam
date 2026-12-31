@@ -141,11 +141,11 @@
    ],
    "shots": {
     "reference": "source-shots/account-applications.jpg",
-    "candidate": "candidate-shots/account-applications-3429900cd7d3868497dc96c639c63a921ff753b2dc491ea8427a4d480f6a9f62.jpg"
+    "candidate": "candidate-shots/account-applications.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/records",
-    "candidate": "http://127.0.0.1:40621/dashboard/records"
+    "candidate": "http://127.0.0.1:41973/dashboard/records"
    }
   },
   "account-dashboard": {
@@ -289,11 +289,11 @@
    ],
    "shots": {
     "reference": "source-shots/account-dashboard.jpg",
-    "candidate": "candidate-shots/account-dashboard-a98c29c1022f6a8bbd912d6dee79fcb91e95b7640d6095b0d43251410f2b9547.jpg"
+    "candidate": "candidate-shots/account-dashboard.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard",
-    "candidate": "http://127.0.0.1:40621/dashboard"
+    "candidate": "http://127.0.0.1:41973/dashboard"
    }
   },
   "account-documents": {
@@ -437,11 +437,11 @@
    ],
    "shots": {
     "reference": "source-shots/account-documents.jpg",
-    "candidate": "candidate-shots/account-documents-45527b1ca8bab7cabe4137a04bd6ae1ea01f21e20d187895c51c6598e049d9ed.jpg"
+    "candidate": "candidate-shots/account-documents.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/docs",
-    "candidate": "http://127.0.0.1:40621/dashboard/docs"
+    "candidate": "http://127.0.0.1:41973/dashboard/docs"
    }
   },
   "account-inspections": {
@@ -585,11 +585,11 @@
    ],
    "shots": {
     "reference": "source-shots/account-inspections.jpg",
-    "candidate": "candidate-shots/account-inspections-7970c14152324ae44022281792ff916f6ac79780b00e08fc6fbcdc35bd110039.jpg"
+    "candidate": "candidate-shots/account-inspections.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/inspections",
-    "candidate": "http://127.0.0.1:40621/dashboard/inspections"
+    "candidate": "http://127.0.0.1:41973/dashboard/inspections"
    }
   },
   "account-messages": {
@@ -733,11 +733,11 @@
    ],
    "shots": {
     "reference": "source-shots/account-messages.jpg",
-    "candidate": "candidate-shots/account-messages-160fb7003392414776202c5dd1ea89254975f482b6a7395d30c4d06c98e53ab7.jpg"
+    "candidate": "candidate-shots/account-messages.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/messages",
-    "candidate": "http://127.0.0.1:40621/dashboard/messages"
+    "candidate": "http://127.0.0.1:41973/dashboard/messages"
    }
   },
   "account-payments": {
@@ -881,21 +881,18 @@
    ],
    "shots": {
     "reference": "source-shots/account-payments.jpg",
-    "candidate": "candidate-shots/account-payments-d1870acaf0cd966cdcb39b12c69d4057b071e70c9f18d6db7ff1bafa03ed84f5.jpg"
+    "candidate": "candidate-shots/account-payments.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/payments",
-    "candidate": "http://127.0.0.1:40621/dashboard/payments"
+    "candidate": "http://127.0.0.1:41973/dashboard/payments"
    }
   },
   "account-profile": {
-   "score": 0.4847,
-   "similarity": 0.4702,
+   "score": 0.9854,
+   "similarity": 0.9558,
    "ceiling": 0.97,
-   "more_alike": {
-    "reference": "search-records-empty",
-    "score": 0.9758
-   },
+   "more_alike": null,
    "unscored_reason": null,
    "rows": [
     {
@@ -964,23 +961,23 @@
     {
      "key": "row_w",
      "label": "list row width",
-     "candidate": null,
+     "candidate": 804,
      "reference": 868,
-     "agree": 0.0
+     "agree": 0.9263
     },
     {
      "key": "row_h",
      "label": "list row height",
-     "candidate": null,
+     "candidate": 78,
      "reference": 79,
-     "agree": 0.0
+     "agree": 0.9873
     },
     {
      "key": "row_cells",
      "label": "cells per row",
-     "candidate": null,
+     "candidate": 2,
      "reference": 2,
-     "agree": 0.0
+     "agree": 1.0
     },
     {
      "key": "pictures",
@@ -1029,11 +1026,11 @@
    ],
    "shots": {
     "reference": "source-shots/account-profile.jpg",
-    "candidate": "candidate-shots/account-profile-64ca4b569c2e80613692bd013ac0dab4b0ea7750fd92c6e96f6c429330d29514.jpg"
+    "candidate": "candidate-shots/account-profile.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/profile",
-    "candidate": "http://127.0.0.1:40621/dashboard/profile"
+    "candidate": "http://127.0.0.1:41973/dashboard/profile"
    }
   },
   "account-projects": {
@@ -1177,20 +1174,20 @@
    ],
    "shots": {
     "reference": "source-shots/account-projects.jpg",
-    "candidate": "candidate-shots/account-projects-37f270f3bf1286e11ce5a8148b2c7775e16ea2f86c852e8b12462871fd0530ec.jpg"
+    "candidate": "candidate-shots/account-projects.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/projects",
-    "candidate": "http://127.0.0.1:40621/dashboard/projects"
+    "candidate": "http://127.0.0.1:41973/dashboard/projects"
    }
   },
   "claim": {
-   "score": 0.2577,
-   "similarity": 0.25,
+   "score": 0.5421,
+   "similarity": 0.5258,
    "ceiling": 0.97,
    "more_alike": {
     "reference": "service-fire-sprinkler",
-    "score": 0.3436
+    "score": 0.7919
    },
    "unscored_reason": null,
    "rows": [
@@ -1225,16 +1222,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": null,
+     "candidate": 372,
      "reference": 104,
-     "agree": 0.0
+     "agree": 0.2796
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": null,
+     "candidate": 836,
      "reference": 1015,
-     "agree": 0.0
+     "agree": 0.8236
     },
     {
      "key": "cards",
@@ -1325,11 +1322,11 @@
    ],
    "shots": {
     "reference": "source-shots/claim.jpg",
-    "candidate": "candidate-shots/claim-dd1b3c312cf7d816130354452e9629ce39355b0c534129dd26a08cd9a4502ede.jpg"
+    "candidate": "candidate-shots/claim.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/claimRecord",
-    "candidate": "http://127.0.0.1:40621/claimRecord"
+    "candidate": "http://127.0.0.1:41973/claimRecord"
    }
   },
   "department-dbi": {
@@ -1470,11 +1467,11 @@
    ],
    "shots": {
     "reference": "source-shots/department-dbi.jpg",
-    "candidate": "candidate-shots/department-dbi-e56253b89d5e7c4072b159a6733efe07813ed586e9efd22c5bb34722e5a1982a.jpg"
+    "candidate": "candidate-shots/department-dbi.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082",
-    "candidate": "http://127.0.0.1:40621/categories/1082"
+    "candidate": "http://127.0.0.1:41973/categories/1082"
    }
   },
   "department-electrical": {
@@ -1615,16 +1612,16 @@
    ],
    "shots": {
     "reference": "source-shots/department-electrical.jpg",
-    "candidate": "candidate-shots/department-electrical-942d041b9edf11398471563d65d3dfd30f16c95908ecd9ef21ee75746ad6c380.jpg"
+    "candidate": "candidate-shots/department-electrical.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087",
-    "candidate": "http://127.0.0.1:40621/categories/1087"
+    "candidate": "http://127.0.0.1:41973/categories/1087"
    }
   },
   "department-events": {
-   "score": 0.2577,
-   "similarity": 0.25,
+   "score": 0.5927,
+   "similarity": 0.5749,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -1660,16 +1657,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": null,
+     "candidate": 157,
      "reference": 104,
-     "agree": 0.0
+     "agree": 0.6624
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": null,
+     "candidate": 647,
      "reference": 1015,
-     "agree": 0.0
+     "agree": 0.6374
     },
     {
      "key": "cards",
@@ -1760,11 +1757,11 @@
    ],
    "shots": {
     "reference": "source-shots/department-events.jpg",
-    "candidate": "candidate-shots/department-events-0cd3a944fa7e60d355253c366e8c9512550878e9744879a23a572a5529689ffd.jpg"
+    "candidate": "candidate-shots/department-events.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1083",
-    "candidate": "http://127.0.0.1:40621/categories/1083"
+    "candidate": "http://127.0.0.1:41973/categories/1083"
    }
   },
   "department-fire": {
@@ -1905,16 +1902,16 @@
    ],
    "shots": {
     "reference": "source-shots/department-fire.jpg",
-    "candidate": "candidate-shots/department-fire-23b87cb8539ddc02941006ff93a31c367cc8301a19fde0ae8573f942fb4d354d.jpg"
+    "candidate": "candidate-shots/department-fire.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081",
-    "candidate": "http://127.0.0.1:40621/categories/1081"
+    "candidate": "http://127.0.0.1:41973/categories/1081"
    }
   },
   "department-plumbing": {
-   "score": 0.2577,
-   "similarity": 0.25,
+   "score": 0.5984,
+   "similarity": 0.5804,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -1950,16 +1947,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": null,
+     "candidate": 157,
      "reference": 104,
-     "agree": 0.0
+     "agree": 0.6624
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": null,
+     "candidate": 669,
      "reference": 1015,
-     "agree": 0.0
+     "agree": 0.6591
     },
     {
      "key": "cards",
@@ -2050,11 +2047,11 @@
    ],
    "shots": {
     "reference": "source-shots/department-plumbing.jpg",
-    "candidate": "candidate-shots/department-plumbing-02ea6609f3eb713659cd4cfb8ee98933167a409aa1e027c4f640f119e02954ba.jpg"
+    "candidate": "candidate-shots/department-plumbing.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1088",
-    "candidate": "http://127.0.0.1:40621/categories/1088"
+    "candidate": "http://127.0.0.1:41973/categories/1088"
    }
   },
   "home": {
@@ -2195,11 +2192,11 @@
    ],
    "shots": {
     "reference": "source-shots/home.jpg",
-    "candidate": "candidate-shots/home-4ea140588150773ce3aace786aeef7f4049ce100fa649c94fbbddb960f1da942.jpg"
+    "candidate": "candidate-shots/home.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/",
-    "candidate": "http://127.0.0.1:40621/"
+    "candidate": "http://127.0.0.1:41973/"
    }
   },
   "location-details": {
@@ -2343,11 +2340,11 @@
    ],
    "shots": {
     "reference": "source-shots/location-details.jpg",
-    "candidate": "candidate-shots/location-details-ae6ee6b042226c27661162a057bf34e5baeee3ed15dce088eeab1dba6b30b49f.jpg"
+    "candidate": "candidate-shots/location-details.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/locations/256665",
-    "candidate": "http://127.0.0.1:46763/locations/27710?tab=details"
+    "candidate": "http://127.0.0.1:41973/locations/27710?tab=details"
    }
   },
   "location-records": {
@@ -2488,11 +2485,11 @@
    ],
    "shots": {
     "reference": "source-shots/location-records.jpg",
-    "candidate": "candidate-shots/location-records-057d0a073c19aff00ea3fc07bfe8983c1c762ff6edf8e492f24a86f0d5670685.jpg"
+    "candidate": "candidate-shots/location-records.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/locations/256665",
-    "candidate": "http://127.0.0.1:46763/locations/27710"
+    "candidate": "http://127.0.0.1:41973/locations/27710"
    }
   },
   "record-detail": {
@@ -2636,11 +2633,11 @@
    ],
    "shots": {
     "reference": "source-shots/record-detail.jpg",
-    "candidate": "candidate-shots/record-detail-af4a500609bb9bf26488e3d424d7dd5e3b618268dd21edc9c726a0596b5534f4.jpg"
+    "candidate": "candidate-shots/record-detail.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/records/27710",
-    "candidate": "http://127.0.0.1:40621/records/27710"
+    "candidate": "http://127.0.0.1:41973/records/27710"
    }
   },
   "record-files": {
@@ -2781,16 +2778,16 @@
    ],
    "shots": {
     "reference": null,
-    "candidate": "candidate-shots/record-files-e4758f060b77d1a6adb3af80deddaebec64ee481515677e3df70ffd44555362e.jpg"
+    "candidate": "candidate-shots/record-files.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/records/27710",
-    "candidate": "http://127.0.0.1:46763/records/27710?tab=files"
+    "candidate": "http://127.0.0.1:41973/records/27710?tab=files"
    }
   },
   "search-locations-empty": {
-   "score": 0.3436,
-   "similarity": 0.3333,
+   "score": 1.0,
+   "similarity": 0.9754,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -2826,16 +2823,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": null,
+     "candidate": 112,
      "reference": 112,
-     "agree": 0.0
+     "agree": 1.0
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": null,
+     "candidate": 1096,
      "reference": 1015,
-     "agree": 0.0
+     "agree": 0.9261
     },
     {
      "key": "cards",
@@ -2919,28 +2916,25 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 28,
+     "candidate": 24,
      "reference": 20,
-     "agree": 0.7143
+     "agree": 0.8333
     }
    ],
    "shots": {
     "reference": "source-shots/search-locations-empty.jpg",
-    "candidate": "candidate-shots/search-locations-empty-528f4f3fa6ebc57df5b545bb0b7139fc3d1a4075df0a1c2bac13b18fb9814323.jpg"
+    "candidate": "candidate-shots/search-locations-empty.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/search",
-    "candidate": "http://127.0.0.1:40621/search"
+    "candidate": "http://127.0.0.1:41973/search"
    }
   },
   "search-records-empty": {
-   "score": 0.9206,
-   "similarity": 0.893,
+   "score": 1.0,
+   "similarity": 0.9754,
    "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-fire-sprinkler",
-    "score": 0.9722
-   },
+   "more_alike": null,
    "unscored_reason": null,
    "rows": [
     {
@@ -2974,16 +2968,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 157,
+     "candidate": 112,
      "reference": 112,
-     "agree": 0.7134
+     "agree": 1.0
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1051,
+     "candidate": 1096,
      "reference": 1015,
-     "agree": 0.9657
+     "agree": 0.9261
     },
     {
      "key": "cards",
@@ -3067,28 +3061,25 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 28,
+     "candidate": 24,
      "reference": 20,
-     "agree": 0.7143
+     "agree": 0.8333
     }
    ],
    "shots": {
     "reference": "source-shots/search-records-empty.jpg",
-    "candidate": "candidate-shots/search-records-empty-e38a90fc57282806bf02be3447f9f29bb7c0b6d2f83f823c59ac8b4bfea51b6d.jpg"
+    "candidate": "candidate-shots/search-records-empty.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/search",
-    "candidate": "http://127.0.0.1:40621/search?mode=records"
+    "candidate": "http://127.0.0.1:41973/search?mode=records"
    }
   },
   "search-records-result": {
-   "score": 0.4861,
-   "similarity": 0.4715,
+   "score": 0.847,
+   "similarity": 0.8216,
    "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-fire-sprinkler",
-    "score": 0.9722
-   },
+   "more_alike": null,
    "unscored_reason": null,
    "rows": [
     {
@@ -3122,16 +3113,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 157,
+     "candidate": 342,
      "reference": 149,
-     "agree": 0.949
+     "agree": 0.4357
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1051,
+     "candidate": 475,
      "reference": 925,
-     "agree": 0.8801
+     "agree": 0.5135
     },
     {
      "key": "cards",
@@ -3157,23 +3148,23 @@
     {
      "key": "row_w",
      "label": "list row width",
-     "candidate": null,
+     "candidate": 678,
      "reference": 680,
-     "agree": 0.0
+     "agree": 0.9971
     },
     {
      "key": "row_h",
      "label": "list row height",
-     "candidate": null,
+     "candidate": 60,
      "reference": 61,
-     "agree": 0.0
+     "agree": 0.9836
     },
     {
      "key": "row_cells",
      "label": "cells per row",
-     "candidate": null,
+     "candidate": 2,
      "reference": 2,
-     "agree": 0.0
+     "agree": 1.0
     },
     {
      "key": "pictures",
@@ -3215,18 +3206,18 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 28,
+     "candidate": 24,
      "reference": 20,
-     "agree": 0.7143
+     "agree": 0.8333
     }
    ],
    "shots": {
     "reference": "source-shots/search-records-result.jpg",
-    "candidate": "candidate-shots/search-records-result-4c3f2a916b4b3df1aa166ed841a4cda9a3262c28b7ee7a83f24af29e62391de0.jpg"
+    "candidate": "candidate-shots/search-records-result.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/search",
-    "candidate": "http://127.0.0.1:40621/search?mode=records"
+    "candidate": "http://127.0.0.1:41973/search?mode=records"
    }
   },
   "service-contractor": {
@@ -3370,11 +3361,11 @@
    ],
    "shots": {
     "reference": "source-shots/service-contractor.jpg",
-    "candidate": "candidate-shots/service-contractor-ffb3a27a1f556c23e5f6ef031eb871f7a5e2a68831c52a7a882de6dac1ef171e.jpg"
+    "candidate": "candidate-shots/service-contractor.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6470",
-    "candidate": "http://127.0.0.1:40621/categories/1082/record-types/6470"
+    "candidate": "http://127.0.0.1:41973/categories/1082/record-types/6470"
    }
   },
   "service-doors": {
@@ -3518,11 +3509,11 @@
    ],
    "shots": {
     "reference": "source-shots/service-doors.jpg",
-    "candidate": "candidate-shots/service-doors-832cce757cc2c38ce68f0ce5d97ec0437e4e12ca38c0cc4f169e84cc91878a8a.jpg"
+    "candidate": "candidate-shots/service-doors.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6434",
-    "candidate": "http://127.0.0.1:40621/categories/1082/record-types/6434"
+    "candidate": "http://127.0.0.1:41973/categories/1082/record-types/6434"
    }
   },
   "service-electrical": {
@@ -3666,11 +3657,11 @@
    ],
    "shots": {
     "reference": "source-shots/service-electrical.jpg",
-    "candidate": "candidate-shots/service-electrical-c540530756dc085b177ffd7af8990f4dec1667c03f754d99d5eb459e0275dae0.jpg"
+    "candidate": "candidate-shots/service-electrical.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087/record-types/6474",
-    "candidate": "http://127.0.0.1:40621/categories/1087/record-types/6474"
+    "candidate": "http://127.0.0.1:41973/categories/1087/record-types/6474"
    }
   },
   "service-electrical-nonaddress": {
@@ -3814,11 +3805,11 @@
    ],
    "shots": {
     "reference": "source-shots/service-electrical-nonaddress.jpg",
-    "candidate": "candidate-shots/service-electrical-nonaddress-c59fa9810432670cec06fff6d88e914ef3ed989f5ea4f8baab3eb9742d3c397b.jpg"
+    "candidate": "candidate-shots/service-electrical-nonaddress.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087/record-types/6476",
-    "candidate": "http://127.0.0.1:40621/categories/1087/record-types/6476"
+    "candidate": "http://127.0.0.1:41973/categories/1087/record-types/6476"
    }
   },
   "service-event": {
@@ -3962,21 +3953,18 @@
    ],
    "shots": {
     "reference": "source-shots/service-event.jpg",
-    "candidate": "candidate-shots/service-event-748c336754294f2ffc7abf4a19d1598cc367b7b38bf71790181da1898d48d1fa.jpg"
+    "candidate": "candidate-shots/service-event.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1083/record-types/6432",
-    "candidate": "http://127.0.0.1:40621/categories/1083/record-types/6432"
+    "candidate": "http://127.0.0.1:41973/categories/1083/record-types/6432"
    }
   },
   "service-fire-alarm": {
-   "score": 0.4509,
-   "similarity": 0.4374,
+   "score": 0.9827,
+   "similarity": 0.9532,
    "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-solar",
-    "score": 0.9231
-   },
+   "more_alike": null,
    "unscored_reason": null,
    "rows": [
     {
@@ -4010,16 +3998,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 157,
+     "candidate": 104,
      "reference": 104,
-     "agree": 0.6624
+     "agree": 1.0
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1051,
+     "candidate": 869,
      "reference": 1011,
-     "agree": 0.9619
+     "agree": 0.8595
     },
     {
      "key": "cards",
@@ -4045,23 +4033,23 @@
     {
      "key": "row_w",
      "label": "list row width",
-     "candidate": 548,
+     "candidate": null,
      "reference": null,
-     "agree": 0.0
+     "agree": null
     },
     {
      "key": "row_h",
      "label": "list row height",
-     "candidate": 25,
+     "candidate": null,
      "reference": null,
-     "agree": 0.0
+     "agree": null
     },
     {
      "key": "row_cells",
      "label": "cells per row",
-     "candidate": 1,
+     "candidate": null,
      "reference": null,
-     "agree": 0.0
+     "agree": null
     },
     {
      "key": "pictures",
@@ -4103,28 +4091,25 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 28,
+     "candidate": 20,
      "reference": 20,
-     "agree": 0.7143
+     "agree": 1.0
     }
    ],
    "shots": {
     "reference": "source-shots/service-fire-alarm.jpg",
-    "candidate": "candidate-shots/service-fire-alarm-017ebf0e93fee74309ca88a22b6d5c98b86de978bc3f7d1b37d20c09e7e484a4.jpg"
+    "candidate": "candidate-shots/service-fire-alarm.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081/record-types/6430",
-    "candidate": "http://127.0.0.1:40621/categories/1081/record-types/6430"
+    "candidate": "http://127.0.0.1:41973/categories/1081/record-types/6430"
    }
   },
   "service-fire-sprinkler": {
-   "score": 0.4861,
-   "similarity": 0.4715,
+   "score": 0.9926,
+   "similarity": 0.9628,
    "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-solar",
-    "score": 0.9231
-   },
+   "more_alike": null,
    "unscored_reason": null,
    "rows": [
     {
@@ -4165,9 +4150,9 @@
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1051,
+     "candidate": 869,
      "reference": 925,
-     "agree": 0.8801
+     "agree": 0.9395
     },
     {
      "key": "cards",
@@ -4193,23 +4178,23 @@
     {
      "key": "row_w",
      "label": "list row width",
-     "candidate": 548,
+     "candidate": null,
      "reference": null,
-     "agree": 0.0
+     "agree": null
     },
     {
      "key": "row_h",
      "label": "list row height",
-     "candidate": 25,
+     "candidate": null,
      "reference": null,
-     "agree": 0.0
+     "agree": null
     },
     {
      "key": "row_cells",
      "label": "cells per row",
-     "candidate": 1,
+     "candidate": null,
      "reference": null,
-     "agree": 0.0
+     "agree": null
     },
     {
      "key": "pictures",
@@ -4251,18 +4236,18 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 28,
+     "candidate": 20,
      "reference": 20,
-     "agree": 0.7143
+     "agree": 1.0
     }
    ],
    "shots": {
     "reference": "source-shots/service-fire-sprinkler.jpg",
-    "candidate": "candidate-shots/service-fire-sprinkler-59447442696dfdffdc9ce6809c68492879af50b962e1544327c10563ce277227.jpg"
+    "candidate": "candidate-shots/service-fire-sprinkler.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081/record-types/6431",
-    "candidate": "http://127.0.0.1:40621/categories/1081/record-types/6431"
+    "candidate": "http://127.0.0.1:41973/categories/1081/record-types/6431"
    }
   },
   "service-kitchen": {
@@ -4406,11 +4391,11 @@
    ],
    "shots": {
     "reference": "source-shots/service-kitchen.jpg",
-    "candidate": "candidate-shots/service-kitchen-514dafcb05c22db06eedc1b86dd6e6ad605fc5594ceb86c0bf86561f44170b23.jpg"
+    "candidate": "candidate-shots/service-kitchen.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6477",
-    "candidate": "http://127.0.0.1:40621/categories/1082/record-types/6477"
+    "candidate": "http://127.0.0.1:41973/categories/1082/record-types/6477"
    }
   },
   "service-plumbing": {
@@ -4554,11 +4539,11 @@
    ],
    "shots": {
     "reference": "source-shots/service-plumbing.jpg",
-    "candidate": "candidate-shots/service-plumbing-553dcbb8553e6daf18f1ddb4bea6a0dd9da2703cad73ab40a1a741fa5d302ab7.jpg"
+    "candidate": "candidate-shots/service-plumbing.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1088/record-types/6475",
-    "candidate": "http://127.0.0.1:40621/categories/1088/record-types/6475"
+    "candidate": "http://127.0.0.1:41973/categories/1088/record-types/6475"
    }
   },
   "service-reroof": {
@@ -4699,11 +4684,11 @@
    ],
    "shots": {
     "reference": "source-shots/service-reroof.jpg",
-    "candidate": "candidate-shots/service-reroof-4e0295812ec3d997c42b00043bd09c2a705e119f35a7a126fbfe608fc85bee39.jpg"
+    "candidate": "candidate-shots/service-reroof.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6472",
-    "candidate": "http://127.0.0.1:40621/categories/1082/record-types/6472"
+    "candidate": "http://127.0.0.1:41973/categories/1082/record-types/6472"
    }
   },
   "service-sign": {
@@ -4847,11 +4832,11 @@
    ],
    "shots": {
     "reference": "source-shots/service-sign.jpg",
-    "candidate": "candidate-shots/service-sign-12275c881282b5b908d26af5a45ebb780e8dcd931be5a694216729c45b79ca93.jpg"
+    "candidate": "candidate-shots/service-sign.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6473",
-    "candidate": "http://127.0.0.1:40621/categories/1082/record-types/6473"
+    "candidate": "http://127.0.0.1:41973/categories/1082/record-types/6473"
    }
   },
   "service-solar": {
@@ -4992,21 +4977,18 @@
    ],
    "shots": {
     "reference": "source-shots/service-solar.jpg",
-    "candidate": "candidate-shots/service-solar-01b655cf9acce9b10c2b212cc343638d93a470024ffd3996721043dd0d6cf841.jpg"
+    "candidate": "candidate-shots/service-solar.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087/record-types/6532",
-    "candidate": "http://127.0.0.1:40621/categories/1087/record-types/6532"
+    "candidate": "http://127.0.0.1:41973/categories/1087/record-types/6532"
    }
   },
   "service-water": {
-   "score": 0.4509,
-   "similarity": 0.4374,
+   "score": 0.9996,
+   "similarity": 0.9696,
    "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-fire-sprinkler",
-    "score": 0.9722
-   },
+   "more_alike": null,
    "unscored_reason": null,
    "rows": [
     {
@@ -5040,16 +5022,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 157,
+     "candidate": 104,
      "reference": 104,
-     "agree": 0.6624
+     "agree": 1.0
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1051,
+     "candidate": 869,
      "reference": 1011,
-     "agree": 0.9619
+     "agree": 0.8595
     },
     {
      "key": "cards",
@@ -5075,23 +5057,23 @@
     {
      "key": "row_w",
      "label": "list row width",
-     "candidate": null,
+     "candidate": 588,
      "reference": 588,
-     "agree": 0.0
+     "agree": 1.0
     },
     {
      "key": "row_h",
      "label": "list row height",
-     "candidate": null,
+     "candidate": 48,
      "reference": 46,
-     "agree": 0.0
+     "agree": 0.9583
     },
     {
      "key": "row_cells",
      "label": "cells per row",
-     "candidate": null,
+     "candidate": 1,
      "reference": 1,
-     "agree": 0.0
+     "agree": 1.0
     },
     {
      "key": "pictures",
@@ -5133,25 +5115,25 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 28,
+     "candidate": 20,
      "reference": 20,
-     "agree": 0.7143
+     "agree": 1.0
     }
    ],
    "shots": {
     "reference": "source-shots/service-water.jpg",
-    "candidate": "candidate-shots/service-water-4f93f7a7d8ac59d58e3164c79f186307d190cd275b70ab6f05082589bc0f7013.jpg"
+    "candidate": "candidate-shots/service-water.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081/record-types/6471",
-    "candidate": "http://127.0.0.1:40621/categories/1081/record-types/6471"
+    "candidate": "http://127.0.0.1:41973/categories/1081/record-types/6471"
    }
   }
  },
  "pass_mark": 0.5,
  "ceiling": 0.97,
  "scored_pages": 35,
- "average": 0.7295,
+ "average": 0.8479,
  "expected_pairs": 35,
  "unscored_pages": [],
  "complete": true,
