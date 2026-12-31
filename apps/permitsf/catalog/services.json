@@ -1,0 +1,1484 @@
+[
+  {
+    "id": "dbi",
+    "title": "Department of Building Inspection (DBI)",
+    "symbol": "building",
+    "summary": "Building permits and contractor authorizations.",
+    "services": [
+      {
+        "id": "contractor-authorization",
+        "title": "Contractor authorization",
+        "summary": "Register an authorization for a contractor representative.",
+        "requirements": [
+          "Contractor license information",
+          "Name of the authorized representative",
+          "Authorization details"
+        ],
+        "address": false,
+        "inspection": false,
+        "kind": "authorization",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6470",
+        "fields": [
+          {
+            "key": "company_ref",
+            "label": "Synthetic contractor reference",
+            "type": "text",
+            "required": true,
+            "hint": "Use a scenario ID, not a real business registration or license."
+          },
+          {
+            "key": "role",
+            "label": "Role to authorize",
+            "type": "select",
+            "required": true,
+            "options": [
+              "Authorized agent",
+              "Authorized signatory"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "authorization_document",
+            "label": "Authorization reference",
+            "type": "text",
+            "required": true,
+            "hint": "Use a fictional document label, not an actual ID document."
+          },
+          {
+            "key": "license_ref",
+            "label": "Contractor license reference",
+            "type": "text",
+            "required": false,
+            "hint": "Use a fictional number."
+          },
+          {
+            "key": "business_ref",
+            "label": "Business account reference",
+            "type": "text",
+            "required": false,
+            "hint": "Local example only."
+          },
+          {
+            "key": "agent_name",
+            "label": "Agent display name",
+            "type": "text",
+            "required": false,
+            "hint": "Use a fictional contact."
+          },
+          {
+            "key": "agent_email",
+            "label": "Local agent email",
+            "type": "text",
+            "required": false,
+            "hint": "Use a .test address only."
+          }
+        ]
+      },
+      {
+        "id": "doors-siding-windows",
+        "title": "Doors, siding, windows permit",
+        "summary": "Replace exterior doors, siding, or windows.",
+        "requirements": [
+          "Project address",
+          "Scope of replacement work",
+          "Estimated construction value"
+        ],
+        "address": true,
+        "inspection": true,
+        "kind": "permit",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6434",
+        "fields": [
+          {
+            "key": "work_kind",
+            "label": "Replacement type",
+            "type": "select",
+            "required": true,
+            "options": [
+              "Doors",
+              "Siding",
+              "Windows",
+              "Skylights"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "quantity",
+            "label": "Number of items or sections",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 5000,
+            "hint": ""
+          },
+          {
+            "key": "material",
+            "label": "Replacement material",
+            "type": "text",
+            "required": true,
+            "hint": "Describe the replacement construction material."
+          },
+          {
+            "key": "changes_openings",
+            "label": "Move or resize openings?",
+            "type": "select",
+            "required": true,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": "This workflow is for like-for-like work only."
+          },
+          {
+            "key": "building_use",
+            "label": "Existing building use",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Residence",
+              "Apartment",
+              "Commercial",
+              "Mixed"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "floor_number",
+            "label": "Floor",
+            "type": "integer",
+            "required": false,
+            "min": 1,
+            "max": 100,
+            "hint": ""
+          },
+          {
+            "key": "street_visible",
+            "label": "Visible from public street?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "historic_property",
+            "label": "Historic property?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "rescue_opening",
+            "label": "Emergency rescue opening?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "operation",
+            "label": "Window or door operation / swing",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "dimensions_width",
+            "label": "Opening width (inches)",
+            "type": "integer",
+            "required": false,
+            "min": 1,
+            "max": 2400,
+            "hint": ""
+          },
+          {
+            "key": "dimensions_height",
+            "label": "Opening height (inches)",
+            "type": "integer",
+            "required": false,
+            "min": 1,
+            "max": 2400,
+            "hint": ""
+          },
+          {
+            "key": "siding_area",
+            "label": "Affected siding area (sq ft)",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 1000000,
+            "hint": ""
+          },
+          {
+            "key": "approval_ref",
+            "label": "Supporting approval reference",
+            "type": "text",
+            "required": false,
+            "hint": "Attach a fictional document if relevant."
+          }
+        ]
+      },
+      {
+        "id": "reroofing",
+        "title": "Reroofing permit",
+        "summary": "Replace roof covering or carry out reroofing work.",
+        "requirements": [
+          "Project address",
+          "Description of existing and proposed roofing",
+          "Estimated construction value"
+        ],
+        "address": true,
+        "inspection": true,
+        "kind": "permit",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6472",
+        "fields": [
+          {
+            "key": "roof_form",
+            "label": "Roof type",
+            "type": "select",
+            "required": true,
+            "options": [
+              "Flat",
+              "Pitched",
+              "Mixed"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "existing_material",
+            "label": "Current roof covering",
+            "type": "text",
+            "required": true,
+            "hint": "For example, composite shingles."
+          },
+          {
+            "key": "new_material",
+            "label": "New roof covering",
+            "type": "text",
+            "required": true,
+            "hint": "For example, asphalt composition shingles."
+          },
+          {
+            "key": "structural",
+            "label": "Replace structural components?",
+            "type": "select",
+            "required": true,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": "Use the separate plans-based process if structural work is needed."
+          },
+          {
+            "key": "hot_work",
+            "label": "Hot work planned?",
+            "type": "select",
+            "required": true,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "historic_property",
+            "label": "Historic property?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "cool_roof",
+            "label": "Cool-roof requirement applies?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "panels",
+            "label": "Existing rooftop solar panels?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "skylights",
+            "label": "Skylights affected?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "roof_area",
+            "label": "Roof area (sq ft)",
+            "type": "integer",
+            "required": false,
+            "min": 1,
+            "max": 1000000,
+            "hint": ""
+          },
+          {
+            "key": "street_space",
+            "label": "Street space needed?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "days",
+            "label": "Street-space duration (days)",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 365,
+            "hint": ""
+          },
+          {
+            "key": "contractor_reference",
+            "label": "Local contractor reference",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          }
+        ]
+      },
+      {
+        "id": "sign-awning",
+        "title": "Sign or awning permit",
+        "summary": "Install or alter a sign or awning.",
+        "requirements": [
+          "Site address",
+          "Description and dimensions",
+          "Supporting plans if applicable"
+        ],
+        "address": true,
+        "inspection": true,
+        "kind": "permit",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6473",
+        "fields": [
+          {
+            "key": "work_kind",
+            "label": "Installation type",
+            "type": "select",
+            "required": true,
+            "options": [
+              "Sign",
+              "Awning"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "illumination",
+            "label": "Illuminated?",
+            "type": "select",
+            "required": true,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "sign_width",
+            "label": "Width (inches)",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 1200,
+            "hint": ""
+          },
+          {
+            "key": "sign_height",
+            "label": "Height (inches)",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 1200,
+            "hint": ""
+          },
+          {
+            "key": "plan_ref",
+            "label": "Synthetic plan reference",
+            "type": "text",
+            "required": false,
+            "hint": "Use a test plan label; no actual plans or attachments are collected."
+          },
+          {
+            "key": "installation_kind",
+            "label": "New or replacement installation",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Replacement in kind",
+              "New or altered sign"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "clearance",
+            "label": "Ground clearance (inches)",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 1200,
+            "hint": ""
+          },
+          {
+            "key": "depth",
+            "label": "Projection / depth (inches)",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 1200,
+            "hint": ""
+          },
+          {
+            "key": "weight",
+            "label": "Approximate weight (lb)",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 100000,
+            "hint": ""
+          },
+          {
+            "key": "attachment_method",
+            "label": "Mounting and attachment method",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "planning_approval",
+            "label": "Planning approval obtained?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "contractor_reference",
+            "label": "Local contractor reference",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          }
+        ]
+      },
+      {
+        "id": "kitchen-bath",
+        "title": "Kitchen or bath remodeling permit",
+        "summary": "Apply for qualifying residential kitchen or bath remodeling work.",
+        "requirements": [
+          "Project address",
+          "Room and construction scope",
+          "Estimated work value"
+        ],
+        "address": true,
+        "inspection": false,
+        "kind": "permit",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6477",
+        "fields": [
+          {
+            "key": "occupancy",
+            "label": "Building occupancy",
+            "type": "select",
+            "required": true,
+            "options": [
+              "R-3 residence",
+              "R-2 unit",
+              "Other"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "rooms",
+            "label": "Number of kitchens or bathrooms",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 30,
+            "hint": ""
+          },
+          {
+            "key": "walls_moved",
+            "label": "Move or remove a wall?",
+            "type": "select",
+            "required": true,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "electrical",
+            "label": "Separate electrical work?",
+            "type": "select",
+            "required": true,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": "A related application may be needed."
+          },
+          {
+            "key": "plumbing",
+            "label": "Separate plumbing work?",
+            "type": "select",
+            "required": true,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": "A related application may be needed."
+          },
+          {
+            "key": "stories",
+            "label": "Building stories",
+            "type": "integer",
+            "required": false,
+            "min": 1,
+            "max": 100,
+            "hint": ""
+          },
+          {
+            "key": "floor",
+            "label": "Floor of work",
+            "type": "integer",
+            "required": false,
+            "min": 1,
+            "max": 100,
+            "hint": ""
+          },
+          {
+            "key": "kitchens",
+            "label": "Kitchens affected",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 200,
+            "hint": ""
+          },
+          {
+            "key": "bathrooms",
+            "label": "Bathrooms affected",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 200,
+            "hint": ""
+          },
+          {
+            "key": "fixtures",
+            "label": "Plumbing fixtures affected",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 10000,
+            "hint": ""
+          },
+          {
+            "key": "existing_use",
+            "label": "Existing use",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "owner_role",
+            "label": "Owner or contractor role",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "related_ref",
+            "label": "Related local record number (if any)",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "electrical",
+    "title": "Electrical Division Permits",
+    "symbol": "bolt",
+    "summary": "Standard and special electrical, solar, and energy storage permits.",
+    "services": [
+      {
+        "id": "electrical-standard",
+        "title": "Electrical permit (standard)",
+        "summary": "Apply for electrical work associated with a property address.",
+        "requirements": [
+          "Project address",
+          "Electrical work description",
+          "Estimated construction value"
+        ],
+        "address": true,
+        "inspection": false,
+        "kind": "permit",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087/record-types/6474",
+        "fields": [
+          {
+            "key": "occupancy",
+            "label": "Building use",
+            "type": "select",
+            "required": true,
+            "options": [
+              "Residential",
+              "Commercial",
+              "Mixed"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "floor",
+            "label": "Floor or work area",
+            "type": "text",
+            "required": true,
+            "hint": "Use an example floor or area."
+          },
+          {
+            "key": "devices",
+            "label": "Number of devices or outlets",
+            "type": "integer",
+            "required": true,
+            "min": 0,
+            "max": 50000,
+            "hint": ""
+          },
+          {
+            "key": "service_amps",
+            "label": "Service size (amps)",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 10000,
+            "hint": ""
+          },
+          {
+            "key": "associated_permit",
+            "label": "Related local building record",
+            "type": "text",
+            "required": false,
+            "hint": "Optional local scenario reference, not a real document."
+          },
+          {
+            "key": "work_class",
+            "label": "Electrical work classification",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "wiring_area",
+            "label": "Wiring affected (sq ft)",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 10000000,
+            "hint": ""
+          },
+          {
+            "key": "dwelling_units",
+            "label": "Dwelling units affected",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 10000,
+            "hint": ""
+          },
+          {
+            "key": "components",
+            "label": "Additional equipment count",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 100000,
+            "hint": ""
+          },
+          {
+            "key": "contractor_reference",
+            "label": "Local contractor reference",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "related_ref",
+            "label": "Associated local permit number (if any)",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          }
+        ]
+      },
+      {
+        "id": "solar-storage",
+        "title": "Solar and energy storage permits",
+        "summary": "Apply for a solar photovoltaic or energy storage installation.",
+        "requirements": [
+          "Project address",
+          "System description",
+          "Estimated construction value"
+        ],
+        "address": true,
+        "inspection": false,
+        "kind": "permit",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087/record-types/6532",
+        "fields": [
+          {
+            "key": "pv_count",
+            "label": "PV module count",
+            "type": "integer",
+            "required": true,
+            "min": 0,
+            "max": 20000,
+            "hint": ""
+          },
+          {
+            "key": "pv_watts",
+            "label": "PV power (watts)",
+            "type": "integer",
+            "required": true,
+            "min": 0,
+            "max": 10000000,
+            "hint": ""
+          },
+          {
+            "key": "ess_count",
+            "label": "Energy storage unit count",
+            "type": "integer",
+            "required": true,
+            "min": 0,
+            "max": 10000,
+            "hint": ""
+          },
+          {
+            "key": "ess_kwh",
+            "label": "Energy storage capacity (kWh)",
+            "type": "integer",
+            "required": true,
+            "min": 0,
+            "max": 500000,
+            "hint": ""
+          },
+          {
+            "key": "design_ref",
+            "label": "Synthetic approval or plan reference",
+            "type": "text",
+            "required": false,
+            "hint": "Use test metadata only; no actual approvals or attachments."
+          },
+          {
+            "key": "approval_ref",
+            "label": "SolarAPP+ or local approval reference",
+            "type": "text",
+            "required": false,
+            "hint": "Fictional example only."
+          },
+          {
+            "key": "ess_separation",
+            "label": "Unit separation (inches)",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 10000,
+            "hint": ""
+          },
+          {
+            "key": "contractor_class",
+            "label": "Contractor classification",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Electrical",
+              "Solar",
+              "Other"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "contractor_reference",
+            "label": "Local contractor reference",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "equipment",
+            "label": "System equipment and layout",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          }
+        ]
+      },
+      {
+        "id": "electrical-non-addressed",
+        "title": "Electrical permit (non-addressed)",
+        "summary": "Request an electrical permit for work without a standard site address.",
+        "requirements": [
+          "Project location description",
+          "Electrical work description"
+        ],
+        "address": false,
+        "inspection": false,
+        "kind": "permit",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087/record-types/6476",
+        "fields": [
+          {
+            "key": "equipment",
+            "label": "Equipment classification",
+            "type": "select",
+            "required": true,
+            "options": [
+              "Utility equipment",
+              "Sign",
+              "Data or security",
+              "Other"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "devices",
+            "label": "Number of devices",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 50000,
+            "hint": ""
+          },
+          {
+            "key": "service_amps",
+            "label": "Service size (amps)",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 10000,
+            "hint": ""
+          },
+          {
+            "key": "equipment_location",
+            "label": "Location or utility description",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "component_count",
+            "label": "Electrical components affected",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 50000,
+            "hint": ""
+          },
+          {
+            "key": "contractor_reference",
+            "label": "Local contractor reference",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plumbing",
+    "title": "Plumbing Division Permits",
+    "symbol": "drop",
+    "summary": "Plumbing and mechanical permits for work in San Francisco.",
+    "services": [
+      {
+        "id": "plumbing-mechanical",
+        "title": "Plumbing and mechanical permit",
+        "summary": "Apply for plumbing or mechanical work associated with a property.",
+        "requirements": [
+          "Project address",
+          "Description of plumbing or mechanical work",
+          "Estimated construction value"
+        ],
+        "address": true,
+        "inspection": false,
+        "kind": "permit",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1088/record-types/6475",
+        "fields": [
+          {
+            "key": "work_kind",
+            "label": "Work category",
+            "type": "select",
+            "required": true,
+            "options": [
+              "Plumbing",
+              "Mechanical",
+              "Both"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "components",
+            "label": "Number of components",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 50000,
+            "hint": ""
+          },
+          {
+            "key": "floors",
+            "label": "Floors affected",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 100,
+            "hint": ""
+          },
+          {
+            "key": "underground",
+            "label": "Underground work?",
+            "type": "select",
+            "required": true,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "associated_permit",
+            "label": "Related local building record",
+            "type": "text",
+            "required": false,
+            "hint": "Optional local scenario reference."
+          },
+          {
+            "key": "units",
+            "label": "Units affected",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 10000,
+            "hint": ""
+          },
+          {
+            "key": "tenant_spaces",
+            "label": "Commercial tenant spaces",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 10000,
+            "hint": ""
+          },
+          {
+            "key": "stormwater",
+            "label": "Stormwater work?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "alternate_water",
+            "label": "Alternate water system?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "gas_outlets",
+            "label": "Gas outlets affected",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 10000,
+            "hint": ""
+          },
+          {
+            "key": "restaurant_drain",
+            "label": "Restaurant drainage affected?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "boiler_reference",
+            "label": "Boiler equipment reference",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "contractor_reference",
+            "label": "Local contractor reference",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fire",
+    "title": "Fire Department (SFFD)",
+    "symbol": "flame",
+    "summary": "Fire protection permits and water flow information.",
+    "services": [
+      {
+        "id": "water-flow",
+        "title": "Water flow information request",
+        "summary": "Request water flow information for a project location.",
+        "requirements": [
+          "Site address",
+          "Description of requested information"
+        ],
+        "address": true,
+        "inspection": false,
+        "kind": "report",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081/record-types/6471",
+        "fields": [
+          {
+            "key": "cross_street",
+            "label": "Cross street or connection street",
+            "type": "text",
+            "required": true,
+            "hint": "Specify an example cross street."
+          },
+          {
+            "key": "property_context",
+            "label": "Site setting",
+            "type": "select",
+            "required": true,
+            "options": [
+              "Public",
+              "Private",
+              "State",
+              "Federal"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "stories",
+            "label": "Number of stories",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 100,
+            "hint": ""
+          },
+          {
+            "key": "request_kind",
+            "label": "Request type",
+            "type": "select",
+            "required": true,
+            "options": [
+              "Records review",
+              "Field test inquiry"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "connection_street",
+            "label": "Connection street",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "role",
+            "label": "Project role",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Owner",
+              "Applicant",
+              "Designer",
+              "Contractor"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "occupancy",
+            "label": "Building occupancy",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "construction",
+            "label": "Building construction",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "field_test",
+            "label": "Field test requested?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          }
+        ]
+      },
+      {
+        "id": "fire-alarm",
+        "title": "Fire alarm permit",
+        "summary": "Apply for fire alarm system installation or modification.",
+        "requirements": [
+          "Project address",
+          "Description of alarm system work",
+          "Estimated construction value"
+        ],
+        "address": true,
+        "inspection": false,
+        "kind": "permit",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081/record-types/6430",
+        "fields": [
+          {
+            "key": "coverage",
+            "label": "Coverage (square feet)",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 100000000,
+            "hint": ""
+          },
+          {
+            "key": "devices",
+            "label": "Detector or notification device count",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 100000,
+            "hint": ""
+          },
+          {
+            "key": "panels",
+            "label": "Control unit and panel count",
+            "type": "integer",
+            "required": true,
+            "min": 0,
+            "max": 10000,
+            "hint": ""
+          },
+          {
+            "key": "plan_ref",
+            "label": "Synthetic alarm plan reference",
+            "type": "text",
+            "required": true,
+            "hint": "Use an example plan label instead of uploading an actual file."
+          },
+          {
+            "key": "detectors",
+            "label": "Detectors",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 100000,
+            "hint": ""
+          },
+          {
+            "key": "strobes",
+            "label": "Strobes / speakers",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 100000,
+            "hint": ""
+          },
+          {
+            "key": "remote_panels",
+            "label": "Remote panels",
+            "type": "integer",
+            "required": false,
+            "min": 0,
+            "max": 100000,
+            "hint": ""
+          },
+          {
+            "key": "related_ref",
+            "label": "Associated local permit number (if any)",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "contractor_reference",
+            "label": "Local contractor reference",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          }
+        ]
+      },
+      {
+        "id": "fire-sprinkler",
+        "title": "Fire sprinkler permit",
+        "summary": "Apply for work on a fire sprinkler system.",
+        "requirements": [
+          "Project address",
+          "Sprinkler system work description",
+          "Estimated construction value"
+        ],
+        "address": true,
+        "inspection": false,
+        "kind": "permit",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081/record-types/6431",
+        "fields": [
+          {
+            "key": "coverage",
+            "label": "Coverage (square feet)",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 100000000,
+            "hint": ""
+          },
+          {
+            "key": "heads",
+            "label": "Sprinkler head count",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 100000,
+            "hint": ""
+          },
+          {
+            "key": "standpipes",
+            "label": "Standpipe count",
+            "type": "integer",
+            "required": true,
+            "min": 0,
+            "max": 10000,
+            "hint": ""
+          },
+          {
+            "key": "fire_pump",
+            "label": "Fire pump involved?",
+            "type": "select",
+            "required": true,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "plan_ref",
+            "label": "Synthetic sprinkler plan reference",
+            "type": "text",
+            "required": true,
+            "hint": "Use an example plan label instead of uploading an actual file."
+          },
+          {
+            "key": "water_supply",
+            "label": "Underground water supply?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "street_main",
+            "label": "Street main involved?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "related_ref",
+            "label": "Associated local permit number (if any)",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "contractor_reference",
+            "label": "Local contractor reference",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "events",
+    "title": "Special Events",
+    "symbol": "calendar",
+    "summary": "Start an application checklist for a special event.",
+    "services": [
+      {
+        "id": "event-intake",
+        "title": "Special event intake form",
+        "summary": "Provide basic details for a proposed special event.",
+        "requirements": [
+          "Event location",
+          "Description of the event",
+          "Tentative event date"
+        ],
+        "address": true,
+        "inspection": false,
+        "kind": "guidance",
+        "reference": "https://sanfranciscoca.portal.opengov.com/categories/1083/record-types/6432",
+        "fields": [
+          {
+            "key": "event_date",
+            "label": "Proposed event date",
+            "type": "date",
+            "required": true,
+            "hint": "Enter a date after the current scenario date."
+          },
+          {
+            "key": "attendance",
+            "label": "Estimated attendance",
+            "type": "integer",
+            "required": true,
+            "min": 1,
+            "max": 1000000,
+            "hint": ""
+          },
+          {
+            "key": "setting",
+            "label": "Event setting",
+            "type": "select",
+            "required": true,
+            "options": [
+              "Public street",
+              "Private property",
+              "Community venue"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "impact",
+            "label": "Requires a street closure?",
+            "type": "select",
+            "required": true,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "venue",
+            "label": "Venue or route",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "organizer_ref",
+            "label": "Local organizer reference",
+            "type": "text",
+            "required": false,
+            "hint": ""
+          },
+          {
+            "key": "event_hours",
+            "label": "Event duration (hours)",
+            "type": "integer",
+            "required": false,
+            "min": 1,
+            "max": 720,
+            "hint": ""
+          },
+          {
+            "key": "parks",
+            "label": "Park or public open-space use?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "food",
+            "label": "Food vendors?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          },
+          {
+            "key": "structures",
+            "label": "Temporary structures?",
+            "type": "select",
+            "required": false,
+            "options": [
+              "No",
+              "Yes"
+            ],
+            "hint": ""
+          }
+        ]
+      }
+    ]
+  }
+]
