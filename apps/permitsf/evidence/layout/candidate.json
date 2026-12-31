@@ -1,0 +1,1217 @@
+{
+  "home": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/",
+    "viewport": 1363,
+    "scroll_h": 1627,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1073
+    },
+    "content": {
+      "x": 112,
+      "w": 1073
+    },
+    "cards": {
+      "cols": 3,
+      "w": 340,
+      "h": 356
+    },
+    "rows": null,
+    "pictures": 0.127,
+    "type": {
+      "body_px": 16,
+      "heading_px": 41
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/home.jpg"
+  },
+  "department-dbi": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1082",
+    "viewport": 1363,
+    "scroll_h": 1510,
+    "top": {
+      "h": 232,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 655
+    },
+    "content": {
+      "x": 157,
+      "w": 655
+    },
+    "cards": null,
+    "rows": {
+      "w": 680,
+      "h": 93,
+      "cells": 2
+    },
+    "pictures": 0.118,
+    "type": {
+      "body_px": 16,
+      "heading_px": 40
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/department-dbi.jpg"
+  },
+  "department-electrical": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1087",
+    "viewport": 1363,
+    "scroll_h": 1275,
+    "top": {
+      "h": 232,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 643
+    },
+    "content": {
+      "x": 157,
+      "w": 643
+    },
+    "cards": null,
+    "rows": {
+      "w": 680,
+      "h": 93,
+      "cells": 2
+    },
+    "pictures": 0.141,
+    "type": {
+      "body_px": 16,
+      "heading_px": 40
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/department-electrical.jpg"
+  },
+  "department-plumbing": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1088",
+    "viewport": 1363,
+    "scroll_h": 1103,
+    "top": {
+      "h": 232,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 0
+    },
+    "content": null,
+    "cards": null,
+    "rows": null,
+    "pictures": 0.161,
+    "type": {
+      "body_px": 16,
+      "heading_px": 40
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/department-plumbing.jpg"
+  },
+  "department-fire": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1081",
+    "viewport": 1363,
+    "scroll_h": 1275,
+    "top": {
+      "h": 232,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 674
+    },
+    "content": {
+      "x": 157,
+      "w": 674
+    },
+    "cards": null,
+    "rows": {
+      "w": 680,
+      "h": 93,
+      "cells": 2
+    },
+    "pictures": 0.141,
+    "type": {
+      "body_px": 16,
+      "heading_px": 40
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/department-fire.jpg"
+  },
+  "department-events": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1083",
+    "viewport": 1363,
+    "scroll_h": 1065,
+    "top": {
+      "h": 232,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 0
+    },
+    "content": null,
+    "cards": null,
+    "rows": null,
+    "pictures": 0.167,
+    "type": {
+      "body_px": 16,
+      "heading_px": 40
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/department-events.jpg"
+  },
+  "service-contractor": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1082/record-types/6470",
+    "viewport": 1363,
+    "scroll_h": 936,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": {
+      "w": 548,
+      "h": 25,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-contractor.jpg"
+  },
+  "service-doors": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1082/record-types/6434",
+    "viewport": 1363,
+    "scroll_h": 958,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": {
+      "w": 548,
+      "h": 25,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-doors.jpg"
+  },
+  "service-reroof": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1082/record-types/6472",
+    "viewport": 1363,
+    "scroll_h": 958,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": {
+      "w": 548,
+      "h": 25,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-reroof.jpg"
+  },
+  "service-sign": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1082/record-types/6473",
+    "viewport": 1363,
+    "scroll_h": 958,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": {
+      "w": 548,
+      "h": 25,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-sign.jpg"
+  },
+  "service-kitchen": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1082/record-types/6477",
+    "viewport": 1363,
+    "scroll_h": 958,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": {
+      "w": 548,
+      "h": 25,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-kitchen.jpg"
+  },
+  "service-electrical": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1087/record-types/6474",
+    "viewport": 1363,
+    "scroll_h": 958,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": {
+      "w": 548,
+      "h": 25,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-electrical.jpg"
+  },
+  "service-solar": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1087/record-types/6532",
+    "viewport": 1363,
+    "scroll_h": 958,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": {
+      "w": 548,
+      "h": 25,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-solar.jpg"
+  },
+  "service-electrical-nonaddress": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1087/record-types/6476",
+    "viewport": 1363,
+    "scroll_h": 936,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-electrical-nonaddress.jpg"
+  },
+  "service-plumbing": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1088/record-types/6475",
+    "viewport": 1363,
+    "scroll_h": 958,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": {
+      "w": 548,
+      "h": 25,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-plumbing.jpg"
+  },
+  "service-water": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1081/record-types/6471",
+    "viewport": 1363,
+    "scroll_h": 936,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-water.jpg"
+  },
+  "service-fire-alarm": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1081/record-types/6430",
+    "viewport": 1363,
+    "scroll_h": 958,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": {
+      "w": 548,
+      "h": 25,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-fire-alarm.jpg"
+  },
+  "service-fire-sprinkler": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1081/record-types/6431",
+    "viewport": 1363,
+    "scroll_h": 958,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": {
+      "w": 548,
+      "h": 25,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-fire-sprinkler.jpg"
+  },
+  "service-event": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/categories/1083/record-types/6432",
+    "viewport": 1363,
+    "scroll_h": 936,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": {
+      "w": 548,
+      "h": 25,
+      "cells": 1
+    },
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/service-event.jpg"
+  },
+  "account-applications": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/dashboard/records",
+    "viewport": 1363,
+    "scroll_h": 956,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1112
+    },
+    "content": {
+      "x": 124,
+      "w": 1112
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/account-applications.jpg"
+  },
+  "account-projects": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/dashboard/projects",
+    "viewport": 1363,
+    "scroll_h": 956,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1084
+    },
+    "content": {
+      "x": 124,
+      "w": 1084
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/account-projects.jpg"
+  },
+  "account-documents": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/dashboard/docs",
+    "viewport": 1363,
+    "scroll_h": 956,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1084
+    },
+    "content": {
+      "x": 124,
+      "w": 1084
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/account-documents.jpg"
+  },
+  "account-payments": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/dashboard/payments",
+    "viewport": 1363,
+    "scroll_h": 1001,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1084
+    },
+    "content": {
+      "x": 124,
+      "w": 1084
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/account-payments.jpg"
+  },
+  "account-inspections": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/dashboard/inspections",
+    "viewport": 1363,
+    "scroll_h": 1001,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1084
+    },
+    "content": {
+      "x": 124,
+      "w": 1084
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/account-inspections.jpg"
+  },
+  "account-messages": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/dashboard/messages",
+    "viewport": 1363,
+    "scroll_h": 956,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1084
+    },
+    "content": {
+      "x": 124,
+      "w": 1084
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/account-messages.jpg"
+  },
+  "account-dashboard": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/dashboard",
+    "viewport": 1363,
+    "scroll_h": 1049,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1084
+    },
+    "content": {
+      "x": 124,
+      "w": 1084
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/account-dashboard.jpg"
+  },
+  "account-profile": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/dashboard/profile",
+    "viewport": 1363,
+    "scroll_h": 1006,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1084
+    },
+    "content": {
+      "x": 124,
+      "w": 1084
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/account-profile.jpg"
+  },
+  "claim": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/claimRecord",
+    "viewport": 1363,
+    "scroll_h": 936,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 0
+    },
+    "content": null,
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 20
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/claim.jpg"
+  },
+  "search-locations-empty": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/search",
+    "viewport": 1363,
+    "scroll_h": 936,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 0
+    },
+    "content": null,
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/search-locations-empty.jpg"
+  },
+  "search-records-empty": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/search?mode=records",
+    "viewport": 1363,
+    "scroll_h": 936,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/search-records-empty.jpg"
+  },
+  "search-records-result": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/search?mode=records",
+    "viewport": 1363,
+    "scroll_h": 936,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1051
+    },
+    "content": {
+      "x": 157,
+      "w": 1051
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/search-records-result.jpg"
+  },
+  "record-detail": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:40621/records/27710",
+    "viewport": 1363,
+    "scroll_h": 1489,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1096
+    },
+    "content": {
+      "x": 112,
+      "w": 1096
+    },
+    "cards": {
+      "cols": 4,
+      "w": 285,
+      "h": 81
+    },
+    "rows": null,
+    "pictures": 0.048,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/record-detail.jpg"
+  },
+  "record-files": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:46763/records/27710?tab=files",
+    "viewport": 1363,
+    "scroll_h": 1378,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1033
+    },
+    "content": {
+      "x": 112,
+      "w": 1033
+    },
+    "cards": {
+      "cols": 4,
+      "w": 285,
+      "h": 81
+    },
+    "rows": null,
+    "pictures": 0.053,
+    "type": {
+      "body_px": 16,
+      "heading_px": 28
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/record-files.jpg"
+  },
+  "location-records": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:46763/locations/27710",
+    "viewport": 1363,
+    "scroll_h": 2964,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 664
+    },
+    "content": {
+      "x": 116,
+      "w": 664
+    },
+    "cards": null,
+    "rows": {
+      "w": 758,
+      "h": 50,
+      "cells": 3
+    },
+    "pictures": 0.133,
+    "type": {
+      "body_px": 16,
+      "heading_px": 39
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/location-records.jpg"
+  },
+  "location-details": {
+    "facts_version": 9,
+    "url": "http://127.0.0.1:46763/locations/27710?tab=details",
+    "viewport": 1363,
+    "scroll_h": 1383,
+    "top": {
+      "h": 70,
+      "bg": "rgb(255, 255, 255)"
+    },
+    "side": {
+      "w": 0
+    },
+    "columns": {
+      "n": 1,
+      "w": 1096
+    },
+    "content": {
+      "x": 112,
+      "w": 1096
+    },
+    "cards": null,
+    "rows": null,
+    "pictures": 0.228,
+    "type": {
+      "body_px": 16,
+      "heading_px": 39
+    },
+    "palette": {
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(36, 40, 45)"
+    },
+    "shot": "candidate-shots/location-details.jpg"
+  }
+}
