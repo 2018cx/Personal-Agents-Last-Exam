@@ -1,0 +1,194 @@
+{
+  "schema_version": "pale.dataset.v1",
+  "dataset_id": "permitsf-20261231-local",
+  "version": "0.1.0",
+  "description": "Real PermitSF and legacy DBI public permit data; separately synthetic local account operations.",
+  "record_source_ids": [
+    "datasf",
+    "datasf-scope-tags",
+    "datasf-address-points",
+    "datasf-streets",
+    "datasf-legacy",
+    "synthetic-account"
+  ],
+  "sources": [
+    {
+      "source_id": "datasf",
+      "kind": "collected",
+      "description": "Official DataSF observed records; structured public fields only",
+      "uri": "https://data.sf.gov/Housing-and-Buildings/PermitSF-Permitting-Data/tyz3-vt28",
+      "license": "PDDL-1.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Single selected-field snapshot from official Socrata API",
+        "collected_at": "2026-12-31T05:44:00Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "datasf-scope-tags",
+      "kind": "collected",
+      "description": "Technical whitelist terms derived from the separate DataSF description API; only derived labels ship, not source descriptions",
+      "uri": "https://data.sf.gov/Housing-and-Buildings/PermitSF-Permitting-Data/tyz3-vt28",
+      "license": "PDDL-1.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Public read-only API snapshot; private local raw text, deterministic technical whitelist extraction",
+        "collected_at": "2026-12-31T05:54:34Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "datasf-address-points",
+      "kind": "collected",
+      "description": "Official address point coordinates; exact normalized public base address matches only",
+      "uri": "https://data.sf.gov/d/3mea-di5p",
+      "license": "PDDL-1.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Paginated official DataSF API selected fields and coordinate exact join",
+        "collected_at": "2026-12-31T05:48:16Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "datasf-streets",
+      "kind": "collected",
+      "description": "Active street centerline geometry used for the offline detail map",
+      "uri": "https://data.sf.gov/d/3psu-pn9h",
+      "license": "PDDL-1.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Official DataSF API acquisition; retain named street shapes and rounded coordinates",
+        "collected_at": "2026-12-31T05:48:16Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "datasf-legacy",
+      "kind": "collected",
+      "description": "Actual historical DBI Building Permits source rows, distinct from modern PermitSF",
+      "uri": "https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9",
+      "license": "PDDL-1.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Full public selected-field query, January 2025 through January 2026",
+        "collected_at": "2026-12-31T07:09:33.673610+00:00"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "synthetic-account",
+      "kind": "synthetic",
+      "description": "Fictional account, local transactions and inspection times",
+      "uri": null,
+      "license": "MIT",
+      "usage": "permitted",
+      "collection": null,
+      "generation": {
+        "method": "manual",
+        "tool": "PALE fixture authoring",
+        "tool_version": "1.0.0",
+        "seed": null,
+        "parameters": {}
+      }
+    },
+    {
+      "source_id": "photo-0",
+      "kind": "collected",
+      "description": "User:Smaffulli; resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
+      "uri": "https://commons.wikimedia.org/wiki/File:San_Francisco_skyline_from_the_bay.jpeg",
+      "license": "CC BY-SA 3.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Wikimedia Commons licensed image; source license verified before transform",
+        "collected_at": "2026-12-31T05:45:00Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "photo-1",
+      "kind": "collected",
+      "description": "Bernard Spragg. NZ from Christchurch, New Zealand; resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
+      "uri": "https://commons.wikimedia.org/wiki/File:Painted_ladies.San_Francisco._(14781201051).jpg",
+      "license": "CC0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Wikimedia Commons licensed image; source license verified before transform",
+        "collected_at": "2026-12-31T05:45:00Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "photo-2",
+      "kind": "collected",
+      "description": "photo taken by flickr user editor B; resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
+      "uri": "https://commons.wikimedia.org/wiki/File:Electrician_Working.jpg",
+      "license": "CC BY 2.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Wikimedia Commons licensed image; source license verified before transform",
+        "collected_at": "2026-12-31T05:45:00Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "photo-3",
+      "kind": "collected",
+      "description": "Salemjohn55; resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
+      "uri": "https://commons.wikimedia.org/wiki/File:Innovative_plumbing.jpg",
+      "license": "CC BY-SA 4.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Wikimedia Commons licensed image; source license verified before transform",
+        "collected_at": "2026-12-31T05:45:00Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "photo-4",
+      "kind": "collected",
+      "description": "Tony Hisgett from Birmingham, UK; resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
+      "uri": "https://commons.wikimedia.org/wiki/File:San_Francisco_Fire_Engine_Co_(15591457821).jpg",
+      "license": "CC BY 2.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Wikimedia Commons licensed image; source license verified before transform",
+        "collected_at": "2026-12-31T05:45:00Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "photo-5",
+      "kind": "collected",
+      "description": "Gary Stevens; resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
+      "uri": "https://commons.wikimedia.org/wiki/File:Crowds_at_Mid-Autumn_Festival,_San_Francisco_Chinatown_(6139349654).jpg",
+      "license": "CC BY 2.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Wikimedia Commons licensed image; source license verified before transform",
+        "collected_at": "2026-12-31T05:45:00Z"
+      },
+      "generation": null
+    }
+  ],
+  "transformations": [
+    "Preserve public structured fields, non-identifying work-scope tags, and remove raw descriptions and private fields; never copy a private account or credentials.",
+    "Actual legacy DBI records fill earlier months and are separately labelled.",
+    "Department photographs are licensed semantic alternatives that do not depict actual PermitSF permit applications."
+  ],
+  "expected_counts": {
+    "records": 46736,
+    "assets": 6
+  },
+  "quality_policy": {
+    "duplicate_records": "reject",
+    "duplicate_assets": "reject",
+    "missing_assets": "allow_declared"
+  },
+  "review": {
+    "status": "pending",
+    "reviewer": null,
+    "notes": "Private local prototype; human scope, layout, and sources approval not granted."
+  }
+}
