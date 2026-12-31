@@ -1,0 +1,29 @@
+✔ 110 independently bound users, complete service histories and no duplicated identifiers (30.132707ms)
+✔ genuine scoped password authentication, including legacy Jordan seed (339.488792ms)
+✔ local signup verifies exact bound email with resumable one-use challenge (394.491341ms)
+✔ password recovery expires and invalidates prior password, never exports credentials in session (318.024494ms)
+✔ actual PDF, PNG, JPEG bytes accepted with exact hash and raster dimensions (5.781609ms)
+✔ reject hash, MIME, noncanonical encoding, paths, truncated raster and oversized content (32.354577ms)
+✔ parent relation, sign-out, claim gating and removal deny bytes; draft-only changes (2.52256ms)
+✔ active file budget and malformed seed are enforced (6.637881ms)
+✔ PDDL source fingerprint, real history, legacy partition separation, and exact location relationship (819.109485ms)
+✔ all services require relevant fields and return the correct terminal type (150.063116ms)
+✔ reject missing, unknown, expired, impossible, ineligible or duplicated permit inputs (76.413699ms)
+✔ invoice→paid→issued→inspection lifecycle retains receipt, timeline and scope (73.36054ms)
+✔ session, account integrity, exact synthetic claim, local messages and immutable account email (139.30067ms)
+✔ legacy immutable source count, source names and all address relationships (383.788039ms)
+✔ legacy normalized exact byte hash is pinned in manifest (864.600916ms)
+✔ two real stdio Agent clients race one appointment and invoice in the same sandbox (19063.748449ms)
+✔ native Core idempotency, changed-payload rejection, stale version and reset isolation (3252.982786ms)
+✔ scenario actor cannot write or impersonate; evidence loading and events remain Infra-only (2160.147263ms)
+✔ seed linkage, historic cutoff, local output schema and typed terminal states (2474.264386ms)
+✔ actual MCP synthetic signup, verify, recovery, sign-in and two account isolation (23989.604125ms)
+✔ native Core attachment bytes/authorization/removal and same-virtual-time repeated writes (19857.077177ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45874.781338

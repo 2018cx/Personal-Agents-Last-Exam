@@ -1,0 +1,37 @@
+{
+  provenance: 'deterministic synthetic data only; each pack is a complete independently bound local Core fixture; no real identities or transactions',
+  registered_users: 110,
+  reserved_signup_users: 1,
+  totals: {
+    applications: 476,
+    inspection_slots: 888,
+    inspections: 32,
+    payments: 52,
+    messages: 408
+  },
+  by_service: {
+    'plumbing-mechanical': 37,
+    'contractor-authorization': 37,
+    'electrical-standard': 36,
+    'fire-alarm': 37,
+    'fire-sprinkler': 37,
+    'sign-awning': 36,
+    'doors-siding-windows': 37,
+    'solar-storage': 37,
+    'kitchen-bath': 37,
+    'water-flow': 37,
+    'electrical-non-addressed': 36,
+    'event-intake': 36,
+    reroofing: 36
+  },
+  by_role: {
+    homeowner: 35,
+    'small contractor': 25,
+    'property manager': 15,
+    'commercial applicant': 15,
+    'event organizer': 10,
+    'authorized agent': 10,
+    'new account': 1
+  },
+  sha256: '6effe72f6ea32755fa373fc01a6efcdfc43edeb7acad777a10a5cb58b82c7045'
+}
