@@ -1,0 +1,104 @@
+[
+  {
+    "file": "skyline.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:San_Francisco_skyline_from_the_bay.jpeg",
+    "source_original": "https://upload.wikimedia.org/wikipedia/commons/9/97/San_Francisco_skyline_from_the_bay.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/San_Francisco_skyline_from_the_bay.jpeg/1920px-San_Francisco_skyline_from_the_bay.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "User:Smaffulli",
+    "source_sha256": "815c0ae3bc4888c8a2a0ef9b6d10ac3c93e9896f35385cc59d3e047421345321",
+    "delivered_sha256": "a147237cfe33428c68301bbf93d3734c60c2bfa219d33ad198e0f9f9b825d873",
+    "size": [
+      1600,
+      326
+    ],
+    "changes": "resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
+    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied"
+  },
+  {
+    "file": "building.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Painted_ladies.San_Francisco._(14781201051).jpg",
+    "source_original": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Painted_ladies.San_Francisco._%2814781201051%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Painted_ladies.San_Francisco._%2814781201051%29.jpg/960px-Painted_ladies.San_Francisco._%2814781201051%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "source_sha256": "dc07066b441f67725fa9e41ee0fb044c5cea7801d1f1894d6219f98192f40f38",
+    "delivered_sha256": "478c70d608741823e4d79f3a8657e1494daeee6b11129aa95799e45dc01f09f4",
+    "size": [
+      916,
+      640
+    ],
+    "changes": "resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
+    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied"
+  },
+  {
+    "file": "electrical.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Electrician_Working.jpg",
+    "source_original": "https://upload.wikimedia.org/wikipedia/commons/3/37/Electrician_Working.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Electrician_Working.jpg/960px-Electrician_Working.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "photo taken by flickr user editor B",
+    "source_sha256": "c6c8943e49a466e0d1b436641d87815a141a6793d3294581af4560effe4a7a8b",
+    "delivered_sha256": "797b6c915ca61f73c87ca72bc8ab48b80a7ef94b68c49275bd8331c72365a499",
+    "size": [
+      853,
+      640
+    ],
+    "changes": "resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
+    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied"
+  },
+  {
+    "file": "plumbing.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Innovative_plumbing.jpg",
+    "source_original": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Innovative_plumbing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Innovative_plumbing.jpg/960px-Innovative_plumbing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Salemjohn55",
+    "source_sha256": "25ae50399735fb6a5e13c978044a5858905363dcc14666f03bccee7a7148e6b7",
+    "delivered_sha256": "f6404ed79290f0c5d6320449a68149204699cdc3eec59b2b683ae513d2d46801",
+    "size": [
+      640,
+      640
+    ],
+    "changes": "resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
+    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied"
+  },
+  {
+    "file": "fire.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Fire_Engine_Co_(15591457821).jpg",
+    "source_original": "https://upload.wikimedia.org/wikipedia/commons/0/0f/San_Francisco_Fire_Engine_Co_%2815591457821%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/San_Francisco_Fire_Engine_Co_%2815591457821%29.jpg/960px-San_Francisco_Fire_Engine_Co_%2815591457821%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Tony Hisgett from Birmingham, UK",
+    "source_sha256": "e96c4179d4cfaf063cb9d12c413a24fcd23e100a36616487dc078941813a5373",
+    "delivered_sha256": "2a243a0d7f999ed5b1b212cbabbf546f18da1a82969d558f90bdd7dfda5e2f92",
+    "size": [
+      960,
+      423
+    ],
+    "changes": "resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
+    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied"
+  },
+  {
+    "file": "events.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Crowds_at_Mid-Autumn_Festival,_San_Francisco_Chinatown_(6139349654).jpg",
+    "source_original": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Crowds_at_Mid-Autumn_Festival%2C_San_Francisco_Chinatown_%286139349654%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Crowds_at_Mid-Autumn_Festival%2C_San_Francisco_Chinatown_%286139349654%29.jpg/960px-Crowds_at_Mid-Autumn_Festival%2C_San_Francisco_Chinatown_%286139349654%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Gary Stevens",
+    "source_sha256": "36f8cc9b29fd36cbdf545e83f3f429f690267046351d709a356b10fd4af1617e",
+    "delivered_sha256": "0c21f5945175a1c0b1dc56b511f445e3d1cd9af8fc7cff3c93a89b052207fad4",
+    "size": [
+      853,
+      640
+    ],
+    "changes": "resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
+    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied"
+  }
+]
