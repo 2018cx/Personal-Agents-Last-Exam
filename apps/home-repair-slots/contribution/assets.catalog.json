@@ -1,8 +1,0 @@
-{
-  "schema_version": "pale.asset-catalog.v1",
-  "catalog_id": "home-repair-slots-assets",
-  "app_id": "home-repair-slots",
-  "dataset_ref": "dataset.json",
-  "assets": [],
-  "extensions": []
-}
