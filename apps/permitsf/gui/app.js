@@ -178,11 +178,25 @@ const departmentCopy={
  fire:['Fire safety services include obtaining water flow information and permits for alarm and sprinkler systems. Select a service based on the equipment, coverage, and type of information or approval needed.','The water flow information request is not a construction permit. Separate project, related permit, plan and review requirements may apply to each fire service.'],
  events:['Organizing an event can involve different city departments and approval requirements, particularly when the event takes place in a public space or affects streets and surrounding properties.','Start with the intake form to identify the relevant approvals. Some special event permit services remain on separate official City pages rather than through this portal.']
 };
+function categoryDescription(d){
+ const service=d.services[0],href=serviceURL(service);
+ if(d.id==='plumbing')return [
+  el('p',{},'A plumbing or mechanical permit is generally needed before cutting or replacing pipes carrying ',el('strong',{},'water, gas, heated or cooled air'),', particularly when they will be concealed or underground. Review the specific work category under the ',link(href,'plumbing and mechanical permit'),'.'),
+  el('p',{},'Applicable California contractor classifications include ',el('strong',{},'C4, C16, C20, C36, C54, D34, B and A'),'. The permitted scope depends on the license classification and work involved. For kitchen or bathroom remodeling, see the ',link(serviceURL(SV().find(x=>x.id==='kitchen-bath')),'kitchen and bath permit'),'.'),
+  el('p',{class:'category-related'},'Already have a permit? ',link('/search?mode=records','Search public records'),' or review ',link('/dashboard/records','your applications'),'.')
+ ];
+ if(d.id==='events')return [
+  el('p',{},'Special events bring people together in San Francisco streets and neighborhoods. Use the ',link(href,'special event intake form'),' to identify the approvals needed for a ',el('strong',{},'safe and organized event'),'.'),
+  el('p',{},'The intake is guidance, not an issued permit. Some events require separate approvals from other city departments; events on park property may follow a different process. ',el('strong',{},'Do not submit a live request here.'),' Review the ',link(href,'intake requirements'),' first.'),
+  el('p',{class:'category-related'},'Already started? Visit ',link('/dashboard/records','your applications'),' or ',link('/dashboard/messages','messages'),'.')
+ ];
+ return (departmentCopy[d.id]??[d.summary]).map(t=>el('p',{},t));
+}
 function category(id){
  const d=catalog.find(x=>x.id===id||CATS[x.id]===id);if(!d)return unavailable();
  return frame([el('header',{class:'department-banner '+d.id},el('div',{class:'reference-width'},heading(d.title))),
    el('section',{class:'reference-width category-body '+(d.services.length===1?'category-single '+d.id:'')},
-    el('div',{class:'category-description'},(departmentCopy[d.id]??[d.summary]).map(t=>el('p',{},t))),
+    el('div',{class:'category-description'},categoryDescription(d)),
     el('h2',{},'Apply Online'),el('div',{class:'category-list'},d.services.map(s=>el('article',{class:'catalog-service-row'},
       el('div',{},el('h3',{},s.title),el('p',{},s.summary)),link(serviceURL(s),'Select','button primary',{'aria-label':'Select '+s.title})))) )],{cls:'category-shell'});
 }
@@ -194,14 +208,33 @@ function serviceInput(f,x){
  if(f.type==='select')return el('select',attrs,el('option',{value:''},'Select an option'),f.options.map(y=>el('option',{value:y,selected:y===value},y)));
  return input(attrs.name,{...attrs,value,...(f.type==='integer'?{type:'number',step:1,min:f.min,max:f.max}:f.type==='date'?{type:'date'}:{maxlength:160})});
 }
+const publicServiceGuidance={
+ '6430':[
+  ['All projects require building and equipment information', ['Building construction, occupancy classification and existing use','Counts of initiating devices, notification equipment and control or power units','Fire-alarm plan files','Associated building permit numbers']],
+  ['New installations also require', ['System coverage in square feet','Fire alarm control units and remote annunciator panels','Counts of detectors, strobes, speakers and other fixtures','Architectural reference plans']]],
+ '6431':[
+  ['Application information', ['Building construction, occupancy classification and existing use','Sprinkler or suppression plan files','Associated building permits','Recent AUC fixture-count form when an underground combination water meter is used']],
+  ['Installing or expanding a system', ['Water-flow report information and hydraulic calculations','Sprinkler system coverage in square feet','Sprinkler heads and standpipes','Fire pumps and underground water supplies','Street mains used by the system']]],
+ '6471':[
+  ['For the water-flow information request', ['Project address and cross streets','Street used for the planned sprinkler water connection','Whether the hydrant is on city, private, state or federal property','Applicant role: owner, architect, designer or contractor','Building stories, construction and occupancy']],
+  ['After you apply', ['The department searches for relevant tests and records for the requested property.','If an applicable nearby test was performed within the last twelve months, it can adjust the analysis to the property and return a report.','Otherwise a field-flow test may be required, with a separate fee and a report once completed.']]]
+};
+function serviceGuidance(s){
+ const key=serviceURL(s).split('/').at(-1),groups=publicServiceGuidance[key];
+ if(!groups)return [el('p',{class:'service-summary'},s.summary),el('h2',{},'What to have ready'),el('ul',{},s.requirements.map(x=>el('li',{},x))),
+  el('p',{class:'eligibility'},s.kind==='permit'?'Check the eligibility and document requirements before starting. Work outside this scope may require a different permit process.':'This service does not issue a construction permit.'),
+  el('h2',{},'About this service'),el('p',{},resultType[s.kind]+'.'),el('p',{class:'muted'},'Use the official City portal for current eligibility and live filing requirements. This workspace is offline.')];
+ const isWater=key==='6471';
+ const list=([title,items])=>el('div',{class:'guidance-group'},el('p',{class:'guidance-label'},title),el('ul',{},items.map(x=>el('li',{},x))));
+ return isWater
+  ?[el('p',{},'Fire Department water-flow information is needed for many sprinkler, standpipe and site permit applications.'),list(groups[0]),el('p',{},'Records analysis takes at least ten business days. Where a field-flow test is necessary, allow at least five additional business days.'),el('p',{},'The report is informational and does not authorize construction.'),el('h2',{},'After you apply'),el('div',{class:'water-outcomes'},groups[1][1].map(x=>el('p',{},x))),el('p',{class:'muted'},'This offline workspace uses simulated reports and fees only.')]
+  :[...groups.map(list),key==='6431'?el('p',{},'Fire-alarm monitoring of the sprinkler system requires the separate ',link(serviceURL(SV().find(x=>serviceURL(x).endsWith('/6430'))),'fire alarm permit'),'.'):el('p',{},'The City’s administrative guidance describes alarm and signaling system plan requirements.'),el('p',{class:'muted'},'See the published service requirements for current filing guidance. This offline workspace never sends applications to the City.'),el('aside',{class:'revision-note'},el('strong',{},'Revisions to an existing permit: '),'Online-issued permits use the online revision route. A permit originally filed on paper generally requires a paper revision.')];
+}
 function service(id){
  const s=svc(id)??SV().find(e=>serviceURL(e).split('/').at(-1)===id);if(!s)return unavailable();
- const canonical=serviceURL(s);
- return frame(el('div',{class:'reference-width service-layout'},
- el('section',{class:'service-copy'},bread(['/','Home'],[departmentURL(s.group),s.group.title],s.title),heading(s.title),
-  el('p',{class:'service-summary'},s.summary),el('h2',{},'What to have ready'),el('ul',{},s.requirements.map(x=>el('li',{},x))),
-  el('p',{class:'eligibility'},s.kind==='permit'?'Check the eligibility and document requirements before starting. Work outside this scope may require a different permit process.':'This service does not issue a construction permit.'),
-  el('h2',{},'About this service'),el('p',{},resultType[s.kind]+'.'),el('p',{class:'muted'},'Use the official City portal for current eligibility and live filing requirements. This workspace is offline.')),
+ const canonical=serviceURL(s),special=Boolean(publicServiceGuidance[canonical.split('/').at(-1)]);
+ return frame(el('div',{class:'reference-width service-layout'+(special?' detailed-service detail-'+canonical.split('/').at(-1):'')},
+ el('section',{class:'service-copy'},bread(['/','Home'],[departmentURL(s.group),s.group.title],s.title),heading(s.title),...serviceGuidance(s)),
  el('aside',{class:'service-apply'},session.signed_in?mButton('Apply Online','application.start',{service_id:s.id},'primary','Local draft created.',o=>'/dashboard/records/'+o.application.id+'/edit'):
   link('/login?next='+encodeURIComponent(canonical),'Apply Online','button primary'),
   el('p',{},'Start an application locally; applications are never sent to the City.'),
@@ -226,7 +259,7 @@ async function publicSearch(params,token){
  const title=mode==='locations'?'Search for an address':'Search for a record';
  const form=el('form',{class:'search-form',role:'search'});
  const box=input('q',{type:'search',value:q,placeholder:mode==='locations'?'Search for an address… (2–50 characters)':'Search for a record… (2–50 characters)','aria-label':title,autocomplete:'off',maxlength:50});
- const suggestions=el('ul',{class:'suggestions','aria-label':'Search suggestions'});
+ const suggestions=el('ul',{class:'suggestions public-suggestions','aria-label':'Search suggestions'});
  const legacy=el('input',{type:'checkbox',name:'legacy',checked:scope==='legacy'});
  const choices=scope==='legacy'?catalogInfo.legacy_types:SV().map(s=>s.title).sort();
  const filters=mode==='records'?el('div',{class:'search-controls'},
@@ -243,9 +276,18 @@ async function publicSearch(params,token){
   clearTimeout(timer);const i=++seq,s=box.value.trim();suggestions.replaceChildren();if(s.length<2)return;
   timer=setTimeout(async()=>{
    try{
-    const r=await call('records.search',{query:s,mode,scope:legacy.checked?'legacy':'observed',page_size:20});
+    const source=legacy.checked?'legacy':'observed',args={mode,scope:source,page_size:20};
+    const r=await call('records.search',{query:s,...args});
+    let records=r.records;
+    const number=s.match(/^([a-z]+)-(\d{2})-(\d+)$/i);
+    if(mode==='records'&&source==='observed'&&number&&records.length<20){
+     const [sameNumber,samePrefix]=await Promise.all([call('records.search',{query:number[2]+' '+number[3],...args}),call('records.search',{query:number[1]+' '+number[2],...args})]);
+     const unique=new Map();
+     for(const x of [...records,...sameNumber.records.filter(x=>x.number.toLowerCase().endsWith('-'+number[2]+'-'+number[3])),...samePrefix.records.filter(x=>x.number.toLowerCase().startsWith(number[1].toLowerCase()+'-'+number[2]+'-'))])if(!unique.has(x.id))unique.set(x.id,x);
+     records=[...unique.values()].slice(0,20);
+    }
     if(i!==seq||renderId!==token||document.activeElement!==box)return;
-    suggestions.replaceChildren(...(mode==='records'?r.records.map(x=>el('li',{},link('/records/'+x.id,x.number+' · '+x.type))):r.locations.map(x=>el('li',{},link('/locations/'+x.id,x.address)))));
+    suggestions.replaceChildren(...(mode==='records'?records.map(x=>el('li',{},link('/records/'+x.id,[el('span',{class:'result-number'},'Record '+x.number),el('span',{class:'result-type'},x.type)],'',{'aria-label':x.number+' · '+x.type}))):r.locations.map(x=>el('li',{},link('/locations/'+x.id,x.address)))));
    }catch{}
   },250);
  });
@@ -260,8 +302,9 @@ async function publicSearch(params,token){
    paging(out,p=>searchUrl({q,mode,page:p,scope:scope==='legacy'?'legacy':null,type,status,year})));
  }else if(q)results=info('Enter at least two characters.');
  const extras=el('details',{class:'lookup-options',open:scope==='legacy'||Boolean(type)||Boolean(status)||Boolean(year)},el('summary',{},'Search filters and historical data'),options);
+ const help=mode==='locations'&&!q?el('div',{class:'lookup-help'},el('p',{},'Enter a ',el('strong',{},'street number and street name'),' to find a location. Select a matching address to see its associated records.'),el('p',{},'Know the permit number? Use ',link(searchUrl({mode:'records'}),'record-number search'),' instead. To look up an earlier Building Permit, open ',el('strong',{},'Search filters and historical data'),'.')):null;
  return frame(el('section',{class:'searchbox reference-width'},heading('Search for public records','Look up an address or a record to see activity and information.'),
-  el('div',{class:'search-tools'},tabs,columns,extras,rawYear&&!year?info('Choose a valid year: 2025 or 2026.','warning'):null,scope==='legacy'?info(catalogInfo.legacy_record_count===0?'The historical source snapshot is newer than this local scenario.':'Historical DBI Building Permits · DataSF. These records precede PermitSF and use their original DBI record numbers.'):catalogInfo?.public_record_count===0?info('The public catalogue snapshot is newer than this local scenario.','warning'):null,results)),{cls:'lookup-page'});
+  el('div',{class:'search-tools'},tabs,columns,extras,help,rawYear&&!year?info('Choose a valid year: 2025 or 2026.','warning'):null,scope==='legacy'?info(catalogInfo.legacy_record_count===0?'The historical source snapshot is newer than this local scenario.':'Historical DBI Building Permits · DataSF. These records precede PermitSF and use their original DBI record numbers.'):catalogInfo?.public_record_count===0?info('The public catalogue snapshot is newer than this local scenario.','warning'):null,results)),{cls:'lookup-page'});
 }
 async function publicRecord(id,params,token){
  const r=(await call('records.get',{id})).record;
@@ -343,11 +386,11 @@ function authScreen(mode='login',next='/dashboard'){
 }
 function claim(){
  const code=input('code',{type:'text',required:true,minlength:4,maxlength:40,autocomplete:'off'});
- const content=el('section',{class:'claim-area'},heading('Claim your digital record','Enter the fictional claim code you received to add the record to your account for tracking. This local action cannot change a real government record.'));
+ const content=el('section',{class:'claim-area'},heading('Claim your digital record','Enter the fictional claim code you received and submit it to track the record in your account.'));
  if(!session.signed_in){content.append(link('/login?next=%2FclaimRecord','Sign in to continue','button primary'));return frame(content,{cls:'claim-page'});}
  const form=el('form',{class:'claim-form',onsubmit:e=>{e.preventDefault();void write('record.claim',{code:code.value.trim()},'Scenario record added to Applications.',o=>'/dashboard/records/'+o.application.id);}},
  field('Claim code',code),el('div',{class:'actions form-actions'},btn('Submit',{type:'submit',kind:'primary',disabled:!may('record.claim')})));
- content.append(form);return frame(content,{cls:'claim-page'});
+ content.append(form,el('section',{class:'claim-help'},el('h2',{},'Need help finding your record?'),el('p',{},'Use the ',el('strong',{},'claim code'),' supplied with your local scenario, not your permit number. After you submit, open ',link('/dashboard/records','Your Records'),' to track it.'),el('p',{},'If you only know the public permit number, use ',link('/search?mode=records','Search Public Records'),'. Check ',link('/dashboard/messages','Messages'),' for updates. No action changes real government records.')));return frame(content,{cls:'claim-page'});
 }
 const aPath=id=>'/dashboard/records/'+id;
 const apLink=a=>link(aPath(a.id),a.details?.summary??permitTitle(a),'record-title');
@@ -548,9 +591,12 @@ function profile(w,params){
  const p=w.profile,editing=params.get('edit')==='1';
  const labels={first_name:'First Name',last_name:'Last Name',phone:'Phone Number',address1:'Address 1',address2:'Address 2 (Optional)',city:'City',state:'State',postal_code:'ZIP/Postal Code'};
  const name=Object.keys(labels);
- if(!editing)return [el('div',{class:'account-header'},heading('Your Profile'),may('profile.update')?link('/dashboard/profile?edit=1','Edit Profile','button primary'):null),
- el('section',{class:'panel'},el('h2',{},'Personal Profile'),el('div',{class:'local-avatar','aria-label':'Avatar'},p.first_name[0]+p.last_name[0]),
-  el('dl',{class:'profile-dl'},legend('Email address',p.email),name.map(k=>legend(labels[k],p[k]))))];
+ if(!editing){
+  const entries=[['Email address',p.email],...name.map(k=>[labels[k],p[k]])];
+  const rows=Array.from({length:Math.ceil(entries.length/2)},(_,i)=>entries.slice(i*2,i*2+2));
+  return [heading('Your Profile'),el('section',{class:'profile-card'},el('header',{class:'profile-card-header'},el('h2',{},'Personal Profile'),may('profile.update')?link('/dashboard/profile?edit=1','Edit Profile','button profile-edit'):null),
+    el('dl',{class:'profile-records'},rows.map(row=>el('div',{class:'profile-record-row'},row.map(([label,value])=>legend(label,value))))))];
+ }
  const controls=Object.fromEntries(name.map((k,i)=>[k,input(k,{value:p[k],required:i<2,maxlength:[50,50,30,100,60,60,30,15][i],autocomplete:'off'})]));
  return [heading('Edit Profile'),el('form',{class:'panel',onsubmit:e=>{e.preventDefault();void write('profile.update',{patch:Object.fromEntries(name.map(k=>[k,controls[k].value.trim()]))},'Profile saved.','/dashboard/profile');}},
   info('Enter example profile details only.'),el('div',{class:'form-grid'},name.map(k=>field(labels[k],controls[k]))),
