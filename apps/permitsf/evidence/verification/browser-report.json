@@ -34,7 +34,7 @@
     "Scenario read-only profile exposes no local read/write account action",
     "Separately loaded fresh synthetic account reproduces the observed empty account states without changing default history"
   ],
-  "timestamp": "2026-12-31T07:26:32.135Z",
+  "timestamp": "2026-12-31T08:09:43.414Z",
   "local_home_layout": {
     "header": {
       "x": 0,
@@ -85,15 +85,15 @@
     "resourceFailures": [
       [
         404,
-        "http://127.0.0.1:37237/fixtures/minimal.json"
+        "http://127.0.0.1:34525/fixtures/minimal.json"
       ],
       [
         404,
-        "http://127.0.0.1:37237/geodata/permit-address-coordinates.json"
+        "http://127.0.0.1:34525/geodata/permit-address-coordinates.json"
       ],
       [
         403,
-        "http://127.0.0.1:37237/api/call"
+        "http://127.0.0.1:34525/api/call"
       ]
     ]
   }

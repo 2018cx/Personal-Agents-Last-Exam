@@ -137,13 +137,13 @@
       "ok": true
     },
     {
-      "width": 390,
-      "name": "No page-sideways overflow after repeated local writes",
+      "width": 1280,
+      "name": "Separate Back remains available after 1500 ms repeated-click test",
       "ok": true
     },
     {
-      "width": 1280,
-      "name": "Separate Back remains available after 1500 ms repeated-click test",
+      "width": 390,
+      "name": "No page-sideways overflow after repeated local writes",
       "ok": true
     },
     {
