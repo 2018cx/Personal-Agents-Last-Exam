@@ -1,6 +1,6 @@
 # PermitSF: offline PALE Environment proposal implementation
 
-**PermitSF v2 implementation for review**, following the maintainer's confirmation of the product and continued use of [PR #5](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-8246106434). The scope revision retains the original proposal filename and preserves prior Taskrabbit work. Plan and implementation acceptance remain separate maintainer gates. The current contribution contains genuine sources and fictional private workflows, not an official City/OpenGov service. See the [evidence index](evidence/README.md).
+**PermitSF January 2 implementation revision for review**, following the maintainer's confirmation of the product and continued use of [PR #5](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-8246106434). The scope revision retains the original proposal filename and preserves prior Taskrabbit work. Plan and implementation acceptance remain separate maintainer gates. The current contribution contains genuine sources and fictional private workflows, not an official City/OpenGov service. See the [evidence index](evidence/README.md).
 
 The workspace supports public service discovery, modern and historical permit/address lookup, local signup/verification, login and password recovery, account activity, service-specific draft/application adjudication, supporting file uploads and authorized downloads, messages, simulated fee confirmation and receipt downloads, and eligible inspections. Thirteen service types retain distinct fields and outcomes. Contractor authorization, water-flow reports and special event guidance do not issue construction permits.
 
@@ -19,7 +19,7 @@ Use the printed local access link. For the baseline fictional fixture only, ente
 node apps/permitsf/scripts/seed-user.cjs local-user-001 permit-local-demo /tmp/pale-permitsf-demo
 ```
 
-The fixture bank has 110 registered synthetic users plus one reserved signup fixture. Each run binds one account. The local password convention for numbered fixtures is `PermitSF-<account_id>-2026!`; the local signup/recovery flow has synthetic verification only. Never enter or reuse a real credential or applicant document. Restore/reset via Infra, not browser storage; the scenario profile permits read-only access.
+The fixture bank has 110 registered synthetic users plus one reserved signup fixture, with 2,284 independently generated applications. For twelve services with documented general-public rollout dates, fictional histories are constrained to the actual City availability windows; source and verification details are in [the chronology audit](evidence/PORTAL_ROLLOUT_CHRONOLOGY.md). Each run binds one account. The local password convention for numbered fixtures is `PermitSF-<account_id>-2026!`; the local signup/recovery flow has synthetic verification only. Never enter or reuse a real credential or applicant document. Restore/reset via Infra, not browser storage; the scenario profile permits read-only access.
 
 The App launcher exposes independent Agent and Infra stdio processes using the same Core run/state directory. Agent sees only business tools; Infra owns seed/reset, adjudication, slots and virtual time. No live runtime dependency or egress is needed.
 
@@ -34,7 +34,7 @@ PALE_WEB_REPORT_DIR=/tmp/permitsf-browser npm --prefix apps/permitsf run test:br
 python3 apps/permitsf/scripts/verify-provenance.py
 ```
 
-Use `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` if appropriate. The v2 local tests and reference measures are recorded in the evidence index; human acceptance and inaccessible real private states are separate.
+Use `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` if appropriate. The revised local tests and reference measures are recorded in the evidence index; human acceptance and inaccessible real private states are separate. The 82-state author review viewer is at [evidence/round-jan2/review.html](evidence/round-jan2/review.html).
 
 ## Data, external actions and scope
 

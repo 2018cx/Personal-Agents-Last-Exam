@@ -7,17 +7,7 @@
       "ok": true
     },
     {
-      "width": 1280,
-      "name": "Repeated 60 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
-      "ok": true
-    },
-    {
       "width": 390,
-      "name": "Separate Back remains available after 60 ms repeated-click test",
-      "ok": true
-    },
-    {
-      "width": 1280,
       "name": "Separate Back remains available after 60 ms repeated-click test",
       "ok": true
     },
@@ -27,17 +17,7 @@
       "ok": true
     },
     {
-      "width": 1280,
-      "name": "Repeated 250 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
-      "ok": true
-    },
-    {
       "width": 390,
-      "name": "Separate Back remains available after 250 ms repeated-click test",
-      "ok": true
-    },
-    {
-      "width": 1280,
       "name": "Separate Back remains available after 250 ms repeated-click test",
       "ok": true
     },
@@ -47,17 +27,7 @@
       "ok": true
     },
     {
-      "width": 1280,
-      "name": "Repeated 450 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
-      "ok": true
-    },
-    {
       "width": 390,
-      "name": "Separate Back remains available after 450 ms repeated-click test",
-      "ok": true
-    },
-    {
-      "width": 1280,
       "name": "Separate Back remains available after 450 ms repeated-click test",
       "ok": true
     },
@@ -67,17 +37,7 @@
       "ok": true
     },
     {
-      "width": 1280,
-      "name": "Repeated 700 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
-      "ok": true
-    },
-    {
       "width": 390,
-      "name": "Separate Back remains available after 700 ms repeated-click test",
-      "ok": true
-    },
-    {
-      "width": 1280,
       "name": "Separate Back remains available after 700 ms repeated-click test",
       "ok": true
     },
@@ -87,17 +47,7 @@
       "ok": true
     },
     {
-      "width": 1280,
-      "name": "Repeated 900 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
-      "ok": true
-    },
-    {
       "width": 390,
-      "name": "Separate Back remains available after 900 ms repeated-click test",
-      "ok": true
-    },
-    {
-      "width": 1280,
       "name": "Separate Back remains available after 900 ms repeated-click test",
       "ok": true
     },
@@ -107,17 +57,7 @@
       "ok": true
     },
     {
-      "width": 1280,
-      "name": "Repeated 1100 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
-      "ok": true
-    },
-    {
       "width": 390,
-      "name": "Separate Back remains available after 1100 ms repeated-click test",
-      "ok": true
-    },
-    {
-      "width": 1280,
       "name": "Separate Back remains available after 1100 ms repeated-click test",
       "ok": true
     },
@@ -132,6 +72,71 @@
       "ok": true
     },
     {
+      "width": 390,
+      "name": "No page-sideways overflow after repeated local writes",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Repeated 60 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Separate Back remains available after 60 ms repeated-click test",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Repeated 250 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Separate Back remains available after 250 ms repeated-click test",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Repeated 450 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Separate Back remains available after 450 ms repeated-click test",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Repeated 700 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Separate Back remains available after 700 ms repeated-click test",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Repeated 900 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Separate Back remains available after 900 ms repeated-click test",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Repeated 1100 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Separate Back remains available after 1100 ms repeated-click test",
+      "ok": true
+    },
+    {
       "width": 1280,
       "name": "Repeated 1500 ms same-coordinate click starts exactly one draft and cannot submit/navigate",
       "ok": true
@@ -139,11 +144,6 @@
     {
       "width": 1280,
       "name": "Separate Back remains available after 1500 ms repeated-click test",
-      "ok": true
-    },
-    {
-      "width": 390,
-      "name": "No page-sideways overflow after repeated local writes",
       "ok": true
     },
     {

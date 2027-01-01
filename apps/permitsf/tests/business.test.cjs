@@ -43,7 +43,7 @@ test('all services require relevant fields and return the correct terminal type'
   assert.throws(()=>x.call('application.submit',{id,confirm:false}),hasCode('confirmation_required'));
   const changed=x.call('application.submit',{id,confirm:true}).application;
   assert.equal(changed.status,'submitted');
-  assert.equal(changed.history.at(-1).label,'Application submitted locally');
+  assert.equal(changed.history.at(-1).label,'Application submitted');
   assert.throws(()=>x.call('application.update',{id,details:sample(svc.id)}),hasCode('invalid_state'));
   const outcome={permit:'issued',authorization:'authorized',report:'report_ready',guidance:'guidance_ready'}[svc.kind];
   if(svc.kind!=='permit')assert.throws(()=>x.event(event(id,'issued')),hasCode('invalid_event'));
@@ -92,7 +92,7 @@ test('invoice→paid→issued→inspection lifecycle retains receipt, timeline a
  const o=x.call('account.workspace');
  assert.equal(o.applications.find(a=>a.id===id).fee_cents,7900);
  assert.deepEqual(o.payments[0],out.payment);
- assert.deepEqual(o.applications.find(a=>a.id===id).history.map(h=>h.label),['Draft created','Project details saved','Application submitted locally','Local invoice assessed','Local invoice paid','Local permit issued']);
+ assert.deepEqual(o.applications.find(a=>a.id===id).history.map(h=>h.label),['Draft created','Project details saved','Application submitted','Fee assessed','Payment received','Permit issued']);
  const slots=x.call('inspection.availability',{id}).slots;
  assert.deepEqual(slots.map(v=>v.id),['slot-jan04-am','slot-jan04-pm','slot-jan06-am','slot-jan11-am']);
  const i=x.call('inspection.schedule',{id,slot_id:slots[0].id}).inspection.id;

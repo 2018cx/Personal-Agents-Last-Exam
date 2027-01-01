@@ -15,11 +15,11 @@
   "applications": [
     {
       "id": "app-1",
-      "number": "LOCAL-00001",
+      "number": "BLDG-26-9001",
       "service_id": "reroofing",
       "status": "issued",
       "details": {
-        "address": "124 Larkfield Way",
+        "address": "116 De Soto St",
         "summary": "Roof covering replacement",
         "scope": "Replace failed composition shingles and repair affected flashing.",
         "valuation_cents": 1862500,
@@ -32,7 +32,7 @@
         }
       },
       "fee_cents": 0,
-      "permit_number": "LOCAL-PERMIT-1",
+      "permit_number": "BLDG-26-9001",
       "created_at": "2026-11-17T09:40:00-08:00",
       "updated_at": "2026-12-12T13:15:00-08:00",
       "history": [
@@ -42,17 +42,17 @@
         },
         {
           "at": "2026-12-12T13:15:00-08:00",
-          "label": "Local permit issued"
+          "label": "Permit issued"
         }
       ]
     },
     {
       "id": "app-2",
-      "number": "LOCAL-00002",
+      "number": "PLMB-26-9002",
       "service_id": "plumbing-mechanical",
       "status": "fee_due",
       "details": {
-        "address": "56 Alderfield Lane",
+        "address": "154 Rey St",
         "summary": "Replace water heater",
         "scope": "Replace the existing water heater with a heat-pump unit in the same location.",
         "valuation_cents": 495000,
@@ -74,13 +74,13 @@
         },
         {
           "at": "2026-12-29T10:45:00-08:00",
-          "label": "Local invoice assessed"
+          "label": "Fee assessed"
         }
       ]
     },
     {
       "id": "app-3",
-      "number": "LOCAL-00003",
+      "number": "BLDG-26-9003",
       "service_id": "kitchen-bath",
       "status": "draft",
       "details": null,
@@ -97,11 +97,11 @@
     },
     {
       "id": "app-4",
-      "number": "LOCAL-00004",
+      "number": "ELEC-26-9004",
       "service_id": "electrical-standard",
       "status": "submitted",
       "details": {
-        "address": "56 Alderfield Lane",
+        "address": "154 Rey St",
         "summary": "Dedicated circuit for heat pump",
         "scope": "Install a dedicated 30 A branch circuit with a lockable disconnect for the new water heater.",
         "valuation_cents": 110000,
@@ -123,17 +123,17 @@
         },
         {
           "at": "2026-12-30T10:30:00-08:00",
-          "label": "Application submitted locally"
+          "label": "Application submitted"
         }
       ]
     },
     {
       "id": "app-5",
-      "number": "LOCAL-00005",
+      "number": "BLDG-26-9005",
       "service_id": "doors-siding-windows",
       "status": "under_review",
       "details": {
-        "address": "992 Juniper Crest Court",
+        "address": "56 Bay View St",
         "summary": "Rear window replacements",
         "scope": "Replace two existing rear windows without changing the rough openings.",
         "valuation_cents": 322000,
@@ -156,7 +156,7 @@
         },
         {
           "at": "2026-12-28T14:05:00-08:00",
-          "label": "Moved to review"
+          "label": "Application under review"
         }
       ]
     }
@@ -200,7 +200,7 @@
       "id": "msg-1",
       "application_id": "app-2",
       "subject": "Invoice available",
-      "body": "The local fee assessment is complete. Review the invoice in Payments before recording the payment.",
+      "body": "The fee assessment is complete. Review the invoice in Payments before submitting the payment.",
       "sender": "Permit desk",
       "read": false,
       "at": "2026-12-29T10:45:00-08:00"

@@ -4,9 +4,9 @@
   "core_api_version": "1.2.0",
   "app_id": "permitsf",
   "app_version": "0.1.0",
-  "package_sha256": "9838a1e2686b2e9c10a2bd8791676d50ba2aef83bd91a2a89aac8a6517674f28",
+  "package_sha256": "0a7b56d30ca18e026990fa9d150e4729333277981ff22d1ac77bc228073b0ea5",
   "node": "v24.24.0",
-  "verified_at": "2026-12-31T07:38:55.180Z",
+  "verified_at": "2027-01-01T22:23:59.649Z",
   "checks": [
     {
       "name": "Manifest, schemas, seed, references, media and declarations load",
@@ -190,14 +190,14 @@
       "name": "business",
       "status": "passed",
       "exit_code": 0,
-      "output": "✔ PDDL source fingerprint, real history, legacy partition separation, and exact location relationship (403.906552ms)\n✔ all services require relevant fields and return the correct terminal type (101.04809ms)\n✔ reject missing, unknown, expired, impossible, ineligible or duplicated permit inputs (45.581943ms)\n✔ invoice→paid→issued→inspection lifecycle retains receipt, timeline and scope (39.899292ms)\n✔ session, account integrity, exact synthetic claim, local messages and immutable account email (76.430347ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1757.65969\n",
+      "output": "✔ PDDL source fingerprint, real history, legacy partition separation, and exact location relationship (485.709022ms)\n✔ all services require relevant fields and return the correct terminal type (146.205694ms)\n✔ reject missing, unknown, expired, impossible, ineligible or duplicated permit inputs (65.481825ms)\n✔ invoice→paid→issued→inspection lifecycle retains receipt, timeline and scope (55.32808ms)\n✔ session, account integrity, exact synthetic claim, local messages and immutable account email (105.615404ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2582.857715\n",
       "errors": ""
     },
     {
       "name": "event-example",
       "status": "passed",
       "exit_code": 0,
-      "output": "{\"example\":\"permitsf\",\"source\":\"fictional local account\",\"status_before\":\"submitted\",\"invoiced\":7600,\"receipt\":\"LOCAL-RECEIPT-00004\",\"actual_payment\":false}\n",
+      "output": "{\"example\":\"permitsf\",\"source\":\"fictional local account\",\"status_before\":\"submitted\",\"invoiced\":7600,\"receipt\":\"RCT-26-9004\",\"actual_payment\":false}\n",
       "errors": ""
     }
   ],

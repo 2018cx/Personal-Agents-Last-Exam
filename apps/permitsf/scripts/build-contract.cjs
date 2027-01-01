@@ -31,12 +31,26 @@ const payment=shape({id,application_id:id,receipt:string(1,60),amount_cents:mone
 const message=shape({id,application_id:id,subject:string(1,100),body:string(1,800),sender:en('Permit desk','You'),at:dt,read:bool});
 const session=shape({signed_in:bool,display_name:nullable(string(1,110))});
 const pub=shape({id,number:string(1,80),type:string(1,100),application_type:nullable(string(1,100)),status:string(1,100),address:nullable(string(1,240)),postal_code:nullable(string(1,30)),valuation:nullable({type:'number'}),filed_at:nullable(string(1,60)),issued_at:nullable(string(1,60)),completed_at:nullable(string(1,60)),expires_at:nullable(string(1,60)),issued_as:nullable(string(1,250)),source:en('datasf_observed','datasf_legacy'),parcel:nullable(string(1,100)),reference:nullable(string(1,300)),scope_keywords:array(string(1,50),29)});
+pub.properties.zoning=nullable(string(1,40));
+pub.properties.year_built=nullable(string(4,4));
 const xy={type:'array',items:{type:'number'},minItems:2,maxItems:2};
 const geometry=shape({name:string(0,40),class:en('0','1','2','3','4','5','6'),lines:array(array(xy,1000),2)});
 const loc=shape({id,address:string(1,240),postal_code:nullable(string(1,30)),record_count:int(1,50000)});
 const extraField=shape({key:id,label:string(1,100),type:en('text','select','integer','date'),required:bool,hint:string(0,200),options:array(string(1,100),15),min:int(0,100000000),max:int(0,100000000)},['key','label','type','required','hint']);
-const service=shape({id,title:string(1,160),summary:string(1,200),requirements:array(string(1,160),10),address:bool,inspection:bool,kind:en('permit','authorization','report','guidance'),reference:string(10,180),fields:array(extraField,20)});
-const dept=shape({id,title:string(1,160),summary:string(1,200),symbol:string(1,20),services:array(service,10)});
+// Public reference content is declarative text and hyperlinks only; no HTML or executable content.
+const guidanceHref={type:'string',minLength:1,maxLength:400,pattern:'^(?:/(?!/)|https://)'};
+const guidancePart={anyOf:[string(1,1000),shape({text:string(1,200),href:guidanceHref})]};
+const guidanceParts=array(guidancePart,16);
+const guidanceItem={anyOf:[string(1,1000),shape({parts:guidanceParts})]};
+const guidanceBlock={oneOf:[
+ shape({type:en('paragraph','contact'),parts:guidanceParts}),
+ shape({type:{const:'notice'},tone:en('warning','danger'),paragraphs:array(guidanceParts,8)}),
+ shape({type:{const:'bullets'},title:string(1,200),items:array(guidanceItem,32)}),
+ shape({type:{const:'heading'},text:string(1,200)})
+]};
+const guidance=array(guidanceBlock,32);
+const service=shape({id,title:string(1,160),summary:string(1,200),requirements:array(string(1,160),10),address:bool,inspection:bool,kind:en('permit','authorization','report','guidance'),reference:string(10,180),fields:array(extraField,20),guidance});
+const dept=shape({id,title:string(1,160),summary:string(1,200),symbol:string(1,20),services:array(service,10),guidance});
 const challenge=shape({purpose:en('verify','recovery'),digest:{type:'string',pattern:'^[a-f0-9]{64}$'},expires_at:dt});
 const auth=shape({registered:bool,verified:bool,password_hash:string(0,64),salt:{type:'string',pattern:'^[a-f0-9]{32}$'},challenge:nullable(challenge)});
 const seed=shape({account_id:id,signed_in:bool,profile,auth,applications:array(applicationSeed,64),inspection_slots:array(slot,64),inspections:array(inspection,96),payments:array(payment,64),messages:array(message,256)},['account_id','signed_in','profile','applications','inspection_slots','inspections','payments','messages']);
@@ -110,7 +124,11 @@ gui.renderer_ref='gui/app.js';
 write('contribution/gui.json',gui);
 // Public Body photos are static UI assets; canonical catalog additionally records their provenance with matching hashes.
 const images=read('evidence/credits.json'),source=read('evidence/public-records.manifest.json'),dsid='permitsf-20261231-local';
-const licensing=images.map((x,i)=>({source_id:'photo-'+i,kind:'collected',description:x.author+'; '+x.changes,uri:x.source_page,license:x.license,usage:'permitted',collection:{method:'Wikimedia Commons licensed image; source license verified before transform',collected_at:'2026-12-31T05:45:00Z'},generation:null}));
+const licensing=images.map((x,i)=>({source_id:'photo-'+i,kind:'collected',description:x.author+'; '+x.changes,uri:x.source_page,license:x.license,usage:'permitted',collection:x.collection,generation:null}));
+const factsSource=read('evidence/location-facts-manifest.json');
+const supplementalSources=Object.entries(factsSource.sources).map(([kind,source])=>({
+ source_id:'datasf-location-'+kind,kind:'collected',description:source.title+'; safe selected public location facts, exact address/parcel join',uri:source.dataset,license:'PDDL-1.0',usage:'permitted',
+ collection:{method:'Read-only selected-field source snapshot; no owner, applicant, unit or personal data. See location-facts-manifest.json.',collected_at:factsSource.collected_utc},generation:null}));
 const src=[
  {source_id:'datasf',kind:'collected',description:'Official DataSF observed records; structured public fields only',uri:source.dataset,license:'PDDL-1.0',usage:'permitted',collection:{method:'Single selected-field snapshot from official Socrata API',collected_at:'2026-12-31T05:44:00Z'},generation:null},
  {source_id:'datasf-scope-tags',kind:'collected',description:'Technical whitelist terms derived from the separate DataSF description API; only derived labels ship, not source descriptions',uri:'https://data.sf.gov/Housing-and-Buildings/PermitSF-Permitting-Data/tyz3-vt28',license:'PDDL-1.0',usage:'permitted',collection:{method:'Public read-only API snapshot; private local raw text, deterministic technical whitelist extraction',collected_at:'2026-12-31T05:54:34Z'},generation:null},
@@ -118,7 +136,9 @@ const src=[
  {source_id:'datasf-streets',kind:'collected',description:'Active street centerline geometry used for the offline detail map',uri:'https://data.sf.gov/d/3psu-pn9h',license:'PDDL-1.0',usage:'permitted',collection:{method:'Official DataSF API acquisition; retain named street shapes and rounded coordinates',collected_at:'2026-12-31T05:48:16Z'},generation:null},
  {source_id:'datasf-legacy',kind:'collected',description:'Actual historical DBI Building Permits source rows, distinct from modern PermitSF',uri:'https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9',license:'PDDL-1.0',usage:'permitted',collection:{method:'Full public selected-field query, January 2025 through January 2026',collected_at:require('../legacy.cjs').manifest.collected_at_utc},generation:null},
  {source_id:'synthetic-account',kind:'synthetic',description:'Fictional account, local transactions and inspection times',uri:null,license:'MIT',usage:'permitted',collection:null,generation:{method:'manual',tool:'PALE fixture authoring',tool_version:'1.0.0',seed:null,parameters:{}}},
- ...licensing
+ ...supplementalSources,
+ ...licensing,
+ ...read('evidence/shoreline-map-provenance.json').dataset_sources
 ];
 const assets=images.map((x,i)=>{
  const file='gui/public/images/'+x.file,b=fs.readFileSync(path.resolve(root,file)),sha=crypto.createHash('sha256').update(b).digest('hex');
@@ -126,6 +146,6 @@ const assets=images.map((x,i)=>{
  return {schema_version:'pale.asset-descriptor.v1',asset_id:'photo-'+x.file.split('.')[0],scope:{level:'package',app_id:'permitsf'},roles:['ui.reference'],subjects:[],mime_type:'image/jpeg',availability:{status:'ready'},storage:{adapter:'storage.file',path:file,packaging:'bundled'},integrity:{bytes:b.length,sha256:sha},provenance:{dataset_id:dsid,source_ids:[licensing[i].source_id]},publication:'public',access:{audience:['reviewer'],rule:'app_surface'},presentation:{alt_text:x.file.split('.')[0]+' reference photograph'},media:{image:{width:x.size[0],height:x.size[1]}},extensions:[]};
 });
 const counts=require('../plugin.cjs').records(read('fixtures/minimal.json')).length;
-write('contribution/dataset.json',{schema_version:'pale.dataset.v1',dataset_id:dsid,version:'0.1.0',description:'Real PermitSF and legacy DBI public permit data; separately synthetic local account operations.',record_source_ids:['datasf','datasf-scope-tags','datasf-address-points','datasf-streets','datasf-legacy','synthetic-account'],sources:src,transformations:['Preserve public structured fields, non-identifying work-scope tags, and remove raw descriptions and private fields; never copy a private account or credentials.','Actual legacy DBI records fill earlier months and are separately labelled.','Department photographs are licensed semantic alternatives that do not depict actual PermitSF permit applications.'],expected_counts:{records:counts,assets:assets.length},quality_policy:{duplicate_records:'reject',duplicate_assets:'reject',missing_assets:'allow_declared'},review:{status:'pending',reviewer:null,notes:'Private local prototype; human scope, layout, and sources approval not granted.'}});
+write('contribution/dataset.json',{schema_version:'pale.dataset.v1',dataset_id:dsid,version:'0.1.0',description:'Real PermitSF and legacy DBI public permit data; separately synthetic local account operations.',record_source_ids:['datasf','datasf-scope-tags','datasf-address-points','datasf-streets','datasf-legacy','synthetic-account',...supplementalSources.map(s=>s.source_id)],sources:src,transformations:['Preserve public structured fields, non-identifying work-scope tags, and remove raw descriptions and private fields; never copy a private account or credentials.','Actual legacy DBI records fill earlier months and are separately labelled.','Department photographs are licensed semantic alternatives that do not depict actual PermitSF permit applications.'],expected_counts:{records:counts,assets:assets.length},quality_policy:{duplicate_records:'reject',duplicate_assets:'reject',missing_assets:'allow_declared'},review:{status:'pending',reviewer:null,notes:'Private local prototype; human scope, layout, and sources approval not granted.'}});
 write('contribution/assets.catalog.json',{schema_version:'pale.asset-catalog.v1',catalog_id:'permitsf-photos',app_id:'permitsf',dataset_ref:'dataset.json',assets,extensions:[]});
 write('tests/cases.json',{read:{name:'permitsf.records.search',args:{query:'reroofing'}}});

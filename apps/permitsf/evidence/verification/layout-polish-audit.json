@@ -1,4 +1,9 @@
 {
+  "historical_reference": {
+    "date": "2026-12-31",
+    "candidate": "8efd2d96a0c5fcf3a2bc50cd1ece798c0ab23104",
+    "note": "Earlier candidate evidence retained as history. Use the main evidence index and current January 2 verification reports for the revised candidate."
+  },
   "comparison": {
     "comparison": "identical reference facts and original upstream v9 comparator, same viewport and matched state; candidate visuals changed",
     "baseline": "5e8a70a24120ffdba04df90020ab25dea18c41f8",

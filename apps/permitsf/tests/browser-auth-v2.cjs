@@ -15,7 +15,7 @@ async function run(){
   const req=[],errors=[];page.on('request',r=>{if(new URL(r.url()).origin!==host.url)req.push(r.url());});page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>new URL(r.request().url()).origin===host.url?r.continue():r.abort());
   const h=text=>page.getByRole('heading',{name:text,exact:true,level:1}),B=name=>page.getByRole('button',{name,exact:true}),A=name=>page.getByRole('link',{name,exact:true}),fill=(name,val)=>page.locator('[name='+name+']').fill(val);
-  const code=async()=>{const box=page.getByText(/Local verification mailbox · Your fictional one-time code is/);await box.waitFor();return (await box.innerText()).match(/[a-f0-9]{12}$/)[0];};
+  const code=async()=>{const box=page.getByText(/Verification code:/);await box.waitFor();return (await box.innerText()).match(/[a-f0-9]{12}$/)[0];};
   const shot=name=>page.screenshot({path:path.join(out,name+'.png')});
   const email='local-signup@example.test',password='Briarstone-2026!',newPass='JuniperLane-2027!';
   await page.goto(host.accessUrl);await h('Welcome to the PermitSF portal').waitFor();
@@ -23,7 +23,7 @@ async function run(){
   await fill('first_name','Taylor');await fill('last_name','Brook');await fill('email',email);await fill('password',password);
   await B('Sign Up').click();await h('Verify your email').waitFor();
   const first=await code();await fill('resend_email',email);await B('Resend verification code').click();
-  await page.waitForFunction(before=>!document.body.innerText.includes('one-time code is '+before),first);
+  await page.waitForFunction(before=>!document.body.innerText.includes('Verification code: '+before),first);
   const second=await code();check('Local register and resend are real isolated state transitions',first!==second);
   await fill('code',second);await B('Verify email').click();await h('Sign in to your account').waitFor();await shot('synthetic-login');
   await fill('email',email);await fill('password',password);await page.locator('[name=password]').press('Enter');await h('Your Dashboard').waitFor();
@@ -33,7 +33,7 @@ async function run(){
   await fill('email',email);await B('Send recovery code').click();await h('Reset your password').waitFor();
   const recovery=await code();await fill('code',recovery);await fill('password',newPass);await B('Reset password').click();await h('Sign in to your account').waitFor();await shot('synthetic-recovery-complete');
   await fill('email',email);await fill('password',password);await B('Log In').click();
-  await page.getByText('Invalid local credentials or an unverified account.',{exact:true}).waitFor();check('Old password is visibly rejected after actual local reset');
+  await page.getByText('Invalid credentials or an unverified account.',{exact:true}).waitFor();check('Old password is visibly rejected after actual local reset');
   await fill('password',newPass);await B('Log In').click();await h('Your Dashboard').waitFor();
   check('New password works; no real messages, credentials or network egress',req.length===0&&errors.length===0);
   report.passed=true;

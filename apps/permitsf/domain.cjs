@@ -3,6 +3,7 @@ const departments=require('./catalog/services.json');
 const observed=require('./catalog/records.json').records;
 const {records:legacy,manifest:legacyManifest}=require('./legacy.cjs');
 const scopeTags=require('./catalog/work-scope-tags.json');
+const locationFacts=require('./catalog/geodata/location-facts.json');
 const services=departments.flatMap(d=>d.services.map(s=>({...s,department_id:d.id,department:d.title})));
 const serviceById=new Map(services.map(s=>[s.id,s]));
 const publicById=new Map([...observed,...legacy].map(r=>[r.recordid,r]));
@@ -16,8 +17,33 @@ const brief=r=>({
  filed_at:r.submitted_date??null,issued_at:r.permit_issued_date??null,
  completed_at:r.completed_date??null,expires_at:r.expiration_date??null,
  issued_as:r.permit_issued??null,source:r.source==='datasf_legacy'?'datasf_legacy':'datasf_observed',
- parcel:r.source==='datasf_legacy'&&r.legacy_source_record?.block&&r.legacy_source_record?.lot?[r.legacy_source_record.block,r.legacy_source_record.lot].join('/'):null,reference:r.url?.url??null,scope_keywords:r.source==='datasf_legacy'?[]:scopeTags[r.recordid]??[]
+ parcel:r.source==='datasf_legacy'&&r.legacy_source_record?.block&&r.legacy_source_record?.lot?[r.legacy_source_record.block,r.legacy_source_record.lot].join('/'):null,zoning:null,year_built:null,reference:r.url?.url??null,scope_keywords:r.source==='datasf_legacy'?[]:scopeTags[r.recordid]??[]
 });
+// Supplemental facts are exact base-address + frozen-coordinate + parcel joins
+// from DataSF EAS, active parcels and the 2025 closed assessor roll. They are not
+// applicant/owner records, not permit statuses, and not inferred geographic matches.
+const normalizedAddress=s=>String(s??'').trim().replace(/\s+/g,' ').toUpperCase();
+function addressKeyForRecord(raw){
+ const addrKey=normalizedAddress(addr(raw));
+ if(raw.source!=='datasf_legacy'||!addrKey)return addrKey;
+ const m=raw.legacy_source_record||{},aliases={ST:'ST',AV:'AVE',BL:'BLVD',DR:'DR',WY:'WAY',CT:'CT',TR:'TER',LN:'LN',PL:'PL',HY:'HWY',CR:'CIR',RD:'RD',PZ:'PLZ',PK:'PARK',AL:'ALY',RW:'ROW',WK:'WALK'};
+ const sx=normalizedAddress(m.street_suffix);
+ return normalizedAddress([String(m.street_number||'').trim()+String(m.street_number_suffix||'').trim().toUpperCase(),normalizedAddress(m.street_name),aliases[sx]||sx].filter(Boolean).join(' '));
+}
+function locationFactsAt(value,raw,stamp){
+ // Supplemental source snapshot is dated 2026-12-31, never expose to earlier local calendar days.
+ if(!raw||stamp.slice(0,10)<'2026-12-31')return value;
+ const f=locationFacts[addressKeyForRecord(raw)];
+ if(!f)return value;
+ if(value.source==='datasf_legacy'){
+  const historical=raw.legacy_source_record;
+  const lot=historical?.block&&historical?.lot?normalizedAddress(historical.block)+normalizedAddress(historical.lot):null;
+  // Current parcel and the historical permit parcel must agree exactly before linking.
+  if(lot!==f.eas_parcel)return value;
+  return {...value,zoning:f.zoning,year_built:f.year_built};
+ }
+ return {...value,parcel:f.mbl,zoning:f.zoning,year_built:f.year_built};
+}
 const indexedTokens=r=>norm([r.number,r.type,r.application_type,r.status,...r.scope_keywords].join(' '));
 const all=[...observed,...legacy].map(r=>({value:brief(r),terminal:r.scenario_terminal_at,address:norm(addr(r)+' '+(r.postalcode??'')),tokens:indexedTokens(brief(r))}));
 const fingerprintRows=all.map(r=>({id:r.value.id,catalog_record:r.value.number,provenance:r.value.source,address_relation_id:r.value.id,address:r.value.address}));
@@ -53,14 +79,14 @@ function findPublic(a,now){
   const locations=[...grouped.values()].sort((x,y)=>x.address.localeCompare(y.address,'en',{numeric:true}));
   return {total:locations.length,page:p,page_size:size,locations:locations.slice((p-1)*size,p*size),records:[],scope};
  }
- return {total:matches.length,page:p,page_size:size,records:matches.slice((p-1)*size,p*size).map(o=>o.value),locations:[],scope};
+ return {total:matches.length,page:p,page_size:size,records:matches.slice((p-1)*size,p*size).map(o=>locationFactsAt(o.value,publicById.get(o.value.id),stamp)),locations:[],scope};
 }
 const fail=(code,msg)=>{throw Object.assign(new Error(msg),{code});};
 function visibleRecord(id,now){
  const r=publicById.get(id);
  const stamp=sfStamp(now);
  if(!r||!sees(brief(r),r.source==='datasf_legacy'?'legacy':'observed',stamp,now))fail('not_found','No public record matches that number.');
- return brief(r);
+ return locationFactsAt(brief(r),r,stamp);
 }
 const points=require('./catalog/geodata/permit-address-coordinates.json');
 const roads=require('./catalog/geodata/sf-active-streets.json').map(r=>{
@@ -70,9 +96,7 @@ const roads=require('./catalog/geodata/sf-active-streets.json').map(r=>{
 });
 function mapAt(id,now){
  const record=visibleRecord(id,now);
- let key=record.address?.trim().replace(/\s+/g,' ').toUpperCase();
- if(record.source==='datasf_legacy'&&key){const m=publicById.get(id).legacy_source_record||{},aliases={ST:'ST',AV:'AVE',BL:'BLVD',DR:'DR',WY:'WAY',CT:'CT',TR:'TER',LN:'LN',PL:'PL',HY:'HWY',CR:'CIR',RD:'RD',PZ:'PLZ',PK:'PARK',AL:'ALY',RW:'ROW',WK:'WALK'};
-   const sx=String(m.street_suffix||'').trim().toUpperCase();key=[String(m.street_number||'').trim()+String(m.street_number_suffix||'').trim().toUpperCase(),String(m.street_name||'').trim().toUpperCase(),aliases[sx]||sx].filter(Boolean).join(' ');}
+ const key=addressKeyForRecord(publicById.get(id));
  const center=key?points[key]??null:null;
  if(!center)return {address:record.address,center:null,streets:[]};
  const [x,y]=center,rx=.036,ry=.014;
@@ -84,6 +108,29 @@ const idOf=(arr,prefix)=>{
  while(arr.some(x=>x.id===prefix+i))i++;
  return prefix+i;
 };
+// Keep private scenario record numbers in a disjoint numeric band while matching
+// the public portal's observed service/year/serial convention. AUTH/WATR are
+// inferred labels for non-published requests, never added to the real catalogue.
+const servicePrefix={
+ 'contractor-authorization':'AUTH','doors-siding-windows':'BLDG',reroofing:'BLDG',
+ 'sign-awning':'BLDG','kitchen-bath':'BLDG','electrical-standard':'ELEC','solar-storage':'SOLR',
+ 'electrical-non-addressed':'ELEC','plumbing-mechanical':'PLMB','water-flow':'WATR',
+ 'fire-alarm':'FIRE','fire-sprinkler':'FIRE','event-intake':'EVNT'
+};
+const realNumbers=new Set([...observed,...legacy].map(r=>r.recordno));
+function scenarioNumber(serviceId,serial,now,additional=[]){
+ const year=sfStamp(now).slice(2,4),prefix=servicePrefix[serviceId];
+ if(!prefix||!Number.isSafeInteger(serial)||serial<1)fail('invalid_arguments','Invalid record number allocation.');
+ const occupied=new Set(additional);
+ let value=prefix+'-'+year+'-'+serial;
+ while(realNumbers.has(value)||occupied.has(value))value=prefix+'-'+year+'-'+(++serial);
+ return value;
+}
+function newApplicationNumber(d,serviceId,now){
+ const account=/^local-user-(\d+)$/.exec(d.account_id),index=account?Number(account[1]):d.account_id==='local-jordan'?0:111;
+ return scenarioNumber(serviceId,30000+index*100+d.applications.length+1,now,d.applications.map(x=>x.number));
+}
+const receiptNumber=(number,now)=>'RCT-'+sfStamp(now).slice(2,4)+'-'+number.split('-').at(-1);
 const closed=s=>['withdrawn','closed','authorized','report_ready','guidance_ready'].includes(s);
 function permit(d,id){
  const x=d.applications.find(a=>a.id===id);
@@ -132,11 +179,11 @@ function applyDecision(ctx,d,event){
  const payment=d.payments.find(p=>p.application_id===id);
  if(outcome==='fee_due'&&(invoice_cents<1||a.fee_cents!==0||payment))fail('invalid_event','A fee decision requires a positive first invoice.');
  if(outcome!=='fee_due'&&invoice_cents!==0)fail('invalid_event','Only a fee decision can carry an invoice.');
- a.status=outcome;a.updated_at=ctx.virtual_now;trace(a,{under_review:'Moved to review',changes_requested:'Additional information requested',fee_due:'Local invoice assessed',issued:'Local permit issued',authorized:'Contractor authorization reference ready',report_ready:'Water flow information report ready',guidance_ready:'Special event guidance ready'}[outcome],ctx.virtual_now);a.fee_cents=outcome==='fee_due'?invoice_cents:payment?.amount_cents??a.fee_cents;
+ a.status=outcome;a.updated_at=ctx.virtual_now;trace(a,{under_review:'Moved to review',changes_requested:'Additional information requested',fee_due:'Fee assessed',issued:'Permit issued',authorized:'Contractor authorization reference ready',report_ready:'Water flow information report ready',guidance_ready:'Special event guidance ready'}[outcome],ctx.virtual_now);a.fee_cents=outcome==='fee_due'?invoice_cents:payment?.amount_cents??a.fee_cents;
  if(d.messages.length>=256)fail('capacity_reached','This run cannot hold more messages.');
- if(outcome==='issued')a.permit_number='LOCAL-PERMIT-'+a.id.replace('app-','').toUpperCase();
- if(outcome===terminal&&terminal!=='issued')a.artifact={id:'LOCAL-'+svc.kind.toUpperCase()+'-'+a.id.slice(4),kind:svc.kind,title:{authorization:'Contractor authorization reference',report:'Water flow information report',guidance:'Special event application guidance'}[svc.kind],generated_at:ctx.virtual_now,note};
- d.messages.push({id:idOf(d.messages,'msg-'),application_id:id,subject:outcome==='changes_requested'?'Additional information requested':outcome==='fee_due'?'An invoice is ready':outcome==='issued'?'Your local permit is ready':outcome===terminal?'Your requested document is available':'Your application is under review',body:note,sender:'Permit desk',at:ctx.virtual_now,read:false});
+ if(outcome==='issued')a.permit_number=a.number;
+ if(outcome===terminal&&terminal!=='issued')a.artifact={id:a.number,kind:svc.kind,title:{authorization:'Contractor authorization reference',report:'Water flow information report',guidance:'Special event application guidance'}[svc.kind],generated_at:ctx.virtual_now,note};
+ d.messages.push({id:idOf(d.messages,'msg-'),application_id:id,subject:outcome==='changes_requested'?'Additional information requested':outcome==='fee_due'?'An invoice is ready':outcome==='issued'?'Your permit is ready':outcome===terminal?'Your requested document is available':'Your application is under review',body:note,sender:'Permit desk',at:ctx.virtual_now,read:false});
  return d;
 }
-module.exports={departments,services,serviceById,observed,legacy,legacyManifest,fingerprintRows,findPublic,visibleRecord,mapAt,fail,text,permit,idOf,closed,applicationDetails,applyDecision,trace,sfDay,sfStamp,OBSERVED_DATE,OBSERVED_AT,LEGACY_AT};
+module.exports={scenarioNumber,newApplicationNumber,receiptNumber,departments,services,serviceById,observed,legacy,legacyManifest,fingerprintRows,findPublic,visibleRecord,mapAt,fail,text,permit,idOf,closed,applicationDetails,applyDecision,trace,sfDay,sfStamp,OBSERVED_DATE,OBSERVED_AT,LEGACY_AT};

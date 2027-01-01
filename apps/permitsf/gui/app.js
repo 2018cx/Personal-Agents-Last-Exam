@@ -45,14 +45,16 @@ const btn=(copy,{kind='',onclick,disabled=false,type='button',aria=null}={})=>el
 const link=(href,label,classes='',extra={})=>el('a',{href,class:classes,...extra},label);
 const info=(copy,tone='')=>el('div',{class:'notice '+tone,role:tone==='error'?'alert':null},copy);
 const empty=(heading,description='')=>el('div',{class:'empty'},el('strong',{},heading),description?el('p',{},description):null);
+const portalEmpty=(title,description)=>el('div',{class:'portal-empty'},el('strong',{},title),el('p',{},description));
 const shortDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Los_Angeles'});
 const shortTime=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'});
 const usdFormat=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 const showDate=s=>{if(!s)return '—';const x=new Date(/(?:Z|[+-]\d\d:\d\d)$/.test(s)?s:s.slice(0,10)+'T12:00:00-08:00');return Number.isNaN(+x)?'—':shortDate.format(x);};
 const money=c=>usdFormat.format(c/100);
 const localSlot=s=>s?showDate(s.start)+', '+shortTime.format(new Date(s.start))+'–'+shortTime.format(new Date(s.end))+' Pacific':'—';
+const recordStatus=s=>['Active - Issued','Active - Not Issued'].includes(s)?'Active':s;
 const disp={draft:'Draft',submitted:'Submitted',under_review:'Under review',changes_requested:'Changes requested',fee_due:'Payment due',issued:'Issued',withdrawn:'Withdrawn',closed:'Closed',authorized:'Authorized',report_ready:'Report ready',guidance_ready:'Guidance ready',scheduled:'Scheduled',cancelled:'Cancelled'};
-const tag=s=>el('span',{class:'status-tag '+(['issued','Complete','Active - Issued','scheduled','authorized','report_ready','guidance_ready'].includes(s)?'issued':['fee_due','under_review','changes_requested','Active - Not Issued'].includes(s)?'attention':['withdrawn','Stopped','cancelled'].includes(s)?'closed':'')},disp[s]??(typeof s==='string'?s[0]?.toUpperCase()+s.slice(1):s));
+const tag=s=>el('span',{class:'status-tag '+(['issued','Complete','Active - Issued','scheduled','authorized','report_ready','guidance_ready'].includes(s)?'issued':['fee_due','under_review','changes_requested','Active - Not Issued'].includes(s)?'attention':['withdrawn','Stopped','cancelled'].includes(s)?'closed':'')},disp[s]??(typeof s==='string'?recordStatus(s)[0]?.toUpperCase()+recordStatus(s).slice(1):s));
 const field=(label,input,hint='')=>el('label',{class:'field'},el('span',{},label),input,hint?el('small',{},hint):null);
 const input=(name,attrs={})=>el('input',{name,...attrs});
 const legend=(label,value)=>el('div',{},el('dt',{},label),el('dd',{},value||'—'));
@@ -77,7 +79,7 @@ function setNotice(text,tone='success'){
 function error(e){setNotice(e.message||String(e),'error');}
 function tip(){const prev=document.getElementById('global-status');prev?.remove();if(notice){const n=info(notice.text,notice.tone);n.id='global-status';n.classList.add('toast');n.setAttribute('aria-live','polite');document.querySelector('.topbar')?.after(n);}}
 function may(op){return tools.has(T+op);}
-function readonly(){return info('This run is read-only. Open a sandbox run to perform local account actions.','warning');}
+function readonly(){return info('You do not have permission to make changes.','warning');}
 function controlsLink(href,label){return link(href,label,'button');}
 async function request(url,method='GET',body){
  const res=await fetch(url,{method,headers:method==='POST'?{'Content-Type':'application/json','X-Pale-CSRF':csrf??''}:{},...(body===undefined?{}:{body:JSON.stringify(body)})});
@@ -92,7 +94,7 @@ async function call(op,args={}){
 async function write(op,args={},success='Changes saved.',go=null){
  if(busy)return null;
  protectTransition();rememberForm();
- if(!may(op)){error(Error('This action is unavailable in the current run.'));tip();return null;}
+ if(!may(op)){error(Error('You do not have permission to perform this action.'));tip();return null;}
  busy=true;root.setAttribute('aria-busy','true');
  const fp=op+JSON.stringify(args),prior=receipts.get(fp),shown=op==='application.update'?structuredClone(renderedApplications.get(args.id)??workspace?.applications?.find(a=>a.id===args.id)??null):null;
  let packet=prior??{...args,expected_version:structuredClone(version),request_id:'permit-web-'+crypto.randomUUID()};
@@ -138,19 +140,41 @@ function confirmBox(title,body,action,label='Confirm',danger=false){
   el('div',{class:'actions'},btn('Go back',{onclick:()=>d.close()}),btn(label,{kind:danger?'danger':'primary',onclick:()=>{d.close();void action();}})));
  d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();
 }
+const ICON_PATHS={
+ home:['M9 20v-6h6v6M3 10l9-8 9 8v11H3z'],
+ dashboard:['M3 4h18v16H3zM6 7h12M6 11h4v6H6zM13 11h5M13 14h5M13 17h5'],
+ messages:['M3 5h18v12H8l-5 4zM7 9h10M7 13h6'],
+ profile:['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 10a4 4 0 1 0 8 0 4 4 0 0 0-8 0zM5 18a8 8 0 0 1 14 0'],
+ applications:['M5 3h9l5 5v13H5zM14 3v6h5'],
+ projects:['M3 7h18v13H3zM9 7V4h6v3M3 13h18M11 11h2v4h-2z'],
+ docs:['M5 3h11v18H5zM8 7h5M8 10h5M8 13h3M16 15l5 3-5 3'],
+ payments:['M2 3h3l3 13h11l3-10H6M10 21h.01M19 21h.01'],
+ inspections:['M5 5h14v16H5zM9 5V3h6v4H9zM8 14l3 3 5-6'],
+ back:['M9 5l-6 5 6 5M3 10h11a6 6 0 0 1 0 12'],
+ person:['M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21v-2a8 8 0 0 1 16 0v2z'],
+ city:['M2 21h20M4 21V9h4v12M8 21V4h5v17M13 21v-8h6v8M10 7h1m-1 4h1m-1 4h1M5 12h1m-1 4h1M16 16h1m-1 3h1']
+};
+function icon(name,cls='nav-icon'){
+ const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+ for(const [k,v] of Object.entries({viewBox:'0 0 24 24',class:cls,'aria-hidden':'true',focusable:'false',fill:'none',stroke:'currentColor','stroke-width':'1.6','stroke-linecap':'round','stroke-linejoin':'round'}))svg.setAttribute(k,v);
+ for(const d of ICON_PATHS[name]??[]){const path=document.createElementNS(NS,'path');path.setAttribute('d',d);svg.append(path);}
+ return svg;
+}
 function header(){
  const nav=el('nav',{class:'nav','aria-label':'Main navigation'},
   session.signed_in?link('/dashboard','My Account','',{'aria-current':location.pathname.startsWith('/dashboard')?'page':null}):null,
   link('/search','Search Public Records','',{'aria-current':location.pathname==='/search'?'page':null}),
-  session.signed_in?el('details',{class:'profile-menu'},el('summary',{},'You'),el('div',{class:'profile-panel'},link('/dashboard/profile','Your profile'),btn('Sign out',{disabled:!may('account.sign_out'),onclick:()=>write('account.sign_out',{},'Signed out of the local account.','/')}))):
+  session.signed_in?el('details',{class:'profile-menu'},el('summary',{},icon('person','profile-person'),el('span',{},'You'),el('span',{class:'down-caret','aria-hidden':'true'})),el('div',{class:'profile-panel'},link('/dashboard/profile','Your profile'),btn('Sign out',{disabled:!may('account.sign_out'),onclick:()=>write('account.sign_out',{},'Signed out.','/')}))):
    [link('/login','Login'),link('/sign-up','Sign Up')]);
- return el('header',{class:'topbar'},el('div',{class:'container'},link('/',[el('span',{class:'seal','aria-hidden':'true'},'SF'),el('span',{},'City and County of San Francisco, CA')],'brand'),nav));
+ // A separate original civic icon, never the protected City corporate seal.
+ return el('header',{class:'topbar'},el('div',{class:'container'},link('/',[icon('city','brand-icon'),el('span',{},'City and County of San Francisco, CA')],'brand'),nav));
 }
 function footer(){return el('footer',{},el('div',{class:'container'},el('div',{class:'footer-grid'},
- el('div',{},el('strong',{},'City and County of San Francisco, CA'),el('p',{class:'muted'},'PermitSF · Digital permitting')),
+ el('div',{},el('strong',{class:'footer-city'},'City and County of San Francisco, CA')),
  el('nav',{class:'footer-nav','aria-label':'Your profile'},el('strong',{},'Your Profile'),session.signed_in?null:link('/sign-up','Sign Up'),link('/dashboard/records','Your Records')),
- el('nav',{class:'footer-nav','aria-label':'Resources'},el('strong',{},'Resources'),link('/search','Search Public Records'),link('/claimRecord','Claim a Record'),el('span',{class:'footer-disabled','aria-disabled':'true',title:'Employee access is not part of the public workspace'},'Employee Login (not available here)'))),
- el('p',{class:'footer-bottom'},'Offline local workspace. Not an official City or OpenGov service. Do not enter personal data or credentials.')));}
+ el('nav',{class:'footer-nav','aria-label':'Resources'},el('strong',{},'Resources'),link('/search','Search Public Records'),link('/claimRecord','Claim a Record'),el('span',{class:'footer-disabled','aria-disabled':'true',title:'Employee access requires authorization'},'Employee Login'))),
+ el('p',{class:'footer-bottom'},'Independent replica; not the official City portal. Use assigned credentials only.')));}
+
 function paint(content,{focus=false}={}){
  root.replaceChildren(header(),content,footer());tip();
  if(focus){const h=root.querySelector('main h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
@@ -158,15 +182,15 @@ function paint(content,{focus=false}={}){
 const imageName={dbi:'building',electrical:'electrical',plumbing:'plumbing',fire:'fire',events:'events'};
 const photo=d=>el('img',{src:'/images/'+imageName[d.id]+'.jpg',alt:''});
 function home(){
- const q=input('service',{type:'search','aria-label':'Search for a service',placeholder:'Search for something like “Fire alarm permit” or “Electrical permit (standard)”',autocomplete:'off'});
+ const q=input('service',{type:'search','aria-label':'Search for a service',placeholder:'Search for something like “Fire alarm permit”',autocomplete:'off'});
  const suggestion=el('ul',{class:'suggestions','aria-label':'Matching services'});
  const matches=()=>SV().filter(s=>s.title.toLowerCase().includes(q.value.trim().toLowerCase()));
  q.addEventListener('input',()=>{suggestion.replaceChildren(...(q.value.trim()?matches().map(s=>el('li',{},link(serviceURL(s),s.title))):[]));});
  const box=el('form',{onsubmit:e=>{e.preventDefault();const m=matches();if(q.value.trim()&&m.length)void move(serviceURL(m[0]));else if(q.value.trim())suggestion.replaceChildren(el('li',{},info('No services match your search.')));}},
-  el('span',{class:'search-icon','aria-hidden':'true'},'⌕'),q,suggestion);
+  q,suggestion);
  return frame([el('section',{class:'hero'},el('div',{class:'container'},el('h1',{},'Welcome to the PermitSF portal'),el('p',{},'Digital permitting services for San Francisco.'),box)),
   el('section',{class:'container section'},el('h2',{},'Discover Online Services'),el('p',{},'Choose below to browse services by department'),
-    el('div',{class:'card-grid'},catalog.map(d=>link(departmentURL(d),[photo(d),el('div',{class:'department-inner'},el('h3',{},d.title),el('p',{},d.services.slice(0,2).map(s=>s.title).join(', ')+(d.services.length>2?' + '+(d.services.length-2)+' more':'')),el('strong',{},'Explore  ›'))],'department-card'))))],{cls:'home'});
+    el('div',{class:'card-grid'},catalog.map(d=>{const previewServices=d.id==='fire'?[d.services.find(s=>s.id==='fire-alarm'),d.services.find(s=>s.id==='water-flow')]:d.services.slice(0,2);return link(departmentURL(d),[photo(d),el('div',{class:'department-inner'},el('h3',{},d.title),el('p',{},previewServices.map(s=>s.title).join(', ')+(d.services.length>2?' + '+(d.services.length-2)+' more':'')),el('strong',{},'Explore'))],'department-card');})))],{cls:'home'});
 }
 const CATS={dbi:'1082',electrical:'1087',plumbing:'1088',fire:'1081',events:'1083'};
 function departmentURL(d){return '/categories/'+CATS[d.id];}
@@ -179,6 +203,7 @@ const departmentCopy={
  events:['Organizing an event can involve different city departments and approval requirements, particularly when the event takes place in a public space or affects streets and surrounding properties.','Start with the intake form to identify the relevant approvals. Some special event permit services remain on separate official City pages rather than through this portal.']
 };
 function categoryDescription(d){
+ if(Array.isArray(d.guidance))return serviceGuidance(d);
  const service=d.services[0],href=serviceURL(service);
  if(d.id==='plumbing')return [
   el('p',{},'A plumbing or mechanical permit is generally needed before cutting or replacing pipes carrying ',el('strong',{},'water, gas, heated or cooled air'),', particularly when they will be concealed or underground. Review the specific work category under the ',link(href,'plumbing and mechanical permit'),'.'),
@@ -187,7 +212,7 @@ function categoryDescription(d){
  ];
  if(d.id==='events')return [
   el('p',{},'Special events bring people together in San Francisco streets and neighborhoods. Use the ',link(href,'special event intake form'),' to identify the approvals needed for a ',el('strong',{},'safe and organized event'),'.'),
-  el('p',{},'The intake is guidance, not an issued permit. Some events require separate approvals from other city departments; events on park property may follow a different process. ',el('strong',{},'Do not submit a live request here.'),' Review the ',link(href,'intake requirements'),' first.'),
+  el('p',{},'The intake is guidance, not an issued permit. Some events require separate approvals from other city departments; events on park property may follow a different process. ','Review the ',link(href,'intake requirements'),' first.'),
   el('p',{class:'category-related'},'Already started? Visit ',link('/dashboard/records','your applications'),' or ',link('/dashboard/messages','messages'),'.')
  ];
  return (departmentCopy[d.id]??[d.summary]).map(t=>el('p',{},t));
@@ -208,44 +233,43 @@ function serviceInput(f,x){
  if(f.type==='select')return el('select',attrs,el('option',{value:''},'Select an option'),f.options.map(y=>el('option',{value:y,selected:y===value},y)));
  return input(attrs.name,{...attrs,value,...(f.type==='integer'?{type:'number',step:1,min:f.min,max:f.max}:f.type==='date'?{type:'date'}:{maxlength:160})});
 }
-const publicServiceGuidance={
- '6430':[
-  ['All projects require building and equipment information', ['Building construction, occupancy classification and existing use','Counts of initiating devices, notification equipment and control or power units','Fire-alarm plan files','Associated building permit numbers']],
-  ['New installations also require', ['System coverage in square feet','Fire alarm control units and remote annunciator panels','Counts of detectors, strobes, speakers and other fixtures','Architectural reference plans']]],
- '6431':[
-  ['Application information', ['Building construction, occupancy classification and existing use','Sprinkler or suppression plan files','Associated building permits','Recent AUC fixture-count form when an underground combination water meter is used']],
-  ['Installing or expanding a system', ['Water-flow report information and hydraulic calculations','Sprinkler system coverage in square feet','Sprinkler heads and standpipes','Fire pumps and underground water supplies','Street mains used by the system']]],
- '6471':[
-  ['For the water-flow information request', ['Project address and cross streets','Street used for the planned sprinkler water connection','Whether the hydrant is on city, private, state or federal property','Applicant role: owner, architect, designer or contractor','Building stories, construction and occupancy']],
-  ['After you apply', ['The department searches for relevant tests and records for the requested property.','If an applicable nearby test was performed within the last twelve months, it can adjust the analysis to the property and return a report.','Otherwise a field-flow test may be required, with a separate fee and a report once completed.']]]
-};
+function guidancePart(value){
+ if(typeof value==='string')return value;
+ if(value&&Array.isArray(value.parts))return value.parts.map(guidancePart);
+ if(!value||typeof value.text!=='string')return null;
+ if(typeof value.href!=='string'||!(/^(https:\/\/|\/(?!\/))/.test(value.href)))return value.text;
+ const isExternal=value.href.startsWith('https://');
+ return link(value.href,value.text,'',isExternal?{target:'_blank',rel:'noopener noreferrer'}:{});
+}
 function serviceGuidance(s){
- const key=serviceURL(s).split('/').at(-1),groups=publicServiceGuidance[key];
- if(!groups)return [el('p',{class:'service-summary'},s.summary),el('h2',{},'What to have ready'),el('ul',{},s.requirements.map(x=>el('li',{},x))),
-  el('p',{class:'eligibility'},s.kind==='permit'?'Check the eligibility and document requirements before starting. Work outside this scope may require a different permit process.':'This service does not issue a construction permit.'),
-  el('h2',{},'About this service'),el('p',{},resultType[s.kind]+'.'),el('p',{class:'muted'},'Use the official City portal for current eligibility and live filing requirements. This workspace is offline.')];
- const isWater=key==='6471';
- const list=([title,items])=>el('div',{class:'guidance-group'},el('p',{class:'guidance-label'},title),el('ul',{},items.map(x=>el('li',{},x))));
- return isWater
-  ?[el('p',{},'Fire Department water-flow information is needed for many sprinkler, standpipe and site permit applications.'),list(groups[0]),el('p',{},'Records analysis takes at least ten business days. Where a field-flow test is necessary, allow at least five additional business days.'),el('p',{},'The report is informational and does not authorize construction.'),el('h2',{},'After you apply'),el('div',{class:'water-outcomes'},groups[1][1].map(x=>el('p',{},x))),el('p',{class:'muted'},'This offline workspace uses simulated reports and fees only.')]
-  :[...groups.map(list),key==='6431'?el('p',{},'Fire-alarm monitoring of the sprinkler system requires the separate ',link(serviceURL(SV().find(x=>serviceURL(x).endsWith('/6430'))),'fire alarm permit'),'.'):el('p',{},'The City’s administrative guidance describes alarm and signaling system plan requirements.'),el('p',{class:'muted'},'See the published service requirements for current filing guidance. This offline workspace never sends applications to the City.'),el('aside',{class:'revision-note'},el('strong',{},'Revisions to an existing permit: '),'Online-issued permits use the online revision route. A permit originally filed on paper generally requires a paper revision.')];
+ if(!Array.isArray(s.guidance))return [el('p',{class:'service-summary'},s.summary),el('h2',{},'What to have ready'),el('ul',{},s.requirements.map(x=>el('li',{},x)))];
+ const parts=b=>(b.parts??[b.text]).map(guidancePart);
+ const blocks=s.guidance.map(b=>{
+   if(b.type==='notice')return el('aside',{class:'service-notice'+(b.tone==='danger'?' danger-notice':'')},b.title?el('strong',{},b.title):null,...(b.paragraphs??[b.parts??[b.text]]).map(row=>el('p',{},row.map(guidancePart))));
+   if(b.type==='heading')return el('h2',{},b.title??b.text);
+   if(b.type==='bullets'||b.type==='links')return el('div',{class:'guidance-group'},b.title?el('p',{class:'guidance-label'},b.title):null,el('ul',{},(b.items??[]).map(item=>el('li',{},guidancePart(item)))));
+   if(b.type==='contact')return el('p',{class:'service-contact'},b.title?el('strong',{},b.title+' '):null,parts(b));
+   return el('p',{},parts(b));
+ });
+ return blocks;
 }
 function service(id){
  const s=svc(id)??SV().find(e=>serviceURL(e).split('/').at(-1)===id);if(!s)return unavailable();
- const canonical=serviceURL(s),special=Boolean(publicServiceGuidance[canonical.split('/').at(-1)]);
- return frame(el('div',{class:'reference-width service-layout'+(special?' detailed-service detail-'+canonical.split('/').at(-1):'')},
- el('section',{class:'service-copy'},bread(['/','Home'],[departmentURL(s.group),s.group.title],s.title),heading(s.title),...serviceGuidance(s)),
- el('aside',{class:'service-apply'},session.signed_in?mButton('Apply Online','application.start',{service_id:s.id},'primary','Local draft created.',o=>'/dashboard/records/'+o.application.id+'/edit'):
-  link('/login?next='+encodeURIComponent(canonical),'Apply Online','button primary'),
-  el('p',{},'Start an application locally; applications are never sent to the City.'),
-  link(searchUrl({mode:'records',q:s.title}),'Look up public records'))),{cls:'service-page'});
+ const canonical=serviceURL(s);
+ return frame(el('div',{class:'reference-width service-layout detailed-service detail-'+canonical.split('/').at(-1)},
+ el('section',{class:'service-copy'},bread([departmentURL(s.group),s.group.title],s.title),heading(s.title),...serviceGuidance(s)),
+ el('aside',{class:'service-apply'},session.signed_in?mButton('Apply Online','application.start',{service_id:s.id},'primary','Draft created.',o=>'/dashboard/records/'+o.application.id+'/edit'):
+  link('/login?next='+encodeURIComponent(canonical),'Apply Online','button primary'))),{cls:'service-page'});
 }
+
 function mButton(label,op,args,kind='',success,go){
  return btn(label,{kind,disabled:!may(op),onclick:()=>write(op,args,success,go)});
 }
 function recordTable(rows,compact=false){
+ const group=r=>({'Stopped':0,'Active':1,'Complete':2})[recordStatus(r.status)]??3;
+ const sorted=compact?[...rows].sort((a,b)=>group(a)-group(b)):rows;
  return table(compact?['Record #','Record Type','Status']:['Record #','Record Type','Location','Status','Created'],
- rows.map(r=>[link('/records/'+encodeURIComponent(r.id),r.number),r.type,...(compact?[]:[r.address?link(addrUrl(r),r.address):'—']),tag(r.status),...(compact?[]:[showDate(r.filed_at)])]));
+ sorted.map(r=>[link('/records/'+encodeURIComponent(r.id),r.number),r.type,...(compact?[]:[r.address?link(addrUrl(r),r.address):'—']),compact?el('span',{class:'location-status '+(['Stopped','Active','Complete'].includes(recordStatus(r.status))?recordStatus(r.status).toLowerCase():'other')},recordStatus(r.status)):tag(r.status),...(compact?[]:[showDate(r.filed_at)])]));
 }
 function paging({total,page,page_size},href){
  const pages=Math.max(1,Math.ceil(total/page_size));if(pages<=1)return null;
@@ -304,28 +328,28 @@ async function publicSearch(params,token){
  const extras=el('details',{class:'lookup-options',open:scope==='legacy'||Boolean(type)||Boolean(status)||Boolean(year)},el('summary',{},'Search filters and historical data'),options);
  const help=mode==='locations'&&!q?el('div',{class:'lookup-help'},el('p',{},'Enter a ',el('strong',{},'street number and street name'),' to find a location. Select a matching address to see its associated records.'),el('p',{},'Know the permit number? Use ',link(searchUrl({mode:'records'}),'record-number search'),' instead. To look up an earlier Building Permit, open ',el('strong',{},'Search filters and historical data'),'.')):null;
  return frame(el('section',{class:'searchbox reference-width'},heading('Search for public records','Look up an address or a record to see activity and information.'),
-  el('div',{class:'search-tools'},tabs,columns,extras,help,rawYear&&!year?info('Choose a valid year: 2025 or 2026.','warning'):null,scope==='legacy'?info(catalogInfo.legacy_record_count===0?'The historical source snapshot is newer than this local scenario.':'Historical DBI Building Permits · DataSF. These records precede PermitSF and use their original DBI record numbers.'):catalogInfo?.public_record_count===0?info('The public catalogue snapshot is newer than this local scenario.','warning'):null,results)),{cls:'lookup-page'});
+  el('div',{class:'search-tools'},tabs,columns,extras,help,rawYear&&!year?info('Choose a valid year: 2025 or 2026.','warning'):null,scope==='legacy'?info(catalogInfo.legacy_record_count===0?'No historical records available.':'Historical DBI Building Permits · DataSF. These records precede PermitSF and use their original DBI record numbers.'):catalogInfo?.public_record_count===0?info('No public records available.','warning'):null,results)),{cls:'lookup-page'});
 }
 async function publicRecord(id,params,token){
  const r=(await call('records.get',{id})).record;
  const files=params.get('tab')==='files',url='/records/'+encodeURIComponent(id);
- const map=r.address?el('div',{class:'record-map','aria-label':'Record location map'},el('p',{role:'status'},'Loading offline map…')):null;
+ const map=r.address?el('div',{class:'record-map','aria-label':'Record location map'},el('p',{role:'status'},'Loading map…')):null;
  if(map)setTimeout(()=>void renderMap(map,r.address,()=>call('records.map',{id}),()=>renderId===token&&map.isConnected),0);
  const steps=[['Created',r.filed_at],['Issued',r.issued_at],['Completed',r.completed_at],['Expires',r.expires_at]];
  const timeline=el('section',{class:'record-timeline','aria-label':'Record timeline'},el('h2',{},'Timeline'),
   el('ol',{class:'timeline-horizontal'},steps.map(([label,date])=>el('li',{class:date?'known':''},el('span',{class:'timeline-dot','aria-hidden':'true'},date?'✓':'○'),el('strong',{},label),el('small',{},showDate(date))))));
  const docs=el('section',{class:'panel record-documents'},el('h2',{},'Documents'),
   r.issued_as?el('div',{class:'item-line'},el('div',{},el('strong',{},r.issued_as),el('p',{class:'muted'},'Issued '+showDate(r.issued_at))),
-   btn('Download unavailable',{disabled:true,aria:'Download unavailable: the source export contains document metadata, not the original file'})):empty('No issued document metadata in this snapshot'),
-  el('p',{class:'muted'},'No public document files are included in this snapshot. The DataSF export contains record metadata, not legal document bytes.'));
+   btn('Download unavailable',{disabled:true,aria:'Download unavailable'})):empty('No files available'),
+  el('p',{class:'muted'},'No public document files available.'));
  const details=el('section',{class:'panel'},el('h2',{},'Record information'),el('dl',{class:'profile-dl'},legend('Application type',r.application_type),legend('Issued as',r.issued_as),
     legend('Construction valuation',r.valuation===null?null:usdFormat.format(r.valuation)),legend('ZIP',r.postal_code),
-    legend('Work scope keywords from source',r.scope_keywords.length?r.scope_keywords.join(' · '):'No allowlisted scope terms'),
+    legend('Work scope',r.scope_keywords.length?r.scope_keywords.join(' · '):'—'),
     legend('Dataset',r.source==='datasf_observed'?'DataSF · PermitSF Permitting Data':'DataSF · DBI Building Permits (legacy)')),
     r.reference?el('p',{class:'muted'},'Original public source: ',el('code',{},r.reference)):null);
  return frame([el('header',{class:'record-titlebar'},el('p',{},r.type),heading(r.number)),r.source==='datasf_legacy'?info('Historical DBI Building Permits · DataSF. Original DBI permit; not a PermitSF record.'):null,
   timeline,el('div',{class:'record-overview'},
-   el('section',{class:'record-source-info'},el('dl',{class:'profile-dl'},legend('Applicant','Not included in this public snapshot'),
+   el('section',{class:'record-source-info'},el('dl',{class:'profile-dl'},legend('Applicant','—'),
    legend('Location',r.address?link(addrUrl(r),'View location details: '+r.address):'No address published'),legend('Parcel',r.parcel))),
    map),
   el('div',{class:'metric-tiles record-metrics'},[['Created',showDate(r.filed_at)],['Issued',showDate(r.issued_at)],['Status',tag(r.status)],['Expires',showDate(r.expires_at)]].map(([label,value])=>el('div',{class:'metric'},el('small',{},label),el('p',{},value)))),
@@ -336,7 +360,7 @@ async function publicLocation(id,params,token){
  const x=(await call('records.get',{id})).record;
  if(!x.address)return frame([bread(['/','Home'],['/search','Search Public Records'],'Location'),heading('Location details'),info('No address was published for this record.'),link('/records/'+id,'Back to record')]);
  const details=params.get('tab')==='details',page=Math.min(50000,Math.max(1,+params.get('page')||1)),url='/locations/'+id;
- const map=el('div',{'aria-label':'Location map'},el('p',{role:'status'},'Loading offline map…'));
+ const map=el('div',{'aria-label':'Location map'},el('p',{role:'status'},'Loading map…'));
  let out=null;
  if(!details){
   const query={location_id:id,query:x.address,mode:'records',scope:x.source==='datasf_legacy'?'legacy':'observed',page_size:30};
@@ -347,29 +371,35 @@ async function publicLocation(id,params,token){
   out={...first,page,page_size:90,records:rows};
  }
  setTimeout(()=>void renderMap(map,x.address,()=>call('records.map',{id}),()=>renderId===token&&map.isConnected),0);
- return frame([bread(['/','Home'],['/search','Search Public Records'],x.address),heading(x.address,x.postal_code?'San Francisco, CA '+x.postal_code:'San Francisco, CA'),map,
-  el('nav',{class:'tabs','aria-label':'Location tabs'},link(url,'Records','',{'aria-current':!details?'true':null}),link(url+'?tab=details','Details','',{'aria-current':details?'true':null})),
-  details?el('section',{class:'panel'},el('h2',{},'Property details'),el('dl',{class:'profile-dl'},legend('Street address',x.address),legend('ZIP',x.postal_code),legend('Property Owner','Not included in the local public snapshot'),legend('Parcel / MBL',x.parcel),legend('Zoning district','Not included in this permit dataset'),legend('Year built','Not included in this permit dataset'))):
-    el('section',{class:'location-records','aria-label':'Records at this location'},el('p',{class:'muted'},out.total+' records'),recordTable(out.records,true),paging(out,p=>url+'?page='+p))]);
+ const cityAddress=', San Francisco, CA'+(x.postal_code?' '+x.postal_code:'');
+ const property=(name,value)=>el('div',{},el('dt',{},name),el('dd',{},value??'--'));
+ const content=details?el('dl',{class:'location-properties'},[
+   el('div',{},property('Zoning',x.zoning),property('Occupancy',x.occupancy),property('Year Built',x.year_built),property('Lot Area',x.lot_area),property('Sewage',x.sewage)),
+   el('div',{},property('Building Type',x.building_type),property('MBL',x.parcel),property('Book Page',x.book_page),property('Water',x.water))
+  ]):el('section',{class:'location-records','aria-label':'Records at this location'},el('h2',{},'Records'),el('span',{class:'sr-only'},out.total+' records'),recordTable(out.records,true),paging(out,p=>url+'?page='+p));
+ return frame([el('div',{class:'location-map-region'},map),el('div',{class:'location-titlebar'},el('div',{class:'container'},heading(x.address,cityAddress))),
+  el('div',{class:'location-tabbar'},el('div',{class:'container'},el('nav',{class:'tabs','aria-label':'Location tabs'},link(url,'Records','',{'aria-current':!details?'true':null}),link(url+'?tab=details','Details','',{'aria-current':details?'true':null})))),
+  el('div',{class:'container location-body'},el('aside',{class:'location-owner'},el('strong',{},'Property Owner'),el('p',{},'Owner Unknown')),content)],{cls:'location-page'});
 }
+
 function authScreen(mode='login',next='/dashboard'){
  if(!next.startsWith('/')||next.startsWith('//')||!/^\/(dashboard|categories|services|claimRecord)(?:[/?]|$)/.test(next))next='/dashboard';
  const labels={login:'Sign in to your account',signup:'Create an account',verify:'Verify your email',recover:'Forgot your password?',reset:'Reset your password'};
- const email=input('email',{type:'email',required:true,maxlength:100,placeholder:'name@example.test',autocomplete:'off'});
+ const email=input('email',{type:'email',required:true,maxlength:100,placeholder:'Email address',autocomplete:'off'});
  const password=input('password',{type:'password',required:true,minlength:12,maxlength:128,autocomplete:'off'});
  const first=input('first_name',{required:true,maxlength:50,autocomplete:'off'}),last=input('last_name',{required:true,maxlength:50,autocomplete:'off'});
  const code=input('code',{required:true,minlength:12,maxlength:12,autocomplete:'off',pattern:'[a-f0-9]{12}'});
  const nextUrl=path=>path+'?next='+encodeURIComponent(next);
- const asNotice=()=>localChallenge?info('Local verification mailbox · Your fictional one-time code is '+localChallenge):info('Use the fictional code delivered to the local verification mailbox. No real email is sent.');
- const instructions=el('p',{class:'muted'},'This is an offline local portal. Only use your assigned fictional .test email and a local password, never real OpenGov credentials.');
+ const asNotice=()=>localChallenge?info('Verification code: '+localChallenge):info('Enter your verification code.');
+ const instructions=el('p',{class:'muted'},'');
  if(!may('account.sign_in'))return frame(el('section',{class:'panel auth-area'},heading(labels[mode]),instructions,readonly(),link('/','Back to services')));
  const form=el('form',{class:'auth-form',onsubmit:e=>{
   e.preventDefault();
   if(mode==='login')void write('account.sign_in',{email:email.value.trim(),password:password.value},'Signed in.',next);
-  else if(mode==='signup')void write('account.sign_up',{email:email.value.trim(),password:password.value,first_name:first.value,last_name:last.value},'Local registration started.',nextUrl('/verify'));
-  else if(mode==='verify')void write('account.verify',{code:code.value.trim()},'Email verified locally. You may now sign in.',nextUrl('/login'));
-  else if(mode==='recover')void write('account.recovery_start',{email:email.value.trim()},'Local recovery message prepared.',nextUrl('/reset-password'));
-  else if(mode==='reset')void write('account.recovery_finish',{code:code.value.trim(),password:password.value},'Local password updated.',nextUrl('/login'));
+  else if(mode==='signup')void write('account.sign_up',{email:email.value.trim(),password:password.value,first_name:first.value,last_name:last.value},'Registration started.',nextUrl('/verify'));
+  else if(mode==='verify')void write('account.verify',{code:code.value.trim()},'Email verified. You may now sign in.',nextUrl('/login'));
+  else if(mode==='recover')void write('account.recovery_start',{email:email.value.trim()},'Recovery code ready.',nextUrl('/reset-password'));
+  else if(mode==='reset')void write('account.recovery_finish',{code:code.value.trim(),password:password.value},'Password updated.',nextUrl('/login'));
  }},
   mode==='verify'||mode==='reset'?asNotice():null,
   mode==='signup'?el('div',{class:'form-grid'},field('First Name',first),field('Last Name',last)):null,
@@ -377,37 +407,61 @@ function authScreen(mode='login',next='/dashboard'){
   ['login','signup','reset'].includes(mode)?field('Password',password,mode==='login'?'':'12 or more characters, with letters and numbers.'):null,
   ['verify','reset'].includes(mode)?field('Verification code',code):null,
   btn({login:'Log In',signup:'Sign Up',verify:'Verify email',recover:'Send recovery code',reset:'Reset password'}[mode],{type:'submit',kind:'primary'}));
- const resendEmail=input('resend_email',{type:'email',required:true,maxlength:100,placeholder:'name@example.test'});
- const resend=mode==='verify'?el('form',{class:'auth-form',onsubmit:e=>{e.preventDefault();void write('account.verification_resend',{email:resendEmail.value.trim()},'A new local code is ready.',urlHere());}},field('Email for a new code',resendEmail),btn('Resend verification code',{type:'submit'})):null;
- return frame(el('section',{class:'panel auth-area'},el('div',{class:'local-avatar','aria-hidden':'true'},'SF'),heading(labels[mode]),instructions,form,resend,
+ const resendEmail=input('resend_email',{type:'email',required:true,maxlength:100,placeholder:'Email address'});
+ const resend=mode==='verify'?el('form',{class:'auth-form',onsubmit:e=>{e.preventDefault();void write('account.verification_resend',{email:resendEmail.value.trim()},'A new code is ready.',urlHere());}},field('Email for a new code',resendEmail),btn('Resend verification code',{type:'submit'})):null;
+ return frame(el('section',{class:'panel auth-area'},heading(labels[mode]),instructions,form,resend,
   el('nav',{class:'auth-links','aria-label':'Account options'},mode!=='login'?link(nextUrl('/login'),'Back to Login'):null,
    mode==='login'?link(nextUrl('/forgot-password'),'Forgot password?'):null,mode==='login'?link(nextUrl('/sign-up'),'Create an account'):null,
    mode==='login'?link(nextUrl('/verify'),'Verify an existing registration'):null,link('/','Back to services'))));
 }
 function claim(){
  const code=input('code',{type:'text',required:true,minlength:4,maxlength:40,autocomplete:'off'});
- const content=el('section',{class:'claim-area'},heading('Claim your digital record','Enter the fictional claim code you received and submit it to track the record in your account.'));
+ const content=el('section',{class:'claim-area'},heading('Claim your digital record','Enter the claim code you received and click Submit to claim your digital record and enable online tracking.'));
  if(!session.signed_in){content.append(link('/login?next=%2FclaimRecord','Sign in to continue','button primary'));return frame(content,{cls:'claim-page'});}
- const form=el('form',{class:'claim-form',onsubmit:e=>{e.preventDefault();void write('record.claim',{code:code.value.trim()},'Scenario record added to Applications.',o=>'/dashboard/records/'+o.application.id);}},
+ const form=el('form',{class:'claim-form',onsubmit:e=>{e.preventDefault();void write('record.claim',{code:code.value.trim()},'Record added to Applications.',o=>'/dashboard/records/'+o.application.id);}},
  field('Claim code',code),el('div',{class:'actions form-actions'},btn('Submit',{type:'submit',kind:'primary',disabled:!may('record.claim')})));
- content.append(form,el('section',{class:'claim-help'},el('h2',{},'Need help finding your record?'),el('p',{},'Use the ',el('strong',{},'claim code'),' supplied with your local scenario, not your permit number. After you submit, open ',link('/dashboard/records','Your Records'),' to track it.'),el('p',{},'If you only know the public permit number, use ',link('/search?mode=records','Search Public Records'),'. Check ',link('/dashboard/messages','Messages'),' for updates. No action changes real government records.')));return frame(content,{cls:'claim-page'});
+ content.append(form);return frame(content,{cls:'claim-page'});
 }
 const aPath=id=>'/dashboard/records/'+id;
 const apLink=a=>link(aPath(a.id),a.details?.summary??permitTitle(a),'record-title');
 const preview=(a)=>[apLink(a),el('span',{class:'record-meta'},a.number+' · '+permitTitle(a))];
 function applicationRows(xs){
- return table(['Application','Location','Status','Updated'],xs.map(a=>[preview(a),a.details?.address||'—',tag(a.status),showDate(a.updated_at)]));
+ return table(['ID','Type','Location','Date Created','Status'],xs.map(a=>[link(aPath(a.id),a.number),[el('span',{},permitTitle(a)),a.details?.summary?el('span',{class:'record-meta'},apLink(a)):null],a.details?.address||'—',showDate(a.created_at),tag(a.status)]));
 }
-function accountShell(content){
+function accountShell(content,application=null){
  const path=location.pathname;
- const sidebar=el('nav',{class:'side','aria-label':'My Account'},link('/','‹  Back Home'),
- navEntries.map(([href,name],i)=>[i===3?el('h3',{},'Your Records'):null,link(href,name,'',{'aria-current':(href==='/dashboard'?path===href:path===href||path.startsWith(href+'/'))?'page':null})]).flat());
- return frame(el('div',{class:'account-layout'},sidebar,el('section',{class:'account-main'},content)),{cls:'container account-page'});
+ const menuIcons=['dashboard','messages','profile','applications','projects','docs','payments','inspections'];
+ const sidebar=el('nav',{class:'side','aria-label':'My Account'},link('/',[icon('back'),el('span',{},'Back Home')],'back-home'),
+ navEntries.map(([href,name],i)=>[i===3?el('h3',{},'Your Records'):null,link(href,[icon(menuIcons[i]),el('span',{},name)],'',{'aria-current':(href==='/dashboard'?path===href:path===href||path.startsWith(href+'/'))?'page':null})]).flat());
+ let left=sidebar;
+ if(application){
+   const url=aPath(application.id),draft=application.status==='draft',status=application.status,kind=svc(application.service_id)?.kind;
+   const result=kind==='permit'?'Permit issued':kind==='authorization'?'Authorization':kind==='report'?'Report':'Guidance';
+   const steps=[['Submitted',['submitted']],['Application review',['under_review','changes_requested']],...(kind==='permit'||kind==='report'?[['Payment',['fee_due']]]:[]),[result,['issued','authorized','report_ready','guidance_ready']]];
+   const current=steps.findIndex(([,states])=>states.includes(status));
+   const observed=new Set((application.history??[]).map(h=>h.label?.toLowerCase()??''));
+   const visited=(i,states)=>i<current&&i===0||states.some(st=>[...observed].some(label=>label.includes(disp[st]?.toLowerCase()??st)));
+   left=el('nav',{class:'side workflow-sidebar','aria-label':'Application navigation'},
+    link('/dashboard/records',[icon('back'),el('span',{},'Your Applications')],'back-home'),
+    el('div',{class:'workflow-title'},el('span',{},permitTitle(application)),el('strong',{},application.number)),
+    link(url,'Your Submission','',{'aria-current':path===url?'page':null}),
+    draft?link(url+'/edit','Project information','',{'aria-current':path===url+'/edit'?'page':null}):null,
+    link(url+'/documents','Attachments','',{'aria-current':path===url+'/documents'?'page':null}),
+    draft?link(url+'/review','Review','',{'aria-current':path===url+'/review'?'page':null}):null,
+    !draft?el('ol',{class:'workflow-status-list','aria-label':'Application status'},steps.map(([label,states],i)=>el('li',{class:i===current?'current':visited(i,states)?'finished':''},el('span',{class:'workflow-dot','aria-hidden':'true'},i!==current&&visited(i,states)?'✓':'○'),el('span',{},label)))):null,
+    !draft&&status!=='withdrawn'?link('/dashboard/messages?record='+application.id,'Messages'):null,
+    status==='fee_due'?link('/dashboard/payments','Payments'):null,
+    status==='issued'?link('/dashboard/inspections/'+application.id,'Inspections'):null,
+    status==='issued'||application.artifact?link('/dashboard/docs/'+application.id,'Permits & Docs'):null,
+    link('/dashboard','My Account'));
+ }
+ return frame(el('div',{class:'account-layout'+(application?' workflow-layout':'')},left,el('section',{class:'account-main'},content)),{cls:'container account-page'});
 }
 function dash(w){
  const unread=w.messages.filter(m=>!m.read).length;
  const open=w.applications.filter(a=>!['issued','withdrawn','closed','authorized','report_ready','guidance_ready'].includes(a.status));
  const due=w.applications.filter(a=>a.status==='fee_due');
+ if(!w.applications.length&&!w.messages.length&&!w.payments.length&&!w.inspections.length)return el('div',{class:'dashboard-empty'},heading('Your Dashboard','Your applications, permits, and other information requiring your attention will appear here.'));
  return [heading('Your Dashboard','Your applications, permits, and other information requiring your attention will appear here.'),
  cards([['Applications',String(w.applications.length)],['Unread messages',String(unread)],['Open invoices',String(due.length)]]),
  el('section',{class:'panel'},el('h2',{},'Requires your attention'),
@@ -419,13 +473,9 @@ function dash(w){
 function appList(w,params){
  const filter=params.get('filter')??'',q=(params.get('q')??'').toLowerCase();
  const list=w.applications.filter(a=>(!filter||a.status===filter)&&(!q||[a.number,a.details?.summary,a.details?.address,permitTitle(a)].filter(Boolean).some(v=>v.toLowerCase().includes(q))));
- const search=input('q',{type:'search','aria-label':'Search your applications',placeholder:'Search your applications',value:q,maxlength:100});
- const select=el('select',{'aria-label':'Application status',name:'filter'},el('option',{value:''},'All statuses'),['draft','submitted','under_review','changes_requested','fee_due','issued','withdrawn','closed','authorized','report_ready','guidance_ready'].map(s=>el('option',{value:s,selected:s===filter},disp[s])));
- const filters=el('form',{class:'search-form',onsubmit:e=>{e.preventDefault();const p=new URLSearchParams();if(search.value.trim())p.set('q',search.value.trim());if(select.value)p.set('filter',select.value);void move('/dashboard/records'+(p.size?'?'+p:''));}},field('Search your applications',search),field('Filter by status',select),btn('Filter',{type:'submit'}));
- select.addEventListener('change',()=>filters.requestSubmit());
- return [el('div',{class:'account-header'},heading('Your Applications','Track, finish, or withdraw an application.'),link('/','Find a service','button primary')),filters,
- list.length?applicationRows(list):!w.applications.length?empty('No applications','Start with an online service to begin a new application.'):empty('No matching applications','Change the filters or start with a new service.')];
+ return [heading('Your Applications'),list.length?applicationRows(list):!w.applications.length?portalEmpty('No Applications','Your drafts and submitted applications will appear here.'):empty('No matching applications')];
 }
+
 function fileList(a,editable=false){
  const xs=a.attachments??[];
  const rows=xs.map(f=>[f.filename,Math.ceil(f.bytes/1024)+' KB',showDate(f.created_at),
@@ -443,7 +493,7 @@ function attachmentStep(a){
   try{if(chosen.files[0].size>160*1024)throw Error('Choose a file no larger than 160 KB.');const file=await transfer(chosen.files[0]);
     await write('application.files.add',{id:a.id,file},'Document attached.');}
   catch(e){error(e);tip();}finally{adding=false;}
- }},el('h2',{},'Upload a document'),info('Use only fictional documents. No files will be sent to the City.'),
+ }},el('h2',{},'Upload a document'),
   field('Choose a file',chosen,'PDF, PNG, JPEG or TXT. 160 KB per file, eight files per application.'),
   el('div',{class:'actions'},btn('Upload document',{kind:'primary',type:'submit'}))):null;
  const step=el('ol',{class:'step-nav','aria-label':'Application progress'},['Project information','Supporting documents','Review and submit'].map((v,i)=>el('li',{'aria-current':i===1?'step':null},(i+1)+'. '+v)));
@@ -460,10 +510,10 @@ function detail(a){
  if(a.status==='draft'&&may('application.update'))actions.append(link(aPath(a.id)+'/edit','Edit draft','button primary'));
  if(a.status==='fee_due')actions.append(link('/dashboard/payments','Review invoice','button primary'));
  if(a.status==='issued'){
-  actions.append(link('/dashboard/docs/'+a.id,'View local permit','button primary'));
+  actions.append(link('/dashboard/docs/'+a.id,'View permit','button primary'));
   if(s.inspection)actions.append(link('/dashboard/inspections/'+a.id+(scheduled?'?inspection='+scheduled.id:''),scheduled?'Manage inspection':'Schedule inspection','button'));
  }
- if(a.artifact)actions.append(link('/dashboard/docs/'+a.id,'View local document','button primary'));
+ if(a.artifact)actions.append(link('/dashboard/docs/'+a.id,'View document','button primary'));
  if(['draft','submitted','under_review','fee_due','changes_requested'].includes(a.status)&&may('application.withdraw'))actions.append(btn('Withdraw application',{kind:'danger',onclick:()=>confirmBox('Withdraw application?',a.number+' will no longer be in active review.',()=>write('application.withdraw',{id:a.id,confirm:true},'Application withdrawn.'),'Withdraw',true)}));
  return [bread(['/dashboard','My Account'],['/dashboard/records','Applications'],a.number),
   el('div',{class:'account-header'},heading(ex?.summary??s.title,a.number+' · '+s.title),tag(a.status)),actions,
@@ -483,12 +533,12 @@ function edit(a,review=false){
   if(!a.details)return [...top,info('Save the project information before review.','warning'),link(aPath(a.id)+'/edit','Enter project information','button primary')];
   const consent=input('confirm',{type:'checkbox',required:true});
   return [...top,el('section',{class:'panel'},el('h2',{},'Review project information'),el('dl',{class:'profile-dl'},legend('Project title',x.summary),legend('Location',x.address),legend('Work description',x.scope),legend('Estimated value',money(x.valuation_cents)),summaries(s,x))),el('section',{class:'panel'},el('h2',{},'Supporting documents'),fileList(a,false),link(aPath(a.id)+'/documents','Edit supporting documents','button')),
-  el('form',{onsubmit:e=>{e.preventDefault();void write('application.submit',{id:a.id,confirm:consent.checked},'Application submitted in the local workspace.',aPath(a.id));}},
-   el('label',{class:'checkline'},consent,'I confirm submission to the local portal. No request will be sent to the City.'),
-   el('div',{class:'actions'},link(aPath(a.id)+'/edit','Edit project details','button'),btn('Submit application',{type:'submit',kind:'primary',disabled:!may('application.submit')})))];
+  el('form',{onsubmit:e=>{e.preventDefault();void write('application.submit',{id:a.id,confirm:consent.checked},'Application submitted.',aPath(a.id));}},
+   el('label',{class:'checkline'},consent,'I confirm that the information provided is correct and submit this application.'),
+   el('div',{class:'actions'},link(aPath(a.id)+'/edit','Edit project details','button'),btn('Confirm and Submit',{type:'submit',kind:'primary',disabled:!may('application.submit')})))];
  }
  const title=input('summary',{required:true,minlength:5,maxlength:180,value:x.summary??''});
- const address=input('address',{required:s.address,minlength:s.address?4:0,maxlength:140,value:x.address??'',placeholder:s.address?'Example: 75 Alderfield Lane':'Optional project location'});
+ const address=input('address',{required:s.address,minlength:s.address?4:0,maxlength:140,value:x.address??'',placeholder:s.address?'Street number and street name':'Location description'});
  const val=input('valuation',{type:'number',required:true,min:0,max:9999999.99,step:'.01',value:x.valuation_cents===undefined?'':(x.valuation_cents/100).toFixed(2)});
  const scope=el('textarea',{name:'scope',required:true,minlength:15,maxlength:1600,rows:5},x.scope??'');
  const controls=s.fields.map(f=>[f,serviceInput(f,x)]);
@@ -498,8 +548,8 @@ function edit(a,review=false){
   e.preventDefault();const exit=e.submitter?.value==='draft';
  const extra=Object.fromEntries(controls.filter(([,node])=>node.value!=='').map(([f,node])=>[f.key,f.type==='integer'?Number(node.value):node.value.trim()]));
  void write('application.update',{id:a.id,details:{summary:title.value.trim(),address:address.value.trim(),scope:scope.value.trim(),valuation_cents:Math.round(+val.value*100),extra}},'Draft saved.',exit?aPath(a.id):aPath(a.id)+'/documents');}},
-  el('h2',{},'Project information'),info('Use only fictional project details. This form does not contact the real service.'),el('div',{class:'form-grid'},
-  field('Project title',title),field(s.address?'Project address':'Location description',address),field('Estimated construction value (USD)',val),el('div',{class:'wide'},field('Description of work',scope,'Explain the scope using example information.'))),extraPanel,
+  el('h2',{},'Project information'),el('div',{class:'form-grid'},
+  field('Project title',title),field(s.address?'Project address':'Location description',address),field('Estimated construction value (USD)',val),el('div',{class:'wide'},field('Description of work',scope,'Describe the proposed work.'))),extraPanel,
   el('div',{class:'actions'},link(aPath(a.id),'Back to application','button'),el('button',{type:'submit',class:'button',formnovalidate:true,value:'draft'},'Save draft'),btn('Save and continue',{type:'submit',kind:'primary'})));
  return [...top,form];
 }
@@ -512,11 +562,12 @@ function projects(w,params){
  if(selected&&map.has(selected)){
   return [bread(['/dashboard/projects','Projects'],selected),heading(selected,'Applications grouped by project address'),applicationRows(map.get(selected))];
  }
- return [heading('Your Projects','Find applications associated with the same project location.'),map.size?
+ if(!map.size)return [heading('Your Projects'),portalEmpty('No Projects','Your Projects will appear here.')];
+ return [heading('Your Projects'),map.size?
   el('div',{class:'service-grid'},[...map].map(([x,arr])=>el('section',{class:'panel service-tile'},el('h2',{},x),
    el('p',{},arr.length+' '+(arr.length===1?'application':'applications')),link('/dashboard/projects?location='+encodeURIComponent(x),'View project','button')))):empty('No project locations yet')];
 }
-function docTitle(a){return a.artifact?.title??'Local permit';}
+function docTitle(a){return (a.artifact?.title??'Permit').replace(/^Local /i,'');}
 function docNumber(a){return a.artifact?.id??a.permit_number;}
 function documentContent(a){
  const fields=['LOCAL DOCUMENT — NOT A CITY PERMIT',docTitle(a)+': '+docNumber(a),'Application: '+a.number,'Service: '+permitTitle(a),'Location: '+(a.details?.address||'Not specified'),'Scope: '+(a.details?.scope||'Not specified'),'Status: '+disp[a.status],a.artifact?.note??''];
@@ -526,21 +577,23 @@ function docs(w,id){
  const issued=w.applications.filter(a=>a.permit_number||a.artifact);
  if(id){
   const a=issued.find(x=>x.id===id);if(!a)return unavailableContent('Document unavailable');
-  return [bread(['/dashboard/docs','Permits & Docs'],docNumber(a)),heading(docTitle(a),a.number),el('div',{class:'doc-preview'},el('h2',{},docTitle(a)),el('p',{class:'muted'},'Local document only. Not a City permit or other official determination.'),
-    el('dl',{class:'profile-dl'},legend('Local reference',docNumber(a)),legend('Service',permitTitle(a)),legend('Location',a.details?.address),legend('Status',disp[a.status])),
+  return [bread(['/dashboard/docs','Permits & Docs'],docNumber(a)),heading(docTitle(a),a.number),el('div',{class:'doc-preview'},el('h2',{},docTitle(a)),
+    el('dl',{class:'profile-dl'},legend('Reference number',docNumber(a)),legend('Service',permitTitle(a)),legend('Location',a.details?.address),legend('Status',disp[a.status])),
     el('p',{},a.artifact?.note??a.details?.scope??'')),
    btn('Download document',{kind:'primary',onclick:()=>download(docNumber(a)+'.txt','text/plain',documentContent(a))})];
  }
- return [heading('Permits & Documents','Open local permits and documents associated with your records.'),issued.length?
- table(['Local reference','Application','Location','Document'],issued.map(a=>[docNumber(a),link(aPath(a.id),a.number),a.details?.address||'—',link('/dashboard/docs/'+a.id,docTitle(a))])):empty('No permits or requested documents')];
+ if(!issued.length)return [heading('Permits & Documents'),portalEmpty('No Documents','Your documents will appear here.')];
+ return [heading('Permits & Documents'),issued.length?
+ table(['Reference number','Application','Location','Document'],issued.map(a=>[docNumber(a),link(aPath(a.id),a.number),a.details?.address||'—',link('/dashboard/docs/'+a.id,docTitle(a))])):empty('No permits or requested documents')];
 }
 function payments(w){
  const due=w.applications.filter(a=>a.status==='fee_due'),applications=new Map(w.applications.map(a=>[a.id,a]));
- return [heading('Payments','Review invoices and local payment receipts. No card data or actual money is collected.'),
+ if(!due.length&&!w.payments.length)return [heading('Payments'),portalEmpty('No Payments','Your payments will appear here.')];
+ return [heading('Payments'),
   el('section',{class:'panel'},el('h2',{},'Open invoices'),
   due.length?table(['Application','Fee due','Action'],due.map(a=>[preview(a),money(a.fee_cents),
-    btn('Review payment',{kind:'primary',disabled:!may('payment.record'),onclick:()=>confirmBox('Confirm local payment',money(a.fee_cents)+' for '+a.number+'. This only records a synthetic payment.',
-      ()=>write('payment.record',{id:a.id,amount_cents:a.fee_cents,confirm:true},o=>'Local payment recorded. Receipt '+o.payment.receipt+'.'),'Record payment')} )])):empty('No fees are due')),
+    btn('Review payment',{kind:'primary',disabled:!may('payment.record'),onclick:()=>confirmBox('Confirm payment',money(a.fee_cents)+' for '+a.number+'.',
+      ()=>write('payment.record',{id:a.id,amount_cents:a.fee_cents,confirm:true},o=>'Payment recorded. Receipt '+o.payment.receipt+'.'),'Record payment')} )])):empty('No fees are due')),
   el('section',{class:'panel'},el('h2',{},'Payment history'),w.payments.length?table(['Receipt','Application','Amount','Date','Action'],w.payments.map(p=>[p.receipt,link(aPath(p.application_id),applications.get(p.application_id)?.number??p.application_id),money(p.amount_cents),showDate(p.at),
     btn('Download receipt',{onclick:()=>download(p.receipt+'.txt','text/plain','LOCAL RECEIPT (not a charge)\n'+p.receipt+'\nApplication: '+(applications.get(p.application_id)?.number??p.application_id)+'\nAmount: '+money(p.amount_cents)+'\nDate: '+showDate(p.at)+'\n')})])):empty('No payments recorded'))];
 }
@@ -548,7 +601,8 @@ async function inspections(w,id,params){
  const map=new Map(w.applications.map(a=>[a.id,a]));
  if(!id){
   const eligible=w.applications.filter(a=>a.status==='issued'&&svc(a.service_id).inspection&&!w.inspections.some(i=>i.application_id===a.id&&i.status==='scheduled'));
-  return [heading('Inspections','View upcoming appointments or schedule an inspection for an issued permit.'),
+  if(!eligible.length&&!w.inspections.length)return [heading('Inspections'),portalEmpty('No Inspections','Your inspections will appear here.')];
+  return [heading('Inspections'),
    el('section',{class:'panel'},el('h2',{},'Appointments'),w.inspections.length?
     table(['Permit','Visit window','Status','Action'],w.inspections.map(i=>[link(aPath(i.application_id),map.get(i.application_id)?.permit_number??i.application_id),localSlot(i.slot),tag(i.status),
     i.status==='scheduled'?link('/dashboard/inspections/'+i.application_id+'?inspection='+i.id,'Manage inspection'):'—'])):empty('No scheduled inspections')),
@@ -561,18 +615,19 @@ async function inspections(w,id,params){
  const title=confirmed?'Manage inspection':'Schedule inspection';
  const picker=el('select',{name:'slot',required:true,'aria-label':'Inspection time'},el('option',{value:''},'Choose a time'),availability.slots.map(s=>el('option',{value:s.id},localSlot(s))));
  const op=confirmed?'inspection.reschedule':'inspection.schedule';
- const form=el('form',{onsubmit:e=>{e.preventDefault();void write(op,{id:confirmed?.id??id,slot_id:picker.value},confirmed?'Local inspection rescheduled.':'Local inspection scheduled.','/dashboard/inspections');}},
+ const form=el('form',{onsubmit:e=>{e.preventDefault();void write(op,{id:confirmed?.id??id,slot_id:picker.value},confirmed?'Inspection rescheduled.':'Inspection scheduled.','/dashboard/inspections');}},
   field('Available inspection times',picker),el('div',{class:'actions form-actions'},btn(confirmed?'Reschedule':'Reserve appointment',{kind:'primary',type:'submit',disabled:!may(op)})));
  return [bread(['/dashboard/inspections','Inspections'],title),heading(title,a.permit_number+' · '+(a.details?.address??'')),
   confirmed?el('section',{class:'panel'},el('h2',{},'Current appointment'),el('p',{},localSlot(confirmed.slot)),
    btn('Cancel inspection',{kind:'danger',disabled:!may('inspection.cancel'),onclick:()=>confirmBox('Cancel appointment?',localSlot(confirmed.slot)+' will be released.',
-    ()=>write('inspection.cancel',{id:confirmed.id,confirm:true},'Local inspection cancelled.','/dashboard/inspections'),'Cancel appointment',true)})):null,
-  el('section',{class:'panel'},el('h2',{},confirmed?'Choose a different time':'Select a time'),availability.slots.length?form:empty('No times available','Check again after the scenario state changes.'))];
+    ()=>write('inspection.cancel',{id:confirmed.id,confirm:true},'Inspection cancelled.','/dashboard/inspections'),'Cancel appointment',true)})):null,
+  el('section',{class:'panel'},el('h2',{},confirmed?'Choose a different time':'Select a time'),availability.slots.length?form:empty('No times available','Please check again later.'))];
 }
 function messages(w,params){
  const requested=params.get('record'),arr=w.messages.filter(m=>!requested||m.application_id===requested);
  const map=new Map(w.applications.map(a=>[a.id,a]));
  const chosen=map.get(requested);
+ if(!w.messages.length&&!w.applications.some(a=>!['draft','withdrawn','closed','authorized','report_ready','guidance_ready'].includes(a.status)))return [heading('Messages'),portalEmpty('No Messages','Messages related to your applications will appear here.')];
  const select=el('select',{name:'record','aria-label':'Application thread'},el('option',{value:''},'All application threads'),w.applications.filter(a=>a.status!=='draft'&&a.status!=='withdrawn').map(a=>el('option',{selected:a.id===requested,value:a.id},a.number+' · '+permitTitle(a))));
  select.addEventListener('change',()=>void move('/dashboard/messages'+(select.value?'?record='+select.value:'')));
  const list=el('ul',{class:'messages-list'},arr.map(m=>el('li',{},el('div',{class:'message-head'},el('strong',{},m.subject),m.read?null:el('span',{class:'status-tag attention'},'Unread')),el('p',{class:'record-meta'},m.sender+' · '+showDate(m.at)+' · '+(map.get(m.application_id)?.number??m.application_id)),
@@ -582,10 +637,10 @@ function messages(w,params){
  if(chosen&&!['draft','withdrawn','closed','authorized','report_ready','guidance_ready'].includes(chosen.status)){
   const subj=input('subject',{required:true,minlength:3,maxlength:100});
   const body=el('textarea',{name:'body',rows:4,required:true,minlength:3,maxlength:800});
-  reply=el('form',{class:'panel',onsubmit:e=>{e.preventDefault();void write('message.reply',{application_id:chosen.id,subject:subj.value.trim(),body:body.value.trim()},'Reply saved locally.');}},
+  reply=el('form',{class:'panel',onsubmit:e=>{e.preventDefault();void write('message.reply',{application_id:chosen.id,subject:subj.value.trim(),body:body.value.trim()},'Reply saved.');}},
    el('h2',{},'Reply to '+chosen.number),el('div',{class:'form-grid'},field('Subject',subj),el('div',{class:'wide'},field('Message',body))),btn('Save reply',{type:'submit',kind:'primary',disabled:!may('message.reply')}));
  }
- return [heading('Messages','Read or reply to local messages about your applications.'),field('Application thread',select),el('section',{class:'panel'},arr.length?list:empty('No messages in this thread')),reply];
+ return [heading('Messages','Read or reply to messages about your applications.'),field('Application thread',select),el('section',{class:'panel'},arr.length?list:empty('No messages in this thread')),reply];
 }
 function profile(w,params){
  const p=w.profile,editing=params.get('edit')==='1';
@@ -599,19 +654,19 @@ function profile(w,params){
  }
  const controls=Object.fromEntries(name.map((k,i)=>[k,input(k,{value:p[k],required:i<2,maxlength:[50,50,30,100,60,60,30,15][i],autocomplete:'off'})]));
  return [heading('Edit Profile'),el('form',{class:'panel',onsubmit:e=>{e.preventDefault();void write('profile.update',{patch:Object.fromEntries(name.map(k=>[k,controls[k].value.trim()]))},'Profile saved.','/dashboard/profile');}},
-  info('Enter example profile details only.'),el('div',{class:'form-grid'},name.map(k=>field(labels[k],controls[k]))),
+  el('div',{class:'form-grid'},name.map(k=>field(labels[k],controls[k]))),
   el('div',{class:'actions'},link('/dashboard/profile','Cancel','button'),btn('Save profile',{type:'submit',kind:'primary',disabled:!may('profile.update')})))];
 }
-function unavailableContent(title='Page not found'){return [heading(title),el('p',{},'The requested page is not available in this workspace.'),link('/','Back to services','button')];}
+function unavailableContent(title='Page not found'){return [heading(title),el('p',{},'The requested page is not available.'),link('/','Back to services','button')];}
 function unavailable(){return frame(unavailableContent());}
 async function account(path,params){
- if(!session.signed_in)return accountShell([heading('My Account'),info('Sign in to access the synthetic account for this run.'),link('/login?next='+encodeURIComponent(urlHere()),'Sign in','button primary')]);
+ if(!session.signed_in)return accountShell([heading('My Account'),info('Sign in to view your account.'),link('/login?next='+encodeURIComponent(urlHere()),'Sign in','button primary')]);
  workspace=await call('account.workspace');
  if(path==='/dashboard')return accountShell(dash(workspace));
  if(path==='/dashboard/records')return accountShell(appList(workspace,params));
  if(path.startsWith('/dashboard/records/')){
   const [, , ,id,mode]=path.split('/');const r=(await call('application.get',{id})).application;renderedApplications.set(id,structuredClone(r));
-  return accountShell(mode==='documents'?attachmentStep(r):mode==='edit'||mode==='review'?edit(r,mode==='review'):mode?unavailableContent():detail(r));
+  return accountShell(mode==='documents'?attachmentStep(r):mode==='edit'||mode==='review'?edit(r,mode==='review'):mode?unavailableContent():detail(r),r);
  }
  if(path==='/dashboard/projects')return accountShell(projects(workspace,params));
  if(path==='/dashboard/docs'||path.startsWith('/dashboard/docs/'))return accountShell(docs(workspace,path.split('/')[3]));
@@ -672,6 +727,6 @@ async function boot(){
   tools=new Set((await request('/api/tools')).tools.map(t=>t.name));
   const cfg=await call('catalog.list');catalog=cfg.departments;catalogInfo=cfg;
   await render();
- }catch(e){paint(frame([heading('Open the PermitSF workspace'),info(e.message,'warning'),el('p',{},'Use the access link printed by the local PALE Host. No City sign-in is required.')]));}
+ }catch(e){paint(frame([heading('Open the PermitSF workspace'),info(e.message,'warning'),el('p',{},'Open the portal using your access link.')]));}
 }
 boot();

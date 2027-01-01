@@ -9,7 +9,10 @@
     "datasf-address-points",
     "datasf-streets",
     "datasf-legacy",
-    "synthetic-account"
+    "synthetic-account",
+    "datasf-location-eas",
+    "datasf-location-parcel",
+    "datasf-location-tax"
   ],
   "sources": [
     {
@@ -94,28 +97,67 @@
       }
     },
     {
-      "source_id": "photo-0",
+      "source_id": "datasf-location-eas",
       "kind": "collected",
-      "description": "User:Smaffulli; resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
-      "uri": "https://commons.wikimedia.org/wiki/File:San_Francisco_skyline_from_the_bay.jpeg",
-      "license": "CC BY-SA 3.0",
+      "description": "San Francisco Addresses - Enterprise Addressing System; safe selected public location facts, exact address/parcel join",
+      "uri": "https://data.sf.gov/d/3mea-di5p",
+      "license": "PDDL-1.0",
       "usage": "permitted",
       "collection": {
-        "method": "Wikimedia Commons licensed image; source license verified before transform",
-        "collected_at": "2026-12-31T05:45:00Z"
+        "method": "Read-only selected-field source snapshot; no owner, applicant, unit or personal data. See location-facts-manifest.json.",
+        "collected_at": "2027-01-01T21:47:53.448677+00:00"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "datasf-location-parcel",
+      "kind": "collected",
+      "description": "Parcels – Active and Retired; safe selected public location facts, exact address/parcel join",
+      "uri": "https://data.sf.gov/d/acdm-wktn",
+      "license": "PDDL-1.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Read-only selected-field source snapshot; no owner, applicant, unit or personal data. See location-facts-manifest.json.",
+        "collected_at": "2027-01-01T21:47:53.448677+00:00"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "datasf-location-tax",
+      "kind": "collected",
+      "description": "Assessor Historical Secured Property Tax Rolls; safe selected public location facts, exact address/parcel join",
+      "uri": "https://data.sf.gov/d/wv5m-vpq2",
+      "license": "PDDL-1.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Read-only selected-field source snapshot; no owner, applicant, unit or personal data. See location-facts-manifest.json.",
+        "collected_at": "2027-01-01T21:47:53.448677+00:00"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "photo-0",
+      "kind": "collected",
+      "description": "Tony Webster; Resized and crop-centered to 3.900:1 (photo-specific vertical center); progressive JPEG quality 84; EXIF removed; source license preserved",
+      "uri": "https://commons.wikimedia.org/wiki/File:San_Francisco-Oakland_Bay_Bridge_and_Skyline_from_Treasure_Island_6959146192.jpg",
+      "license": "CC BY-SA 4.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Wikimedia Commons imageinfo; source license verified before transform",
+        "collected_at": "2027-01-01T21:39:19.275051Z"
       },
       "generation": null
     },
     {
       "source_id": "photo-1",
       "kind": "collected",
-      "description": "Bernard Spragg. NZ from Christchurch, New Zealand; resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
-      "uri": "https://commons.wikimedia.org/wiki/File:Painted_ladies.San_Francisco._(14781201051).jpg",
-      "license": "CC0",
+      "description": "Tobias Kleinlercher / Wikipedia; Resized and crop-centered to 2.411:1 (photo-specific vertical center); progressive JPEG quality 84; EXIF removed; source license preserved",
+      "uri": "https://commons.wikimedia.org/wiki/File:Row_of_Victorian_houses_in_San_Francisco.JPG",
+      "license": "CC BY-SA 3.0",
       "usage": "permitted",
       "collection": {
-        "method": "Wikimedia Commons licensed image; source license verified before transform",
-        "collected_at": "2026-12-31T05:45:00Z"
+        "method": "Wikimedia Commons imageinfo; source license verified before transform",
+        "collected_at": "2027-01-01T21:38:06.472333Z"
       },
       "generation": null
     },
@@ -135,13 +177,13 @@
     {
       "source_id": "photo-3",
       "kind": "collected",
-      "description": "Salemjohn55; resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
-      "uri": "https://commons.wikimedia.org/wiki/File:Innovative_plumbing.jpg",
-      "license": "CC BY-SA 4.0",
+      "description": "Shixart1985; Resized and crop-centered to 2.411:1 (photo-specific vertical center); progressive JPEG quality 84; EXIF removed; source license preserved",
+      "uri": "https://commons.wikimedia.org/wiki/File:Plumbing_valves_and_pipes_in_a_utility_room_with_connections_in_focus.jpg",
+      "license": "CC BY 2.0",
       "usage": "permitted",
       "collection": {
-        "method": "Wikimedia Commons licensed image; source license verified before transform",
-        "collected_at": "2026-12-31T05:45:00Z"
+        "method": "Wikimedia Commons imageinfo; source license verified before transform",
+        "collected_at": "2027-01-01T21:38:06.472333Z"
       },
       "generation": null
     },
@@ -168,6 +210,32 @@
       "collection": {
         "method": "Wikimedia Commons licensed image; source license verified before transform",
         "collected_at": "2026-12-31T05:45:00Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "datasf-shoreline",
+      "kind": "collected",
+      "description": "DataSF public SF shoreline and islands geometry used for visual location map; locally simplified",
+      "uri": "https://data.sf.gov/d/txuc-3kzm",
+      "license": "PDDL-1.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Official public GeoJSON API filtered to shoreline geometry, source SHA pinned",
+        "collected_at": "2027-01-01T21:43:00Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "naturalearth-land",
+      "kind": "collected",
+      "description": "Natural Earth public-domain regional land background, generalized at 1:10m; no Esri tiles",
+      "uri": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+      "license": "Public domain",
+      "usage": "permitted",
+      "collection": {
+        "method": "Public Natural Earth v5.1.2 repo tag GeoJSON, clipped to Bay region and SHA pinned",
+        "collected_at": "2027-01-01T21:42:00Z"
       },
       "generation": null
     }

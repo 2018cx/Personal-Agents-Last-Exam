@@ -80,3 +80,27 @@ test('native Core attachment bytes/authorization/removal and same-virtual-time r
  assert.equal((await infra.call('env.reset',{expected_version:state.version})).status,'ready');
  assert((await agent.request('resources/read',{uri})).error);
 });
+test('60-record contractor native workspace, correction and payment with private number isolation',async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'permit-large-bank-')),clients=[];
+ t.after(async()=>{for(const c of clients)await c.close();fs.rmSync(dir,{recursive:true,force:true});});
+ const pack=bank.filter(p=>p.role==='small contractor').sort((a,b)=>b.data.applications.length-a.data.applications.length)[0];
+ assert.equal(pack.data.applications.length,60);
+ const seeded=await seedAccount({account:pack.account_id,run:'portfolio',stateDir:dir});assert.equal(seeded.applications,60);
+ const c=new Client('permitsf','agent','portfolio',dir,'permit-large-bank-test',{registry});clients.push(c);await c.initialize();
+ let k=0;const read=(op,args={})=>c.call('permitsf.'+op,args);
+ const write=async(op,args={})=>read(op,{...args,expected_version:(await read('account.session')).version,request_id:'portfolio-'+(++k)});
+ assert.equal((await write('account.sign_in',{email:pack.data.profile.email,password:Auth.fixturePassword(pack.account_id)})).status,'committed');
+ const first=await read('account.workspace');assert.equal(first.status,'ok');assert.equal(first.applications.length,60);
+ assert.equal(first.messages.length,pack.data.messages.length);assert.equal(first.payments.length,pack.data.payments.length);assert.equal(first.inspections.length,pack.data.inspections.length);
+ const correction=first.applications.find(a=>a.status==='changes_requested'),fee=first.applications.find(a=>a.status==='fee_due');
+ assert(correction&&fee);
+ assert.equal((await write('application.resume',{id:correction.id})).application.status,'draft');
+ assert.equal((await write('payment.record',{id:fee.id,amount_cents:fee.fee_cents+1,confirm:true})).status,'invalid_amount');
+ const paid=await write('payment.record',{id:fee.id,amount_cents:fee.fee_cents,confirm:true});
+ assert.equal(paid.status,'committed');assert.equal(paid.application.status,'under_review');assert.match(paid.payment.receipt,/^RCT-26-\d+$/);
+ assert.equal((await write('payment.record',{id:fee.id,amount_cents:fee.fee_cents,confirm:true})).status,'invalid_state');
+ const added=await write('application.start',{service_id:'electrical-standard'});assert.equal(added.status,'committed');assert.match(added.application.number,/^ELEC-26-\d+$/);
+ assert(!first.applications.some(a=>a.number===added.application.number));
+ const search=await read('records.search',{query:added.application.number});assert.equal(search.total,0);
+ const last=await read('account.workspace');assert.equal(last.applications.length,61);assert.equal(last.payments.length,first.payments.length+1);
+});

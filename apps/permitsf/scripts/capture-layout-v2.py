@@ -83,7 +83,7 @@ async def capture(a,access,ref):
      await page.get_by_label('Search for a record').fill('ELEC-26-2277')
      await page.get_by_role('list',name='Search suggestions').get_by_role('link',name='ELEC-26-2277 · Electrical permit (standard)',exact=True).wait_for(timeout=15000)
     if key.startswith('location-') or key.startswith('record-'):
-     await page.get_by_role('img',name='Offline map centered at 301 CLAY ST').wait_for(timeout=12000)
+     await page.get_by_role('img',name='Map centered at 301 CLAY ST').wait_for(timeout=12000)
     await page.wait_for_timeout(SETTLE)
     fact.update(await page.evaluate(oracle.FACTS))
     filename=oracle.shot_name(key)

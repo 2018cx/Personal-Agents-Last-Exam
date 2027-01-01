@@ -43,7 +43,7 @@ async function main(){
    }catch(e){report.errors.push({width,error:String(e).slice(0,500)});}
    finally{if(ctx)await ctx.close();if(infra)await infra.close();if(host)await host.close();}
   };
-  await Promise.all([flow(390),flow(1280)]);report.pass=!report.errors.length&&report.checks.length===30;
+  await flow(390);await flow(1280);report.pass=!report.errors.length&&report.checks.length===30;
  }catch(e){report.errors.push(String(e));}
  finally{fs.writeFileSync(path.join(out,'interaction-report.json'),JSON.stringify(report,null,2)+'\n');if(browser)await browser.close();if(out!==dir)fs.rmSync(dir,{recursive:true,force:true});}
  console.log(JSON.stringify(report,null,2));if(!report.pass)process.exitCode=1;

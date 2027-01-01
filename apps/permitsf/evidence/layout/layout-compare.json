@@ -1,12 +1,12 @@
 {
  "pages": {
   "account-applications": {
-   "score": 0.9443,
-   "similarity": 0.916,
+   "score": 0.924,
+   "similarity": 0.8963,
    "ceiling": 0.97,
    "more_alike": {
-    "reference": "search-records-empty",
-    "score": 0.9677
+    "reference": "service-fire-sprinkler",
+    "score": 0.968
    },
    "unscored_reason": null,
    "rows": [
@@ -41,16 +41,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 124,
+     "candidate": 128,
      "reference": 104,
-     "agree": 0.8387
+     "agree": 0.8125
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1112,
+     "candidate": 886,
      "reference": 1011,
-     "agree": 0.9092
+     "agree": 0.8764
     },
     {
      "key": "cards",
@@ -120,9 +120,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -141,20 +141,20 @@
    ],
    "shots": {
     "reference": "source-shots/account-applications.jpg",
-    "candidate": "candidate-shots/account-applications.jpg"
+    "candidate": "candidate-shots/account-applications-3429900cd7d3868497dc96c639c63a921ff753b2dc491ea8427a4d480f6a9f62.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/records",
-    "candidate": "http://127.0.0.1:41973/dashboard/records"
+    "candidate": "http://127.0.0.1:33439/dashboard/records"
    }
   },
   "account-dashboard": {
-   "score": 0.9536,
-   "similarity": 0.925,
+   "score": 0.9641,
+   "similarity": 0.9352,
    "ceiling": 0.97,
    "more_alike": {
     "reference": "search-records-empty",
-    "score": 0.9758
+    "score": 0.9857
    },
    "unscored_reason": null,
    "rows": [
@@ -189,16 +189,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 124,
+     "candidate": 128,
      "reference": 104,
-     "agree": 0.8387
+     "agree": 0.8125
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1084,
+     "candidate": 1022,
      "reference": 1015,
-     "agree": 0.9363
+     "agree": 0.9932
     },
     {
      "key": "cards",
@@ -268,9 +268,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -282,27 +282,27 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 28,
+     "candidate": 16,
      "reference": 20,
-     "agree": 0.7143
+     "agree": 0.8
     }
    ],
    "shots": {
     "reference": "source-shots/account-dashboard.jpg",
-    "candidate": "candidate-shots/account-dashboard.jpg"
+    "candidate": "candidate-shots/account-dashboard-a98c29c1022f6a8bbd912d6dee79fcb91e95b7640d6095b0d43251410f2b9547.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard",
-    "candidate": "http://127.0.0.1:41973/dashboard"
+    "candidate": "http://127.0.0.1:33439/dashboard"
    }
   },
   "account-documents": {
-   "score": 0.9524,
-   "similarity": 0.9238,
+   "score": 0.8989,
+   "similarity": 0.8719,
    "ceiling": 0.97,
    "more_alike": {
-    "reference": "search-records-empty",
-    "score": 0.9758
+    "reference": "service-fire-sprinkler",
+    "score": 0.9405
    },
    "unscored_reason": null,
    "rows": [
@@ -337,16 +337,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 124,
+     "candidate": 128,
      "reference": 104,
-     "agree": 0.8387
+     "agree": 0.8125
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1084,
+     "candidate": 812,
      "reference": 1011,
-     "agree": 0.9327
+     "agree": 0.8032
     },
     {
      "key": "cards",
@@ -416,9 +416,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -437,20 +437,20 @@
    ],
    "shots": {
     "reference": "source-shots/account-documents.jpg",
-    "candidate": "candidate-shots/account-documents.jpg"
+    "candidate": "candidate-shots/account-documents-45527b1ca8bab7cabe4137a04bd6ae1ea01f21e20d187895c51c6598e049d9ed.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/docs",
-    "candidate": "http://127.0.0.1:41973/dashboard/docs"
+    "candidate": "http://127.0.0.1:33439/dashboard/docs"
    }
   },
   "account-inspections": {
-   "score": 0.9524,
-   "similarity": 0.9238,
+   "score": 0.8992,
+   "similarity": 0.8722,
    "ceiling": 0.97,
    "more_alike": {
-    "reference": "search-records-empty",
-    "score": 0.9758
+    "reference": "service-fire-sprinkler",
+    "score": 0.9409
    },
    "unscored_reason": null,
    "rows": [
@@ -485,16 +485,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 124,
+     "candidate": 128,
      "reference": 104,
-     "agree": 0.8387
+     "agree": 0.8125
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1084,
+     "candidate": 813,
      "reference": 1011,
-     "agree": 0.9327
+     "agree": 0.8042
     },
     {
      "key": "cards",
@@ -564,9 +564,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -585,20 +585,20 @@
    ],
    "shots": {
     "reference": "source-shots/account-inspections.jpg",
-    "candidate": "candidate-shots/account-inspections.jpg"
+    "candidate": "candidate-shots/account-inspections-7970c14152324ae44022281792ff916f6ac79780b00e08fc6fbcdc35bd110039.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/inspections",
-    "candidate": "http://127.0.0.1:41973/dashboard/inspections"
+    "candidate": "http://127.0.0.1:33439/dashboard/inspections"
    }
   },
   "account-messages": {
-   "score": 0.9524,
-   "similarity": 0.9238,
+   "score": 0.923,
+   "similarity": 0.8953,
    "ceiling": 0.97,
    "more_alike": {
-    "reference": "search-records-empty",
-    "score": 0.9758
+    "reference": "service-fire-sprinkler",
+    "score": 0.9669
    },
    "unscored_reason": null,
    "rows": [
@@ -633,16 +633,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 124,
+     "candidate": 128,
      "reference": 104,
-     "agree": 0.8387
+     "agree": 0.8125
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1084,
+     "candidate": 883,
      "reference": 1011,
-     "agree": 0.9327
+     "agree": 0.8734
     },
     {
      "key": "cards",
@@ -712,9 +712,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -733,20 +733,20 @@
    ],
    "shots": {
     "reference": "source-shots/account-messages.jpg",
-    "candidate": "candidate-shots/account-messages.jpg"
+    "candidate": "candidate-shots/account-messages-160fb7003392414776202c5dd1ea89254975f482b6a7395d30c4d06c98e53ab7.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/messages",
-    "candidate": "http://127.0.0.1:41973/dashboard/messages"
+    "candidate": "http://127.0.0.1:33439/dashboard/messages"
    }
   },
   "account-payments": {
-   "score": 0.9524,
-   "similarity": 0.9238,
+   "score": 0.8975,
+   "similarity": 0.8706,
    "ceiling": 0.97,
    "more_alike": {
-    "reference": "search-records-empty",
-    "score": 0.9758
+    "reference": "service-fire-sprinkler",
+    "score": 0.9391
    },
    "unscored_reason": null,
    "rows": [
@@ -781,16 +781,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 124,
+     "candidate": 128,
      "reference": 104,
-     "agree": 0.8387
+     "agree": 0.8125
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1084,
+     "candidate": 808,
      "reference": 1011,
-     "agree": 0.9327
+     "agree": 0.7992
     },
     {
      "key": "cards",
@@ -860,9 +860,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -881,18 +881,21 @@
    ],
    "shots": {
     "reference": "source-shots/account-payments.jpg",
-    "candidate": "candidate-shots/account-payments.jpg"
+    "candidate": "candidate-shots/account-payments-d1870acaf0cd966cdcb39b12c69d4057b071e70c9f18d6db7ff1bafa03ed84f5.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/payments",
-    "candidate": "http://127.0.0.1:41973/dashboard/payments"
+    "candidate": "http://127.0.0.1:33439/dashboard/payments"
    }
   },
   "account-profile": {
-   "score": 0.9854,
-   "similarity": 0.9558,
+   "score": 0.9268,
+   "similarity": 0.899,
    "ceiling": 0.97,
-   "more_alike": null,
+   "more_alike": {
+    "reference": "search-records-result",
+    "score": 0.9478
+   },
    "unscored_reason": null,
    "rows": [
     {
@@ -926,16 +929,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 124,
+     "candidate": 148,
      "reference": 104,
-     "agree": 0.8387
+     "agree": 0.7027
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1084,
+     "candidate": 828,
      "reference": 1065,
-     "agree": 0.9825
+     "agree": 0.7775
     },
     {
      "key": "cards",
@@ -1005,9 +1008,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -1026,20 +1029,20 @@
    ],
    "shots": {
     "reference": "source-shots/account-profile.jpg",
-    "candidate": "candidate-shots/account-profile.jpg"
+    "candidate": "candidate-shots/account-profile-64ca4b569c2e80613692bd013ac0dab4b0ea7750fd92c6e96f6c429330d29514.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/profile",
-    "candidate": "http://127.0.0.1:41973/dashboard/profile"
+    "candidate": "http://127.0.0.1:33439/dashboard/profile"
    }
   },
   "account-projects": {
-   "score": 0.9524,
-   "similarity": 0.9238,
+   "score": 0.8955,
+   "similarity": 0.8686,
    "ceiling": 0.97,
    "more_alike": {
-    "reference": "search-records-empty",
-    "score": 0.9758
+    "reference": "service-fire-sprinkler",
+    "score": 0.9368
    },
    "unscored_reason": null,
    "rows": [
@@ -1074,16 +1077,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 124,
+     "candidate": 128,
      "reference": 104,
-     "agree": 0.8387
+     "agree": 0.8125
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1084,
+     "candidate": 802,
      "reference": 1011,
-     "agree": 0.9327
+     "agree": 0.7933
     },
     {
      "key": "cards",
@@ -1153,9 +1156,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -1174,20 +1177,20 @@
    ],
    "shots": {
     "reference": "source-shots/account-projects.jpg",
-    "candidate": "candidate-shots/account-projects.jpg"
+    "candidate": "candidate-shots/account-projects-37f270f3bf1286e11ce5a8148b2c7775e16ea2f86c852e8b12462871fd0530ec.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/dashboard/projects",
-    "candidate": "http://127.0.0.1:41973/dashboard/projects"
+    "candidate": "http://127.0.0.1:33439/dashboard/projects"
    }
   },
   "claim": {
-   "score": 0.5421,
-   "similarity": 0.5258,
+   "score": 0.2577,
+   "similarity": 0.25,
    "ceiling": 0.97,
    "more_alike": {
     "reference": "service-fire-sprinkler",
-    "score": 0.7919
+    "score": 0.3436
    },
    "unscored_reason": null,
    "rows": [
@@ -1222,16 +1225,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 372,
+     "candidate": null,
      "reference": 104,
-     "agree": 0.2796
+     "agree": 0.0
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 836,
+     "candidate": null,
      "reference": 1015,
-     "agree": 0.8236
+     "agree": 0.0
     },
     {
      "key": "cards",
@@ -1301,9 +1304,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -1322,16 +1325,16 @@
    ],
    "shots": {
     "reference": "source-shots/claim.jpg",
-    "candidate": "candidate-shots/claim.jpg"
+    "candidate": "candidate-shots/claim-dd1b3c312cf7d816130354452e9629ce39355b0c534129dd26a08cd9a4502ede.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/claimRecord",
-    "candidate": "http://127.0.0.1:41973/claimRecord"
+    "candidate": "http://127.0.0.1:33439/claimRecord"
    }
   },
   "department-dbi": {
-   "score": 0.7821,
-   "similarity": 0.7586,
+   "score": 0.7802,
+   "similarity": 0.7568,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -1374,9 +1377,9 @@
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 655,
+     "candidate": 642,
      "reference": 1011,
-     "agree": 0.6479
+     "agree": 0.635
     },
     {
      "key": "cards",
@@ -1423,7 +1426,7 @@
     {
      "key": "pictures",
      "label": "picture share",
-     "candidate": 0.118,
+     "candidate": 0.123,
      "reference": null,
      "agree": 0.0
     }
@@ -1446,9 +1449,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -1467,16 +1470,16 @@
    ],
    "shots": {
     "reference": "source-shots/department-dbi.jpg",
-    "candidate": "candidate-shots/department-dbi.jpg"
+    "candidate": "candidate-shots/department-dbi-e56253b89d5e7c4072b159a6733efe07813ed586e9efd22c5bb34722e5a1982a.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082",
-    "candidate": "http://127.0.0.1:41973/categories/1082"
+    "candidate": "http://127.0.0.1:33439/categories/1082"
    }
   },
   "department-electrical": {
-   "score": 0.7803,
-   "similarity": 0.7569,
+   "score": 0.7802,
+   "similarity": 0.7568,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -1519,9 +1522,9 @@
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 643,
+     "candidate": 642,
      "reference": 1011,
-     "agree": 0.636
+     "agree": 0.635
     },
     {
      "key": "cards",
@@ -1568,7 +1571,7 @@
     {
      "key": "pictures",
      "label": "picture share",
-     "candidate": 0.141,
+     "candidate": 0.143,
      "reference": null,
      "agree": 0.0
     }
@@ -1591,9 +1594,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -1612,18 +1615,166 @@
    ],
    "shots": {
     "reference": "source-shots/department-electrical.jpg",
-    "candidate": "candidate-shots/department-electrical.jpg"
+    "candidate": "candidate-shots/department-electrical-942d041b9edf11398471563d65d3dfd30f16c95908ecd9ef21ee75746ad6c380.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087",
-    "candidate": "http://127.0.0.1:41973/categories/1087"
+    "candidate": "http://127.0.0.1:33439/categories/1087"
    }
   },
   "department-events": {
-   "score": 0.5927,
-   "similarity": 0.5749,
+   "score": 0.2577,
+   "similarity": 0.25,
    "ceiling": 0.97,
    "more_alike": null,
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 232,
+     "reference": 232,
+     "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": null,
+     "reference": 104,
+     "agree": 0.0
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": null,
+     "reference": 1015,
+     "agree": 0.0
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": 0.173,
+     "reference": null,
+     "agree": 0.0
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 40,
+     "reference": 20,
+     "agree": 0.5
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/department-events.jpg",
+    "candidate": "candidate-shots/department-events-0cd3a944fa7e60d355253c366e8c9512550878e9744879a23a572a5529689ffd.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1083",
+    "candidate": "http://127.0.0.1:33439/categories/1083"
+   }
+  },
+  "department-fire": {
+   "score": 0.636,
+   "similarity": 0.6169,
+   "ceiling": 0.97,
+   "more_alike": {
+    "reference": "location-records",
+    "score": 0.7018
+   },
    "unscored_reason": null,
    "rows": [
     {
@@ -1665,153 +1816,8 @@
      "key": "content_w",
      "label": "content width",
      "candidate": 647,
-     "reference": 1015,
-     "agree": 0.6374
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": 0.167,
-     "reference": null,
-     "agree": 0.0
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 40,
-     "reference": 20,
-     "agree": 0.5
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/department-events.jpg",
-    "candidate": "candidate-shots/department-events.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1083",
-    "candidate": "http://127.0.0.1:41973/categories/1083"
-   }
-  },
-  "department-fire": {
-   "score": 0.7848,
-   "similarity": 0.7613,
-   "ceiling": 0.97,
-   "more_alike": null,
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 232,
-     "reference": 232,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 157,
-     "reference": 104,
-     "agree": 0.6624
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 674,
      "reference": 1011,
-     "agree": 0.6667
+     "agree": 0.64
     },
     {
      "key": "cards",
@@ -1844,21 +1850,21 @@
     {
      "key": "row_h",
      "label": "list row height",
-     "candidate": 93,
+     "candidate": 48,
      "reference": 93,
-     "agree": 1.0
+     "agree": 0.5161
     },
     {
      "key": "row_cells",
      "label": "cells per row",
-     "candidate": 2,
+     "candidate": 1,
      "reference": 2,
-     "agree": 1.0
+     "agree": 0.5
     },
     {
      "key": "pictures",
      "label": "picture share",
-     "candidate": 0.141,
+     "candidate": 0.138,
      "reference": null,
      "agree": 0.0
     }
@@ -1881,9 +1887,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -1902,16 +1908,16 @@
    ],
    "shots": {
     "reference": "source-shots/department-fire.jpg",
-    "candidate": "candidate-shots/department-fire.jpg"
+    "candidate": "candidate-shots/department-fire-23b87cb8539ddc02941006ff93a31c367cc8301a19fde0ae8573f942fb4d354d.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081",
-    "candidate": "http://127.0.0.1:41973/categories/1081"
+    "candidate": "http://127.0.0.1:33439/categories/1081"
    }
   },
   "department-plumbing": {
-   "score": 0.5984,
-   "similarity": 0.5804,
+   "score": 0.2577,
+   "similarity": 0.25,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -1947,16 +1953,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 157,
+     "candidate": null,
      "reference": 104,
-     "agree": 0.6624
+     "agree": 0.0
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 669,
+     "candidate": null,
      "reference": 1015,
-     "agree": 0.6591
+     "agree": 0.0
     },
     {
      "key": "cards",
@@ -2026,9 +2032,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -2047,16 +2053,16 @@
    ],
    "shots": {
     "reference": "source-shots/department-plumbing.jpg",
-    "candidate": "candidate-shots/department-plumbing.jpg"
+    "candidate": "candidate-shots/department-plumbing-02ea6609f3eb713659cd4cfb8ee98933167a409aa1e027c4f640f119e02954ba.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1088",
-    "candidate": "http://127.0.0.1:41973/categories/1088"
+    "candidate": "http://127.0.0.1:33439/categories/1088"
    }
   },
   "home": {
-   "score": 0.8353,
-   "similarity": 0.8102,
+   "score": 0.8413,
+   "similarity": 0.8161,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -2099,9 +2105,9 @@
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1073,
+     "candidate": 1028,
      "reference": 1015,
-     "agree": 0.9459
+     "agree": 0.9874
     },
     {
      "key": "cards",
@@ -2148,7 +2154,7 @@
     {
      "key": "pictures",
      "label": "picture share",
-     "candidate": 0.127,
+     "candidate": 0.117,
      "reference": null,
      "agree": 0.0
     }
@@ -2171,9 +2177,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -2185,27 +2191,27 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 41,
+     "candidate": 40,
      "reference": 20,
-     "agree": 0.4878
+     "agree": 0.5
     }
    ],
    "shots": {
     "reference": "source-shots/home.jpg",
-    "candidate": "candidate-shots/home.jpg"
+    "candidate": "candidate-shots/home-4ea140588150773ce3aace786aeef7f4049ce100fa649c94fbbddb960f1da942.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/",
-    "candidate": "http://127.0.0.1:41973/"
+    "candidate": "http://127.0.0.1:33439/"
    }
   },
   "location-details": {
-   "score": 0.5725,
-   "similarity": 0.5553,
+   "score": 0.5601,
+   "similarity": 0.5433,
    "ceiling": 0.97,
    "more_alike": {
     "reference": "search-records-empty",
-    "score": 0.7541
+    "score": 0.7675
    },
    "unscored_reason": null,
    "rows": [
@@ -2247,9 +2253,9 @@
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1096,
+     "candidate": 1038,
      "reference": 1065,
-     "agree": 0.9717
+     "agree": 0.9746
     },
     {
      "key": "cards",
@@ -2296,9 +2302,9 @@
     {
      "key": "pictures",
      "label": "picture share",
-     "candidate": 0.228,
+     "candidate": 0.25,
      "reference": 0.225,
-     "agree": 0.9868
+     "agree": 0.9
     }
    ],
    "style": [
@@ -2319,9 +2325,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -2333,23 +2339,23 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 39,
+     "candidate": 20,
      "reference": 20,
-     "agree": 0.5128
+     "agree": 1.0
     }
    ],
    "shots": {
     "reference": "source-shots/location-details.jpg",
-    "candidate": "candidate-shots/location-details.jpg"
+    "candidate": "candidate-shots/location-details-ae6ee6b042226c27661162a057bf34e5baeee3ed15dce088eeab1dba6b30b49f.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/locations/256665",
-    "candidate": "http://127.0.0.1:41973/locations/27710?tab=details"
+    "candidate": "http://127.0.0.1:33439/locations/27710?tab=details"
    }
   },
   "location-records": {
-   "score": 0.9118,
-   "similarity": 0.8844,
+   "score": 1.0,
+   "similarity": 0.9949,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -2385,16 +2391,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 116,
+     "candidate": 452,
      "reference": 444,
-     "agree": 0.2613
+     "agree": 0.9823
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 664,
+     "candidate": 686,
      "reference": 684,
-     "agree": 0.9708
+     "agree": 0.9971
     },
     {
      "key": "cards",
@@ -2420,9 +2426,9 @@
     {
      "key": "row_w",
      "label": "list row width",
-     "candidate": 758,
+     "candidate": 738,
      "reference": 738,
-     "agree": 0.9736
+     "agree": 1.0
     },
     {
      "key": "row_h",
@@ -2464,9 +2470,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -2478,27 +2484,27 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 39,
+     "candidate": 20,
      "reference": 20,
-     "agree": 0.5128
+     "agree": 1.0
     }
    ],
    "shots": {
     "reference": "source-shots/location-records.jpg",
-    "candidate": "candidate-shots/location-records.jpg"
+    "candidate": "candidate-shots/location-records-057d0a073c19aff00ea3fc07bfe8983c1c762ff6edf8e492f24a86f0d5670685.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/locations/256665",
-    "candidate": "http://127.0.0.1:41973/locations/27710"
+    "candidate": "http://127.0.0.1:33439/locations/27710"
    }
   },
   "record-detail": {
-   "score": 0.6802,
-   "similarity": 0.6598,
+   "score": 0.6951,
+   "similarity": 0.6742,
    "ceiling": 0.97,
    "more_alike": {
     "reference": "record-files",
-    "score": 0.6812
+    "score": 0.6961
    },
    "unscored_reason": null,
    "rows": [
@@ -2540,9 +2546,9 @@
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1096,
+     "candidate": 1035,
      "reference": 1017,
-     "agree": 0.9279
+     "agree": 0.9826
     },
     {
      "key": "cards",
@@ -2554,16 +2560,16 @@
     {
      "key": "card_w",
      "label": "card width",
-     "candidate": 285,
+     "candidate": 275,
      "reference": 245,
-     "agree": 0.8596
+     "agree": 0.8909
     },
     {
      "key": "card_h",
      "label": "card height",
-     "candidate": 81,
+     "candidate": 86,
      "reference": 86,
-     "agree": 0.9419
+     "agree": 1.0
     },
     {
      "key": "row_w",
@@ -2612,9 +2618,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -2633,16 +2639,16 @@
    ],
    "shots": {
     "reference": "source-shots/record-detail.jpg",
-    "candidate": "candidate-shots/record-detail.jpg"
+    "candidate": "candidate-shots/record-detail-af4a500609bb9bf26488e3d424d7dd5e3b618268dd21edc9c726a0596b5534f4.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/records/27710",
-    "candidate": "http://127.0.0.1:41973/records/27710"
+    "candidate": "http://127.0.0.1:33439/records/27710"
    }
   },
   "record-files": {
-   "score": 0.6923,
-   "similarity": 0.6715,
+   "score": 0.7021,
+   "similarity": 0.681,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -2685,9 +2691,9 @@
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1033,
+     "candidate": 1027,
      "reference": 1017,
-     "agree": 0.9845
+     "agree": 0.9903
     },
     {
      "key": "cards",
@@ -2699,16 +2705,16 @@
     {
      "key": "card_w",
      "label": "card width",
-     "candidate": 285,
+     "candidate": 275,
      "reference": 245,
-     "agree": 0.8596
+     "agree": 0.8909
     },
     {
      "key": "card_h",
      "label": "card height",
-     "candidate": 81,
+     "candidate": 86,
      "reference": 86,
-     "agree": 0.9419
+     "agree": 1.0
     },
     {
      "key": "row_w",
@@ -2757,9 +2763,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -2778,16 +2784,16 @@
    ],
    "shots": {
     "reference": null,
-    "candidate": "candidate-shots/record-files.jpg"
+    "candidate": "candidate-shots/record-files-e4758f060b77d1a6adb3af80deddaebec64ee481515677e3df70ffd44555362e.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/records/27710",
-    "candidate": "http://127.0.0.1:41973/records/27710?tab=files"
+    "candidate": "http://127.0.0.1:33439/records/27710?tab=files"
    }
   },
   "search-locations-empty": {
-   "score": 1.0,
-   "similarity": 0.9754,
+   "score": 0.9943,
+   "similarity": 0.9645,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -2830,9 +2836,9 @@
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1096,
+     "candidate": 907,
      "reference": 1015,
-     "agree": 0.9261
+     "agree": 0.8936
     },
     {
      "key": "cards",
@@ -2902,9 +2908,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -2923,16 +2929,16 @@
    ],
    "shots": {
     "reference": "source-shots/search-locations-empty.jpg",
-    "candidate": "candidate-shots/search-locations-empty.jpg"
+    "candidate": "candidate-shots/search-locations-empty-528f4f3fa6ebc57df5b545bb0b7139fc3d1a4075df0a1c2bac13b18fb9814323.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/search",
-    "candidate": "http://127.0.0.1:41973/search"
+    "candidate": "http://127.0.0.1:33439/search"
    }
   },
   "search-records-empty": {
-   "score": 1.0,
-   "similarity": 0.9754,
+   "score": 0.3436,
+   "similarity": 0.3333,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -2968,16 +2974,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 112,
+     "candidate": null,
      "reference": 112,
-     "agree": 1.0
+     "agree": 0.0
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 1096,
+     "candidate": null,
      "reference": 1015,
-     "agree": 0.9261
+     "agree": 0.0
     },
     {
      "key": "cards",
@@ -3047,9 +3053,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -3068,16 +3074,16 @@
    ],
    "shots": {
     "reference": "source-shots/search-records-empty.jpg",
-    "candidate": "candidate-shots/search-records-empty.jpg"
+    "candidate": "candidate-shots/search-records-empty-e38a90fc57282806bf02be3447f9f29bb7c0b6d2f83f823c59ac8b4bfea51b6d.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/search",
-    "candidate": "http://127.0.0.1:41973/search?mode=records"
+    "candidate": "http://127.0.0.1:33439/search?mode=records"
    }
   },
   "search-records-result": {
-   "score": 0.847,
-   "similarity": 0.8216,
+   "score": 0.8411,
+   "similarity": 0.8159,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -3120,9 +3126,9 @@
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 475,
+     "candidate": 443,
      "reference": 925,
-     "agree": 0.5135
+     "agree": 0.4789
     },
     {
      "key": "cards",
@@ -3192,9 +3198,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -3213,756 +3219,16 @@
    ],
    "shots": {
     "reference": "source-shots/search-records-result.jpg",
-    "candidate": "candidate-shots/search-records-result.jpg"
+    "candidate": "candidate-shots/search-records-result-4c3f2a916b4b3df1aa166ed841a4cda9a3262c28b7ee7a83f24af29e62391de0.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/search",
-    "candidate": "http://127.0.0.1:41973/search?mode=records"
+    "candidate": "http://127.0.0.1:33439/search?mode=records"
    }
   },
   "service-contractor": {
-   "score": 0.8452,
-   "similarity": 0.8198,
-   "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-solar",
-    "score": 0.9231
-   },
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 70,
-     "reference": 70,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 157,
-     "reference": 104,
-     "agree": 0.6624
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 1051,
-     "reference": 1011,
-     "agree": 0.9619
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": 548,
-     "reference": 588,
-     "agree": 0.932
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": 25,
-     "reference": 69,
-     "agree": 0.3623
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": 1,
-     "reference": 1,
-     "agree": 1.0
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 28,
-     "reference": 20,
-     "agree": 0.7143
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/service-contractor.jpg",
-    "candidate": "candidate-shots/service-contractor.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6470",
-    "candidate": "http://127.0.0.1:41973/categories/1082/record-types/6470"
-   }
-  },
-  "service-doors": {
-   "score": 0.8263,
-   "similarity": 0.8015,
-   "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-solar",
-    "score": 0.9231
-   },
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 70,
-     "reference": 70,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 157,
-     "reference": 149,
-     "agree": 0.949
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 1051,
-     "reference": 858,
-     "agree": 0.8164
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": 548,
-     "reference": 548,
-     "agree": 1.0
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": 25,
-     "reference": 46,
-     "agree": 0.5435
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": 1,
-     "reference": 2,
-     "agree": 0.5
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 28,
-     "reference": 20,
-     "agree": 0.7143
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/service-doors.jpg",
-    "candidate": "candidate-shots/service-doors.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6434",
-    "candidate": "http://127.0.0.1:41973/categories/1082/record-types/6434"
-   }
-  },
-  "service-electrical": {
-   "score": 0.7658,
-   "similarity": 0.7428,
-   "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-solar",
-    "score": 0.9231
-   },
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 70,
-     "reference": 70,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 157,
-     "reference": 149,
-     "agree": 0.949
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 1051,
-     "reference": 925,
-     "agree": 0.8801
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": 548,
-     "reference": 588,
-     "agree": 0.932
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": 25,
-     "reference": 69,
-     "agree": 0.3623
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": 1,
-     "reference": 3,
-     "agree": 0.3333
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 28,
-     "reference": 20,
-     "agree": 0.7143
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/service-electrical.jpg",
-    "candidate": "candidate-shots/service-electrical.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087/record-types/6474",
-    "candidate": "http://127.0.0.1:41973/categories/1087/record-types/6474"
-   }
-  },
-  "service-electrical-nonaddress": {
-   "score": 0.9019,
-   "similarity": 0.8748,
-   "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-fire-sprinkler",
-    "score": 0.9722
-   },
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 70,
-     "reference": 70,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 157,
-     "reference": 104,
-     "agree": 0.6624
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 1051,
-     "reference": 1011,
-     "agree": 0.9619
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 28,
-     "reference": 20,
-     "agree": 0.7143
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/service-electrical-nonaddress.jpg",
-    "candidate": "candidate-shots/service-electrical-nonaddress.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087/record-types/6476",
-    "candidate": "http://127.0.0.1:41973/categories/1087/record-types/6476"
-   }
-  },
-  "service-event": {
-   "score": 0.8763,
-   "similarity": 0.85,
-   "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-solar",
-    "score": 0.9231
-   },
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 70,
-     "reference": 70,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 157,
-     "reference": 104,
-     "agree": 0.6624
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 1051,
-     "reference": 1011,
-     "agree": 0.9619
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": 548,
-     "reference": 588,
-     "agree": 0.932
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": 25,
-     "reference": 46,
-     "agree": 0.5435
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": 1,
-     "reference": 1,
-     "agree": 1.0
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 28,
-     "reference": 20,
-     "agree": 0.7143
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/service-event.jpg",
-    "candidate": "candidate-shots/service-event.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1083/record-types/6432",
-    "candidate": "http://127.0.0.1:41973/categories/1083/record-types/6432"
-   }
-  },
-  "service-fire-alarm": {
-   "score": 0.9827,
-   "similarity": 0.9532,
+   "score": 0.9374,
+   "similarity": 0.9093,
    "ceiling": 0.97,
    "more_alike": null,
    "unscored_reason": null,
@@ -3998,1040 +3264,16 @@
     {
      "key": "content_x",
      "label": "content starts at",
-     "candidate": 104,
+     "candidate": 164,
      "reference": 104,
-     "agree": 1.0
+     "agree": 0.6341
     },
     {
      "key": "content_w",
      "label": "content width",
-     "candidate": 869,
+     "candidate": 859,
      "reference": 1011,
-     "agree": 0.8595
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 20,
-     "reference": 20,
-     "agree": 1.0
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/service-fire-alarm.jpg",
-    "candidate": "candidate-shots/service-fire-alarm.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081/record-types/6430",
-    "candidate": "http://127.0.0.1:41973/categories/1081/record-types/6430"
-   }
-  },
-  "service-fire-sprinkler": {
-   "score": 0.9926,
-   "similarity": 0.9628,
-   "ceiling": 0.97,
-   "more_alike": null,
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 70,
-     "reference": 70,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 157,
-     "reference": 149,
-     "agree": 0.949
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 869,
-     "reference": 925,
-     "agree": 0.9395
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 20,
-     "reference": 20,
-     "agree": 1.0
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/service-fire-sprinkler.jpg",
-    "candidate": "candidate-shots/service-fire-sprinkler.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081/record-types/6431",
-    "candidate": "http://127.0.0.1:41973/categories/1081/record-types/6431"
-   }
-  },
-  "service-kitchen": {
-   "score": 0.7944,
-   "similarity": 0.7706,
-   "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-solar",
-    "score": 0.9231
-   },
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 70,
-     "reference": 70,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 157,
-     "reference": 149,
-     "agree": 0.949
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 1051,
-     "reference": 925,
-     "agree": 0.8801
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": 548,
-     "reference": 588,
-     "agree": 0.932
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": 25,
-     "reference": 69,
-     "agree": 0.3623
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": 1,
-     "reference": 2,
-     "agree": 0.5
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 28,
-     "reference": 20,
-     "agree": 0.7143
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/service-kitchen.jpg",
-    "candidate": "candidate-shots/service-kitchen.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6477",
-    "candidate": "http://127.0.0.1:41973/categories/1082/record-types/6477"
-   }
-  },
-  "service-plumbing": {
-   "score": 0.7658,
-   "similarity": 0.7428,
-   "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-solar",
-    "score": 0.9231
-   },
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 70,
-     "reference": 70,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 157,
-     "reference": 149,
-     "agree": 0.949
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 1051,
-     "reference": 925,
-     "agree": 0.8801
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": 548,
-     "reference": 588,
-     "agree": 0.932
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": 25,
-     "reference": 69,
-     "agree": 0.3623
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": 1,
-     "reference": 3,
-     "agree": 0.3333
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 28,
-     "reference": 20,
-     "agree": 0.7143
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/service-plumbing.jpg",
-    "candidate": "candidate-shots/service-plumbing.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1088/record-types/6475",
-    "candidate": "http://127.0.0.1:41973/categories/1088/record-types/6475"
-   }
-  },
-  "service-reroof": {
-   "score": 0.9231,
-   "similarity": 0.8954,
-   "ceiling": 0.97,
-   "more_alike": null,
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 70,
-     "reference": 70,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 157,
-     "reference": 149,
-     "agree": 0.949
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 1051,
-     "reference": 925,
-     "agree": 0.8801
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": 548,
-     "reference": 548,
-     "agree": 1.0
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": 25,
-     "reference": 46,
-     "agree": 0.5435
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": 1,
-     "reference": 1,
-     "agree": 1.0
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 28,
-     "reference": 20,
-     "agree": 0.7143
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/service-reroof.jpg",
-    "candidate": "candidate-shots/service-reroof.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6472",
-    "candidate": "http://127.0.0.1:41973/categories/1082/record-types/6472"
-   }
-  },
-  "service-sign": {
-   "score": 0.8146,
-   "similarity": 0.7902,
-   "ceiling": 0.97,
-   "more_alike": {
-    "reference": "service-solar",
-    "score": 0.9231
-   },
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 70,
-     "reference": 70,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 157,
-     "reference": 149,
-     "agree": 0.949
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 1051,
-     "reference": 858,
-     "agree": 0.8164
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": 548,
-     "reference": 588,
-     "agree": 0.932
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": 25,
-     "reference": 46,
-     "agree": 0.5435
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": 1,
-     "reference": 2,
-     "agree": 0.5
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 28,
-     "reference": 20,
-     "agree": 0.7143
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/service-sign.jpg",
-    "candidate": "candidate-shots/service-sign.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6473",
-    "candidate": "http://127.0.0.1:41973/categories/1082/record-types/6473"
-   }
-  },
-  "service-solar": {
-   "score": 0.9231,
-   "similarity": 0.8954,
-   "ceiling": 0.97,
-   "more_alike": null,
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 70,
-     "reference": 70,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 157,
-     "reference": 149,
-     "agree": 0.949
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 1051,
-     "reference": 925,
-     "agree": 0.8801
-    },
-    {
-     "key": "cards",
-     "label": "cards across",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_w",
-     "label": "card width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "card_h",
-     "label": "card height",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "row_w",
-     "label": "list row width",
-     "candidate": 548,
-     "reference": 548,
-     "agree": 1.0
-    },
-    {
-     "key": "row_h",
-     "label": "list row height",
-     "candidate": 25,
-     "reference": 46,
-     "agree": 0.5435
-    },
-    {
-     "key": "row_cells",
-     "label": "cells per row",
-     "candidate": 1,
-     "reference": 1,
-     "agree": 1.0
-    },
-    {
-     "key": "pictures",
-     "label": "picture share",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    }
-   ],
-   "style": [
-    {
-     "key": "top_bg",
-     "label": "top bar colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "page_bg",
-     "label": "page colour",
-     "candidate": "rgb(255, 255, 255)",
-     "reference": "rgb(255, 255, 255)",
-     "agree": 1.0
-    },
-    {
-     "key": "text",
-     "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
-     "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
-    },
-    {
-     "key": "body_px",
-     "label": "body text size",
-     "candidate": 16,
-     "reference": 16,
-     "agree": 1.0
-    },
-    {
-     "key": "heading_px",
-     "label": "heading size",
-     "candidate": 28,
-     "reference": 20,
-     "agree": 0.7143
-    }
-   ],
-   "shots": {
-    "reference": "source-shots/service-solar.jpg",
-    "candidate": "candidate-shots/service-solar.jpg"
-   },
-   "urls": {
-    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087/record-types/6532",
-    "candidate": "http://127.0.0.1:41973/categories/1087/record-types/6532"
-   }
-  },
-  "service-water": {
-   "score": 0.9996,
-   "similarity": 0.9696,
-   "ceiling": 0.97,
-   "more_alike": null,
-   "unscored_reason": null,
-   "rows": [
-    {
-     "key": "top_h",
-     "label": "top bar height",
-     "candidate": 70,
-     "reference": 70,
-     "agree": 1.0
-    },
-    {
-     "key": "side_w",
-     "label": "side rail width",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "cols",
-     "label": "columns",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "col_w",
-     "label": "widest column",
-     "candidate": null,
-     "reference": null,
-     "agree": null
-    },
-    {
-     "key": "content_x",
-     "label": "content starts at",
-     "candidate": 104,
-     "reference": 104,
-     "agree": 1.0
-    },
-    {
-     "key": "content_w",
-     "label": "content width",
-     "candidate": 869,
-     "reference": 1011,
-     "agree": 0.8595
+     "agree": 0.8497
     },
     {
      "key": "cards",
@@ -5064,9 +3306,9 @@
     {
      "key": "row_h",
      "label": "list row height",
-     "candidate": 48,
-     "reference": 46,
-     "agree": 0.9583
+     "candidate": 71,
+     "reference": 69,
+     "agree": 0.9718
     },
     {
      "key": "row_cells",
@@ -5101,9 +3343,9 @@
     {
      "key": "text",
      "label": "text colour",
-     "candidate": "rgb(36, 40, 45)",
+     "candidate": "rgb(51, 51, 51)",
      "reference": "rgb(51, 51, 51)",
-     "agree": 0.9557
+     "agree": 1.0
     },
     {
      "key": "body_px",
@@ -5115,25 +3357,1789 @@
     {
      "key": "heading_px",
      "label": "heading size",
-     "candidate": 20,
+     "candidate": 28,
      "reference": 20,
+     "agree": 0.7143
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/service-contractor.jpg",
+    "candidate": "candidate-shots/service-contractor-ffb3a27a1f556c23e5f6ef031eb871f7a5e2a68831c52a7a882de6dac1ef171e.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6470",
+    "candidate": "http://127.0.0.1:33439/categories/1082/record-types/6470"
+   }
+  },
+  "service-doors": {
+   "score": 0.8176,
+   "similarity": 0.7931,
+   "ceiling": 0.97,
+   "more_alike": {
+    "reference": "service-kitchen",
+    "score": 0.8415
+   },
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 70,
+     "reference": 70,
      "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": 164,
+     "reference": 149,
+     "agree": 0.9085
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": 581,
+     "reference": 858,
+     "agree": 0.6772
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": 588,
+     "reference": 548,
+     "agree": 0.932
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": 191,
+     "reference": 46,
+     "agree": 0.2408
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": 2,
+     "reference": 2,
+     "agree": 1.0
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 28,
+     "reference": 20,
+     "agree": 0.7143
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/service-doors.jpg",
+    "candidate": "candidate-shots/service-doors-832cce757cc2c38ce68f0ce5d97ec0437e4e12ca38c0cc4f169e84cc91878a8a.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6434",
+    "candidate": "http://127.0.0.1:33439/categories/1082/record-types/6434"
+   }
+  },
+  "service-electrical": {
+   "score": 0.8896,
+   "similarity": 0.8629,
+   "ceiling": 0.97,
+   "more_alike": {
+    "reference": "service-kitchen",
+    "score": 0.9468
+   },
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 70,
+     "reference": 70,
+     "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": 164,
+     "reference": 149,
+     "agree": 0.9085
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": 583,
+     "reference": 925,
+     "agree": 0.6303
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": 588,
+     "reference": 588,
+     "agree": 1.0
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": 71,
+     "reference": 69,
+     "agree": 0.9718
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": 2,
+     "reference": 3,
+     "agree": 0.6667
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 28,
+     "reference": 20,
+     "agree": 0.7143
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/service-electrical.jpg",
+    "candidate": "candidate-shots/service-electrical-c540530756dc085b177ffd7af8990f4dec1667c03f754d99d5eb459e0275dae0.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087/record-types/6474",
+    "candidate": "http://127.0.0.1:33439/categories/1087/record-types/6474"
+   }
+  },
+  "service-electrical-nonaddress": {
+   "score": 0.8535,
+   "similarity": 0.8279,
+   "ceiling": 0.97,
+   "more_alike": {
+    "reference": "service-fire-sprinkler",
+    "score": 0.9749
+   },
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 70,
+     "reference": 70,
+     "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": 164,
+     "reference": 104,
+     "agree": 0.6341
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": 859,
+     "reference": 1011,
+     "agree": 0.8497
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 28,
+     "reference": 20,
+     "agree": 0.7143
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/service-electrical-nonaddress.jpg",
+    "candidate": "candidate-shots/service-electrical-nonaddress-c59fa9810432670cec06fff6d88e914ef3ed989f5ea4f8baab3eb9742d3c397b.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087/record-types/6476",
+    "candidate": "http://127.0.0.1:33439/categories/1087/record-types/6476"
+   }
+  },
+  "service-event": {
+   "score": 0.6836,
+   "similarity": 0.6631,
+   "ceiling": 0.97,
+   "more_alike": null,
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 70,
+     "reference": 70,
+     "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": null,
+     "reference": 104,
+     "agree": 0.0
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": null,
+     "reference": 1011,
+     "agree": 0.0
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": 588,
+     "reference": 588,
+     "agree": 1.0
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": 47,
+     "reference": 46,
+     "agree": 0.9787
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": 1,
+     "reference": 1,
+     "agree": 1.0
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 28,
+     "reference": 20,
+     "agree": 0.7143
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/service-event.jpg",
+    "candidate": "candidate-shots/service-event-748c336754294f2ffc7abf4a19d1598cc367b7b38bf71790181da1898d48d1fa.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1083/record-types/6432",
+    "candidate": "http://127.0.0.1:33439/categories/1083/record-types/6432"
+   }
+  },
+  "service-fire-alarm": {
+   "score": 0.7597,
+   "similarity": 0.7369,
+   "ceiling": 0.97,
+   "more_alike": {
+    "reference": "service-fire-sprinkler",
+    "score": 0.8725
+   },
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 70,
+     "reference": 70,
+     "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": 164,
+     "reference": 104,
+     "agree": 0.6341
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": 583,
+     "reference": 1011,
+     "agree": 0.5767
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 28,
+     "reference": 20,
+     "agree": 0.7143
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/service-fire-alarm.jpg",
+    "candidate": "candidate-shots/service-fire-alarm-017ebf0e93fee74309ca88a22b6d5c98b86de978bc3f7d1b37d20c09e7e484a4.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081/record-types/6430",
+    "candidate": "http://127.0.0.1:33439/categories/1081/record-types/6430"
+   }
+  },
+  "service-fire-sprinkler": {
+   "score": 0.8725,
+   "similarity": 0.8463,
+   "ceiling": 0.97,
+   "more_alike": null,
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 70,
+     "reference": 70,
+     "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": 164,
+     "reference": 149,
+     "agree": 0.9085
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": 583,
+     "reference": 925,
+     "agree": 0.6303
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 28,
+     "reference": 20,
+     "agree": 0.7143
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/service-fire-sprinkler.jpg",
+    "candidate": "candidate-shots/service-fire-sprinkler-59447442696dfdffdc9ce6809c68492879af50b962e1544327c10563ce277227.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081/record-types/6431",
+    "candidate": "http://127.0.0.1:33439/categories/1081/record-types/6431"
+   }
+  },
+  "service-kitchen": {
+   "score": 0.9477,
+   "similarity": 0.9193,
+   "ceiling": 0.97,
+   "more_alike": null,
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 70,
+     "reference": 70,
+     "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": 164,
+     "reference": 149,
+     "agree": 0.9085
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": 588,
+     "reference": 925,
+     "agree": 0.6357
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": 588,
+     "reference": 588,
+     "agree": 1.0
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": 71,
+     "reference": 69,
+     "agree": 0.9718
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": 2,
+     "reference": 2,
+     "agree": 1.0
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 28,
+     "reference": 20,
+     "agree": 0.7143
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/service-kitchen.jpg",
+    "candidate": "candidate-shots/service-kitchen-514dafcb05c22db06eedc1b86dd6e6ad605fc5594ceb86c0bf86561f44170b23.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6477",
+    "candidate": "http://127.0.0.1:33439/categories/1082/record-types/6477"
+   }
+  },
+  "service-plumbing": {
+   "score": 0.8321,
+   "similarity": 0.8071,
+   "ceiling": 0.97,
+   "more_alike": {
+    "reference": "service-contractor",
+    "score": 0.8903
+   },
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 70,
+     "reference": 70,
+     "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": 164,
+     "reference": 149,
+     "agree": 0.9085
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": 582,
+     "reference": 925,
+     "agree": 0.6292
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": 588,
+     "reference": 588,
+     "agree": 1.0
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": 71,
+     "reference": 69,
+     "agree": 0.9718
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": 1,
+     "reference": 3,
+     "agree": 0.3333
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 28,
+     "reference": 20,
+     "agree": 0.7143
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/service-plumbing.jpg",
+    "candidate": "candidate-shots/service-plumbing-553dcbb8553e6daf18f1ddb4bea6a0dd9da2703cad73ab40a1a741fa5d302ab7.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1088/record-types/6475",
+    "candidate": "http://127.0.0.1:33439/categories/1088/record-types/6475"
+   }
+  },
+  "service-reroof": {
+   "score": 0.9482,
+   "similarity": 0.9198,
+   "ceiling": 0.97,
+   "more_alike": null,
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 70,
+     "reference": 70,
+     "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": 164,
+     "reference": 149,
+     "agree": 0.9085
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": 584,
+     "reference": 925,
+     "agree": 0.6314
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": 548,
+     "reference": 548,
+     "agree": 1.0
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": 47,
+     "reference": 46,
+     "agree": 0.9787
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": 1,
+     "reference": 1,
+     "agree": 1.0
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 28,
+     "reference": 20,
+     "agree": 0.7143
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/service-reroof.jpg",
+    "candidate": "candidate-shots/service-reroof-4e0295812ec3d997c42b00043bd09c2a705e119f35a7a126fbfe608fc85bee39.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6472",
+    "candidate": "http://127.0.0.1:33439/categories/1082/record-types/6472"
+   }
+  },
+  "service-sign": {
+   "score": 0.8597,
+   "similarity": 0.8339,
+   "ceiling": 0.97,
+   "more_alike": {
+    "reference": "service-kitchen",
+    "score": 0.8869
+   },
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 70,
+     "reference": 70,
+     "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": 164,
+     "reference": 149,
+     "agree": 0.9085
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": 584,
+     "reference": 858,
+     "agree": 0.6807
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": 588,
+     "reference": 588,
+     "agree": 1.0
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": 111,
+     "reference": 46,
+     "agree": 0.4144
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": 2,
+     "reference": 2,
+     "agree": 1.0
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 28,
+     "reference": 20,
+     "agree": 0.7143
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/service-sign.jpg",
+    "candidate": "candidate-shots/service-sign-12275c881282b5b908d26af5a45ebb780e8dcd931be5a694216729c45b79ca93.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1082/record-types/6473",
+    "candidate": "http://127.0.0.1:33439/categories/1082/record-types/6473"
+   }
+  },
+  "service-solar": {
+   "score": 0.8793,
+   "similarity": 0.8529,
+   "ceiling": 0.97,
+   "more_alike": {
+    "reference": "service-contractor",
+    "score": 0.8903
+   },
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 70,
+     "reference": 70,
+     "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": 164,
+     "reference": 149,
+     "agree": 0.9085
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": 582,
+     "reference": 925,
+     "agree": 0.6292
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": 588,
+     "reference": 548,
+     "agree": 0.932
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": 71,
+     "reference": 46,
+     "agree": 0.6479
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": 1,
+     "reference": 1,
+     "agree": 1.0
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 28,
+     "reference": 20,
+     "agree": 0.7143
+    }
+   ],
+   "shots": {
+    "reference": "source-shots/service-solar.jpg",
+    "candidate": "candidate-shots/service-solar-01b655cf9acce9b10c2b212cc343638d93a470024ffd3996721043dd0d6cf841.jpg"
+   },
+   "urls": {
+    "reference": "https://sanfranciscoca.portal.opengov.com/categories/1087/record-types/6532",
+    "candidate": "http://127.0.0.1:33439/categories/1087/record-types/6532"
+   }
+  },
+  "service-water": {
+   "score": 0.8925,
+   "similarity": 0.8657,
+   "ceiling": 0.97,
+   "more_alike": {
+    "reference": "service-solar",
+    "score": 0.9373
+   },
+   "unscored_reason": null,
+   "rows": [
+    {
+     "key": "top_h",
+     "label": "top bar height",
+     "candidate": 70,
+     "reference": 70,
+     "agree": 1.0
+    },
+    {
+     "key": "side_w",
+     "label": "side rail width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "cols",
+     "label": "columns",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "col_w",
+     "label": "widest column",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "content_x",
+     "label": "content starts at",
+     "candidate": 164,
+     "reference": 104,
+     "agree": 0.6341
+    },
+    {
+     "key": "content_w",
+     "label": "content width",
+     "candidate": 588,
+     "reference": 1011,
+     "agree": 0.5816
+    },
+    {
+     "key": "cards",
+     "label": "cards across",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_w",
+     "label": "card width",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "card_h",
+     "label": "card height",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    },
+    {
+     "key": "row_w",
+     "label": "list row width",
+     "candidate": 588,
+     "reference": 588,
+     "agree": 1.0
+    },
+    {
+     "key": "row_h",
+     "label": "list row height",
+     "candidate": 47,
+     "reference": 46,
+     "agree": 0.9787
+    },
+    {
+     "key": "row_cells",
+     "label": "cells per row",
+     "candidate": 1,
+     "reference": 1,
+     "agree": 1.0
+    },
+    {
+     "key": "pictures",
+     "label": "picture share",
+     "candidate": null,
+     "reference": null,
+     "agree": null
+    }
+   ],
+   "style": [
+    {
+     "key": "top_bg",
+     "label": "top bar colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "page_bg",
+     "label": "page colour",
+     "candidate": "rgb(255, 255, 255)",
+     "reference": "rgb(255, 255, 255)",
+     "agree": 1.0
+    },
+    {
+     "key": "text",
+     "label": "text colour",
+     "candidate": "rgb(51, 51, 51)",
+     "reference": "rgb(51, 51, 51)",
+     "agree": 1.0
+    },
+    {
+     "key": "body_px",
+     "label": "body text size",
+     "candidate": 16,
+     "reference": 16,
+     "agree": 1.0
+    },
+    {
+     "key": "heading_px",
+     "label": "heading size",
+     "candidate": 28,
+     "reference": 20,
+     "agree": 0.7143
     }
    ],
    "shots": {
     "reference": "source-shots/service-water.jpg",
-    "candidate": "candidate-shots/service-water.jpg"
+    "candidate": "candidate-shots/service-water-4f93f7a7d8ac59d58e3164c79f186307d190cd275b70ab6f05082589bc0f7013.jpg"
    },
    "urls": {
     "reference": "https://sanfranciscoca.portal.opengov.com/categories/1081/record-types/6471",
-    "candidate": "http://127.0.0.1:41973/categories/1081/record-types/6471"
+    "candidate": "http://127.0.0.1:33439/categories/1081/record-types/6471"
    }
   }
  },
  "pass_mark": 0.5,
  "ceiling": 0.97,
  "scored_pages": 35,
- "average": 0.8479,
+ "average": 0.7843,
  "expected_pairs": 35,
  "unscored_pages": [],
  "complete": true,

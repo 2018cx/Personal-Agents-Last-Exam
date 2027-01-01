@@ -9,8 +9,8 @@
     "Real permit-document metadata remains visible; file download is explicitly unavailable",
     "Location has 36 real linked records and a working offline exact-coordinate map",
     "The genuine source location displays all 36 permit rows together",
-    "Reopen all three official data-checker samples through real local routes",
-    "Local sign-in uses explicit fictional credential fields and no prefilled password",
+    "Reopen both the previous and current official data-checker samples through real local routes",
+    "Sign-in uses credential fields and no prefilled password",
     "All eight signed-in menus are functional, navigable, and captured",
     "Response lost after draft commit triggers same request_id replay and one stored draft",
     "Unrelated message revision is refreshed and the unchanged application edit safely carries on",
@@ -34,7 +34,7 @@
     "Scenario read-only profile exposes no local read/write account action",
     "Separately loaded fresh synthetic account reproduces the observed empty account states without changing default history"
   ],
-  "timestamp": "2026-12-31T08:09:43.414Z",
+  "timestamp": "2027-01-01T22:15:00.190Z",
   "local_home_layout": {
     "header": {
       "x": 0,
@@ -56,7 +56,7 @@
     },
     "heroSearch": {
       "x": 423,
-      "y": 261,
+      "y": 260,
       "w": 502,
       "h": 62
     },
@@ -68,13 +68,13 @@
     },
     "firstCard": {
       "x": 104,
-      "y": 568.796875,
+      "y": 569,
       "w": 340,
       "h": 356
     },
     "firstImage": {
       "x": 105,
-      "y": 569.796875,
+      "y": 570,
       "w": 338,
       "h": 141
     }
@@ -85,15 +85,15 @@
     "resourceFailures": [
       [
         404,
-        "http://127.0.0.1:34525/fixtures/minimal.json"
+        "http://127.0.0.1:33317/fixtures/minimal.json"
       ],
       [
         404,
-        "http://127.0.0.1:34525/geodata/permit-address-coordinates.json"
+        "http://127.0.0.1:33317/geodata/permit-address-coordinates.json"
       ],
       [
         403,
-        "http://127.0.0.1:34525/api/call"
+        "http://127.0.0.1:33317/api/call"
       ]
     ]
   }

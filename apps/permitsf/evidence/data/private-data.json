@@ -26,7 +26,7 @@
     "fixtures/minimal.json": "2026-12-31T08:00:00-08:00",
     "fixtures/user-bank-audit.json": "2026-12-31T08:00:00-08:00"
   },
-  "selection": "Baseline smoke account plus exact flattened private records from all 111 separately loadable synthetic account fixtures. The audit projection is generated from the canonical bank consumed by scripts/seed-user.cjs and never loaded as one shared account.",
+  "selection": "Baseline smoke account plus exact flattened private records from all 111 separately loadable synthetic account fixtures. The audit projection is generated from the canonical bank consumed by scripts/seed-user.cjs and never loaded as one shared account. Application street addresses are exact public mapped DataSF geographical inputs; no real names, contacts, permit identifiers, projects, ownership claims or event records are associated with the invented accounts. All private records remain synthetic and excluded from public search.",
   "kinds": [
     {
       "kind": "applications",

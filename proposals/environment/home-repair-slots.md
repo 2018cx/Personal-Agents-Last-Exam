@@ -4,6 +4,17 @@
 
 **Plan revision for [PR #5, reviewer comment on 31 December 2026](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-8246106434).** The reviewer confirmed the product and continued use of PR #5, but requested approval of a complete page/function and screenshot plan **before implementation**. This amendment retains the proposal's existing filename. It is a plan, not a claim that the revised implementation or source screenshot evidence is accepted. The previous Taskrabbit scope is superseded by this design only upon plan approval; existing task dependencies are not silently redirected.
 
+## Implementation revision — 2 January 2027
+
+[Jasonya's January 2 implementation review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/5#issuecomment-8291190679) independently verified the previously submitted functions, 21/21 tests, provenance and the 46,729 authentic public records. The current revision follows the same PermitSF product and same PR, with additional UI, source and history evidence. It is not an assertion of maintainer acceptance.
+
+- [82-state source/candidate evidence and visual notes](../../apps/permitsf/evidence/round-jan2/STATE_MATRIX.md) include the [human review viewer](../../apps/permitsf/evidence/round-jan2/review.html), with all 13 filled service forms, workflow and status states, direct existing source references and linked official supplemental guide material for private states. Fresh original signup/login and fully loaded record detail could not be rendered through the normal cloud browser connection; these remain explicitly identified rather than replaced by another city's visual.
+- [All service requirements](../../apps/permitsf/evidence/SERVICE_REQUIREMENTS.md) follow the observed public service conditions and sequence. Navigation, typography, dialogs, record/owner/timeline structure, and legally redistributable imagery/geography are revised. The legally restricted official seal is not copied.
+- [Private account data](../../apps/permitsf/evidence/PRIVATE_ACCOUNT_DATA.md) covers 111 isolated synthetic accounts, 2,284 applications with service-specific project and event history, real mapped project locations as geographical inputs, role-specific volumes, and collision-free fictional record numbers. [City rollout chronology](../../apps/permitsf/evidence/PORTAL_ROLLOUT_CHRONOLOGY.md) constrains 12 services to their documented general-public launch dates; no genuine records or historical archive dates are changed. [Supplemental public location facts](../../apps/permitsf/evidence/LOCATION_FACTS.md) use exact verified PDDL matches without collecting owner or applicant identities.
+- [Verification index](../../apps/permitsf/evidence/README.md) separates actual automated candidate tests from the source comparison and remaining human author review. The reviewer requests that the author personally compare the original public portal and use the local App before resubmission. No such human confirmation is asserted by the automated evidence.
+
+The December 31 approved-scope discussions, original source captures and prior implementation history are retained below. No change to the old Taskrabbit dependency is performed.
+
 ## 1. App and domains
 
 - **Authors / GitHub handles:** Xiao Cui (@2018cx), primary contributor and maintainer.

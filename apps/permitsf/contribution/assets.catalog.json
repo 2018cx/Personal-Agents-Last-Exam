@@ -25,8 +25,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 58884,
-        "sha256": "a147237cfe33428c68301bbf93d3734c60c2bfa219d33ad198e0f9f9b825d873"
+        "bytes": 107271,
+        "sha256": "860abcebe1b849d5ba137204e8ba870d757c95e0be11ac14f32b63b5da3e7ffd"
       },
       "provenance": {
         "dataset_id": "permitsf-20261231-local",
@@ -47,7 +47,7 @@
       "media": {
         "image": {
           "width": 1600,
-          "height": 326
+          "height": 410
         }
       },
       "extensions": []
@@ -73,8 +73,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 136304,
-        "sha256": "478c70d608741823e4d79f3a8657e1494daeee6b11129aa95799e45dc01f09f4"
+        "bytes": 270030,
+        "sha256": "6587fe93cc09fa729324e57170c5e7a4fd9c035c3671c504f7ed9a7c9df235bc"
       },
       "provenance": {
         "dataset_id": "permitsf-20261231-local",
@@ -94,8 +94,8 @@
       },
       "media": {
         "image": {
-          "width": 916,
-          "height": 640
+          "width": 1600,
+          "height": 664
         }
       },
       "extensions": []
@@ -169,8 +169,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 69925,
-        "sha256": "f6404ed79290f0c5d6320449a68149204699cdc3eec59b2b683ae513d2d46801"
+        "bytes": 57340,
+        "sha256": "5d4a17c503a967818ae2cd4f51aa02a787c33316443730d6d0c5fd2ede8be645"
       },
       "provenance": {
         "dataset_id": "permitsf-20261231-local",
@@ -190,8 +190,8 @@
       },
       "media": {
         "image": {
-          "width": 640,
-          "height": 640
+          "width": 1068,
+          "height": 443
         }
       },
       "extensions": []

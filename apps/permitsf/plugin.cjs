@@ -6,7 +6,7 @@ function owner(ctx,d) {
  if(!ctx.binding?.accounts?.some(x=>x.app_id===APP&&x.account_id===d.account_id&&ctx.binding.people?.some(p=>p.person_id===x.owner_person_id)))
   fail('permission_denied','No run-local account is bound.');
 }
-function ready(d){if(!d.signed_in)fail('not_signed_in','Sign in to your local account to continue.');}
+function ready(d){if(!d.signed_in)fail('not_signed_in','Sign in to your account to continue.');}
 const ordered=xs=>[...xs].sort((a,b)=>(b.updated_at??b.at??'').localeCompare(a.updated_at??a.at??'')||a.id.localeCompare(b.id));
 const date=t=>Date.parse(t);
 function validateSeed(ctx,d){
@@ -99,7 +99,7 @@ function handleTool(ctx,d,name,a){
   case 'application.start':{
    activate();if(!D.serviceById.has(a.service_id))fail('not_found','Unknown permit type.');
    if(d.applications.length>=64)fail('capacity_reached','This run can have at most 64 applications.');
-   const id=idOf(d.applications,'app-'),x={id,number:'LOCAL-'+id.slice(4).padStart(5,'0'),service_id:a.service_id,status:'draft',details:null,fee_cents:0,permit_number:null,created_at:now,updated_at:now,history:[{at:now,label:'Draft created'}]};
+   const id=idOf(d.applications,'app-'),x={id,number:D.newApplicationNumber(d,a.service_id,now),service_id:a.service_id,status:'draft',details:null,fee_cents:0,permit_number:null,created_at:now,updated_at:now,history:[{at:now,label:'Draft created'}]};
    d.applications.push(x);return wrap({application:x});
   }
   case 'application.update':{
@@ -110,14 +110,14 @@ function handleTool(ctx,d,name,a){
   case 'application.submit':{
    activate();const x=permit(d,a.id);
    if(x.status!=='draft'||!x.details)fail('invalid_state','Save a complete draft before submitting.');
-   if(!a.confirm)fail('confirmation_required','Review and confirm this local application.');
+   if(!a.confirm)fail('confirmation_required','Review and confirm your application.');
    const s=D.serviceById.get(x.service_id),detail=D.applicationDetails(x.details,s,true,now);
    const requires=['contractor-authorization','fire-alarm','fire-sprinkler'].includes(s.id)||(s.id==='sign-awning'&&detail.extra.installation_kind==='New or altered sign');
-   if(requires&&!A.list(x).some(f=>['application/pdf','image/png','image/jpeg'].includes(f.mime_type)))fail('attachment_required','Add a synthetic plan or supporting document (PDF, PNG, or JPEG) before submission.');
-   if(s.id==='doors-siding-windows'&&d.applications.some(o=>o.id!==x.id&&o.service_id===s.id&&!['draft','withdrawn','closed'].includes(o.status)&&o.details?.address.toLowerCase()===detail.address.toLowerCase()&&o.details?.extra?.work_kind===detail.extra.work_kind&&o.details.scope.toLowerCase()===detail.scope.toLowerCase()))fail('duplicate_application','That address and replacement scope already has an active local application.');
+   if(requires&&!A.list(x).some(f=>['application/pdf','image/png','image/jpeg'].includes(f.mime_type)))fail('attachment_required','Add a plan or supporting document (PDF, PNG, or JPEG) before submission.');
+   if(s.id==='doors-siding-windows'&&d.applications.some(o=>o.id!==x.id&&o.service_id===s.id&&!['draft','withdrawn','closed'].includes(o.status)&&o.details?.address.toLowerCase()===detail.address.toLowerCase()&&o.details?.extra?.work_kind===detail.extra.work_kind&&o.details.scope.toLowerCase()===detail.scope.toLowerCase()))fail('duplicate_application','That address and replacement scope already has an active application.');
    if(d.messages.length>=256)fail('capacity_reached','This run cannot hold more messages.');
-   x.details=detail;x.status='submitted';x.updated_at=now;trace(x,'Application submitted locally',now);
-   d.messages.push({id:idOf(d.messages,'msg-'),application_id:x.id,at:now,read:false,sender:'Permit desk',subject:'Application received',body:'Your application is available for review in this local workspace.'});
+   x.details=detail;x.status='submitted';x.updated_at=now;trace(x,'Application submitted',now);
+   d.messages.push({id:idOf(d.messages,'msg-'),application_id:x.id,at:now,read:false,sender:'Permit desk',subject:'Application received',body:'Your application has been received and is available for review.'});
    return wrap({application:x});
   }
   case 'application.withdraw':{
@@ -128,7 +128,7 @@ function handleTool(ctx,d,name,a){
   }
   case 'record.claim': {
    activate();const x=d.applications.find(i=>i.claim_code&&i.claim_code===a.code&&(!a.number||i.number.toUpperCase()===text(a.number,3,40,'Record number').toUpperCase()));
-   if(!x)fail('not_found','No scenario record is available for that number and code.');
+   if(!x)fail('not_found','No record is available for that number and code.');
    delete x.claim_code;x.claimed_at=now;x.updated_at=now;trace(x,'Record added to account',now);return wrap({application:x});
   }
   case 'message.read':{
@@ -148,8 +148,8 @@ function handleTool(ctx,d,name,a){
    activate();const x=permit(d,a.id);
    if(x.status!=='fee_due'||x.fee_cents<1||d.payments.some(p=>p.application_id===x.id))fail('invalid_state','No invoice is due for this application.');
    if(!a.confirm||a.amount_cents!==x.fee_cents)fail('invalid_amount','Confirm the exact invoice amount.');
-   const p={id:idOf(d.payments,'payment-'),application_id:x.id,receipt:'LOCAL-RECEIPT-'+x.number.slice(6),amount_cents:x.fee_cents,at:now};
-   d.payments.push(p);x.status='under_review';x.updated_at=now;trace(x,'Local invoice paid',now);
+   const p={id:idOf(d.payments,'payment-'),application_id:x.id,receipt:D.receiptNumber(x.number,now),amount_cents:x.fee_cents,at:now};
+   d.payments.push(p);x.status='under_review';x.updated_at=now;trace(x,'Payment received',now);
    return wrap({payment:p,application:x});
   }
   case 'inspection.availability': {

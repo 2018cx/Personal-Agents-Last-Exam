@@ -1,37 +1,45 @@
 [
   {
     "file": "skyline.jpg",
-    "source_page": "https://commons.wikimedia.org/wiki/File:San_Francisco_skyline_from_the_bay.jpeg",
-    "source_original": "https://upload.wikimedia.org/wikipedia/commons/9/97/San_Francisco_skyline_from_the_bay.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "source_download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/San_Francisco_skyline_from_the_bay.jpeg/1920px-San_Francisco_skyline_from_the_bay.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "author": "User:Smaffulli",
-    "source_sha256": "815c0ae3bc4888c8a2a0ef9b6d10ac3c93e9896f35385cc59d3e047421345321",
-    "delivered_sha256": "a147237cfe33428c68301bbf93d3734c60c2bfa219d33ad198e0f9f9b825d873",
+    "source_page": "https://commons.wikimedia.org/wiki/File:San_Francisco-Oakland_Bay_Bridge_and_Skyline_from_Treasure_Island_6959146192.jpg",
+    "source_original": "https://upload.wikimedia.org/wikipedia/commons/2/29/San_Francisco-Oakland_Bay_Bridge_and_Skyline_from_Treasure_Island_6959146192.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/San_Francisco-Oakland_Bay_Bridge_and_Skyline_from_Treasure_Island_6959146192.jpg/1920px-San_Francisco-Oakland_Bay_Bridge_and_Skyline_from_Treasure_Island_6959146192.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Tony Webster",
+    "source_sha256": "9755201e4aaf7b759ad7e8f50cc83668b49abcfef7eef4c22603f2a7557862e4",
+    "delivered_sha256": "860abcebe1b849d5ba137204e8ba870d757c95e0be11ac14f32b63b5da3e7ffd",
     "size": [
       1600,
-      326
+      410
     ],
-    "changes": "resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
-    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied"
+    "changes": "Resized and crop-centered to 3.900:1 (photo-specific vertical center); progressive JPEG quality 84; EXIF removed; source license preserved",
+    "usage": "Closely framed, independently licensed photographic substitute; actual PermitSF photo not copied or claimed; no association/endorsement implied",
+    "collection": {
+      "method": "Wikimedia Commons imageinfo; source license verified before transform",
+      "collected_at": "2027-01-01T21:39:19.275051Z"
+    }
   },
   {
     "file": "building.jpg",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Painted_ladies.San_Francisco._(14781201051).jpg",
-    "source_original": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Painted_ladies.San_Francisco._%2814781201051%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "source_download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Painted_ladies.San_Francisco._%2814781201051%29.jpg/960px-Painted_ladies.San_Francisco._%2814781201051%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
-    "source_sha256": "dc07066b441f67725fa9e41ee0fb044c5cea7801d1f1894d6219f98192f40f38",
-    "delivered_sha256": "478c70d608741823e4d79f3a8657e1494daeee6b11129aa95799e45dc01f09f4",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Row_of_Victorian_houses_in_San_Francisco.JPG",
+    "source_original": "https://upload.wikimedia.org/wikipedia/commons/1/17/Row_of_Victorian_houses_in_San_Francisco.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Row_of_Victorian_houses_in_San_Francisco.JPG/1920px-Row_of_Victorian_houses_in_San_Francisco.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Tobias Kleinlercher / Wikipedia",
+    "source_sha256": "761a901faf91871f7be798c3055bdabdab6a9de7f04fd4fe9e93c93da6d5020e",
+    "delivered_sha256": "6587fe93cc09fa729324e57170c5e7a4fd9c035c3671c504f7ed9a7c9df235bc",
     "size": [
-      916,
-      640
+      1600,
+      664
     ],
-    "changes": "resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
-    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied"
+    "changes": "Resized and crop-centered to 2.411:1 (photo-specific vertical center); progressive JPEG quality 84; EXIF removed; source license preserved",
+    "usage": "Closely framed, independently licensed photographic substitute; actual PermitSF photo not copied or claimed; no association/endorsement implied",
+    "collection": {
+      "method": "Wikimedia Commons imageinfo; source license verified before transform",
+      "collected_at": "2027-01-01T21:38:06.472333Z"
+    }
   },
   {
     "file": "electrical.jpg",
@@ -48,24 +56,32 @@
       640
     ],
     "changes": "resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
-    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied"
+    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied",
+    "collection": {
+      "method": "Wikimedia Commons licensed image; source license verified before transform",
+      "collected_at": "2026-12-31T05:45:00Z"
+    }
   },
   {
     "file": "plumbing.jpg",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Innovative_plumbing.jpg",
-    "source_original": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Innovative_plumbing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "source_download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Innovative_plumbing.jpg/960px-Innovative_plumbing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Salemjohn55",
-    "source_sha256": "25ae50399735fb6a5e13c978044a5858905363dcc14666f03bccee7a7148e6b7",
-    "delivered_sha256": "f6404ed79290f0c5d6320449a68149204699cdc3eec59b2b683ae513d2d46801",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Plumbing_valves_and_pipes_in_a_utility_room_with_connections_in_focus.jpg",
+    "source_original": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Plumbing_valves_and_pipes_in_a_utility_room_with_connections_in_focus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Plumbing_valves_and_pipes_in_a_utility_room_with_connections_in_focus.jpg/1920px-Plumbing_valves_and_pipes_in_a_utility_room_with_connections_in_focus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Shixart1985",
+    "source_sha256": "4cf051b728b68dd7a2cfc51337dab8e4680627814321fce1ee932be4a4f4941e",
+    "delivered_sha256": "5d4a17c503a967818ae2cd4f51aa02a787c33316443730d6d0c5fd2ede8be645",
     "size": [
-      640,
-      640
+      1068,
+      443
     ],
-    "changes": "resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
-    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied"
+    "changes": "Resized and crop-centered to 2.411:1 (photo-specific vertical center); progressive JPEG quality 84; EXIF removed; source license preserved",
+    "usage": "Closely framed, independently licensed photographic substitute; actual PermitSF photo not copied or claimed; no association/endorsement implied",
+    "collection": {
+      "method": "Wikimedia Commons imageinfo; source license verified before transform",
+      "collected_at": "2027-01-01T21:38:06.472333Z"
+    }
   },
   {
     "file": "fire.jpg",
@@ -82,7 +98,11 @@
       423
     ],
     "changes": "resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
-    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied"
+    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied",
+    "collection": {
+      "method": "Wikimedia Commons licensed image; source license verified before transform",
+      "collected_at": "2026-12-31T05:45:00Z"
+    }
   },
   {
     "file": "events.jpg",
@@ -99,6 +119,10 @@
       640
     ],
     "changes": "resized, JPEG re-encoded, EXIF removed; display crop in CSS; license preserved; quality-72 optimized progressive JPEG (no content change)",
-    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied"
+    "usage": "semantic substitute; actual PermitSF site photograph not copied; no association/endorsement implied",
+    "collection": {
+      "method": "Wikimedia Commons licensed image; source license verified before transform",
+      "collected_at": "2026-12-31T05:45:00Z"
+    }
   }
 ]

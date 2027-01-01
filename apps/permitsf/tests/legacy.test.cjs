@@ -37,3 +37,32 @@ test('legacy normalized exact byte hash is pinned in manifest',()=>{
  assert.equal(crypto.createHash('sha256').update(full).digest('hex'),manifest.normalized_catalog_sha256);
  assert.equal(manifest.canonical_jsonl_sha256,'bb31c42fcd5e4ff8f681e5f7386d237a8f084a25eda42df43d3194126f3a1213');
 });
+test('exact public parcel/building facts for independent locations, missing-data and date controls',()=>{
+ const D=require('../domain.cjs'),loc=require('../catalog/geodata/location-facts.json'),coords=require('../catalog/geodata/permit-address-coordinates.json');
+ const evidence=require('../evidence/location-facts-manifest.json');
+ const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'..',f))).digest('hex');
+ assert.equal(sha('catalog/geodata/location-facts.json'),evidence.output_sha256);
+ assert.equal(sha('catalog/geodata/permit-address-coordinates.json'),evidence.input_frozen_coordinates_sha256);
+ assert.equal(sha('catalog/records.json'),evidence.input_frozen_modern_catalogue_sha256);
+ assert.equal(Object.keys(loc).length,24093);assert(Object.keys(loc).every(k=>Object.hasOwn(coords,k)));
+ assert(Object.values(loc).every(r=>Object.keys(r).sort().join(',')==='eas_parcel,mbl,year_built,zoning'&&/^[0-9A-Z]{7,9}$/.test(r.eas_parcel)));
+ for(const key of ['mbl','zoning','year_built'])assert.equal(Object.values(loc).filter(r=>r[key]).length,evidence.all_mapped[key]);
+ const now='2026-12-31T16:00:00.000Z';
+ const r=D.visibleRecord('27710',now);
+ assert.deepEqual([r.address,r.parcel,r.zoning,r.year_built],['301 CLAY ST','0230028','C-3-O','1970']);
+ assert.deepEqual(D.findPublic({query:r.number},now).records[0],r);
+ for(const [address,expected] of Object.entries(evidence.examples)){
+  const raw=D.observed.find(x=>[x.streetno,x.streetname].join(' ')===address);
+  assert(raw&&expected);
+  const v=D.visibleRecord(raw.recordid,now);assert.deepEqual([v.parcel,v.zoning,v.year_built],[expected.mbl,expected.zoning,expected.year_built]);
+ }
+ const incomplete=D.observed.find(x=>!x.streetno&&!x.streetname);
+ assert(incomplete);
+ const u=D.visibleRecord(incomplete.recordid,now);assert.deepEqual([u.parcel,u.zoning,u.year_built],[null,null,null]);
+ const unlinked=D.observed.find(x=>x.streetno&&x.streetname&&!loc[[x.streetno,x.streetname].join(' ')]);
+ assert(unlinked);const q=D.visibleRecord(unlinked.recordid,now);assert.deepEqual([q.parcel,q.zoning,q.year_built],[null,null,null]);
+ assert.deepEqual([D.visibleRecord('27710','2026-12-31T06:00:00Z').parcel,D.visibleRecord('27710','2026-12-31T06:00:00Z').zoning,D.visibleRecord('27710','2026-12-31T06:00:00Z').year_built],[null,null,null]);
+ const mismatch=D.legacy.find(x=>x.legacy_source_record?.block&&x.legacy_source_record?.lot&&loc[[x.streetno,x.streetname].join(' ')]&&x.legacy_source_record.block+x.legacy_source_record.lot!==loc[[x.streetno,x.streetname].join(' ')].eas_parcel);
+ assert(mismatch);const historical=D.visibleRecord(mismatch.recordid,now);
+ assert.equal(historical.parcel,mismatch.legacy_source_record.block+'/'+mismatch.legacy_source_record.lot);assert.equal(historical.zoning,null);assert.equal(historical.year_built,null);
+});

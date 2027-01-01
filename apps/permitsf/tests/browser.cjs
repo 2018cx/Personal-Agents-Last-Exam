@@ -27,6 +27,7 @@ async function run(){
   const A=name=>page.getByRole('link',{name,exact:true});
   const B=name=>page.getByRole('button',{name,exact:true});
   const acc=()=>page.getByRole('navigation',{name:'My Account',exact:true});
+  const navigateAccount=async name=>{if(!(await acc().count())){await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'My Account',exact:true}).click();await acc().waitFor();}await acc().getByRole('link',{name,exact:true}).click();};
   const snap=()=>infra.call('env.snapshot');
   const apply=async e=>{const s=await snap();return infra.call('env.apply_event',{expected_version:s.version,event:e});};
   const watch=async predicate=>{for(let i=0;i<50;i++){const s=await snap();if(predicate(s.snapshot.data))return s;await new Promise(resolve=>setTimeout(resolve,80));}throw Error('MCP state did not reach expected value');};
@@ -65,27 +66,27 @@ async function run(){
   await page.getByText('electrical wiring · installation',{exact:true}).waitFor();
   check('Public record data, exact match and privacy-preserving scope chips come through MCP',(await page.locator('main').innerText()).includes('301 CLAY ST')&&(await page.locator('main').innerText()).includes('Nov 2, 2027'));
   await screenshot('public-record');
-  await A('Files').click();await page.getByText('No public document files are included in this snapshot.',{exact:false}).waitFor();
+  await A('Files').click();await page.getByText('No public document files available.',{exact:false}).waitFor();
   check('Real permit-document metadata remains visible; file download is explicitly unavailable',await page.getByRole('button',{name:/Download unavailable/}).isDisabled());
   await A('Details').click();await A('View location details: 301 CLAY ST').click();
   await h('301 CLAY ST').waitFor();
-  await page.getByRole('img',{name:'Offline map centered at 301 CLAY ST'}).waitFor();
+  await page.getByRole('img',{name:'Map centered at 301 CLAY ST'}).waitFor();
   await B('Zoom in').click();
-  check('Location has 36 real linked records and a working offline exact-coordinate map',(await page.locator('main').innerText()).includes('36 records')&&(await page.locator('canvas').getAttribute('data-zoom'))==='3');
+  check('Location has 36 real linked records and a working offline exact-coordinate map',(await page.locator('tbody tr').count())===36&&(await page.locator('canvas').getAttribute('data-zoom'))==='3');
   await screenshot('public-location');
   check('The genuine source location displays all 36 permit rows together',await page.locator('tbody tr').count()===36);
   await A('Details').click();await page.getByText('Property Owner',{exact:true}).waitFor();
-  for(const [rid,title] of [['8964','BLDG-26-1439'],['legacy-172707177935','202507221324'],['legacy-172795663367','202508012137']]){
+  for(const [rid,title] of [['8964','BLDG-26-1439'],['legacy-172707177935','202507221324'],['legacy-172795663367','202508012137'],['8548','BLDG-26-1315'],['10386','BLDG-26-1854'],['13885','PLMB-26-108']]){
    await go('/records/'+rid,title);await screenshot('source-audit-local-'+rid);
   }
-  check('Reopen all three official data-checker samples through real local routes');
+  check('Reopen both the previous and current official data-checker samples through real local routes');
   await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Login',exact:true}).click();
   await h('Sign in to your account').waitFor();await screenshot('sign-in');
-  check('Local sign-in uses explicit fictional credential fields and no prefilled password',await page.locator('input[type=password]').count()===1&&await page.locator('input[type=password]').inputValue()==='');
-  await set('email',credentials.email);await set('password',credentials.password);await B('Log In').click();await h('Your Dashboard').waitFor();await acc().getByRole('link',{name:'Dashboard',exact:true}).click();await h('Your Dashboard').waitFor();await screenshot('account-overview');
+  check('Sign-in uses credential fields and no prefilled password',await page.locator('input[type=password]').count()===1&&await page.locator('input[type=password]').inputValue()==='');
+  await set('email',credentials.email);await set('password',credentials.password);await B('Log In').click();await h('Your Dashboard').waitFor();await navigateAccount('Dashboard');await h('Your Dashboard').waitFor();await screenshot('account-overview');
   const headings={'Messages':'Messages','Profile':'Your Profile','Applications':'Your Applications','Projects':'Your Projects','Permits & Docs':'Permits & Documents','Payments':'Payments','Inspections':'Inspections'};
   for(const [name,title] of Object.entries(headings)){
-   await acc().getByRole('link',{name,exact:true}).click();await h(title).waitFor();
+   await navigateAccount(name);await h(title).waitFor();
    await screenshot('account-'+name.toLowerCase().replace(/[^a-z]+/g,'-'));
   }
   check('All eight signed-in menus are functional, navigable, and captured');
@@ -105,7 +106,7 @@ async function run(){
   assert.ok(id.startsWith('app-'));
   check('Response lost after draft commit triggers same request_id replay and one stored draft',Boolean(droppedId)&&retried&&(await snap()).snapshot.data.applications.filter(a=>a.id===id).length===1);
   await set('summary','Roof replacement at Linden House');
-  await set('address','88 Briarstone Terrace');
+  await set('address','1775 YOSEMITE AVE');
   await set('valuation','8269.25');
   await set('scope','Replace damaged asphalt roofing without moving any structural member.');
   await select('extra_roof_form','Pitched');
@@ -140,27 +141,27 @@ async function run(){
   await page.locator('[name=document]').setInputFiles(docPath);await B('Upload document').click();await page.getByText('example-plan.pdf',{exact:true}).waitFor();
   check('Removing then deliberately reattaching preserves one current file association',(await snap()).snapshot.data.applications.find(a=>a.id===id).attachments.length===1);
   await A('Review and submit').click();await page.getByRole('heading',{name:'Review project information'}).waitFor();await screenshot('local-application-review');
-  await page.getByRole('checkbox',{name:/I confirm submission/}).check();await B('Submit application').click();
+  await page.getByRole('checkbox',{name:/I confirm that the information provided is correct/}).check();await B('Confirm and Submit').click();
   await h('Roof replacement at Linden House').waitFor();
   check('Submitted workflow persists exact local amount, fields and history to native Core',(await watch(d=>d.applications.find(a=>a.id===id).status==='submitted')).snapshot.data.applications.find(a=>a.id===id).details.valuation_cents===826925);
   await page.reload();await h('Roof replacement at Linden House').waitFor();
   const payEvent=event(id,'fee_due',{invoice_cents:15925,at:'2026-12-31T09:30:00-08:00'});
   assert.equal((await apply(payEvent)).status,'committed');
-  await acc().getByRole('link',{name:'Payments',exact:true}).click();
+  await navigateAccount('Payments');
   await h('Payments').waitFor();
   await page.getByRole('row',{name:/Roof replacement at Linden House/}).getByRole('button',{name:'Review payment'}).click();
-  await page.getByRole('dialog',{name:'Confirm local payment'}).waitFor();await B('Go back').click();
+  await page.getByRole('dialog',{name:'Confirm payment'}).waitFor();await B('Go back').click();
   check('Dismissing payment is inert',(await snap()).snapshot.data.payments.length===0);
   await page.waitForTimeout(1850);
   await page.getByRole('row',{name:/Roof replacement at Linden House/}).getByRole('button',{name:'Review payment'}).click();
-  await B('Record payment').click();await page.getByText('LOCAL-RECEIPT-'+id.slice(4).padStart(5,'0'),{exact:true}).waitFor();
+  await B('Record payment').click();const paid=(await watch(d=>d.payments.some(p=>p.application_id===id))).snapshot.data.payments.find(p=>p.application_id===id);assert.match(paid.receipt,/^RCT-\d{2}-\d+$/);await page.getByText(paid.receipt,{exact:true}).waitFor();
   await screenshot('local-payment-receipt');
   const downloadPromise=page.waitForEvent('download');await B('Download receipt').click();
   const receipt=await downloadPromise;const receiptText=fs.readFileSync(await receipt.path(),'utf8');
   check('Local invoice confirmation creates one receipt, with downloaded exact amount and no card processing',(await snap()).snapshot.data.payments.length===1&&receiptText.includes('$159.25')&&receiptText.includes('not a charge'));
   assert.equal((await apply(event(id,'issued',{at:'2026-12-31T10:00:00-08:00'}))).status,'committed');
   await page.goto(detail(host.url,id));await h('Roof replacement at Linden House').waitFor();
-  await A('View local permit').click();await h('Local permit').waitFor();const downloadPermit=page.waitForEvent('download');
+  await A('View permit').click();await h('Permit').waitFor();const downloadPermit=page.waitForEvent('download');
   await B('Download document').click();const permitText=fs.readFileSync(await (await downloadPermit).path(),'utf8');
   check('Issued local permit remains readable after payment and is distinctly non-official',permitText.includes('NOT A CITY PERMIT')&&(await snap()).snapshot.data.applications.find(a=>a.id===id).fee_cents===15925);
   await screenshot('local-issued-permit');
@@ -171,21 +172,21 @@ async function run(){
   await A('Manage inspection').click();await h('Manage inspection').waitFor();await screenshot('local-inspection-manage');
   await B('Cancel inspection').click();await B('Cancel appointment').click();await h('Inspections').waitFor();
   check('Inspection reserve/reschedule/cancel and Pacific timezone are backed by shared Core',(await watch(d=>d.inspections.some(i=>i.application_id===id&&i.status==='cancelled'))).snapshot.data.inspections.find(i=>i.application_id===id).slot_id==='slot-jan04-pm'&&(await page.locator('main').innerText()).includes('1:00 PM'));
-  await acc().getByRole('link',{name:'Messages',exact:true}).click();await h('Messages').waitFor();
-  await select('record',id);await page.getByRole('heading',{name:/Reply to LOCAL-/}).waitFor();
+  await navigateAccount('Messages');await h('Messages').waitFor();
+  await select('record',id);await page.getByRole('heading',{name:'Reply to '+(await snap()).snapshot.data.applications.find(a=>a.id===id).number,exact:true}).waitFor();
   await set('subject','Roofing inspection follow-up');await set('body','The replacement flashing is complete. Please let me know if a separate site visit is needed.');
   await B('Save reply').click();await page.getByText('Roofing inspection follow-up',{exact:true}).waitFor();
   check('Local application replies appear in the same native inbox',(await snap()).snapshot.data.messages.some(m=>m.subject==='Roofing inspection follow-up'));
   await go('/claimRecord','Claim your digital record');await set('code','NO-SUCH-CODE');await B('Submit').click();
-  await page.getByText('No scenario record is available for that number and code.').waitFor();
+  await page.getByText('No record is available for that number and code.').waitFor();
   await set('code','LOCAL-JUNIPER');await B('Submit').click();await h('Rear window replacements').waitFor();
   check('Only known provisioned claim code changes ownership and it is consumed',(await snap()).snapshot.data.applications.find(a=>a.id==='app-5').claim_code===undefined);
-  await acc().getByRole('link',{name:'Profile',exact:true}).click();await A('Edit Profile').click();
+  await navigateAccount('Profile');await A('Edit Profile').click();
   await h('Edit Profile').waitFor();await set('first_name','Riley');await set('phone','415-555-0178');await B('Save profile').click();await h('Your Profile').waitFor();
   check('Profile update uses local .test email and never transmits private data',(await snap()).snapshot.data.profile.first_name==='Riley'&&(await page.locator('main').innerText()).includes('jordan.taylor@example.test'));
   await page.getByText('You',{exact:true,selector:'summary'}).click();await B('Sign out').click();await h('Welcome to the PermitSF portal').waitFor();
   await go('/dashboard/records','My Account');
-  check('Direct account route and reload remain gated after sign-out',(await page.locator('main').innerText()).includes('Sign in to access')&&!(await page.locator('main').innerText()).includes('Roof replacement at Linden House'));
+  check('Direct account route and reload remain gated after sign-out',(await page.locator('main').innerText()).includes('Sign in to view your account.')&&!(await page.locator('main').innerText()).includes('Roof replacement at Linden House'));
   const noLeak=await page.evaluate(async()=>{
    const forbidden=await fetch('/fixtures/minimal.json');const maps=await fetch('/geodata/permit-address-coordinates.json');
    const session=await (await fetch('/session')).json();
@@ -205,7 +206,7 @@ async function run(){
   await mobile.close();
   preview=await start({app:'permitsf',registry,run:'browser-readonly',stateDir,profile:'scenario'});
   const mode=await browser.newPage();await mode.goto(preview.accessUrl);
-  await mode.getByRole('link',{name:'Login',exact:true}).click();await mode.getByText('This run is read-only.',{exact:false}).waitFor();
+  await mode.getByRole('link',{name:'Login',exact:true}).click();await mode.getByText('You do not have permission to make changes.',{exact:true}).waitFor();
   check('Scenario read-only profile exposes no local read/write account action',await mode.getByRole('button',{name:'Log In'}).count()===0);
   await mode.close();
   emptyHost=await start({app:'permitsf',registry,run:'browser-empty-reference',stateDir,profile:'sandbox'});
@@ -228,7 +229,7 @@ async function run(){
    await cleanPage.screenshot({path:path.join(out,'empty-account-'+name.toLowerCase().replace(/[^a-z]+/g,'-')+'.png'),animations:'disabled'});
   }
   await sbar.getByRole('link',{name:'Applications',exact:true}).click();
-  await cleanPage.getByText('No applications',{exact:true}).waitFor();
+  await cleanPage.getByText('No Applications',{exact:true}).waitFor();
   check('Separately loaded fresh synthetic account reproduces the observed empty account states without changing default history');
   await cleanPage.close();
   report.desktop={errors,external,resourceFailures};report.passed=true;

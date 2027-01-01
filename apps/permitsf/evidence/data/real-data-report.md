@@ -1,6 +1,6 @@
 # Real data: permitsf mirroring PermitSF on OpenGov plus historical DBI data
 
-Collected sources (dataset.json): datasf (2026-12-30), datasf-scope-tags (2026-12-30), datasf-address-points (2026-12-30), datasf-streets (2026-12-30), datasf-legacy (2026-12-30), photo-0 (2026-12-30), photo-1 (2026-12-30), photo-2 (2026-12-30), photo-3 (2026-12-30), photo-4 (2026-12-30), photo-5 (2026-12-30)
+Collected sources (dataset.json): datasf (2026-12-30), datasf-scope-tags (2026-12-30), datasf-address-points (2026-12-30), datasf-streets (2026-12-30), datasf-legacy (2026-12-30), datasf-location-eas (2027-01-01), datasf-location-parcel (2027-01-01), datasf-location-tax (2027-01-01), photo-0 (2027-01-01), photo-1 (2027-01-01), photo-2 (2026-12-30), photo-3 (2027-01-01), photo-4 (2026-12-30), photo-5 (2026-12-30), datasf-shoreline (2027-01-01), naturalearth-land (2027-01-01)
 
 | Record kind | Month | real | mixed | filled | synthetic | Check |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -50,7 +50,7 @@ Collected sources (dataset.json): datasf (2026-12-30), datasf-scope-tags (2026-1
 
 ## Examples: the saved page with personal data redacted beside the stored record
 
-- permit-records: legacy-172707177935, 8964, legacy-172795663367
+- permit-records: 8548, 10386, 13885
 
 ## Review notes (advisory)
 

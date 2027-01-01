@@ -7,7 +7,7 @@ const routes=[['/','Welcome to the PermitSF portal'],...catalog.flatMap(g=>[[new
  ['/search','Search for public records'],['/search?mode=records','Search for public records'],['/search?mode=records&q=ELEC-26-2277','Search for public records'],['/search?mode=records&scope=legacy&q=202507221324','Search for public records'],
  ['/records/27710','ELEC-26-2277'],['/records/27710?tab=files','ELEC-26-2277'],['/locations/27710','301 CLAY ST'],['/locations/27710?tab=details','301 CLAY ST'],
  ['/records/legacy-172707177935','202507221324'],['/locations/legacy-172707177935','2416 PINE ST'],['/claimRecord','Claim your digital record'],
- ['/dashboard','Your Dashboard'],['/dashboard/messages','Messages'],['/dashboard/profile','Your Profile'],['/dashboard/profile?edit=1','Edit Profile'],['/dashboard/records','Your Applications'],['/dashboard/projects','Your Projects'],['/dashboard/docs','Permits & Documents'],['/dashboard/docs/app-1','Local permit'],['/dashboard/payments','Payments'],['/dashboard/inspections','Inspections'],['/dashboard/inspections/app-1','Schedule inspection'],
+ ['/dashboard','Your Dashboard'],['/dashboard/messages','Messages'],['/dashboard/profile','Your Profile'],['/dashboard/profile?edit=1','Edit Profile'],['/dashboard/records','Your Applications'],['/dashboard/projects','Your Projects'],['/dashboard/docs','Permits & Documents'],['/dashboard/docs/app-1','Permit'],['/dashboard/payments','Payments'],['/dashboard/inspections','Inspections'],['/dashboard/inspections/app-1','Schedule inspection'],
  ['/dashboard/records/app-1','Roof covering replacement'],['/dashboard/records/app-3/edit','Kitchen or bath remodeling permit'],['/dashboard/records/app-3/documents','Kitchen or bath remodeling permit'],['/dashboard/records/app-3/review','Kitchen or bath remodeling permit'],
  ['/login','Sign in to your account'],['/sign-up','Create an account'],['/verify','Verify your email'],['/forgot-password','Forgot your password?'],['/reset-password','Reset your password']];
 async function main(){
@@ -35,7 +35,7 @@ async function main(){
     try{
      await page.goto(host.url+route,{waitUntil:'domcontentloaded'});
      await page.getByRole('heading',{name:heading,exact:true,level:1}).waitFor();
-     if(route.startsWith('/locations/27710'))await page.getByRole('img',{name:'Offline map centered at 301 CLAY ST'}).waitFor();
+     if(route.startsWith('/locations/27710'))await page.getByRole('img',{name:'Map centered at 301 CLAY ST'}).waitFor();
      await page.evaluate(()=>document.fonts.ready);
      const measure=await page.evaluate(async()=>{
       await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
@@ -49,8 +49,8 @@ async function main(){
    if(external.length)report.errors.push({width,external});
    await context.close();
   };
-  // Do not saturate the single shared native MCP process with six concurrent contexts at once.
-  await Promise.all(widths.slice(0,3).map(run));await Promise.all(widths.slice(3).map(run));
+  // Low-memory runners use fresh contexts serially; preserve every route/width check.
+  for(const width of widths)await run(width);
   report.pass=report.checks.length===routes.length*widths.length&&report.checks.every(c=>c.ok)&&!report.errors.length;
  }catch(e){report.errors.push(String(e));}
  finally{fs.writeFileSync(path.join(out,'responsive-report.json'),JSON.stringify(report,null,2)+'\n');if(browser)await browser.close();if(host)await host.close();if(out!==temp)fs.rmSync(temp,{recursive:true,force:true});}
