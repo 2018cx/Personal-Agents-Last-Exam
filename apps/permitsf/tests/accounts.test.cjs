@@ -90,22 +90,25 @@ test('password recovery expires and invalidates prior password, never exports cr
 test('documented public service rollout chronology preserves independent transaction histories',()=>{
  const {bank:generateBank,applyRollout,publicLaunch}=require('../scripts/generate-users.cjs');
  const raw=generateBank(),adjusted=structuredClone(raw),audit=applyRollout(adjusted);
- assert.equal(audit.shifted,807);assert.deepEqual(audit.after,{});assert.equal(audit.reference_changes,42);
+ assert.equal(audit.shifted,1028);assert.equal(audit.solar_compressed,113);assert.deepEqual(audit.after,{});assert.equal(audit.reference_changes,42);
  assert.deepEqual(audit,manifest.public_rollout.synthetic_date_adjustment);
  assert.deepEqual(adjusted,bank,'Deterministic generation reproduces frozen account fixtures exactly');
  const baseline=require('../fixtures/minimal.json');for(const app of baseline.applications){const d=publicLaunch[app.service_id];if(d)assert(D.sfDay(app.created_at)>=d);}
  for(let i=0;i<raw.length;i++){
-  const b=raw[i].data,a=adjusted[i].data,delta=new Map();
+  const b=raw[i].data,a=adjusted[i].data,mapping=new Map();
   assert.deepEqual(a.inspection_slots,b.inspection_slots);
   for(let j=0;j<b.applications.length;j++){
    const old=b.applications[j],changed=a.applications[j],launch=publicLaunch[old.service_id];
-   const dt=Date.parse(changed.created_at)-Date.parse(old.created_at);delta.set(old.id,dt);
+   const dt=Date.parse(changed.created_at)-Date.parse(old.created_at),solar=old.service_id==='solar-storage';
+   const times=new Map();mapping.set(old.id,{dt,solar,times});
+   const check=(p,q)=>{const x=Date.parse(p),y=Date.parse(q);assert(y<Date.parse(now));if(!solar)assert.equal(y-x,dt);if(times.has(x))assert.equal(times.get(x),y);times.set(x,y);};
+   check(old.created_at,changed.created_at);
    assert(dt>=0&&dt%86400000===0);
    assert.equal(dt>0,Boolean(launch&&D.sfDay(old.created_at)<launch));
    if(launch)assert(D.sfDay(changed.created_at)>=launch);
-   assert(Date.parse(changed.updated_at)<Date.parse(now));assert.equal(Date.parse(changed.updated_at)-Date.parse(old.updated_at),dt);
-   old.history.forEach((h,k)=>{assert.equal(changed.history[k].label,h.label);assert.equal(Date.parse(changed.history[k].at)-Date.parse(h.at),dt);});
-   if(old.artifact)assert.equal(Date.parse(changed.artifact.generated_at)-Date.parse(old.artifact.generated_at),dt);
+   check(old.updated_at,changed.updated_at);
+   old.history.forEach((h,k)=>{assert.equal(changed.history[k].label,h.label);check(h.at,changed.history[k].at);});
+   if(old.artifact)check(old.artifact.generated_at,changed.artifact.generated_at);
    const strip=x=>{const y=structuredClone(x);delete y.created_at;delete y.updated_at;delete y.history;if(y.artifact)delete y.artifact.generated_at;if(y.details){delete y.details.extra.related_ref;delete y.details.extra.associated_permit;}return y;};
    assert.deepEqual(strip(old),strip(changed));
    for(const f of ['related_ref','associated_permit'])if(changed.details?.extra[f]){
@@ -115,10 +118,11 @@ test('documented public service rollout chronology preserves independent transac
   for(const k of ['payments','messages','inspections']){
    assert.equal(b[k].length,a[k].length);
    for(let j=0;j<b[k].length;j++){
-    const prior=b[k][j],next=a[k][j];assert.equal(Date.parse(next.at)-Date.parse(prior.at),delta.get(prior.application_id));
+    const prior=b[k][j],next=a[k][j];const {dt,solar,times}=mapping.get(prior.application_id),x=Date.parse(prior.at),y=Date.parse(next.at);if(!solar)assert.equal(y-x,dt);if(times.has(x))assert.equal(times.get(x),y);times.set(x,y);
     assert(Date.parse(next.at)<Date.parse(now));
     assert.deepEqual({...prior,at:null},{...next,at:null});
    }
   }
+  for(const {solar,times} of mapping.values())if(solar){const t=[...times].sort((a,b)=>a[0]-b[0]);for(let j=1;j<t.length;j++)assert(t[j][1]>t[j-1][1]);assert((t.at(-1)[1]-t[0][1])/86400000<=12);}
  }
 });

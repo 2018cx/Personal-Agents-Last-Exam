@@ -15905,14 +15905,14 @@
     "case": "populated",
     "fixture": "local-user-037",
     "record": {},
-    "sha256": "96885bd76f309ed6ad04e1a64e40c53bfe5a79c706bec91f4f1aa0d9c2e5c0a1",
+    "sha256": "06bb3ea1eef2e3419d1aa5361ccd7c9e10fc28843b399e14896a05c337867fe6",
     "capture": "candidate-shots/header-menu.png",
     "viewport": {
       "width": 1363,
       "height": 936
     },
     "full_page": true,
-    "scroll_height": 1421,
+    "scroll_height": 1419,
     "download": null,
     "geometry": [
       {
@@ -16407,12 +16407,12 @@
       },
       {
         "tag": "TABLE",
-        "text": "ID\tType\tLocation\tDate Created\tStatus\nELEC-26-13715\tElectrical permit (standard)\nDedicated circuit for garage equipment \u00b7 Ground floor\n\t250 Montgomery St\tNov 29, 2026\tChanges reques",
+        "text": "ID\tType\tLocation\tDate Created\tStatus\nSOLR-26-13735\tSolar and energy storage permits\n10-module photovoltaic array with 3 storage units \u00b7 garage roof\n\t101 Mission St\tDec 17, 2026\tUnd",
         "bounds": [
           413,
           708,
           838,
-          383
+          381
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
@@ -16421,10 +16421,66 @@
       },
       {
         "tag": "A",
-        "text": "ELEC-26-13715",
+        "text": "SOLR-26-13735",
         "bounds": [
           423,
           799,
+          67,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "10-module photovoltaic array with 3 storage units \u00b7 garage roof",
+        "bounds": [
+          524,
+          808,
+          321,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "SOLR-26-13709",
+        "bounds": [
+          423,
+          878,
+          67,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "SOLR-26-13714",
+        "bounds": [
+          423,
+          945,
+          67,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "ELEC-26-13715",
+        "bounds": [
+          423,
+          1024,
           66,
           39
         ],
@@ -16437,79 +16493,9 @@
         "tag": "A",
         "text": "Dedicated circuit for garage equipment \u00b7 Ground floor",
         "bounds": [
-          531,
-          808,
+          524,
+          1033,
           294,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "FIRE-26-13758",
-        "bounds": [
-          423,
-          879,
-          59,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Adjust sprinkler drops \u00b7 laundry",
-        "bounds": [
-          531,
-          899,
-          228,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "PLMB-26-13759",
-        "bounds": [
-          423,
-          947,
-          68,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13726",
-        "bounds": [
-          423,
-          1026,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Modified bitumen replacement, rear addition",
-        "bounds": [
-          531,
-          1035,
-          263,
           43
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -16522,7 +16508,7 @@
         "text": "Your Profile\nYour Records",
         "bounds": [
           686,
-          1192,
+          1190,
           270,
           108
         ],
@@ -16536,7 +16522,7 @@
         "text": "Your Records",
         "bounds": [
           686,
-          1250,
+          1248,
           85,
           50
         ],
@@ -16550,7 +16536,7 @@
         "text": "Resources\nSearch Public Records\nClaim a Record\nEmployee Login",
         "bounds": [
           973,
-          1192,
+          1190,
           278,
           108
         ],
@@ -16564,7 +16550,7 @@
         "text": "Search Public Records",
         "bounds": [
           973,
-          1221,
+          1219,
           145,
           21
         ],
@@ -16578,7 +16564,7 @@
         "text": "Claim a Record",
         "bounds": [
           973,
-          1250,
+          1248,
           98,
           21
         ],
@@ -17243,14 +17229,14 @@
     "case": "populated",
     "fixture": "local-user-037",
     "record": {},
-    "sha256": "7a2130d178d62f63658f3bc27aafb242ee90fe7823d395ea89ecd34653595cc0",
+    "sha256": "3af76b24b97a2ee8d289aa0b3565175df3439f911ec24ef482447742f5b20646",
     "capture": "candidate-shots/dashboard-populated.png",
     "viewport": {
       "width": 1363,
       "height": 936
     },
     "full_page": true,
-    "scroll_height": 1421,
+    "scroll_height": 1419,
     "download": null,
     "geometry": [
       {
@@ -17745,12 +17731,12 @@
       },
       {
         "tag": "TABLE",
-        "text": "ID\tType\tLocation\tDate Created\tStatus\nELEC-26-13715\tElectrical permit (standard)\nDedicated circuit for garage equipment \u00b7 Ground floor\n\t250 Montgomery St\tNov 29, 2026\tChanges reques",
+        "text": "ID\tType\tLocation\tDate Created\tStatus\nSOLR-26-13735\tSolar and energy storage permits\n10-module photovoltaic array with 3 storage units \u00b7 garage roof\n\t101 Mission St\tDec 17, 2026\tUnd",
         "bounds": [
           413,
           708,
           838,
-          383
+          381
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
@@ -17759,10 +17745,66 @@
       },
       {
         "tag": "A",
-        "text": "ELEC-26-13715",
+        "text": "SOLR-26-13735",
         "bounds": [
           423,
           799,
+          67,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "10-module photovoltaic array with 3 storage units \u00b7 garage roof",
+        "bounds": [
+          524,
+          808,
+          321,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "SOLR-26-13709",
+        "bounds": [
+          423,
+          878,
+          67,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "SOLR-26-13714",
+        "bounds": [
+          423,
+          945,
+          67,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "ELEC-26-13715",
+        "bounds": [
+          423,
+          1024,
           66,
           39
         ],
@@ -17775,79 +17817,9 @@
         "tag": "A",
         "text": "Dedicated circuit for garage equipment \u00b7 Ground floor",
         "bounds": [
-          531,
-          808,
+          524,
+          1033,
           294,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "FIRE-26-13758",
-        "bounds": [
-          423,
-          879,
-          59,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Adjust sprinkler drops \u00b7 laundry",
-        "bounds": [
-          531,
-          899,
-          228,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "PLMB-26-13759",
-        "bounds": [
-          423,
-          947,
-          68,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13726",
-        "bounds": [
-          423,
-          1026,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Modified bitumen replacement, rear addition",
-        "bounds": [
-          531,
-          1035,
-          263,
           43
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -17860,7 +17832,7 @@
         "text": "Your Profile\nYour Records",
         "bounds": [
           686,
-          1192,
+          1190,
           270,
           108
         ],
@@ -17874,7 +17846,7 @@
         "text": "Your Records",
         "bounds": [
           686,
-          1250,
+          1248,
           85,
           50
         ],
@@ -17888,7 +17860,7 @@
         "text": "Resources\nSearch Public Records\nClaim a Record\nEmployee Login",
         "bounds": [
           973,
-          1192,
+          1190,
           278,
           108
         ],
@@ -17902,7 +17874,7 @@
         "text": "Search Public Records",
         "bounds": [
           973,
-          1221,
+          1219,
           145,
           21
         ],
@@ -17916,7 +17888,7 @@
         "text": "Claim a Record",
         "bounds": [
           973,
-          1250,
+          1248,
           98,
           21
         ],
@@ -17933,7 +17905,7 @@
     "case": "populated",
     "fixture": "local-user-037",
     "record": {},
-    "sha256": "08aa7065633ef12a13a51b6a8136dfe2e6ccdc01c6e8ee4edb5cc4fbfcf751a6",
+    "sha256": "518421fec11458ce005188840a46157b83fe9fb7916edb51f0d911eed7d29464",
     "capture": "candidate-shots/applications-populated.png",
     "viewport": {
       "width": 1363,
@@ -18239,7 +18211,7 @@
       },
       {
         "tag": "TABLE",
-        "text": "ID\tType\tLocation\tDate Created\tStatus\nFIRE-26-13760\tFire alarm permit\nFire alarm device relocation \u00b7 Ground floor\n\t175 Sears St\tDec 8, 2026\tWithdrawn\nBLDG-26-13757\tKitchen or bath r",
+        "text": "ID\tType\tLocation\tDate Created\tStatus\nSOLR-26-13735\tSolar and energy storage permits\n10-module photovoltaic array with 3 storage units \u00b7 garage roof\n\t101 Mission St\tDec 17, 2026\tUnd",
         "bounds": [
           413,
           181,
@@ -18253,1186 +18225,10 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13760",
-        "bounds": [
-          423,
-          261,
-          59,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Fire alarm device relocation \u00b7 Ground floor",
-        "bounds": [
-          522,
-          281,
-          303,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13757",
-        "bounds": [
-          423,
-          341,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Kitchen accessible fixture replacement \u00b7 Floor 3",
-        "bounds": [
-          522,
-          350,
-          332,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "ELEC-26-13715",
-        "bounds": [
-          423,
-          432,
-          66,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Dedicated circuit for garage equipment \u00b7 Ground floor",
-        "bounds": [
-          522,
-          441,
-          294,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13717",
-        "bounds": [
-          423,
-          523,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Replace painted metal awning, service entrance",
-        "bounds": [
-          522,
-          532,
-          278,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "FIRE-26-13758",
-        "bounds": [
-          423,
-          603,
-          59,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Adjust sprinkler drops \u00b7 laundry",
-        "bounds": [
-          522,
-          623,
-          228,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "PLMB-26-13759",
-        "bounds": [
-          423,
-          670,
-          68,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13726",
-        "bounds": [
-          423,
-          738,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Modified bitumen replacement, rear addition",
-        "bounds": [
-          522,
-          758,
-          327,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "ELEC-26-13731",
-        "bounds": [
-          423,
-          818,
-          66,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Lighting replacement for rear bedroom equipment \u00b7 Ground floor",
-        "bounds": [
-          522,
-          827,
-          283,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "PLMB-26-13737",
-        "bounds": [
-          423,
-          898,
-          68,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Ventilation upgrade in living room",
-        "bounds": [
-          522,
-          918,
-          243,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "PLMB-26-13756",
-        "bounds": [
-          423,
-          966,
-          68,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Drain line repair in entry",
-        "bounds": [
-          522,
-          986,
-          174,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13753",
-        "bounds": [
-          423,
-          1035,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Replace acrylic face awning, loading area",
-        "bounds": [
-          522,
-          1055,
-          296,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "FIRE-26-13754",
-        "bounds": [
-          423,
-          1103,
-          59,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Adjust sprinkler drops \u00b7 bathroom",
-        "bounds": [
-          522,
-          1123,
-          244,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "ELEC-26-13707",
-        "bounds": [
-          423,
-          1172,
-          66,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Other service renewal near Folsom St",
-        "bounds": [
-          522,
-          1192,
-          271,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13755",
-        "bounds": [
-          423,
-          1251,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Built-up roofing replacement, roof above mechanical room",
-        "bounds": [
-          522,
-          1260,
-          296,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "PLMB-26-13705",
-        "bounds": [
-          423,
-          1342,
-          68,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Mechanical equipment and fixture renewal in service corridor",
-        "bounds": [
-          522,
-          1351,
-          326,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "FIRE-26-13751",
-        "bounds": [
-          423,
-          1422,
-          59,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Replace branch piping \u00b7 service corridor",
-        "bounds": [
-          522,
-          1442,
-          290,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "ELEC-26-13723",
-        "bounds": [
-          423,
-          1502,
-          66,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Branch circuit for living room equipment \u00b7 Floor 2",
-        "bounds": [
-          522,
-          1511,
-          300,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "FIRE-26-13750",
-        "bounds": [
-          423,
-          1582,
-          59,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Relocate sprinkler heads \u00b7 entry",
-        "bounds": [
-          522,
-          1602,
-          229,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13749",
-        "bounds": [
-          423,
-          1650,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Rear skylights replacement, mechanical room",
-        "bounds": [
-          522,
-          1670,
-          331,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "PLMB-26-13752",
-        "bounds": [
-          423,
-          1719,
-          68,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Ventilation and drainage upgrade in entry",
-        "bounds": [
-          522,
-          1739,
-          300,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13745",
-        "bounds": [
-          423,
-          1787,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Rear siding replacement, laundry",
-        "bounds": [
-          522,
-          1807,
-          240,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "PLMB-26-13727",
-        "bounds": [
-          423,
-          1856,
-          68,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Ventilation and drainage upgrade in lobby",
-        "bounds": [
-          522,
-          1876,
-          302,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "AUTH-26-13747",
-        "bounds": [
-          423,
-          1935,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Authorized agent designation for document submissions",
-        "bounds": [
-          522,
-          1944,
-          316,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "AUTH-26-13746",
-        "bounds": [
-          423,
-          2026,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Authorized signatory designation for permit filing",
-        "bounds": [
-          522,
-          2035,
-          317,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "ELEC-26-13713",
-        "bounds": [
-          423,
-          2106,
-          66,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Sign service renewal near Paris St",
-        "bounds": [
-          522,
-          2126,
-          243,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "FIRE-26-13743",
-        "bounds": [
-          423,
-          2175,
-          59,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Sprinkler fit-out \u00b7 service corridor",
-        "bounds": [
-          522,
-          2195,
-          243,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "PLMB-26-13748",
-        "bounds": [
-          423,
-          2242,
-          68,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13744",
-        "bounds": [
-          423,
-          2310,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Install aluminum face sign, north corridor",
-        "bounds": [
-          522,
-          2330,
-          296,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "FIRE-26-13741",
-        "bounds": [
-          423,
-          2379,
-          59,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Sprinkler fit-out \u00b7 lobby",
-        "bounds": [
-          522,
-          2399,
-          168,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "ELEC-26-13708",
-        "bounds": [
-          423,
-          2458,
-          66,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Utility equipment service renewal near Farnum St",
-        "bounds": [
-          522,
-          2467,
-          281,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "ELEC-26-13721",
-        "bounds": [
-          423,
-          2549,
-          66,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Utility equipment service renewal near Montgomery St",
-        "bounds": [
-          522,
-          2558,
-          281,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "PLMB-26-13732",
-        "bounds": [
-          423,
-          2629,
-          68,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Backflow assembly renewal in storage area",
-        "bounds": [
-          522,
-          2649,
-          310,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "ELEC-26-13734",
-        "bounds": [
-          423,
-          2698,
-          66,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Sign service renewal near Folsom St",
-        "bounds": [
-          522,
-          2718,
-          260,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "ELEC-26-13733",
-        "bounds": [
-          423,
-          2777,
-          66,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Utility equipment service renewal near 41st Ave",
-        "bounds": [
-          522,
-          2786,
-          313,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "AUTH-26-13742",
-        "bounds": [
-          423,
-          2868,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Authorized signatory designation for permit processing",
-        "bounds": [
-          522,
-          2877,
-          317,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "FIRE-26-13739",
-        "bounds": [
-          423,
-          2959,
-          59,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Alarm control equipment replacement \u00b7 Floor 16",
-        "bounds": [
-          522,
-          2968,
-          326,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13706",
-        "bounds": [
-          423,
-          3039,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Install acrylic face sign, street frontage",
-        "bounds": [
-          522,
-          3059,
-          281,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13738",
-        "bounds": [
-          423,
-          3108,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Install painted metal awning, main entrance",
-        "bounds": [
-          522,
-          3128,
-          314,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "FIRE-26-13740",
-        "bounds": [
-          423,
-          3176,
-          59,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Detector renewal \u00b7 Floor 2",
-        "bounds": [
-          522,
-          3196,
-          185,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "AUTH-26-13710",
-        "bounds": [
-          423,
-          3256,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Authorized signatory designation for permit filing",
-        "bounds": [
-          522,
-          3265,
-          317,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13736",
-        "bounds": [
-          423,
-          3336,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Install aluminum face awning, street frontage",
-        "bounds": [
-          522,
-          3356,
-          324,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13725",
-        "bounds": [
-          423,
-          3404,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Built-up roofing replacement, garage roof",
-        "bounds": [
-          522,
-          3424,
-          301,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13712",
-        "bounds": [
-          423,
-          3484,
-          69,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Composition shingles replacement, upper roof deck",
-        "bounds": [
-          522,
-          3493,
-          306,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
         "text": "SOLR-26-13735",
         "bounds": [
           423,
-          3575,
+          272,
           67,
           39
         ],
@@ -19446,7 +18242,7 @@
         "text": "10-module photovoltaic array with 3 storage units \u00b7 garage roof",
         "bounds": [
           522,
-          3584,
+          281,
           321,
           43
         ],
@@ -19457,11 +18253,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13702",
+        "text": "SOLR-26-13709",
         "bounds": [
           423,
-          3666,
-          69,
+          351,
+          67,
           39
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -19471,25 +18267,11 @@
       },
       {
         "tag": "A",
-        "text": "Replace aluminum face awning, service entrance",
-        "bounds": [
-          522,
-          3675,
-          283,
-          43
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "BLDG-26-13730",
+        "text": "SOLR-26-13714",
         "bounds": [
           423,
-          3746,
-          69,
+          418,
+          67,
           39
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -19499,24 +18281,10 @@
       },
       {
         "tag": "A",
-        "text": "Rear skylights replacement, service corridor",
-        "bounds": [
-          522,
-          3766,
-          322,
-          20
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "15px",
-        "weight": "500",
-        "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "FIRE-26-13729",
+        "text": "FIRE-26-13760",
         "bounds": [
           423,
-          3814,
+          486,
           59,
           39
         ],
@@ -19527,11 +18295,11 @@
       },
       {
         "tag": "A",
-        "text": "Fire alarm device relocation \u00b7 Floor 9",
+        "text": "Fire alarm device relocation \u00b7 Ground floor",
         "bounds": [
           522,
-          3834,
-          261,
+          506,
+          303,
           20
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -19541,10 +18309,10 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13728",
+        "text": "BLDG-26-13757",
         "bounds": [
           423,
-          3883,
+          566,
           69,
           39
         ],
@@ -19555,12 +18323,12 @@
       },
       {
         "tag": "A",
-        "text": "Replace painted metal sign, north corridor",
+        "text": "Kitchen accessible fixture replacement \u00b7 Floor 3",
         "bounds": [
           522,
-          3903,
-          306,
-          20
+          575,
+          332,
+          43
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "15px",
@@ -19569,11 +18337,11 @@
       },
       {
         "tag": "A",
-        "text": "AUTH-26-13724",
+        "text": "ELEC-26-13715",
         "bounds": [
           423,
-          3962,
-          69,
+          657,
+          66,
           39
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -19583,10 +18351,10 @@
       },
       {
         "tag": "A",
-        "text": "Authorized agent designation for service administration",
+        "text": "Dedicated circuit for garage equipment \u00b7 Ground floor",
         "bounds": [
           522,
-          3971,
+          666,
           294,
           43
         ],
@@ -19597,10 +18365,38 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13722",
+        "text": "BLDG-26-13717",
         "bounds": [
           423,
-          4053,
+          748,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Replace painted metal awning, service entrance",
+        "bounds": [
+          522,
+          757,
+          278,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "FIRE-26-13758",
+        "bounds": [
+          423,
+          828,
           59,
           39
         ],
@@ -19611,10 +18407,276 @@
       },
       {
         "tag": "A",
-        "text": "Alarm control equipment replacement \u00b7 Floor 17",
+        "text": "Adjust sprinkler drops \u00b7 laundry",
         "bounds": [
           522,
-          4062,
+          848,
+          228,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "PLMB-26-13759",
+        "bounds": [
+          423,
+          895,
+          68,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "BLDG-26-13726",
+        "bounds": [
+          423,
+          963,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Modified bitumen replacement, rear addition",
+        "bounds": [
+          522,
+          983,
+          327,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "ELEC-26-13731",
+        "bounds": [
+          423,
+          1043,
+          66,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Lighting replacement for rear bedroom equipment \u00b7 Ground floor",
+        "bounds": [
+          522,
+          1052,
+          283,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "PLMB-26-13737",
+        "bounds": [
+          423,
+          1123,
+          68,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Ventilation upgrade in living room",
+        "bounds": [
+          522,
+          1143,
+          243,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "PLMB-26-13756",
+        "bounds": [
+          423,
+          1191,
+          68,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Drain line repair in entry",
+        "bounds": [
+          522,
+          1211,
+          174,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "BLDG-26-13753",
+        "bounds": [
+          423,
+          1260,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Replace acrylic face awning, loading area",
+        "bounds": [
+          522,
+          1280,
+          296,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "FIRE-26-13754",
+        "bounds": [
+          423,
+          1328,
+          59,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Adjust sprinkler drops \u00b7 bathroom",
+        "bounds": [
+          522,
+          1348,
+          244,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "ELEC-26-13707",
+        "bounds": [
+          423,
+          1397,
+          66,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Other service renewal near Folsom St",
+        "bounds": [
+          522,
+          1417,
+          271,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "BLDG-26-13755",
+        "bounds": [
+          423,
+          1476,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Built-up roofing replacement, roof above mechanical room",
+        "bounds": [
+          522,
+          1485,
+          296,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "PLMB-26-13705",
+        "bounds": [
+          423,
+          1567,
+          68,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Mechanical equipment and fixture renewal in service corridor",
+        "bounds": [
+          522,
+          1576,
           326,
           43
         ],
@@ -19625,10 +18687,10 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13720",
+        "text": "FIRE-26-13751",
         "bounds": [
           423,
-          4133,
+          1647,
           59,
           39
         ],
@@ -19639,11 +18701,11 @@
       },
       {
         "tag": "A",
-        "text": "Alarm notification coverage expansion \u00b7 Floor 8",
+        "text": "Replace branch piping \u00b7 service corridor",
         "bounds": [
           522,
-          4153,
-          337,
+          1667,
+          290,
           20
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -19653,10 +18715,38 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13716",
+        "text": "ELEC-26-13723",
         "bounds": [
           423,
-          4202,
+          1727,
+          66,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Branch circuit for living room equipment \u00b7 Floor 2",
+        "bounds": [
+          522,
+          1736,
+          300,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "FIRE-26-13750",
+        "bounds": [
+          423,
+          1807,
           59,
           39
         ],
@@ -19667,11 +18757,11 @@
       },
       {
         "tag": "A",
-        "text": "Detector renewal \u00b7 Floor 16",
+        "text": "Relocate sprinkler heads \u00b7 entry",
         "bounds": [
           522,
-          4222,
-          190,
+          1827,
+          229,
           20
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -19681,10 +18771,444 @@
       },
       {
         "tag": "A",
-        "text": "AUTH-26-13719",
+        "text": "BLDG-26-13749",
         "bounds": [
           423,
-          4281,
+          1875,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Rear skylights replacement, mechanical room",
+        "bounds": [
+          522,
+          1895,
+          331,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "PLMB-26-13752",
+        "bounds": [
+          423,
+          1944,
+          68,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Ventilation and drainage upgrade in entry",
+        "bounds": [
+          522,
+          1964,
+          300,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "BLDG-26-13745",
+        "bounds": [
+          423,
+          2012,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Rear siding replacement, laundry",
+        "bounds": [
+          522,
+          2032,
+          240,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "PLMB-26-13727",
+        "bounds": [
+          423,
+          2081,
+          68,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Ventilation and drainage upgrade in lobby",
+        "bounds": [
+          522,
+          2101,
+          302,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "AUTH-26-13747",
+        "bounds": [
+          423,
+          2160,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Authorized agent designation for document submissions",
+        "bounds": [
+          522,
+          2169,
+          316,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "AUTH-26-13746",
+        "bounds": [
+          423,
+          2251,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Authorized signatory designation for permit filing",
+        "bounds": [
+          522,
+          2260,
+          317,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "ELEC-26-13713",
+        "bounds": [
+          423,
+          2331,
+          66,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Sign service renewal near Paris St",
+        "bounds": [
+          522,
+          2351,
+          243,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "FIRE-26-13743",
+        "bounds": [
+          423,
+          2400,
+          59,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Sprinkler fit-out \u00b7 service corridor",
+        "bounds": [
+          522,
+          2420,
+          243,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "PLMB-26-13748",
+        "bounds": [
+          423,
+          2467,
+          68,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "BLDG-26-13744",
+        "bounds": [
+          423,
+          2535,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Install aluminum face sign, north corridor",
+        "bounds": [
+          522,
+          2555,
+          296,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "FIRE-26-13741",
+        "bounds": [
+          423,
+          2604,
+          59,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Sprinkler fit-out \u00b7 lobby",
+        "bounds": [
+          522,
+          2624,
+          168,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "ELEC-26-13708",
+        "bounds": [
+          423,
+          2683,
+          66,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Utility equipment service renewal near Farnum St",
+        "bounds": [
+          522,
+          2692,
+          281,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "ELEC-26-13721",
+        "bounds": [
+          423,
+          2774,
+          66,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Utility equipment service renewal near Montgomery St",
+        "bounds": [
+          522,
+          2783,
+          281,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "PLMB-26-13732",
+        "bounds": [
+          423,
+          2854,
+          68,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Backflow assembly renewal in storage area",
+        "bounds": [
+          522,
+          2874,
+          310,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "ELEC-26-13734",
+        "bounds": [
+          423,
+          2923,
+          66,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Sign service renewal near Folsom St",
+        "bounds": [
+          522,
+          2943,
+          260,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "ELEC-26-13733",
+        "bounds": [
+          423,
+          3002,
+          66,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Utility equipment service renewal near 41st Ave",
+        "bounds": [
+          522,
+          3011,
+          313,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "AUTH-26-13742",
+        "bounds": [
+          423,
+          3093,
           69,
           39
         ],
@@ -19698,7 +19222,7 @@
         "text": "Authorized signatory designation for permit processing",
         "bounds": [
           522,
-          4290,
+          3102,
           317,
           43
         ],
@@ -19709,10 +19233,10 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13718",
+        "text": "FIRE-26-13739",
         "bounds": [
           423,
-          4361,
+          3184,
           59,
           39
         ],
@@ -19723,11 +19247,39 @@
       },
       {
         "tag": "A",
-        "text": "Relocate sprinkler heads \u00b7 bathroom",
+        "text": "Alarm control equipment replacement \u00b7 Floor 16",
         "bounds": [
           522,
-          4381,
-          261,
+          3193,
+          326,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "BLDG-26-13706",
+        "bounds": [
+          423,
+          3264,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Install acrylic face sign, street frontage",
+        "bounds": [
+          522,
+          3284,
+          281,
           20
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -19737,10 +19289,38 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13711",
+        "text": "BLDG-26-13738",
         "bounds": [
           423,
-          4430,
+          3333,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Install painted metal awning, main entrance",
+        "bounds": [
+          522,
+          3353,
+          314,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "FIRE-26-13740",
+        "bounds": [
+          423,
+          3401,
           59,
           39
         ],
@@ -19754,7 +19334,7 @@
         "text": "Detector renewal \u00b7 Floor 2",
         "bounds": [
           522,
-          4450,
+          3421,
           185,
           20
         ],
@@ -19765,11 +19345,11 @@
       },
       {
         "tag": "A",
-        "text": "SOLR-26-13714",
+        "text": "AUTH-26-13710",
         "bounds": [
           423,
-          4497,
-          67,
+          3481,
+          69,
           39
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -19779,10 +19359,416 @@
       },
       {
         "tag": "A",
+        "text": "Authorized signatory designation for permit filing",
+        "bounds": [
+          522,
+          3490,
+          317,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "BLDG-26-13736",
+        "bounds": [
+          423,
+          3561,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Install aluminum face awning, street frontage",
+        "bounds": [
+          522,
+          3581,
+          324,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "BLDG-26-13725",
+        "bounds": [
+          423,
+          3629,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Built-up roofing replacement, garage roof",
+        "bounds": [
+          522,
+          3649,
+          301,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "BLDG-26-13712",
+        "bounds": [
+          423,
+          3709,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Composition shingles replacement, upper roof deck",
+        "bounds": [
+          522,
+          3718,
+          306,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "BLDG-26-13702",
+        "bounds": [
+          423,
+          3800,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Replace aluminum face awning, service entrance",
+        "bounds": [
+          522,
+          3809,
+          283,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "BLDG-26-13730",
+        "bounds": [
+          423,
+          3880,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Rear skylights replacement, service corridor",
+        "bounds": [
+          522,
+          3900,
+          322,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "FIRE-26-13729",
+        "bounds": [
+          423,
+          3948,
+          59,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Fire alarm device relocation \u00b7 Floor 9",
+        "bounds": [
+          522,
+          3968,
+          261,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "BLDG-26-13728",
+        "bounds": [
+          423,
+          4017,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Replace painted metal sign, north corridor",
+        "bounds": [
+          522,
+          4037,
+          306,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "AUTH-26-13724",
+        "bounds": [
+          423,
+          4096,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Authorized agent designation for service administration",
+        "bounds": [
+          522,
+          4105,
+          294,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "FIRE-26-13722",
+        "bounds": [
+          423,
+          4187,
+          59,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Alarm control equipment replacement \u00b7 Floor 17",
+        "bounds": [
+          522,
+          4196,
+          326,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "FIRE-26-13720",
+        "bounds": [
+          423,
+          4267,
+          59,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Alarm notification coverage expansion \u00b7 Floor 8",
+        "bounds": [
+          522,
+          4287,
+          337,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "FIRE-26-13716",
+        "bounds": [
+          423,
+          4336,
+          59,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Detector renewal \u00b7 Floor 16",
+        "bounds": [
+          522,
+          4356,
+          190,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "AUTH-26-13719",
+        "bounds": [
+          423,
+          4415,
+          69,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Authorized signatory designation for permit processing",
+        "bounds": [
+          522,
+          4424,
+          317,
+          43
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "FIRE-26-13718",
+        "bounds": [
+          423,
+          4495,
+          59,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Relocate sprinkler heads \u00b7 bathroom",
+        "bounds": [
+          522,
+          4515,
+          261,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
+        "text": "FIRE-26-13711",
+        "bounds": [
+          423,
+          4564,
+          59,
+          39
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Detector renewal \u00b7 Floor 2",
+        "bounds": [
+          522,
+          4584,
+          185,
+          20
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "15px",
+        "weight": "500",
+        "color": "rgb(37, 94, 135)"
+      },
+      {
+        "tag": "A",
         "text": "FIRE-26-13701",
         "bounds": [
           423,
-          4565,
+          4632,
           59,
           39
         ],
@@ -19796,7 +19782,7 @@
         "text": "Tenant alarm layout revision \u00b7 Floor 3",
         "bounds": [
           522,
-          4585,
+          4652,
           262,
           20
         ],
@@ -19804,20 +19790,6 @@
         "size": "15px",
         "weight": "500",
         "color": "rgb(37, 94, 135)"
-      },
-      {
-        "tag": "A",
-        "text": "SOLR-26-13709",
-        "bounds": [
-          423,
-          4633,
-          67,
-          39
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "14px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
       },
       {
         "tag": "A",
@@ -19939,7 +19911,7 @@
     "case": "populated",
     "fixture": "local-user-037",
     "record": {},
-    "sha256": "f5d1696301bdb65f3baa55d36a60895e2090c33600c75d88926b9abb29b25206",
+    "sha256": "afbf4e3ea2e54d830739371cfe149034c96441cf97d9fb5ebb7da12e74316a12",
     "capture": "candidate-shots/projects-populated.png",
     "viewport": {
       "width": 1363,
@@ -20245,514 +20217,10 @@
       },
       {
         "tag": "SECTION",
-        "text": "175 Sears St\n\n1 application\n\nView project",
-        "bounds": [
-          412,
-          175,
-          413,
-          165
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "H2",
-        "text": "175 Sears St",
-        "bounds": [
-          433,
-          196,
-          139,
-          30
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "24px",
-        "weight": "700",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "A",
-        "text": "View project",
-        "bounds": [
-          433,
-          277,
-          131,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "SECTION",
-        "text": "985 Avalon Ave\n\n1 application\n\nView project",
-        "bounds": [
-          839,
-          175,
-          413,
-          165
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "H2",
-        "text": "985 Avalon Ave",
-        "bounds": [
-          860,
-          196,
-          179,
-          30
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "24px",
-        "weight": "700",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "A",
-        "text": "View project",
-        "bounds": [
-          860,
-          277,
-          131,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "SECTION",
-        "text": "250 Montgomery St\n\n4 applications\n\nView project",
-        "bounds": [
-          412,
-          355,
-          413,
-          165
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "H2",
-        "text": "250 Montgomery St",
-        "bounds": [
-          433,
-          376,
-          235,
-          30
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "24px",
-        "weight": "700",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "A",
-        "text": "View project",
-        "bounds": [
-          433,
-          456,
-          131,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "SECTION",
-        "text": "5070 Mission St\n\n1 application\n\nView project",
-        "bounds": [
-          839,
-          355,
-          413,
-          165
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "H2",
-        "text": "5070 Mission St",
-        "bounds": [
-          860,
-          376,
-          190,
-          30
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "24px",
-        "weight": "700",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "A",
-        "text": "View project",
-        "bounds": [
-          860,
-          456,
-          131,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "SECTION",
-        "text": "101 California St\n\n4 applications\n\nView project",
-        "bounds": [
-          412,
-          534,
-          413,
-          165
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "H2",
-        "text": "101 California St",
-        "bounds": [
-          433,
-          555,
-          187,
-          30
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "24px",
-        "weight": "700",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "A",
-        "text": "View project",
-        "bounds": [
-          433,
-          636,
-          131,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "SECTION",
-        "text": "400 Howard St\n\n3 applications\n\nView project",
-        "bounds": [
-          839,
-          534,
-          413,
-          165
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "H2",
-        "text": "400 Howard St",
-        "bounds": [
-          860,
-          555,
-          178,
-          30
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "24px",
-        "weight": "700",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "A",
-        "text": "View project",
-        "bounds": [
-          860,
-          636,
-          131,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "SECTION",
-        "text": "650 California St\n\n6 applications\n\nView project",
-        "bounds": [
-          412,
-          714,
-          413,
-          165
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "H2",
-        "text": "650 California St",
-        "bounds": [
-          433,
-          735,
-          199,
-          30
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "24px",
-        "weight": "700",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "A",
-        "text": "View project",
-        "bounds": [
-          433,
-          815,
-          131,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "SECTION",
-        "text": "539 Chenery St\n\n1 application\n\nView project",
-        "bounds": [
-          839,
-          714,
-          413,
-          165
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "H2",
-        "text": "539 Chenery St",
-        "bounds": [
-          860,
-          735,
-          181,
-          30
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "24px",
-        "weight": "700",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "A",
-        "text": "View project",
-        "bounds": [
-          860,
-          815,
-          131,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "SECTION",
-        "text": "800 Market St\n\n2 applications\n\nView project",
-        "bounds": [
-          412,
-          893,
-          413,
-          165
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "H2",
-        "text": "800 Market St",
-        "bounds": [
-          433,
-          914,
-          168,
-          30
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "24px",
-        "weight": "700",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "A",
-        "text": "View project",
-        "bounds": [
-          433,
-          995,
-          131,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "SECTION",
-        "text": "680 Folsom St\n\n4 applications\n\nView project",
-        "bounds": [
-          839,
-          893,
-          413,
-          165
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "H2",
-        "text": "680 Folsom St",
-        "bounds": [
-          860,
-          914,
-          168,
-          30
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "24px",
-        "weight": "700",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "A",
-        "text": "View project",
-        "bounds": [
-          860,
-          995,
-          131,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "SECTION",
-        "text": "1602 21st Ave\n\n1 application\n\nView project",
-        "bounds": [
-          412,
-          1073,
-          413,
-          165
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "H2",
-        "text": "1602 21st Ave",
-        "bounds": [
-          433,
-          1094,
-          156,
-          30
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "24px",
-        "weight": "700",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "A",
-        "text": "View project",
-        "bounds": [
-          433,
-          1174,
-          131,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "SECTION",
-        "text": "3922 26th St\n\n1 application\n\nView project",
-        "bounds": [
-          839,
-          1073,
-          413,
-          165
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "H2",
-        "text": "3922 26th St",
-        "bounds": [
-          860,
-          1094,
-          147,
-          30
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "24px",
-        "weight": "700",
-        "color": "rgb(51, 51, 51)"
-      },
-      {
-        "tag": "A",
-        "text": "View project",
-        "bounds": [
-          860,
-          1174,
-          131,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "SECTION",
         "text": "101 Mission St\n\n6 applications\n\nView project",
         "bounds": [
           412,
-          1252,
+          175,
           413,
           165
         ],
@@ -20766,8 +20234,512 @@
         "text": "101 Mission St",
         "bounds": [
           433,
-          1273,
+          196,
           163,
+          30
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "A",
+        "text": "View project",
+        "bounds": [
+          433,
+          277,
+          131,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "SECTION",
+        "text": "175 Sears St\n\n1 application\n\nView project",
+        "bounds": [
+          839,
+          175,
+          413,
+          165
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "H2",
+        "text": "175 Sears St",
+        "bounds": [
+          860,
+          196,
+          139,
+          30
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "A",
+        "text": "View project",
+        "bounds": [
+          860,
+          277,
+          131,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "SECTION",
+        "text": "985 Avalon Ave\n\n1 application\n\nView project",
+        "bounds": [
+          412,
+          355,
+          413,
+          165
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "H2",
+        "text": "985 Avalon Ave",
+        "bounds": [
+          433,
+          376,
+          179,
+          30
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "A",
+        "text": "View project",
+        "bounds": [
+          433,
+          456,
+          131,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "SECTION",
+        "text": "250 Montgomery St\n\n4 applications\n\nView project",
+        "bounds": [
+          839,
+          355,
+          413,
+          165
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "H2",
+        "text": "250 Montgomery St",
+        "bounds": [
+          860,
+          376,
+          235,
+          30
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "A",
+        "text": "View project",
+        "bounds": [
+          860,
+          456,
+          131,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "SECTION",
+        "text": "5070 Mission St\n\n1 application\n\nView project",
+        "bounds": [
+          412,
+          534,
+          413,
+          165
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "H2",
+        "text": "5070 Mission St",
+        "bounds": [
+          433,
+          555,
+          190,
+          30
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "A",
+        "text": "View project",
+        "bounds": [
+          433,
+          636,
+          131,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "SECTION",
+        "text": "101 California St\n\n4 applications\n\nView project",
+        "bounds": [
+          839,
+          534,
+          413,
+          165
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "H2",
+        "text": "101 California St",
+        "bounds": [
+          860,
+          555,
+          187,
+          30
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "A",
+        "text": "View project",
+        "bounds": [
+          860,
+          636,
+          131,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "SECTION",
+        "text": "400 Howard St\n\n3 applications\n\nView project",
+        "bounds": [
+          412,
+          714,
+          413,
+          165
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "H2",
+        "text": "400 Howard St",
+        "bounds": [
+          433,
+          735,
+          178,
+          30
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "A",
+        "text": "View project",
+        "bounds": [
+          433,
+          815,
+          131,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "SECTION",
+        "text": "650 California St\n\n6 applications\n\nView project",
+        "bounds": [
+          839,
+          714,
+          413,
+          165
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "H2",
+        "text": "650 California St",
+        "bounds": [
+          860,
+          735,
+          199,
+          30
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "A",
+        "text": "View project",
+        "bounds": [
+          860,
+          815,
+          131,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "SECTION",
+        "text": "539 Chenery St\n\n1 application\n\nView project",
+        "bounds": [
+          412,
+          893,
+          413,
+          165
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "H2",
+        "text": "539 Chenery St",
+        "bounds": [
+          433,
+          914,
+          181,
+          30
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "A",
+        "text": "View project",
+        "bounds": [
+          433,
+          995,
+          131,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "SECTION",
+        "text": "800 Market St\n\n2 applications\n\nView project",
+        "bounds": [
+          839,
+          893,
+          413,
+          165
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "H2",
+        "text": "800 Market St",
+        "bounds": [
+          860,
+          914,
+          168,
+          30
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "A",
+        "text": "View project",
+        "bounds": [
+          860,
+          995,
+          131,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "SECTION",
+        "text": "680 Folsom St\n\n4 applications\n\nView project",
+        "bounds": [
+          412,
+          1073,
+          413,
+          165
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "H2",
+        "text": "680 Folsom St",
+        "bounds": [
+          433,
+          1094,
+          168,
+          30
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "A",
+        "text": "View project",
+        "bounds": [
+          433,
+          1174,
+          131,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "SECTION",
+        "text": "1602 21st Ave\n\n1 application\n\nView project",
+        "bounds": [
+          839,
+          1073,
+          413,
+          165
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "H2",
+        "text": "1602 21st Ave",
+        "bounds": [
+          860,
+          1094,
+          156,
+          30
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "A",
+        "text": "View project",
+        "bounds": [
+          860,
+          1174,
+          131,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "SECTION",
+        "text": "3922 26th St\n\n1 application\n\nView project",
+        "bounds": [
+          412,
+          1252,
+          413,
+          165
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(51, 51, 51)"
+      },
+      {
+        "tag": "H2",
+        "text": "3922 26th St",
+        "bounds": [
+          433,
+          1273,
+          147,
           30
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -22439,7 +22411,7 @@
     "case": "populated",
     "fixture": "local-user-037",
     "record": {},
-    "sha256": "a9ec6369f09d8c4f3836ae3cb60873e49d1f89f914fd3c6b1509cbbe62c31d8a",
+    "sha256": "36c89f41ebee051e4ffc1d5451b3551f4b6f70c5e45eb966b359355baa2b4eeb",
     "capture": "candidate-shots/payments-populated.png",
     "viewport": {
       "width": 1363,
@@ -22955,7 +22927,7 @@
       },
       {
         "tag": "SECTION",
-        "text": "Payment history\nReceipt\tApplication\tAmount\tDate\tAction\nRCT-26-13717\tBLDG-26-13717\t$121.79\tNov 17, 2026\tDownload receipt\nRCT-26-13753\tBLDG-26-13753\t$224.14\tNov 16, 2026\tDownload rec",
+        "text": "Payment history\nReceipt\tApplication\tAmount\tDate\tAction\nRCT-26-13735\tSOLR-26-13735\t$70.95\tDec 29, 2026\tDownload receipt\nRCT-26-13717\tBLDG-26-13717\t$121.79\tNov 17, 2026\tDownload rece",
         "bounds": [
           412,
           754,
@@ -22983,7 +22955,7 @@
       },
       {
         "tag": "TABLE",
-        "text": "Receipt\tApplication\tAmount\tDate\tAction\nRCT-26-13717\tBLDG-26-13717\t$121.79\tNov 17, 2026\tDownload receipt\nRCT-26-13753\tBLDG-26-13753\t$224.14\tNov 16, 2026\tDownload receipt\nRCT-26-1374",
+        "text": "Receipt\tApplication\tAmount\tDate\tAction\nRCT-26-13735\tSOLR-26-13735\t$70.95\tDec 29, 2026\tDownload receipt\nRCT-26-13717\tBLDG-26-13717\t$121.79\tNov 17, 2026\tDownload receipt\nRCT-26-13753",
         "bounds": [
           434,
           826,
@@ -22997,11 +22969,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13717",
+        "text": "SOLR-26-13735",
         "bounds": [
           597,
           894,
-          99,
+          103,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23025,11 +22997,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13753",
+        "text": "BLDG-26-13717",
         "bounds": [
           597,
           959,
-          105,
+          99,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23053,7 +23025,7 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13749",
+        "text": "BLDG-26-13753",
         "bounds": [
           597,
           1024,
@@ -23081,11 +23053,11 @@
       },
       {
         "tag": "A",
-        "text": "PLMB-26-13705",
+        "text": "BLDG-26-13749",
         "bounds": [
           597,
           1089,
-          106,
+          105,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23109,11 +23081,11 @@
       },
       {
         "tag": "A",
-        "text": "ELEC-26-13713",
+        "text": "PLMB-26-13705",
         "bounds": [
           597,
           1154,
-          97,
+          106,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23137,11 +23109,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13745",
+        "text": "ELEC-26-13713",
         "bounds": [
           597,
           1219,
-          105,
+          97,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23165,11 +23137,11 @@
       },
       {
         "tag": "A",
-        "text": "PLMB-26-13727",
+        "text": "BLDG-26-13745",
         "bounds": [
           597,
           1284,
-          102,
+          105,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23193,11 +23165,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13744",
+        "text": "PLMB-26-13727",
         "bounds": [
           597,
           1349,
-          105,
+          102,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23221,11 +23193,11 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13743",
+        "text": "BLDG-26-13744",
         "bounds": [
           597,
           1414,
-          94,
+          105,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23249,11 +23221,11 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13741",
+        "text": "FIRE-26-13743",
         "bounds": [
           597,
           1479,
-          90,
+          94,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23277,11 +23249,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13706",
+        "text": "FIRE-26-13741",
         "bounds": [
           597,
           1544,
-          107,
+          90,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23305,11 +23277,11 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13739",
+        "text": "BLDG-26-13706",
         "bounds": [
           597,
           1609,
-          95,
+          107,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23333,11 +23305,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13738",
+        "text": "FIRE-26-13739",
         "bounds": [
           597,
           1674,
-          105,
+          95,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23361,7 +23333,7 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13736",
+        "text": "BLDG-26-13738",
         "bounds": [
           597,
           1739,
@@ -23389,7 +23361,7 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13725",
+        "text": "BLDG-26-13736",
         "bounds": [
           597,
           1804,
@@ -23417,11 +23389,11 @@
       },
       {
         "tag": "A",
-        "text": "SOLR-26-13735",
+        "text": "BLDG-26-13725",
         "bounds": [
           597,
           1869,
-          103,
+          105,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -23661,7 +23633,7 @@
     "case": "populated",
     "fixture": "local-user-037",
     "record": {},
-    "sha256": "c322dee0c458406eab03e716df3faba6cf11cfb0b951a1ed7a3d9256ae328a4e",
+    "sha256": "5520031d24599de8069b1f4f314fbd5813509eb2a82686d2757a63a1556474eb",
     "capture": "candidate-shots/messages-populated.png",
     "viewport": {
       "width": 1363,
@@ -23967,7 +23939,7 @@
       },
       {
         "tag": "LABEL",
-        "text": "Application thread\nAll application threads\nBLDG-26-13757 \u00b7 Kitchen or bath remodeling permit\nELEC-26-13715 \u00b7 Electrical permit (standard)\nBLDG-26-13717 \u00b7 Sign or awning permit\nFIRE",
+        "text": "Application thread\nAll application threads\nSOLR-26-13735 \u00b7 Solar and energy storage permits\nBLDG-26-13757 \u00b7 Kitchen or bath remodeling permit\nELEC-26-13715 \u00b7 Electrical permit (sta",
         "bounds": [
           412,
           227,
@@ -23995,7 +23967,7 @@
       },
       {
         "tag": "SECTION",
-        "text": "Permit issued\nUnread\n\nPermit desk \u00b7 Dec 6, 2026 \u00b7 BLDG-26-13757\n\nThe permit for BLDG-26-13757 is ready in your account.\n\nOpen thread\nMark as read\nAdditional information requested\n\n",
+        "text": "Fees due\n\nPermit desk \u00b7 Dec 27, 2026 \u00b7 SOLR-26-13735\n\nThe fee assessment for SOLR-26-13735 is ready. Review the fee details in your account.\n\nOpen thread\nApplication received\nUnrea",
         "bounds": [
           412,
           299,
@@ -24012,7 +23984,21 @@
         "text": "Open thread",
         "bounds": [
           433,
-          441,
+          432,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          593,
           93,
           24
         ],
@@ -24026,27 +24012,13 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          432,
+          584,
           130,
           42
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
         "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          602,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -24082,7 +24054,21 @@
         "text": "Open thread",
         "bounds": [
           433,
-          933,
+          924,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          1085,
           93,
           24
         ],
@@ -24096,27 +24082,13 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          924,
+          1076,
           130,
           42
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
         "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          1094,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -24152,27 +24124,13 @@
         "text": "Open thread",
         "bounds": [
           433,
-          1425,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "BUTTON",
-        "text": "Mark as read",
-        "bounds": [
-          536,
           1416,
-          130,
-          42
+          93,
+          24
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
-        "weight": "650",
+        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -24180,7 +24138,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          1595,
+          1577,
           93,
           24
         ],
@@ -24194,7 +24152,7 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          1586,
+          1568,
           130,
           42
         ],
@@ -24208,7 +24166,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          1756,
+          1747,
           93,
           24
         ],
@@ -24218,101 +24176,115 @@
         "color": "rgb(22, 91, 154)"
       },
       {
+        "tag": "BUTTON",
+        "text": "Mark as read",
+        "bounds": [
+          536,
+          1738,
+          130,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
         "tag": "A",
         "text": "Open thread",
         "bounds": [
           433,
+          1917,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Mark as read",
+        "bounds": [
+          536,
           1908,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          2060,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          2212,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          2364,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          2516,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          2677,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "BUTTON",
-        "text": "Mark as read",
-        "bounds": [
-          536,
-          2668,
           130,
           42
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
         "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          2078,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          2230,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          2382,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          2534,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          2686,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -24362,35 +24334,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          3169,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "BUTTON",
-        "text": "Mark as read",
-        "bounds": [
-          536,
           3160,
-          130,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          3330,
           93,
           24
         ],
@@ -24404,49 +24348,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          3482,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          3634,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          3786,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          3947,
+          3321,
           93,
           24
         ],
@@ -24460,13 +24362,83 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          3938,
+          3312,
           130,
           42
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
         "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          3491,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Mark as read",
+        "bounds": [
+          536,
+          3482,
+          130,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          3652,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          3804,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          3956,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -24488,133 +24460,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          4260,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          4412,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          4564,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          4716,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          4868,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          5020,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          5172,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          5324,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          5476,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          5637,
+          4269,
           93,
           24
         ],
@@ -24628,13 +24474,139 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          5628,
+          4260,
           130,
           42
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
         "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          4430,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          4582,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          4734,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          4886,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          5038,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          5190,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          5342,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          5494,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          5646,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -24656,119 +24628,21 @@
         "text": "Open thread",
         "bounds": [
           433,
+          5959,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Mark as read",
+        "bounds": [
+          536,
           5950,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          6102,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          6254,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          6406,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          6558,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          6710,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          6862,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          7023,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "BUTTON",
-        "text": "Mark as read",
-        "bounds": [
-          536,
-          7014,
           130,
           42
         ],
@@ -24782,7 +24656,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          7193,
+          6120,
           93,
           24
         ],
@@ -24792,25 +24666,95 @@
         "color": "rgb(22, 91, 154)"
       },
       {
-        "tag": "BUTTON",
-        "text": "Mark as read",
+        "tag": "A",
+        "text": "Open thread",
         "bounds": [
-          536,
+          433,
+          6272,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          6424,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          6576,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          6728,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          6880,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          7032,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
           7184,
-          130,
-          42
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "650",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          7354,
           93,
           24
         ],
@@ -24824,63 +24768,49 @@
         "text": "Open thread",
         "bounds": [
           433,
+          7345,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Mark as read",
+        "bounds": [
+          536,
+          7336,
+          130,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          7515,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Mark as read",
+        "bounds": [
+          536,
           7506,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          7658,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          7810,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          7971,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "BUTTON",
-        "text": "Mark as read",
-        "bounds": [
-          536,
-          7962,
           130,
           42
         ],
@@ -24894,7 +24824,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          8141,
+          7676,
           93,
           24
         ],
@@ -24904,17 +24834,45 @@
         "color": "rgb(22, 91, 154)"
       },
       {
-        "tag": "BUTTON",
-        "text": "Mark as read",
+        "tag": "A",
+        "text": "Open thread",
         "bounds": [
-          536,
+          433,
+          7828,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          7980,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
           8132,
-          130,
-          42
+          93,
+          24
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
-        "weight": "650",
+        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -24922,7 +24880,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          8311,
+          8293,
           93,
           24
         ],
@@ -24936,7 +24894,7 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          8302,
+          8284,
           130,
           42
         ],
@@ -24950,7 +24908,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          8472,
+          8463,
           93,
           24
         ],
@@ -24960,115 +24918,129 @@
         "color": "rgb(22, 91, 154)"
       },
       {
+        "tag": "BUTTON",
+        "text": "Mark as read",
+        "bounds": [
+          536,
+          8454,
+          130,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
         "tag": "A",
         "text": "Open thread",
         "bounds": [
           433,
+          8633,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Mark as read",
+        "bounds": [
+          536,
           8624,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          8776,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          8928,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          9080,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          9232,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          9384,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          9545,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "BUTTON",
-        "text": "Mark as read",
-        "bounds": [
-          536,
-          9536,
           130,
           42
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
         "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          8794,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          8946,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          9098,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          9250,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          9402,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          9554,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -25090,49 +25062,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          9858,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          10010,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          10162,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          10323,
+          9867,
           93,
           24
         ],
@@ -25146,13 +25076,55 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          10314,
+          9858,
           130,
           42
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
         "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          10028,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          10180,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          10332,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -25174,49 +25146,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          10636,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          10788,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          10940,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          11101,
+          10645,
           93,
           24
         ],
@@ -25230,13 +25160,55 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          11092,
+          10636,
           130,
           42
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
         "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          10806,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          10958,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          11110,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -25300,21 +25272,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          11736,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          11897,
+          11745,
           93,
           24
         ],
@@ -25328,13 +25286,27 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          11888,
+          11736,
           130,
           42
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
         "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          11906,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -25356,35 +25328,21 @@
         "text": "Open thread",
         "bounds": [
           433,
+          12219,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Mark as read",
+        "bounds": [
+          536,
           12210,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          12371,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "BUTTON",
-        "text": "Mark as read",
-        "bounds": [
-          536,
-          12362,
           130,
           42
         ],
@@ -25398,7 +25356,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          12541,
+          12380,
           93,
           24
         ],
@@ -25408,17 +25366,17 @@
         "color": "rgb(22, 91, 154)"
       },
       {
-        "tag": "BUTTON",
-        "text": "Mark as read",
+        "tag": "A",
+        "text": "Open thread",
         "bounds": [
-          536,
+          433,
           12532,
-          130,
-          42
+          93,
+          24
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
-        "weight": "650",
+        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -25426,7 +25384,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          12711,
+          12693,
           93,
           24
         ],
@@ -25440,7 +25398,7 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          12702,
+          12684,
           130,
           42
         ],
@@ -25454,7 +25412,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          12881,
+          12863,
           93,
           24
         ],
@@ -25468,7 +25426,7 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          12872,
+          12854,
           130,
           42
         ],
@@ -25482,7 +25440,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          13051,
+          13033,
           93,
           24
         ],
@@ -25496,7 +25454,7 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          13042,
+          13024,
           130,
           42
         ],
@@ -25510,7 +25468,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          13212,
+          13203,
           93,
           24
         ],
@@ -25520,73 +25478,87 @@
         "color": "rgb(22, 91, 154)"
       },
       {
+        "tag": "BUTTON",
+        "text": "Mark as read",
+        "bounds": [
+          536,
+          13194,
+          130,
+          42
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
         "tag": "A",
         "text": "Open thread",
         "bounds": [
           433,
+          13373,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Mark as read",
+        "bounds": [
+          536,
           13364,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          13516,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          13668,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          13829,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "BUTTON",
-        "text": "Mark as read",
-        "bounds": [
-          536,
-          13820,
           130,
           42
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
         "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          13534,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          13686,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          13838,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -25692,49 +25664,7 @@
         "text": "Open thread",
         "bounds": [
           433,
-          14786,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          14938,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          15090,
-          93,
-          24
-        ],
-        "font": "\"DM Sans\", Arial, sans-serif",
-        "size": "16px",
-        "weight": "400",
-        "color": "rgb(22, 91, 154)"
-      },
-      {
-        "tag": "A",
-        "text": "Open thread",
-        "bounds": [
-          433,
-          15251,
+          14795,
           93,
           24
         ],
@@ -25748,13 +25678,55 @@
         "text": "Mark as read",
         "bounds": [
           536,
-          15242,
+          14786,
           130,
           42
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
         "weight": "650",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          14956,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          15108,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Open thread",
+        "bounds": [
+          433,
+          15260,
+          93,
+          24
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
         "color": "rgb(22, 91, 154)"
       },
       {
@@ -31008,7 +30980,7 @@
       "number": "SOLR-26-13735",
       "service_id": "solar-storage"
     },
-    "sha256": "296d0ac66111206c59ffcd10798436e933dc46c3999b445cc5568354a76ffcc4",
+    "sha256": "0449d1c21657fa8233645b748a6aaaeaf47ed3a984966f674c1f4054cde07acf",
     "capture": "candidate-shots/status-under-review.png",
     "viewport": {
       "width": 1363,
@@ -31370,7 +31342,7 @@
       },
       {
         "tag": "SECTION",
-        "text": "Timeline\nDraft created\n\nJul 29, 2026\n\nApplication submitted\n\nJul 30, 2026\n\nApplication under review\n\nAug 1, 2026\n\nFee assessed\n\nAug 8, 2026\n\nPayment received\n\nAug 10, 2026",
+        "text": "Timeline\nDraft created\n\nDec 17, 2026\n\nApplication submitted\n\nDec 18, 2026\n\nApplication under review\n\nDec 20, 2026\n\nFee assessed\n\nDec 27, 2026\n\nPayment received\n\nDec 29, 2026",
         "bounds": [
           412,
           1176,
@@ -34445,7 +34417,7 @@
       "number": "FIRE-26-13701",
       "service_id": "fire-alarm"
     },
-    "sha256": "d4b681d2f14fc6a1e69f0797658c8da6258dc8b14bf6041970dead1cbbc9fdde",
+    "sha256": "46b328e8904d38588302a056cb63f09c640e56177e470c043ee64aba878af719",
     "capture": "candidate-shots/fee-confirm.png",
     "viewport": {
       "width": 1363,
@@ -34961,7 +34933,7 @@
       },
       {
         "tag": "SECTION",
-        "text": "Payment history\nReceipt\tApplication\tAmount\tDate\tAction\nRCT-26-13717\tBLDG-26-13717\t$121.79\tNov 17, 2026\tDownload receipt\nRCT-26-13753\tBLDG-26-13753\t$224.14\tNov 16, 2026\tDownload rec",
+        "text": "Payment history\nReceipt\tApplication\tAmount\tDate\tAction\nRCT-26-13735\tSOLR-26-13735\t$70.95\tDec 29, 2026\tDownload receipt\nRCT-26-13717\tBLDG-26-13717\t$121.79\tNov 17, 2026\tDownload rece",
         "bounds": [
           412,
           754,
@@ -34989,7 +34961,7 @@
       },
       {
         "tag": "TABLE",
-        "text": "Receipt\tApplication\tAmount\tDate\tAction\nRCT-26-13717\tBLDG-26-13717\t$121.79\tNov 17, 2026\tDownload receipt\nRCT-26-13753\tBLDG-26-13753\t$224.14\tNov 16, 2026\tDownload receipt\nRCT-26-1374",
+        "text": "Receipt\tApplication\tAmount\tDate\tAction\nRCT-26-13735\tSOLR-26-13735\t$70.95\tDec 29, 2026\tDownload receipt\nRCT-26-13717\tBLDG-26-13717\t$121.79\tNov 17, 2026\tDownload receipt\nRCT-26-13753",
         "bounds": [
           434,
           826,
@@ -35003,11 +34975,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13717",
+        "text": "SOLR-26-13735",
         "bounds": [
           597,
           894,
-          99,
+          103,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35031,11 +35003,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13753",
+        "text": "BLDG-26-13717",
         "bounds": [
           597,
           959,
-          105,
+          99,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35059,7 +35031,7 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13749",
+        "text": "BLDG-26-13753",
         "bounds": [
           597,
           1024,
@@ -35087,11 +35059,11 @@
       },
       {
         "tag": "A",
-        "text": "PLMB-26-13705",
+        "text": "BLDG-26-13749",
         "bounds": [
           597,
           1089,
-          106,
+          105,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35115,11 +35087,11 @@
       },
       {
         "tag": "A",
-        "text": "ELEC-26-13713",
+        "text": "PLMB-26-13705",
         "bounds": [
           597,
           1154,
-          97,
+          106,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35143,11 +35115,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13745",
+        "text": "ELEC-26-13713",
         "bounds": [
           597,
           1219,
-          105,
+          97,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35171,11 +35143,11 @@
       },
       {
         "tag": "A",
-        "text": "PLMB-26-13727",
+        "text": "BLDG-26-13745",
         "bounds": [
           597,
           1284,
-          102,
+          105,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35199,11 +35171,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13744",
+        "text": "PLMB-26-13727",
         "bounds": [
           597,
           1349,
-          105,
+          102,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35227,11 +35199,11 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13743",
+        "text": "BLDG-26-13744",
         "bounds": [
           597,
           1414,
-          94,
+          105,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35255,11 +35227,11 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13741",
+        "text": "FIRE-26-13743",
         "bounds": [
           597,
           1479,
-          90,
+          94,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35283,11 +35255,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13706",
+        "text": "FIRE-26-13741",
         "bounds": [
           597,
           1544,
-          107,
+          90,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35311,11 +35283,11 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13739",
+        "text": "BLDG-26-13706",
         "bounds": [
           597,
           1609,
-          95,
+          107,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35339,11 +35311,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13738",
+        "text": "FIRE-26-13739",
         "bounds": [
           597,
           1674,
-          105,
+          95,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35367,7 +35339,7 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13736",
+        "text": "BLDG-26-13738",
         "bounds": [
           597,
           1739,
@@ -35395,7 +35367,7 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13725",
+        "text": "BLDG-26-13736",
         "bounds": [
           597,
           1804,
@@ -35423,11 +35395,11 @@
       },
       {
         "tag": "A",
-        "text": "SOLR-26-13735",
+        "text": "BLDG-26-13725",
         "bounds": [
           597,
           1869,
-          103,
+          105,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -35709,7 +35681,7 @@
     "case": "receipt",
     "fixture": "local-user-037",
     "record": {},
-    "sha256": "a9ec6369f09d8c4f3836ae3cb60873e49d1f89f914fd3c6b1509cbbe62c31d8a",
+    "sha256": "36c89f41ebee051e4ffc1d5451b3551f4b6f70c5e45eb966b359355baa2b4eeb",
     "capture": "candidate-shots/payment-receipt.png",
     "viewport": {
       "width": 1363,
@@ -35719,8 +35691,8 @@
     "scroll_height": 2604,
     "download": {
       "path": "candidate-shots/payment-receipt-download.txt",
-      "sha256": "845945b22a459a5f6c987acd5bb6aa6c387281024f47077026d910bc76ec23e1",
-      "bytes": 104,
+      "sha256": "ee4af31e43f28de259e59a7e3ca93186b51c23908f11b92950c576da6b2909c1",
+      "bytes": 103,
       "kind": "Actual locally downloaded document; browser screenshot is the portal listing/preview, not a rendered original-site receipt."
     },
     "geometry": [
@@ -36230,7 +36202,7 @@
       },
       {
         "tag": "SECTION",
-        "text": "Payment history\nReceipt\tApplication\tAmount\tDate\tAction\nRCT-26-13717\tBLDG-26-13717\t$121.79\tNov 17, 2026\tDownload receipt\nRCT-26-13753\tBLDG-26-13753\t$224.14\tNov 16, 2026\tDownload rec",
+        "text": "Payment history\nReceipt\tApplication\tAmount\tDate\tAction\nRCT-26-13735\tSOLR-26-13735\t$70.95\tDec 29, 2026\tDownload receipt\nRCT-26-13717\tBLDG-26-13717\t$121.79\tNov 17, 2026\tDownload rece",
         "bounds": [
           412,
           754,
@@ -36258,7 +36230,7 @@
       },
       {
         "tag": "TABLE",
-        "text": "Receipt\tApplication\tAmount\tDate\tAction\nRCT-26-13717\tBLDG-26-13717\t$121.79\tNov 17, 2026\tDownload receipt\nRCT-26-13753\tBLDG-26-13753\t$224.14\tNov 16, 2026\tDownload receipt\nRCT-26-1374",
+        "text": "Receipt\tApplication\tAmount\tDate\tAction\nRCT-26-13735\tSOLR-26-13735\t$70.95\tDec 29, 2026\tDownload receipt\nRCT-26-13717\tBLDG-26-13717\t$121.79\tNov 17, 2026\tDownload receipt\nRCT-26-13753",
         "bounds": [
           434,
           826,
@@ -36272,11 +36244,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13717",
+        "text": "SOLR-26-13735",
         "bounds": [
           597,
           894,
-          99,
+          103,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -36300,11 +36272,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13753",
+        "text": "BLDG-26-13717",
         "bounds": [
           597,
           959,
-          105,
+          99,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -36328,7 +36300,7 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13749",
+        "text": "BLDG-26-13753",
         "bounds": [
           597,
           1024,
@@ -36356,11 +36328,11 @@
       },
       {
         "tag": "A",
-        "text": "PLMB-26-13705",
+        "text": "BLDG-26-13749",
         "bounds": [
           597,
           1089,
-          106,
+          105,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -36384,11 +36356,11 @@
       },
       {
         "tag": "A",
-        "text": "ELEC-26-13713",
+        "text": "PLMB-26-13705",
         "bounds": [
           597,
           1154,
-          97,
+          106,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -36412,11 +36384,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13745",
+        "text": "ELEC-26-13713",
         "bounds": [
           597,
           1219,
-          105,
+          97,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -36440,11 +36412,11 @@
       },
       {
         "tag": "A",
-        "text": "PLMB-26-13727",
+        "text": "BLDG-26-13745",
         "bounds": [
           597,
           1284,
-          102,
+          105,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -36468,11 +36440,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13744",
+        "text": "PLMB-26-13727",
         "bounds": [
           597,
           1349,
-          105,
+          102,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -36496,11 +36468,11 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13743",
+        "text": "BLDG-26-13744",
         "bounds": [
           597,
           1414,
-          94,
+          105,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -36524,11 +36496,11 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13741",
+        "text": "FIRE-26-13743",
         "bounds": [
           597,
           1479,
-          90,
+          94,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -36552,11 +36524,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13706",
+        "text": "FIRE-26-13741",
         "bounds": [
           597,
           1544,
-          107,
+          90,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -36580,11 +36552,11 @@
       },
       {
         "tag": "A",
-        "text": "FIRE-26-13739",
+        "text": "BLDG-26-13706",
         "bounds": [
           597,
           1609,
-          95,
+          107,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -36608,11 +36580,11 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13738",
+        "text": "FIRE-26-13739",
         "bounds": [
           597,
           1674,
-          105,
+          95,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -36636,7 +36608,7 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13736",
+        "text": "BLDG-26-13738",
         "bounds": [
           597,
           1739,
@@ -36664,7 +36636,7 @@
       },
       {
         "tag": "A",
-        "text": "BLDG-26-13725",
+        "text": "BLDG-26-13736",
         "bounds": [
           597,
           1804,
@@ -36692,11 +36664,11 @@
       },
       {
         "tag": "A",
-        "text": "SOLR-26-13735",
+        "text": "BLDG-26-13725",
         "bounds": [
           597,
           1869,
-          103,
+          105,
           18
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -37247,7 +37219,7 @@
       },
       {
         "tag": "LABEL",
-        "text": "Application thread\nAll application threads\nBLDG-26-13757 \u00b7 Kitchen or bath remodeling permit\nELEC-26-13715 \u00b7 Electrical permit (standard)\nBLDG-26-13717 \u00b7 Sign or awning permit\nFIRE",
+        "text": "Application thread\nAll application threads\nSOLR-26-13735 \u00b7 Solar and energy storage permits\nBLDG-26-13757 \u00b7 Kitchen or bath remodeling permit\nELEC-26-13715 \u00b7 Electrical permit (sta",
         "bounds": [
           412,
           227,
@@ -41549,17 +41521,17 @@
     ]
   },
   "application-filled-solar-storage": {
-    "route": "/dashboard/records/app-u052-036/edit",
+    "route": "/dashboard/records/app-u018-004/edit",
     "heading": "Solar and energy storage permits",
     "case": "draft-for:solar-storage",
-    "fixture": "local-user-052",
+    "fixture": "local-user-018",
     "record": {
-      "application_id": "app-u052-036",
+      "application_id": "app-u018-004",
       "status": "draft",
-      "number": "SOLR-26-15236",
+      "number": "SOLR-26-11804",
       "service_id": "solar-storage"
     },
-    "sha256": "b584299a897181e76fb348cba1d3f5de0f0086141551cb29dd505ece3c469d49",
+    "sha256": "4b769ce8d3febae5f4f731ba77d882679aca497be48d1ebe44f7ec6faeec6bbf",
     "capture": "candidate-shots/application-filled-solar-storage.png",
     "viewport": {
       "width": 1363,
@@ -41683,7 +41655,7 @@
       },
       {
         "tag": "NAV",
-        "text": "Your Applications\nSolar and energy storage permits\nSOLR-26-15236\nYour Submission\nProject information\nAttachments\nReview\nMy Account",
+        "text": "Your Applications\nSolar and energy storage permits\nSOLR-26-11804\nYour Submission\nProject information\nAttachments\nReview\nMy Account",
         "bounds": [
           112,
           80,
@@ -41781,7 +41753,7 @@
       },
       {
         "tag": "NAV",
-        "text": "Applications\n/\nSOLR-26-15236\n/\nApplication form",
+        "text": "Applications\n/\nSOLR-26-11804\n/\nApplication form",
         "bounds": [
           412,
           104,
@@ -41809,11 +41781,11 @@
       },
       {
         "tag": "A",
-        "text": "SOLR-26-15236",
+        "text": "SOLR-26-11804",
         "bounds": [
           517,
           104,
-          109,
+          107,
           22
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
@@ -41823,7 +41795,7 @@
       },
       {
         "tag": "HEADER",
-        "text": "Solar and energy storage permits\n\nSOLR-26-15236",
+        "text": "Solar and energy storage permits\n\nSOLR-26-11804",
         "bounds": [
           412,
           145,

@@ -186,15 +186,17 @@ function countFor(role,r){
  return integer(r,2,10);
 }
 // Dates of the documented general-public rollout, not early beta or historical
-// permits imported from other City systems. Solar's specific launch is unknown.
+// permits imported from other City systems. The Dec16 consolidated solar/storage
+// service for existing buildings has its own later City-announced start.
 const publicLaunch={
  'fire-alarm':'2026-02-13','fire-sprinkler':'2026-02-13','event-intake':'2026-02-13','doors-siding-windows':'2026-02-13',
  'water-flow':'2026-04-13','contractor-authorization':'2026-04-13',
  'reroofing':'2026-06-22','sign-awning':'2026-06-22',
- 'electrical-standard':'2026-09-14','electrical-non-addressed':'2026-09-14','plumbing-mechanical':'2026-09-14','kitchen-bath':'2026-09-14'
+ 'electrical-standard':'2026-09-14','electrical-non-addressed':'2026-09-14','plumbing-mechanical':'2026-09-14','kitchen-bath':'2026-09-14',
+ 'solar-storage':'2026-12-16'
 };
 function applyRollout(packs){
- const audit={before:{},after:{},shifted:0,reference_changes:0};
+ const audit={before:{},after:{},shifted:0,reference_changes:0,solar_compressed:0};
  const shift=(s,n)=>iso(Date.parse(s)+n*dayMs);
  const finalDay=Date.UTC(2026,11,1);
  for(const p of packs){
@@ -203,6 +205,39 @@ function applyRollout(packs){
    const launch=publicLaunch[a.service_id];
    if(!launch||D.sfDay(a.created_at)>=launch)continue;
    audit.before[a.service_id]=(audit.before[a.service_id]??0)+1;audit.shifted++;
+   if(a.service_id==='solar-storage'){
+    // Only the fictional consolidated existing-building workflow is adjusted.
+    // The City introduced it Dec16, and the virtual clock is Dec31 08:00 PST.
+    // Keep natural local time-of-day, each same-time event synchronized, and
+    // strictly preserve order between distinct original event times. Compress
+    // long fictional trajectories only when their original span cannot fit.
+    const dependent=['payments','messages','inspections'].flatMap(k=>d[k].filter(x=>x.application_id===a.id));
+    const objects=[...a.history,...dependent];
+    const times=[a.created_at,a.updated_at,...objects.map(x=>x.at),...(a.artifact?[a.artifact.generated_at]:[])];
+    const ordered=[...new Set(times.map(Date.parse))].sort((x,y)=>x-y);
+    const original=Date.parse(a.created_at),first=ordered[0],duration=(ordered.at(-1)-first)/dayMs;
+    if(first!==original||!Number.isInteger(duration))throw Error('Unexpected solar history timing: '+a.id);
+    const maxSpan=Math.min(12,duration),mappedDays=[0];
+    if(duration>maxSpan)audit.solar_compressed++;
+    for(let k=1;k<ordered.length;k++){
+     const wanted=Math.round((ordered[k]-first)/dayMs*(duration===0?1:maxSpan/duration));
+     const lastAllowed=maxSpan-(ordered.length-1-k);
+     mappedDays.push(Math.min(lastAllowed,Math.max(mappedDays[k-1]+1,wanted)));
+     if(mappedDays[k]<=mappedDays[k-1])throw Error('Cannot preserve solar history order: '+a.id);
+    }
+    const localDate=Date.parse(D.sfDay(a.created_at)+'T00:00:00.000Z');
+    const start=Date.parse(launch+'T00:00:00.000Z'),end=Date.UTC(2026,11,30);
+    const maxOffset=Math.floor((end-start)/dayMs)-mappedDays.at(-1);
+    const offset=crypto.createHash('sha256').update(a.id).digest().readUInt32BE(0)%(maxOffset+1);
+    const target=original+(Math.round((start-localDate)/dayMs)+offset)*dayMs;
+    const mapping=new Map(ordered.map((t,k)=>[t,iso(target+mappedDays[k]*dayMs)]));
+    const replace=x=>mapping.get(Date.parse(x));
+    a.created_at=replace(a.created_at);a.updated_at=replace(a.updated_at);
+    for(const h of objects)h.at=replace(h.at);
+    if(a.artifact)a.artifact.generated_at=replace(a.artifact.generated_at);
+    if(D.sfDay(a.created_at)<launch||Date.parse(mapping.get(ordered.at(-1)))>=Date.UTC(2026,11,31,16))throw Error('Solar date outside scenario: '+a.id);
+    continue;
+   }
    const start=Date.parse(launch+'T00:00:00.000Z'),original=Date.parse(a.created_at),originalDay=Date.parse(D.sfDay(a.created_at)+'T00:00:00.000Z');
    // Spread affected dates within the available post-rollout interval by private
    // application ID; preserve intraday time and all original relative durations.
@@ -326,7 +361,7 @@ function generate(){
   by_service[a.service_id]=(by_service[a.service_id]??0)+1;by_status[a.status]=(by_status[a.status]??0)+1;
   if(a.details?.address)addresses.add(a.details.address.toUpperCase());if(a.details?.summary)titles.add(a.details.summary);
  }
- const manifest={provenance:'Deterministic fictional account identities, project scopes, application histories and transaction records. Only project geography (street address) is selected from the frozen public DataSF catalogue and exactly geocoded. No private details or actual association with a person, project, fee, or permit are asserted.',registered_users:110,reserved_signup_users:1,totals:sums,by_service,by_role:Object.fromEntries(Object.keys(by_role).map(k=>[k,by_role[k].accounts])),application_counts_by_role:by_role,by_status,distinct_project_addresses:addresses.size,distinct_project_titles:titles.size,date_span:'2026-02 through 2026-12',public_rollout:{launch_dates:publicLaunch,source:'City of San Francisco, PermitSF portal Weekly Status Report, September 21, 2026, pp. 2, 4; BIC August 19, 2026, Item 4, p. 5 (beta distinguished from general launch).',synthetic_date_adjustment:rollout},address_source:'catalog/records.json + catalog/geodata/permit-address-coordinates.json',public_number_rule:'Known service prefixes, two-digit year, numeric serial. Synthetic scenario namespace starts above the frozen public range; AUTH and WATR are inferred request prefixes.',sha256:crypto.createHash('sha256').update(body).digest('hex')};
+ const manifest={provenance:'Deterministic fictional account identities, project scopes, application histories and transaction records. Only project geography (street address) is selected from the frozen public DataSF catalogue and exactly geocoded. No private details or actual association with a person, project, fee, or permit are asserted.',registered_users:110,reserved_signup_users:1,totals:sums,by_service,by_role:Object.fromEntries(Object.keys(by_role).map(k=>[k,by_role[k].accounts])),application_counts_by_role:by_role,by_status,distinct_project_addresses:addresses.size,distinct_project_titles:titles.size,date_span:'2026-02 through 2026-12',public_rollout:{launch_dates:publicLaunch,source:'City of San Francisco, PermitSF portal Weekly Status Report, September 21, 2026, pp. 2, 4; BIC August 19, 2026, Item 4, p. 5 (beta distinguished from general launch); SF.gov December 16, 2026 Updates for PermitSF and Mayor’s solar/storage announcement (existing-building consolidated route).',synthetic_date_adjustment:rollout},address_source:'catalog/records.json + catalog/geodata/permit-address-coordinates.json',public_number_rule:'Known service prefixes, two-digit year, numeric serial. Synthetic scenario namespace starts above the frozen public range; AUTH and WATR are inferred request prefixes.',sha256:crypto.createHash('sha256').update(body).digest('hex')};
  fs.writeFileSync(path.join(root,'fixtures/users.manifest.json'),pretty(manifest));
  fs.writeFileSync(path.join(root,'fixtures/user-bank-audit.json'),pretty(projection));
  const labelsPath=path.join(root,'evidence/data/labels.json'),old=JSON.parse(fs.readFileSync(labelsPath)),labels=Object.fromEntries(Object.entries(old).filter(([k,v])=>v.label==='real'));

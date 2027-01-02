@@ -11,7 +11,8 @@
     "City of Oshkosh OpenGov Portal User Guide",
     "SF official inspection guidance",
     "SF official how-tos URL (challenge, not read)",
-    "SF DBI public channel RSS confirmed online permit and contractor authorization tutorial titles and video IDs; ordinary playback was blocked by anti-bot challenge, so no frame timestamp or visual claim"
+    "SF DBI public channel RSS confirmed online permit and contractor authorization tutorial titles and video IDs; ordinary playback was blocked by anti-bot challenge, so no frame timestamp or visual claim",
+    "City BIC May 20, 2026, item 4, PDF page 6: historical actual signed-out contractor authorization page, visually checked; not live signup/login evidence."
   ],
   "rows": [
     {
@@ -142,6 +143,10 @@
         {
           "url": "https://www.youtube.com/watch?v=5SwjT6bYoec",
           "locator": "SF DBI official How to authorize your contractor license (3:19); title/ID verified, playback unavailable; no timestamp claimed"
+        },
+        {
+          "url": "https://media.api.sf.gov/documents/BIC_Meeting_5-20-26_Item_4.pdf#page=6",
+          "locator": "SF BIC May 20, 2026, Item 4, PDF page 6 (historical actual signed-out contractor authorization page)"
         }
       ],
       "proven": "Contractor authorization is not a permit; eligible license holders/business details, supporting identification, agents, staff response and Apply Online.",
@@ -738,6 +743,10 @@
         {
           "url": "https://www.oshkoshwi.gov/OpenGov/images/user-guide-01.jpg",
           "locator": "Official Oshkosh guide published image 01 (Sign Up button); not SF source"
+        },
+        {
+          "url": "https://media.api.sf.gov/documents/BIC_Meeting_5-20-26_Item_4.pdf#page=6",
+          "locator": "SF BIC May 20, 2026, Item 4, PDF page 6 (historical signed-out navigation, not an auth form)"
         }
       ],
       "proven": "PermitSF prior audit observed Login/Sign Up next to Search Public Records. RI example p1/3 shows auth entry points.",
