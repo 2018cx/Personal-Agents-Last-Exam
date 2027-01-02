@@ -203,8 +203,15 @@ const departmentCopy={
  events:['Organizing an event can involve different city departments and approval requirements, particularly when the event takes place in a public space or affects streets and surrounding properties.','Start with the intake form to identify the relevant approvals. Some special event permit services remain on separate official City pages rather than through this portal.']
 };
 function categoryDescription(d){
- if(Array.isArray(d.guidance))return serviceGuidance(d);
  const service=d.services[0],href=serviceURL(service);
+ if(Array.isArray(d.guidance)){
+  const guidance=serviceGuidance(d);
+  if(d.id==='events'||d.id==='plumbing'){
+   const related=d.id==='plumbing'?[el('strong',{},'Related permits: '),link(serviceURL(SV().find(x=>x.id==='kitchen-bath')),'Kitchen or bath remodeling'),' · ',link('/search?mode=records','Check an existing permit'),' · ',link(href,'Application requirements')]:[el('strong',{},'Event organizers: '),link(href,'Review the intake requirements'),' · ',link('/dashboard/records','Your applications')];
+   return [...guidance,el('p',{class:'category-related'},...related)];
+  }
+  return guidance;
+ }
  if(d.id==='plumbing')return [
   el('p',{},'A plumbing or mechanical permit is generally needed before cutting or replacing pipes carrying ',el('strong',{},'water, gas, heated or cooled air'),', particularly when they will be concealed or underground. Review the specific work category under the ',link(href,'plumbing and mechanical permit'),'.'),
   el('p',{},'Applicable California contractor classifications include ',el('strong',{},'C4, C16, C20, C36, C54, D34, B and A'),'. The permitted scope depends on the license classification and work involved. For kitchen or bathroom remodeling, see the ',link(serviceURL(SV().find(x=>x.id==='kitchen-bath')),'kitchen and bath permit'),'.'),
@@ -326,7 +333,7 @@ async function publicSearch(params,token){
    paging(out,p=>searchUrl({q,mode,page:p,scope:scope==='legacy'?'legacy':null,type,status,year})));
  }else if(q)results=info('Enter at least two characters.');
  const extras=el('details',{class:'lookup-options',open:scope==='legacy'||Boolean(type)||Boolean(status)||Boolean(year)},el('summary',{},'Search filters and historical data'),options);
- const help=mode==='locations'&&!q?el('div',{class:'lookup-help'},el('p',{},'Enter a ',el('strong',{},'street number and street name'),' to find a location. Select a matching address to see its associated records.'),el('p',{},'Know the permit number? Use ',link(searchUrl({mode:'records'}),'record-number search'),' instead. To look up an earlier Building Permit, open ',el('strong',{},'Search filters and historical data'),'.')):null;
+ const help=!q?el('div',{class:'lookup-help'},...(mode==='locations'?[el('p',{},'Enter a ',el('strong',{},'street number and street name'),' to find a location. Select a matching address to see its associated records.'),el('p',{},'Know the permit number? Use ',link(searchUrl({mode:'records'}),'record-number search'),' instead. To look up an earlier Building Permit, open ',el('strong',{},'Search filters and historical data'),'.')]:[el('p',{},'Enter a ',el('strong',{},'record number'),' to see its public status, location and details.'),el('p',{},'Only know the address? Use ',link(searchUrl({mode:'locations'}),'location search'),' instead. For older DBI permits, expand ',el('strong',{},'Search filters and historical data'),' and select the historical records option.')])):null;
  return frame(el('section',{class:'searchbox reference-width'},heading('Search for public records','Look up an address or a record to see activity and information.'),
   el('div',{class:'search-tools'},tabs,columns,extras,help,rawYear&&!year?info('Choose a valid year: 2025 or 2026.','warning'):null,scope==='legacy'?info(catalogInfo.legacy_record_count===0?'No historical records available.':'Historical DBI Building Permits · DataSF. These records precede PermitSF and use their original DBI record numbers.'):catalogInfo?.public_record_count===0?info('No public records available.','warning'):null,results)),{cls:'lookup-page'});
 }
@@ -420,7 +427,7 @@ function claim(){
  if(!session.signed_in){content.append(link('/login?next=%2FclaimRecord','Sign in to continue','button primary'));return frame(content,{cls:'claim-page'});}
  const form=el('form',{class:'claim-form',onsubmit:e=>{e.preventDefault();void write('record.claim',{code:code.value.trim()},'Record added to Applications.',o=>'/dashboard/records/'+o.application.id);}},
  field('Claim code',code),el('div',{class:'actions form-actions'},btn('Submit',{type:'submit',kind:'primary',disabled:!may('record.claim')})));
- content.append(form);return frame(content,{cls:'claim-page'});
+ content.append(form,el('section',{class:'claim-help','aria-label':'Record assistance'},el('h2',{},'Need help finding your record?'),el('p',{},'Use the ',el('strong',{},'claim code'),' supplied for your record, not the permit number. Once claimed, track it in ',link('/dashboard/records','Your Records'),'.'),el('p',{},'If you know only the record number, use ',link('/search?mode=records','Search Public Records'),'. Check ',link('/dashboard/messages','Messages'),' for updates about your applications.')));return frame(content,{cls:'claim-page'});
 }
 const aPath=id=>'/dashboard/records/'+id;
 const apLink=a=>link(aPath(a.id),a.details?.summary??permitTitle(a),'record-title');

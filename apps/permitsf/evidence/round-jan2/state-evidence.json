@@ -84,7 +84,7 @@
         }
       ],
       "proven": "Department title, service list row order, descriptions and Select controls; reference card dimensions.",
-      "uncertainty": "Exact original photographs remain rights-limited; verify all links and ordering.",
+      "uncertainty": "Exact original photographs remain rights-limited; verify all links and ordering. Compact navigation to existing related permit/application routes is a candidate usability addition, not shown on the source screenshot.",
       "candidate_capture": "candidate-shots/department-plumbing.png"
     },
     {
@@ -120,7 +120,7 @@
         }
       ],
       "proven": "Department title, service list row order, descriptions and Select controls; reference card dimensions.",
-      "uncertainty": "Exact original photographs remain rights-limited; verify all links and ordering.",
+      "uncertainty": "Exact original photographs remain rights-limited; verify all links and ordering. Compact navigation to existing related permit/application routes is a candidate usability addition, not shown on the source screenshot.",
       "candidate_capture": "candidate-shots/department-events.png"
     },
     {
@@ -580,7 +580,7 @@
         }
       ],
       "proven": "Claim digital record heading, Claim code field, Submit control.",
-      "uncertainty": "No real record claim was made.",
+      "uncertainty": "No real record claim was made. Compact help links to existing records and messages are a candidate addition; the original primary claim form remains unchanged.",
       "candidate_capture": "candidate-shots/claim.png"
     },
     {
@@ -598,7 +598,7 @@
         }
       ],
       "proven": "Locations tab with searchbox and results placeholder.",
-      "uncertainty": "Offline map uses DataSF streets/address points, not original Esri tiles. Do not reproduce other persons\u2019 personal owner details.",
+      "uncertainty": "Offline map uses DataSF streets/address points, not original Esri tiles. Do not reproduce other persons’ personal owner details.",
       "candidate_capture": "candidate-shots/search-locations-empty.png"
     },
     {
@@ -616,7 +616,7 @@
         }
       ],
       "proven": "Records tab with searchbox and results placeholder.",
-      "uncertainty": "Offline map uses DataSF streets/address points, not original Esri tiles. Do not reproduce other persons\u2019 personal owner details.",
+      "uncertainty": "Candidate retains the historical filter and explicit Search action and adds concise guidance for finding records versus addresses; these are usable candidate additions, not shown in the original screenshot.",
       "candidate_capture": "candidate-shots/search-records-empty.png"
     },
     {
@@ -634,7 +634,7 @@
         }
       ],
       "proven": "Record mode for ELEC-26-2277; exact top suggestion followed by similar records.",
-      "uncertainty": "Offline map uses DataSF streets/address points, not original Esri tiles. Do not reproduce other persons\u2019 personal owner details.",
+      "uncertainty": "Offline map uses DataSF streets/address points, not original Esri tiles. Do not reproduce other persons’ personal owner details.",
       "candidate_capture": "candidate-shots/search-records-result.png"
     },
     {
@@ -652,7 +652,7 @@
         }
       ],
       "proven": "Wide map above address, Property Owner box, Records tab and three-column table. Actual observed status terms Active/Stopped.",
-      "uncertainty": "Offline map uses DataSF streets/address points, not original Esri tiles. Do not reproduce other persons\u2019 personal owner details.",
+      "uncertainty": "Offline map uses DataSF streets/address points, not original Esri tiles. Do not reproduce other persons’ personal owner details.",
       "candidate_capture": "candidate-shots/location-records.png"
     },
     {
@@ -670,7 +670,7 @@
         }
       ],
       "proven": "Wide map above address, Property Owner box and Details tab.",
-      "uncertainty": "Offline map uses DataSF streets/address points, not original Esri tiles. Do not reproduce other persons\u2019 personal owner details.",
+      "uncertainty": "Offline map uses DataSF streets/address points, not original Esri tiles. Do not reproduce other persons’ personal owner details.",
       "candidate_capture": "candidate-shots/location-details.png"
     },
     {
@@ -1106,7 +1106,7 @@
     {
       "id": "application-filled",
       "category": "Application wizard",
-      "title": "Filled application \u2014 Sign or awning permit",
+      "title": "Filled application — Sign or awning permit",
       "case": "draft-for:sign-awning",
       "route": null,
       "sources": [
@@ -1140,14 +1140,14 @@
           "locator": "Official Oshkosh guide published image 04 (Apply Online); not SF source"
         }
       ],
-      "proven": "Detroit p5\u20136 shows numbered form step, contact details, fields and Next; vendor p2 shows guided question controls. SF service requirements prove what fields are needed. Public sign/awning requirements prove this service\u2019s form content.",
+      "proven": "Detroit p5–6 shows numbered form step, contact details, fields and Next; vendor p2 shows guided question controls. SF service requirements prove what fields are needed. Public sign/awning requirements prove this service’s form content.",
       "uncertainty": "Exact SF private step sequence not captured; use the existing SF layout and components, public service facts, generic OpenGov scaffolding; no live government draft created.",
       "candidate_capture": "candidate-shots/application-filled.png"
     },
     {
       "id": "application-filled-contractor-authorization",
       "category": "Service-specific application wizard",
-      "title": "Filled application \u2014 Contractor authorization",
+      "title": "Filled application — Contractor authorization",
       "case": "draft-for:contractor-authorization",
       "route": null,
       "sources": [
@@ -1188,7 +1188,7 @@
     {
       "id": "application-filled-doors-siding-windows",
       "category": "Service-specific application wizard",
-      "title": "Filled application \u2014 Doors, siding, windows permit",
+      "title": "Filled application — Doors, siding, windows permit",
       "case": "draft-for:doors-siding-windows",
       "route": null,
       "sources": [
@@ -1229,7 +1229,7 @@
     {
       "id": "application-filled-reroofing",
       "category": "Service-specific application wizard",
-      "title": "Filled application \u2014 Reroofing permit",
+      "title": "Filled application — Reroofing permit",
       "case": "draft-for:reroofing",
       "route": null,
       "sources": [
@@ -1270,7 +1270,7 @@
     {
       "id": "application-filled-kitchen-bath",
       "category": "Service-specific application wizard",
-      "title": "Filled application \u2014 Kitchen or bath remodeling permit",
+      "title": "Filled application — Kitchen or bath remodeling permit",
       "case": "draft-for:kitchen-bath",
       "route": null,
       "sources": [
@@ -1311,7 +1311,7 @@
     {
       "id": "application-filled-electrical-standard",
       "category": "Service-specific application wizard",
-      "title": "Filled application \u2014 Electrical permit (standard)",
+      "title": "Filled application — Electrical permit (standard)",
       "case": "draft-for:electrical-standard",
       "route": null,
       "sources": [
@@ -1352,7 +1352,7 @@
     {
       "id": "application-filled-solar-storage",
       "category": "Service-specific application wizard",
-      "title": "Filled application \u2014 Solar and energy storage permits",
+      "title": "Filled application — Solar and energy storage permits",
       "case": "draft-for:solar-storage",
       "route": null,
       "sources": [
@@ -1393,7 +1393,7 @@
     {
       "id": "application-filled-electrical-non-addressed",
       "category": "Service-specific application wizard",
-      "title": "Filled application \u2014 Electrical permit (non-addressed)",
+      "title": "Filled application — Electrical permit (non-addressed)",
       "case": "draft-for:electrical-non-addressed",
       "route": null,
       "sources": [
@@ -1434,7 +1434,7 @@
     {
       "id": "application-filled-plumbing-mechanical",
       "category": "Service-specific application wizard",
-      "title": "Filled application \u2014 Plumbing and mechanical permit",
+      "title": "Filled application — Plumbing and mechanical permit",
       "case": "draft-for:plumbing-mechanical",
       "route": null,
       "sources": [
@@ -1475,7 +1475,7 @@
     {
       "id": "application-filled-water-flow",
       "category": "Service-specific application wizard",
-      "title": "Filled application \u2014 Water flow information request",
+      "title": "Filled application — Water flow information request",
       "case": "draft-for:water-flow",
       "route": null,
       "sources": [
@@ -1516,7 +1516,7 @@
     {
       "id": "application-filled-fire-alarm",
       "category": "Service-specific application wizard",
-      "title": "Filled application \u2014 Fire alarm permit",
+      "title": "Filled application — Fire alarm permit",
       "case": "draft-for:fire-alarm",
       "route": null,
       "sources": [
@@ -1557,7 +1557,7 @@
     {
       "id": "application-filled-fire-sprinkler",
       "category": "Service-specific application wizard",
-      "title": "Filled application \u2014 Fire sprinkler permit",
+      "title": "Filled application — Fire sprinkler permit",
       "case": "draft-for:fire-sprinkler",
       "route": null,
       "sources": [
@@ -1598,7 +1598,7 @@
     {
       "id": "application-filled-event-intake",
       "category": "Service-specific application wizard",
-      "title": "Filled application \u2014 Special event intake form",
+      "title": "Filled application — Special event intake form",
       "case": "draft-for:event-intake",
       "route": null,
       "sources": [
@@ -1803,7 +1803,7 @@
         }
       ],
       "proven": "Reviewer may request edits/clarifying documents; active step messaging and attachments.",
-      "uncertainty": "No live filled SF application was created. Detroit p9\u201310, RI p5 notifications; exact SF correction presentation unknown.",
+      "uncertainty": "No live filled SF application was created. Detroit p9–10, RI p5 notifications; exact SF correction presentation unknown.",
       "candidate_capture": "candidate-shots/status-changes-requested.png"
     },
     {

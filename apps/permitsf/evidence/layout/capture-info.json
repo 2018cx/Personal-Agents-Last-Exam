@@ -6,7 +6,7 @@
   "settle_ms": 1200,
   "chromium_version": "158.0.8127.0",
   "run": "layout-v2",
-  "captured_utc": "2027-01-01T22:12:29.814181+00:00",
+  "captured_utc": "2027-01-02T02:17:27.271413+00:00",
   "reference_scope": "35 supplied actual matched states. No original login source measure. Signed-in fictional empty account for candidate; no external requests permitted.",
   "local_routes": {
     "home": "/",

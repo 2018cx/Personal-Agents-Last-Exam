@@ -74,12 +74,12 @@ account-projects   0.90  (similarity 0.869, ceiling 0.97)
    on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height, list row width, list row height, cells per row, picture share
    style, not scored: top bar colour #ffffff / #ffffff; page colour #ffffff / #ffffff; text colour #333333 / #333333; body text size 16 / 16; heading size 28 / 20
 
-claim   0.26  (similarity 0.250, ceiling 0.97)
-   more alike the reference page service-fire-sprinkler (0.34): check that this pair shows the same page
+claim   0.52  (similarity 0.504, ceiling 0.97)
+   more alike the reference page service-fire-sprinkler (0.77): check that this pair shows the same page
    fact                 candidate  reference  agree
    top bar height              70         70   100%  ####################
-   content starts at            -        104     0%
-   content width                -       1015     0%
+   content starts at          312        104    33%  #######
+   content width              695       1015    68%  ##############
    picture share                -         1%     0%
    on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height, list row width, list row height, cells per row
    style, not scored: top bar colour #ffffff / #ffffff; page colour #ffffff / #ffffff; text colour #333333 / #333333; body text size 16 / 16; heading size 20 / 20
@@ -108,11 +108,11 @@ department-electrical   0.78  (similarity 0.757, ceiling 0.97)
    on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height
    style, not scored: top bar colour #ffffff / #ffffff; page colour #ffffff / #ffffff; text colour #333333 / #333333; body text size 16 / 16; heading size 40 / 20
 
-department-events   0.26  (similarity 0.250, ceiling 0.97)
+department-events   0.59  (similarity 0.573, ceiling 0.97)
    fact                 candidate  reference  agree
    top bar height             232        232   100%  ####################
-   content starts at            -        104     0%
-   content width                -       1015     0%
+   content starts at          157        104    66%  #############
+   content width              637       1015    63%  #############
    picture share              17%          -     0%
    on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height, list row width, list row height, cells per row
    style, not scored: top bar colour #ffffff / #ffffff; page colour #ffffff / #ffffff; text colour #333333 / #333333; body text size 16 / 16; heading size 40 / 20
@@ -130,11 +130,11 @@ department-fire   0.64  (similarity 0.617, ceiling 0.97)
    on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height
    style, not scored: top bar colour #ffffff / #ffffff; page colour #ffffff / #ffffff; text colour #333333 / #333333; body text size 16 / 16; heading size 40 / 20
 
-department-plumbing   0.26  (similarity 0.250, ceiling 0.97)
+department-plumbing   0.59  (similarity 0.576, ceiling 0.97)
    fact                 candidate  reference  agree
    top bar height             232        232   100%  ####################
-   content starts at            -        104     0%
-   content width                -       1015     0%
+   content starts at          157        104    66%  #############
+   content width              649       1015    64%  #############
    picture share              16%          -     0%
    on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height, list row width, list row height, cells per row
    style, not scored: top bar colour #ffffff / #ffffff; page colour #ffffff / #ffffff; text colour #333333 / #333333; body text size 16 / 16; heading size 40 / 20
@@ -215,19 +215,19 @@ search-locations-empty   0.99  (similarity 0.965, ceiling 0.97)
    on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height, list row width, list row height, cells per row, picture share
    style, not scored: top bar colour #ffffff / #ffffff; page colour #ffffff / #ffffff; text colour #333333 / #333333; body text size 16 / 16; heading size 24 / 20
 
-search-records-empty   0.34  (similarity 0.333, ceiling 0.97)
+search-records-empty   0.99  (similarity 0.960, ceiling 0.97)
    fact                 candidate  reference  agree
    top bar height              70         70   100%  ####################
-   content starts at            -        112     0%
-   content width                -       1015     0%
+   content starts at          112        112   100%  ####################
+   content width              892       1015    88%  ##################
    on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height, list row width, list row height, cells per row, picture share
    style, not scored: top bar colour #ffffff / #ffffff; page colour #ffffff / #ffffff; text colour #333333 / #333333; body text size 16 / 16; heading size 24 / 20
 
-search-records-result   0.84  (similarity 0.816, ceiling 0.97)
+search-records-result   0.86  (similarity 0.834, ceiling 0.97)
    fact                 candidate  reference  agree
    top bar height              70         70   100%  ####################
    content starts at          342        149    44%  #########
-   content width              443        925    48%  ##########
+   content width              542        925    59%  ############
    list row width             678        680   100%  ####################
    list row height             60         61    98%  ####################
    cells per row                2          2   100%  ####################
@@ -376,4 +376,4 @@ service-water   0.89  (similarity 0.866, ceiling 0.97)
    on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height, picture share
    style, not scored: top bar colour #ffffff / #ffffff; page colour #ffffff / #ffffff; text colour #333333 / #333333; body text size 16 / 16; heading size 28 / 20
 
-average 0.78 over 35 page(s), pass mark 0.50  ->  pass
+average 0.83 over 35 page(s), pass mark 0.50  ->  pass

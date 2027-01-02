@@ -2763,7 +2763,7 @@
     "case": "direct",
     "fixture": null,
     "record": {},
-    "sha256": "5855e9d6691c9160bf235fc3a2f9e7800f2cc88bc8df3d2d8dd7b1b3a0522a20",
+    "sha256": "03cf47332ab75c981c017bd2a8ba345b0bb6a422c1a6b179549fec48d62c5ac8",
     "capture": "candidate-shots/department-plumbing.png",
     "viewport": {
       "width": 1363,
@@ -2942,11 +2942,53 @@
         "color": "rgb(22, 91, 154)"
       },
       {
+        "tag": "A",
+        "text": "Kitchen or bath remodeling",
+        "bounds": [
+          272,
+          412,
+          175,
+          18
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Check an existing permit",
+        "bounds": [
+          458,
+          412,
+          160,
+          18
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Application requirements",
+        "bounds": [
+          629,
+          412,
+          163,
+          18
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
         "tag": "H2",
         "text": "Apply Online",
         "bounds": [
           157,
-          446,
+          477,
           1050,
           20
         ],
@@ -2960,7 +3002,7 @@
         "text": "Plumbing and mechanical permit\n\nCut into or replace pipes carrying water, gas, warm air or cool air.\n\nSelect",
         "bounds": [
           157,
-          494,
+          526,
           680,
           74
         ],
@@ -2974,7 +3016,7 @@
         "text": "Plumbing and mechanical permit",
         "bounds": [
           171,
-          509,
+          541,
           422,
           19
         ],
@@ -2988,7 +3030,7 @@
         "text": "Select",
         "bounds": [
           713,
-          510,
+          542,
           110,
           42
         ],
@@ -3471,14 +3513,14 @@
     "case": "direct",
     "fixture": null,
     "record": {},
-    "sha256": "3244aa7cc3e626d6d8d120de2f0b5782dfaa1bab70d2f40983c538e40237e6df",
+    "sha256": "56decf6da2046c95ebeff63b1470ed6d71f51b947583a951d9fc96d58abb4b74",
     "capture": "candidate-shots/department-events.png",
     "viewport": {
       "width": 1363,
       "height": 936
     },
     "full_page": true,
-    "scroll_height": 1035,
+    "scroll_height": 1064,
     "download": null,
     "geometry": [
       {
@@ -3650,11 +3692,39 @@
         "color": "rgb(22, 91, 154)"
       },
       {
+        "tag": "A",
+        "text": "Review the intake requirements",
+        "bounds": [
+          278,
+          388,
+          202,
+          18
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Your applications",
+        "bounds": [
+          491,
+          388,
+          111,
+          18
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
         "tag": "H2",
         "text": "Apply Online",
         "bounds": [
           157,
-          412,
+          444,
           1050,
           20
         ],
@@ -3668,7 +3738,7 @@
         "text": "Special event intake form\n\nFind out which approvals are needed for your event.\n\nSelect",
         "bounds": [
           157,
-          461,
+          493,
           680,
           74
         ],
@@ -3682,7 +3752,7 @@
         "text": "Special event intake form",
         "bounds": [
           171,
-          475,
+          507,
           338,
           19
         ],
@@ -3696,7 +3766,7 @@
         "text": "Select",
         "bounds": [
           713,
-          477,
+          509,
           110,
           42
         ],
@@ -3710,7 +3780,7 @@
         "text": "Your Profile\nYour Records",
         "bounds": [
           686,
-          806,
+          835,
           270,
           108
         ],
@@ -3724,7 +3794,7 @@
         "text": "Your Records",
         "bounds": [
           686,
-          864,
+          893,
           85,
           50
         ],
@@ -3738,7 +3808,7 @@
         "text": "Resources\nSearch Public Records\nClaim a Record\nEmployee Login",
         "bounds": [
           973,
-          806,
+          835,
           278,
           108
         ],
@@ -3752,7 +3822,7 @@
         "text": "Search Public Records",
         "bounds": [
           973,
-          835,
+          864,
           145,
           21
         ],
@@ -3766,7 +3836,7 @@
         "text": "Claim a Record",
         "bounds": [
           973,
-          864,
+          893,
           98,
           21
         ],
@@ -8571,7 +8641,7 @@
     "case": "direct",
     "fixture": null,
     "record": {},
-    "sha256": "cfb36437ee2beb5dacb601fa74418d3708d0041de053eae7b8579406c1dd24b3",
+    "sha256": "43bf39d7967830f8e2f37eef8430e7a8fdf27d411ea8daf6774aefc950e8f394",
     "capture": "candidate-shots/search-records-empty.png",
     "viewport": {
       "width": 1363,
@@ -8918,6 +8988,20 @@
         "color": "rgb(30, 39, 49)"
       },
       {
+        "tag": "A",
+        "text": "location search",
+        "bounds": [
+          531,
+          401,
+          99,
+          18
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
         "tag": "NAV",
         "text": "Your Profile\nYour Records",
         "bounds": [
@@ -8995,14 +9079,14 @@
     "case": "direct",
     "fixture": null,
     "record": {},
-    "sha256": "65fb808978568cc22545b78c7fd1ed71557458b1bf4c9837a669a83ddac1e73c",
+    "sha256": "ee49673f1c8890a53a5489bfa1e4ee04e26ce4e11a6f0d7b290b7da12fbf5728",
     "capture": "candidate-shots/search-records-result.png",
     "viewport": {
       "width": 1363,
       "height": 936
     },
     "full_page": true,
-    "scroll_height": 1871,
+    "scroll_height": 1965,
     "download": null,
     "geometry": [
       {
@@ -9622,11 +9706,25 @@
         "color": "rgb(30, 39, 49)"
       },
       {
+        "tag": "A",
+        "text": "location search",
+        "bounds": [
+          531,
+          1590,
+          99,
+          18
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
         "tag": "NAV",
         "text": "Your Profile\nYour Records",
         "bounds": [
           686,
-          1642,
+          1736,
           270,
           108
         ],
@@ -9640,7 +9738,7 @@
         "text": "Your Records",
         "bounds": [
           686,
-          1700,
+          1794,
           85,
           50
         ],
@@ -9654,7 +9752,7 @@
         "text": "Resources\nSearch Public Records\nClaim a Record\nEmployee Login",
         "bounds": [
           973,
-          1642,
+          1736,
           278,
           108
         ],
@@ -9668,7 +9766,7 @@
         "text": "Search Public Records",
         "bounds": [
           973,
-          1671,
+          1765,
           145,
           21
         ],
@@ -9682,7 +9780,7 @@
         "text": "Claim a Record",
         "bounds": [
           973,
-          1700,
+          1794,
           98,
           21
         ],
@@ -12797,7 +12895,7 @@
     "case": "direct",
     "fixture": null,
     "record": {},
-    "sha256": "b6644606627a4128e0dd15be9202a5be2ce9836e841e2db5bdc6b1af37d41988",
+    "sha256": "1dfabebe3df0439d59c68c070fbff112b62aebdc50e6be39d23ba22b21430427",
     "capture": "candidate-shots/claim.png",
     "viewport": {
       "width": 1363,
@@ -12952,9 +13050,9 @@
         "text": "Claim code",
         "bounds": [
           372,
-          205,
+          203,
           526,
-          75
+          72
         ],
         "font": "\"DM Sans\", Arial, sans-serif",
         "size": "16px",
@@ -12966,7 +13064,7 @@
         "text": "code",
         "bounds": [
           372,
-          234,
+          229,
           526,
           46
         ],
@@ -12980,7 +13078,7 @@
         "text": "Submit",
         "bounds": [
           898,
-          234,
+          229,
           94,
           46
         ],
@@ -12988,6 +13086,62 @@
         "size": "16px",
         "weight": "500",
         "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H2",
+        "text": "Need help finding your record?",
+        "bounds": [
+          312,
+          293,
+          740,
+          21
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "16px",
+        "weight": "550",
+        "color": "rgb(89, 89, 89)"
+      },
+      {
+        "tag": "A",
+        "text": "Your Records",
+        "bounds": [
+          922,
+          324,
+          85,
+          18
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Search Public Records",
+        "bounds": [
+          576,
+          354,
+          145,
+          18
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
+      },
+      {
+        "tag": "A",
+        "text": "Messages",
+        "bounds": [
+          773,
+          354,
+          65,
+          18
+        ],
+        "font": "\"DM Sans\", Arial, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(22, 91, 154)"
       },
       {
         "tag": "NAV",
